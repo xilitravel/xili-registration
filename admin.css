@@ -8352,3 +8352,16 @@ body.admin-body .admin-table {
     height: 62px !important;
   }
 }
+
+
+/* v126｜以字的視覺大小校準：行程圖 54px，人數統計圖 34px */
+.dashboard-trip-list-card .dashboard-trip-title-premium {
+  height: 54px !important;
+  width: auto !important;
+  max-height: 54px !important;
+}
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  height: 34px !important;
+  width: auto !important;
+  max-height: 34px !important;
+}
