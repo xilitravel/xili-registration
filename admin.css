@@ -8433,3 +8433,26 @@ body.admin-body .admin-table {
     max-height: 42px !important;
   }
 }
+
+
+/* v130｜使用 2026-12-01 使用者最新上傳的原始 PNG；人數統計微幅放大以匹配中文字視覺高度 */
+.dashboard-trip-list-card .dashboard-trip-title-premium {
+  height: 56px !important;
+  max-height: 56px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  height: 60px !important;
+  max-height: 60px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+@media (max-width: 900px) {
+  .dashboard-trip-list-card .dashboard-trip-title-premium { height: 48px !important; max-height: 48px !important; }
+  .dashboard-trip-stats-card .dashboard-stats-title > img { height: 52px !important; max-height: 52px !important; }
+}
+@media (max-width: 560px) {
+  .dashboard-trip-list-card .dashboard-trip-title-premium { height: 42px !important; max-height: 42px !important; }
+  .dashboard-trip-stats-card .dashboard-stats-title > img { height: 46px !important; max-height: 46px !important; }
+}
