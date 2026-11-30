@@ -8291,43 +8291,64 @@ body.admin-body .admin-table {
   }
 }
 
-/* 2026-12-01｜新標題素材：左右標題使用同一視覺高度，保留原圖比例 */
-.dashboard-trip-list-card .dashboard-trip-title-premium,
-.dashboard-trip-stats-card .dashboard-stats-title > img {
-  display: block !important;
+/* 2026-12-01｜正式標題素材整合：以中文字視覺字高校準 */
+.dashboard-trip-list-card .dashboard-trip-title-premium {
   width: auto !important;
-  height: 52px !important;
-  min-width: 0 !important;
+  height: 64px !important;
   min-height: 0 !important;
-  max-width: 260px !important;
-  max-height: 52px !important;
-  flex: 0 1 auto !important;
+  max-height: 64px !important;
+  max-width: 280px !important;
   object-fit: contain !important;
   object-position: left center !important;
-  transform: none !important;
-  filter: none !important;
+  image-rendering: auto !important;
+}
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  width: auto !important;
+  height: 50px !important;
+  min-height: 0 !important;
+  max-height: 50px !important;
+  max-width: 320px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  image-rendering: auto !important;
 }
 .dashboard-trip-list-card .dashboard-trip-title-art,
 .dashboard-trip-stats-card .dashboard-stats-title {
   display: flex !important;
   align-items: center !important;
-  min-height: 64px !important;
-  height: 64px !important;
+  min-height: 76px !important;
+  height: 76px !important;
   margin: 0 !important;
   padding: 0 0 8px !important;
   overflow: visible !important;
 }
 @media (max-width: 900px) {
-  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-list-card .dashboard-trip-title-premium {
+    height: 56px !important;
+    max-height: 56px !important;
+  }
   .dashboard-trip-stats-card .dashboard-stats-title > img {
-    height: 46px !important;
-    max-height: 46px !important;
+    height: 44px !important;
+    max-height: 44px !important;
+  }
+  .dashboard-trip-list-card .dashboard-trip-title-art,
+  .dashboard-trip-stats-card .dashboard-stats-title {
+    min-height: 68px !important;
+    height: 68px !important;
   }
 }
 @media (max-width: 560px) {
-  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-list-card .dashboard-trip-title-premium {
+    height: 50px !important;
+    max-height: 50px !important;
+  }
   .dashboard-trip-stats-card .dashboard-stats-title > img {
-    height: 42px !important;
-    max-height: 42px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+  }
+  .dashboard-trip-list-card .dashboard-trip-title-art,
+  .dashboard-trip-stats-card .dashboard-stats-title {
+    min-height: 62px !important;
+    height: 62px !important;
   }
 }
