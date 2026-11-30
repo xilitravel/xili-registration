@@ -8385,3 +8385,22 @@ body.admin-body .admin-table {
     max-height: 36px !important;
   }
 }
+
+
+/* v128｜人數統計標題再微幅放大 */
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  height: 49px !important;
+  max-height: 49px !important;
+}
+@media (max-width: 900px) {
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 42px !important;
+    max-height: 42px !important;
+  }
+}
+@media (max-width: 560px) {
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 38px !important;
+    max-height: 38px !important;
+  }
+}
