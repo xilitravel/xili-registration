@@ -8262,3 +8262,31 @@ body.admin-body .admin-table {
     max-height: 40px !important;
   }
 }
+
+
+/* v122｜只放大人數統計標題圖本身，讓中文字視覺高度接近「行程」 */
+.dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
+  width: 270px !important;
+  min-width: 270px !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex: 0 0 270px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+@media (max-width: 900px) {
+  .dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
+    width: 240px !important;
+    min-width: 240px !important;
+    flex-basis: 240px !important;
+  }
+}
+@media (max-width: 560px) {
+  .dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
+    width: 215px !important;
+    min-width: 215px !important;
+    flex-basis: 215px !important;
+  }
+}
