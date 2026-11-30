@@ -8291,29 +8291,43 @@ body.admin-body .admin-table {
   }
 }
 
-/* v123｜人數統計標題回調：依中文字實際視覺高度，不再放大過頭 */
-.dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
-  width: 200px !important;
+/* 2026-12-01｜新標題素材：左右標題使用同一視覺高度，保留原圖比例 */
+.dashboard-trip-list-card .dashboard-trip-title-premium,
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  display: block !important;
+  width: auto !important;
+  height: 52px !important;
   min-width: 0 !important;
-  max-width: 200px !important;
-  height: auto !important;
   min-height: 0 !important;
-  max-height: none !important;
-  flex: 0 1 200px !important;
+  max-width: 260px !important;
+  max-height: 52px !important;
+  flex: 0 1 auto !important;
   object-fit: contain !important;
   object-position: left center !important;
+  transform: none !important;
+  filter: none !important;
+}
+.dashboard-trip-list-card .dashboard-trip-title-art,
+.dashboard-trip-stats-card .dashboard-stats-title {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 64px !important;
+  height: 64px !important;
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+  overflow: visible !important;
 }
 @media (max-width: 900px) {
-  .dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
-    width: 180px !important;
-    max-width: 180px !important;
-    flex-basis: 180px !important;
+  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 46px !important;
+    max-height: 46px !important;
   }
 }
 @media (max-width: 560px) {
-  .dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
-    width: 165px !important;
-    max-width: 165px !important;
-    flex-basis: 165px !important;
+  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 42px !important;
+    max-height: 42px !important;
   }
 }
