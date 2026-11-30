@@ -8477,3 +8477,17 @@ body.admin-body .admin-table {
   font-size: 20px !important;
   font-weight: 800 !important;
 }
+
+
+/* v134.1｜右側目前選取團名放大 */
+.dashboard-trip-stats-card > .dashboard-stats-trip-heading #dashboardStatsTripName {
+  font-size: 28px !important;
+  line-height: 1.35 !important;
+  font-weight: 800 !important;
+  color: #2457A6 !important;
+}
+@media (max-width: 560px) {
+  .dashboard-trip-stats-card > .dashboard-stats-trip-heading #dashboardStatsTripName {
+    font-size: 24px !important;
+  }
+}
