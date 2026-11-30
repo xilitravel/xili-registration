@@ -8290,3 +8290,30 @@ body.admin-body .admin-table {
     flex-basis: 215px !important;
   }
 }
+
+/* v123｜人數統計標題回調：依中文字實際視覺高度，不再放大過頭 */
+.dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
+  width: 200px !important;
+  min-width: 0 !important;
+  max-width: 200px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex: 0 1 200px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+}
+@media (max-width: 900px) {
+  .dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
+    width: 180px !important;
+    max-width: 180px !important;
+    flex-basis: 180px !important;
+  }
+}
+@media (max-width: 560px) {
+  .dashboard-premium .dashboard-trip-stats-card .dashboard-panel-heading .dashboard-stats-title > img {
+    width: 165px !important;
+    max-width: 165px !important;
+    flex-basis: 165px !important;
+  }
+}
