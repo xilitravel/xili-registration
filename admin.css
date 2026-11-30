@@ -8365,3 +8365,23 @@ body.admin-body .admin-table {
   width: auto !important;
   max-height: 34px !important;
 }
+
+
+/* v127｜人數統計視覺字級回調：介於 v125 與 v126 之間 */
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  height: 46px !important;
+  max-height: 46px !important;
+  width: auto !important;
+}
+@media (max-width: 900px) {
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 40px !important;
+    max-height: 40px !important;
+  }
+}
+@media (max-width: 560px) {
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 36px !important;
+    max-height: 36px !important;
+  }
+}
