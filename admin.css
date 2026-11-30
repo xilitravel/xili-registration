@@ -8477,3 +8477,69 @@ body.admin-body .admin-table {
   font-size: 20px !important;
   font-weight: 800 !important;
 }
+
+
+/* v135｜套用使用者最新上傳的兩張標題圖（PNG 獨立放在根目錄） */
+.dashboard-trip-list-card > .dashboard-trip-title-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 76px !important;
+  height: 76px !important;
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+  overflow: visible !important;
+}
+.dashboard-trip-list-card .dashboard-trip-title-premium,
+.dashboard-trip-stats-card .dashboard-stats-title-image {
+  display: block !important;
+  width: auto !important;
+  height: 56px !important;
+  min-height: 0 !important;
+  max-height: 56px !important;
+  max-width: 320px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  image-rendering: auto !important;
+}
+.dashboard-trip-stats-card > .dashboard-stats-trip-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  min-height: 76px !important;
+  height: 76px !important;
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+  overflow: visible !important;
+}
+.dashboard-trip-stats-card > .dashboard-stats-trip-heading #dashboardStatsTripName {
+  display: inline-block !important;
+  margin: 0 !important;
+  color: #2457A6 !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+}
+@media (max-width: 900px) {
+  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-stats-card .dashboard-stats-title-image {
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+  .dashboard-trip-list-card > .dashboard-trip-title-heading,
+  .dashboard-trip-stats-card > .dashboard-stats-trip-heading {
+    min-height: 68px !important;
+    height: 68px !important;
+  }
+}
+@media (max-width: 560px) {
+  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-stats-card .dashboard-stats-title-image {
+    height: 42px !important;
+    max-height: 42px !important;
+  }
+  .dashboard-trip-list-card > .dashboard-trip-title-heading,
+  .dashboard-trip-stats-card > .dashboard-stats-trip-heading {
+    min-height: 62px !important;
+    height: 62px !important;
+  }
+}
