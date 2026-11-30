@@ -8404,3 +8404,32 @@ body.admin-body .admin-table {
     max-height: 38px !important;
   }
 }
+
+
+/* v129｜使用使用者最新上傳的兩張正式標題圖，統一視覺字高 */
+.dashboard-trip-list-card .dashboard-trip-title-premium,
+.dashboard-trip-stats-card .dashboard-stats-title > img {
+  display: block !important;
+  width: auto !important;
+  height: 56px !important;
+  min-height: 0 !important;
+  max-height: 56px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  image-rendering: auto !important;
+  transform: none !important;
+}
+@media (max-width: 900px) {
+  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 48px !important;
+    max-height: 48px !important;
+  }
+}
+@media (max-width: 560px) {
+  .dashboard-trip-list-card .dashboard-trip-title-premium,
+  .dashboard-trip-stats-card .dashboard-stats-title > img {
+    height: 42px !important;
+    max-height: 42px !important;
+  }
+}
