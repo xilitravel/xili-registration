@@ -8456,3 +8456,24 @@ body.admin-body .admin-table {
   .dashboard-trip-list-card .dashboard-trip-title-premium { height: 42px !important; max-height: 42px !important; }
   .dashboard-trip-stats-card .dashboard-stats-title > img { height: 46px !important; max-height: 46px !important; }
 }
+
+
+/* v134｜移除儀表板「行程／人數統計」標題圖片 */
+.dashboard-trip-list-card > .dashboard-panel-heading {
+  display: none !important;
+}
+.dashboard-trip-stats-card > .dashboard-stats-trip-heading {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 0 10px !important;
+}
+.dashboard-trip-stats-card > .dashboard-stats-trip-heading #dashboardStatsTripName {
+  display: inline-block !important;
+  margin: 0 !important;
+  color: #2457A6 !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+}
