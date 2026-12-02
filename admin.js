@@ -24,9 +24,7 @@ let boardingData = [];
 let registrationData = [];
 
 let paymentData = [];
-let adminToken = sessionStorage.getItem("xiliAdminToken") || "";
-let dashboardReminderCache = {};
-const deletingTripIds = new Set();
+let adminToken = "";
 
 
 // =====================================================
@@ -89,8 +87,6 @@ async function apiPost(payload) {
 async function adminLogin(password) {
   const result = await apiPost({ action: "adminLogin", password });
   adminToken = result.token;
-  // 只保存在目前分頁的 session；重新整理不必重新輸入，關閉分頁即結束。
-  sessionStorage.setItem("xiliAdminToken", adminToken);
   return adminToken;
 }
 
@@ -100,7 +96,6 @@ async function adminGetRegistrations() {
     return await apiPost({ action: "adminGetRegistrations", token: adminToken });
   } catch (error) {
     adminToken = "";
-    sessionStorage.removeItem("xiliAdminToken");
     throw error;
   }
 }
@@ -584,20 +579,15 @@ function renderDashboardDetailStats(trip) {
     payGroups.set(method,(payGroups.get(method)||0)+people);
   });
   const payTotal=[...payGroups.values()].reduce((a,b)=>a+b,0);
-  const tripReminders = dashboardReminderCache[tripId] || [];
+  const notes=Array.isArray(trip.notes)?trip.notes.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).filter(Boolean):String(trip.notes||"").split(/\n/).map(x=>x.trim()).filter(Boolean);
 
   // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
   // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
-  const lodgingValue = String(trip.lodging ?? "").trim().toLowerCase();
-  const lodgingEnabled = trip.lodging === true || ["true", "1", "yes", "需要住宿", "住宿", "是"].includes(lodgingValue);
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
   const configuredRoomTypes = Array.isArray(trip.roomTypes)
     ? trip.roomTypes.filter(value => String(value || "").trim())
-    : (typeof trip.roomTypes === "string"
-        ? trip.roomTypes.split(/[、,，;；\n]/).map(value => value.trim()).filter(Boolean)
-        : []);
-  // 客人已實際選填房型時，不能因行程設定欄位格式／資料缺漏而隱藏統計卡。
-  // 沒有住宿設定、沒有房型選項且沒有任何房型報名資料，才隱藏房型卡。
-  const showRoomStatsCard = rooms.length > 0 || (lodgingEnabled && configuredRoomTypes.length > 0);
+    : [];
+  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
@@ -624,8 +614,8 @@ ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
       </article>
     </div>
-    <article class="dashboard-detail-card dashboard-reminder-card"><div class="dashboard-reminder-heading-row"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4><button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button></div>
-      <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${tripReminders.length?tripReminders.map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>
+    <article class="dashboard-detail-card dashboard-reminder-card"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
+      ${notes.length?`<ul>${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
     </article>`;
 }
 
@@ -650,65 +640,7 @@ function renderSelectedDashboardTripStats(tripId) {
   if (pendingEl) pendingEl.textContent = String(stats.pendingCount);
   if (deadlineEl) deadlineEl.textContent = stats.deadlineText;
   renderDashboardDetailStats(trip);
-  loadDashboardTripReminders(String(trip.tripId || trip.id || ""));
 }
-
-async function loadDashboardTripReminders(tripId) {
-  if (!tripId || !adminToken) return;
-  try {
-    const rows = await apiPost({ action: "adminGetTripReminders", token: adminToken, tripId });
-    dashboardReminderCache[String(tripId)] = Array.isArray(rows) ? rows : [];
-    const selected = document.querySelector("#dashboardTripList .dashboard-trip-item.is-selected")?.dataset.tripId;
-    if (String(selected || "") === String(tripId)) {
-      const trip = tripsData.find(item => String(item.tripId || item.id || "") === String(tripId));
-      if (trip) renderDashboardDetailStats(trip);
-    }
-  } catch (error) {
-    console.error("載入管理員提醒失敗", error);
-    dashboardReminderCache[String(tripId)] = [];
-    const list = document.querySelector(`[data-reminder-list="${CSS.escape(String(tripId))}"]`);
-    if (list) list.innerHTML = '<div class="dashboard-stat-empty">提醒讀取失敗，請重新整理</div>';
-  }
-}
-
-async function saveDashboardTripReminder(tripId, reminderId, content) {
-  if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入");
-  await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
-  await loadDashboardTripReminders(tripId);
-}
-
-// 管理員提醒操作：僅寫入獨立的管理員提醒表，不修改 trip.notes（客人注意事項）。
-document.addEventListener("click", async event => {
-  const add = event.target.closest("[data-reminder-add]");
-  const edit = event.target.closest("[data-reminder-edit]");
-  const del = event.target.closest("[data-reminder-delete]");
-  try {
-    if (add) {
-      const tripId = add.dataset.reminderAdd;
-      const content = prompt("新增管理員提醒（僅後台可見）：");
-      if (content === null || !content.trim()) return;
-      await saveDashboardTripReminder(tripId, "", content.trim());
-      return;
-    }
-    if (edit) {
-      const tripId = edit.dataset.tripId;
-      const existing = (dashboardReminderCache[String(tripId)] || []).find(item => String(item.id) === String(edit.dataset.reminderEdit));
-      if (!existing) return alert("找不到這筆提醒，請重新整理後再試。");
-      const content = prompt("修改管理員提醒：", existing.content || "");
-      if (content === null || !content.trim()) return;
-      await saveDashboardTripReminder(tripId, existing.id, content.trim());
-      return;
-    }
-    if (del) {
-      if (!confirm("確定刪除這則管理員提醒？")) return;
-      const tripId = del.dataset.tripId;
-      await apiPost({ action: "adminDeleteTripReminder", token: adminToken, tripId, reminderId: del.dataset.reminderDelete });
-      await loadDashboardTripReminders(tripId);
-    }
-  } catch (error) {
-    alert("提醒儲存失敗：" + (error.message || error));
-  }
-});
 
 function formatDashboardTripDateWithWeekday(value) {
   const base = formatDashboardTripDate(value);
@@ -1000,10 +932,6 @@ tripForm.addEventListener("submit", async event => {
       document.getElementById("tripDeadline")
         .value,
 
-    formationConfirmDate:
-      document.getElementById("tripFormationConfirmDate")
-        .value,
-
     status:
       document.getElementById("tripStatus")
         .value,
@@ -1044,35 +972,73 @@ tripForm.addEventListener("submit", async event => {
 
   try {
 
-    await apiPost({
-
+    // 儲存 API 回傳正式 tripId；先更新目前頁面的資料，不等 GitHub Pages/CDN 更新 trips.json。
+    const saveResult = await apiPost({
       action: "saveTrip",
-
       token: adminToken,
-
       trip: trip
-
     });
 
+    const savedId = String(saveResult?.tripId || saveResult?.id || trip.tripId || "").trim();
+    if (!savedId) {
+      throw new Error("行程已送出，但伺服器沒有回傳行程編號。請重新整理確認，避免重複新增。");
+    }
 
-    alert(
-      "行程已成功發布！\n\n網站行程資料已更新，不會寫入行程管理工作表。\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
+    const immediateTrip = {
+      ...trip,
+      id: savedId,
+      tripId: savedId,
+      name: trip.name,
+      date: trip.date,
+      type: trip.type,
+      status: trip.status,
+      departure: trip.departure,
+      maxPeople: trip.maxPeople,
+      formationConfirmDate: trip.formationConfirmDate || trip.confirmationDate || ""
+    };
+
+    // 編輯替換原項目；新增則立即插入列表。
+    const existingIndex = tripsData.findIndex(item =>
+      String(item.tripId || item.id || "") === savedId
     );
+    if (existingIndex >= 0) {
+      tripsData[existingIndex] = { ...tripsData[existingIndex], ...immediateTrip };
+    } else {
+      tripsData.push(immediateTrip);
+    }
 
-
-    tripForm.reset();
-
-    document.getElementById("tripId").value = "";
-
-    tripFormCard.style.display = "none";
-
-
-    await loadTrips();
-
+    tripsData.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    renderTrips();
+    renderDashboardTripList();
+    renderDashboardRecentTrips();
     updateDashboard();
-
     populateTripFilters();
 
+    tripForm.reset();
+    document.getElementById("tripId").value = "";
+    tripFormCard.style.display = "none";
+
+    alert("行程已成功儲存！本頁列表已立即更新，不需要重新整理或重新登入。");
+
+    // 延後核對公開 JSON；只有確認包含新行程 ID 才採用遠端清單，避免 CDN 舊快取覆蓋新資料。
+    window.setTimeout(async () => {
+      try {
+        const response = await fetch(TRIPS_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) return;
+        const remoteTrips = await response.json();
+        if (!Array.isArray(remoteTrips) || !remoteTrips.some(item =>
+          String(item.tripId || item.id || "") === savedId
+        )) return;
+        tripsData = remoteTrips;
+        renderTrips();
+        renderDashboardTripList();
+        renderDashboardRecentTrips();
+        updateDashboard();
+        populateTripFilters();
+      } catch (refreshError) {
+        console.warn("行程已即時顯示；稍後同步公開清單失敗：", refreshError);
+      }
+    }, 2500);
 
   } catch (error) {
 
@@ -1176,7 +1142,7 @@ function renderTrips() {
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${(() => { const formation = String(trip.formationConfirmDate || trip.confirmationDate || "").slice(0, 10); const parts = formation.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/); return escapeHTML(parts ? `${parts[1]}/${parts[2]}/${parts[3]}` : "未設定"); })()}</span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(status === "已成團" ? "已成團" : status === "即將成團" ? "即將成團" : status === "已取消" ? "已取消" : status === "已截止" ? "已截止" : status === "已額滿" ? "已額滿" : "尚未成團")}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1257,11 +1223,7 @@ function editTrip(id) {
 
 
   document.getElementById("tripDeadline")
-    .value = trip.deadline || trip.registrationDeadline || "";
-
-
-  document.getElementById("tripFormationConfirmDate")
-    .value = trip.formationConfirmDate || trip.confirmationDate || "";
+    .value = trip.deadline || "";
 
 
   document.getElementById("tripStatus")
@@ -1314,44 +1276,50 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
-  if (!confirm("確定要刪除此行程嗎？")) return;
 
-  const target = (Array.isArray(tripsData) ? tripsData : []).find(item =>
-    String(item.tripId || item.id || "") === String(id)
-  );
-  if (!target) {
-    alert("找不到目前列表中的行程資料，請先確認行程列表是否已更新。");
+  if (!confirm("確定要刪除此行程嗎？")) {
+
     return;
+
   }
 
-  const deleteKey = String(id);
-  if (deletingTripIds.has(deleteKey)) return;
-  deletingTripIds.add(deleteKey);
 
   try {
-    // 後端同時以 ID 及「行程名稱＋出發日期」核對，支援舊資料的 ID 欄位不一致。
+
     await apiPost({
+
       action: "deleteTrip",
+
       token: adminToken,
-      tripId: id,
-      tripName: target.name || target.title || target.tripName || "",
-      tripDate: target.date || target.departureDate || target.tripDate || ""
+
+      tripId: id
+
     });
 
-    // API 已確認 GitHub trips.json 刪除成功：直接更新本頁，不整頁 reload、也不重新登入。
-    tripsData = tripsData.filter(item =>
-      String(item.tripId || item.id || "") !== String(id)
+
+    alert(
+      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
     );
-    renderTrips();
+
+
+    await loadTrips();
+
     updateDashboard();
+
     populateTripFilters();
-    updateTripLastUpdated();
+
+
   } catch (error) {
-    console.error("刪除行程失敗：", error);
-    alert("刪除行程失敗：\n\n" + (error.message || "未知錯誤"));
-  } finally {
-    deletingTripIds.delete(deleteKey);
+
+    console.error(error);
+
+    alert(
+      "刪除行程失敗：\n\n" +
+      error.message
+    );
+
   }
+
 }
 
 
@@ -1908,7 +1876,6 @@ function initializeAdminLock() {
         await loadAllData();
       } catch (error) {
         adminToken = "";
-        sessionStorage.removeItem("xiliAdminToken");
         errorBox.textContent = "PIN 錯誤或登入失敗，請重新輸入。";
         passwordInput.value = "";
         passwordInput.focus();
@@ -1923,22 +1890,6 @@ function initializeAdminLock() {
 
   bindLoginForm("adminLoginForm", "adminLoginPassword", "adminLoginSubmit", "adminLoginError");
   bindLoginForm("adminLoginFormMobile", "adminLoginPasswordMobile", "adminLoginSubmitMobile", "adminLoginErrorMobile");
-
-  // 重新整理時先驗證分頁內保存的 token；有效就直接回到後台，避免每次都重登。
-  if (adminToken) {
-    (async () => {
-      try {
-        await apiPost({ action: "adminGetRegistrations", token: adminToken });
-        unlockAdminPage();
-        await loadAllData();
-      } catch (error) {
-        adminToken = "";
-        sessionStorage.removeItem("xiliAdminToken");
-        // Token 已逾期／失效，保留登入畫面讓管理員重新驗證。
-        if (loginOverlay) loginOverlay.style.display = "flex";
-      }
-    })();
-  }
 
   const desktopInput = document.getElementById("adminLoginPassword");
   if (window.matchMedia("(min-width: 701px)").matches) desktopInput.focus();
