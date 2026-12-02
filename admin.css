@@ -8688,3 +8688,31 @@ body.admin-body .admin-table {
     flex-basis: 40px !important;
   }
 }
+
+
+/* v149｜固定報名人數說明色：不使用綠色、藍色、酒紅色 */
+.trip-count-legend .count-red {
+  background: #fbe0e6 !important;
+  color: #c84f69 !important;
+}
+.trip-count-legend .count-green {
+  background: #fbe8d2 !important;
+  color: #a96b2f !important;
+}
+.trip-count-legend .count-blue {
+  background: #fff0c9 !important;
+  color: #9b7624 !important;
+}
+.trip-count-legend .count-purple {
+  background: #eee2f7 !important;
+  color: #80549c !important;
+}
+.trip-count-legend .trip-count-key {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 報名截止日已取消顯示，保留隱藏欄位供既有資料/程式相容 */
+.obsolete-trip-deadline-field {
+  display: none !important;
+}
