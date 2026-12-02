@@ -8917,3 +8917,49 @@ body.admin-body .admin-table {
 #trips .trip-count-legend > strong {
   color: #687f55 !important;
 }
+
+/* 2026-12-02 FINAL TITLE ALIGNMENT: equal icon-to-label gap, remove trip title divider */
+#trips h2.trip-page-title,
+#registrations h2.shared-admin-page-title,
+#payments h2.shared-admin-page-title,
+#boarding h2.shared-admin-page-title,
+#settings h2.shared-admin-page-title {
+  display:inline-flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-right:0!important;
+  border-left:0!important;
+  box-sizing:border-box!important;
+}
+#trips h2.trip-page-title img.shared-admin-heading-icon,
+#registrations h2.shared-admin-page-title img.shared-admin-heading-icon,
+#payments h2.shared-admin-page-title img.shared-admin-heading-icon,
+#boarding h2.shared-admin-page-title img.shared-admin-heading-icon,
+#settings h2.shared-admin-page-title img.shared-admin-heading-icon {
+  display:block!important;
+  width:34px!important;height:34px!important;
+  min-width:34px!important;max-width:34px!important;
+  min-height:34px!important;max-height:34px!important;
+  flex:0 0 34px!important;
+  margin:0!important;padding:0!important;
+  object-fit:contain!important;
+}
+#trips h2.trip-page-title::before,
+#trips h2.trip-page-title::after,
+#trips .trip-heading-copy::before,
+#trips .trip-heading-copy::after {
+  content:none!important;display:none!important;
+}
+#trips .trip-heading-copy {
+  display:flex!important;align-items:center!important;
+  flex-direction:row!important;gap:0!important;
+  margin:0!important;padding:0!important;border:0!important;
+}
+#trips .trip-management-header {
+  border-bottom:0!important;
+}
