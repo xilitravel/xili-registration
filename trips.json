@@ -10,7 +10,7 @@
     "price": 1000,
     "priceText": "$1,000",
     "deadline": "2026-11-27",
-    "maxPeople": 80,
+    "maxPeople": 4,
     "status": "報名中",
     "sheetName": "147",
     "departure": "台南",
@@ -42,12 +42,12 @@
       {
         "id": "1",
         "name": "第一車",
-        "capacity": 40
+        "capacity": 2
       },
       {
         "id": "2",
         "name": "第二車",
-        "capacity": 40
+        "capacity": 2
       }
     ]
   },
