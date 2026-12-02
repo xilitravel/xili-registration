@@ -8612,23 +8612,78 @@ body.admin-body .admin-table {
 }
 
 
-/* v146｜行程列表標題：寶藍色強調＋清單勾選圖示 */
-.trip-list-heading h3 {
-  color: #2457A6 !important;
+/* v146｜最後覆蓋：管理總覽／行程管理標題尺寸完全統一（修正前面重複版本互相覆蓋） */
+#dashboard .dashboard-heading h2,
+#dashboard .dashboard-heading h2 > span,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
+#trips .trip-management-header .trip-page-title,
+#trips .trip-management-header .trip-page-title > span {
+  font-size: 36px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  letter-spacing: .02em !important;
 }
-.trip-list-heading h3 .trip-list-icon {
-  color: #2457A6 !important;
-  stroke: currentColor !important;
-  fill: none !important;
-  stroke-width: 2.2 !important;
-  stroke-linecap: round !important;
-  stroke-linejoin: round !important;
+#dashboard .dashboard-heading h2 > svg.ui-icon,
+#dashboard .dashboard-heading h2 > .ui-icon,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title > svg.ui-icon,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title .trip-calendar-icon,
+#trips .trip-management-header .trip-page-title > svg.ui-icon,
+#trips .trip-management-header .trip-page-title .trip-calendar-icon {
+  display: inline-flex !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  flex: 0 0 34px !important;
+  margin-right: 12px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
 }
-.trip-list-heading h3 .trip-list-icon {
-  width: 25px !important;
-  height: 25px !important;
-  flex: 0 0 25px !important;
+@media (max-width: 900px) {
+  #dashboard .dashboard-heading h2,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
+  #trips .trip-management-header .trip-page-title,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size: 36px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #dashboard .dashboard-heading h2 > .ui-icon,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > svg.ui-icon,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title .trip-calendar-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title .trip-calendar-icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    flex-basis: 34px !important;
+  }
 }
-.trip-list-heading h3 small {
-  color: #2457A6 !important;
+@media (max-width: 560px) {
+  #dashboard .dashboard-heading h2,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
+  #trips .trip-management-header .trip-page-title,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size: 36px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #dashboard .dashboard-heading h2 > .ui-icon,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > svg.ui-icon,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title .trip-calendar-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title .trip-calendar-icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    flex-basis: 34px !important;
+    margin-right: 9px !important;
+  }
 }
