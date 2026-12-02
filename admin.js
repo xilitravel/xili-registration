@@ -24,10 +24,9 @@ let boardingData = [];
 let registrationData = [];
 
 let paymentData = [];
-let adminToken = "";
+let adminToken = sessionStorage.getItem("xiliAdminToken") || "";
 let dashboardReminderCache = {};
-let vehicleManagementCache = {};
-let selectedVehicleTripId = "";
+const deletingTripIds = new Set();
 
 
 // =====================================================
@@ -90,6 +89,8 @@ async function apiPost(payload) {
 async function adminLogin(password) {
   const result = await apiPost({ action: "adminLogin", password });
   adminToken = result.token;
+  // 只保存在目前分頁的 session；重新整理不必重新輸入，關閉分頁即結束。
+  sessionStorage.setItem("xiliAdminToken", adminToken);
   return adminToken;
 }
 
@@ -99,19 +100,10 @@ async function adminGetRegistrations() {
     return await apiPost({ action: "adminGetRegistrations", token: adminToken });
   } catch (error) {
     adminToken = "";
+    sessionStorage.removeItem("xiliAdminToken");
     throw error;
   }
 }
-async function adminGetVehicleManagement(tripId) {
-  return apiPost({ action: "adminGetVehicleManagement", token: adminToken, tripId });
-}
-async function adminSaveTripVehicles(tripId, vehicles) {
-  return apiPost({ action: "adminSaveTripVehicles", token: adminToken, tripId, vehicles });
-}
-async function adminAssignVehicle(payload) {
-  return apiPost({ action: "adminAssignVehicle", token: adminToken, ...payload });
-}
-
 
 // =====================================================
 // HTML 安全處理
@@ -1008,6 +1000,10 @@ tripForm.addEventListener("submit", async event => {
       document.getElementById("tripDeadline")
         .value,
 
+    formationConfirmDate:
+      document.getElementById("tripFormationConfirmDate")
+        .value,
+
     status:
       document.getElementById("tripStatus")
         .value,
@@ -1180,7 +1176,7 @@ function renderTrips() {
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(status === "已成團" ? "已成團" : status === "即將成團" ? "即將成團" : status === "已取消" ? "已取消" : status === "已截止" ? "已截止" : status === "已額滿" ? "已額滿" : "尚未成團")}</span></td>
+        <td><span class="trip-formation-chip">${(() => { const formation = String(trip.formationConfirmDate || trip.confirmationDate || "").slice(0, 10); const parts = formation.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/); return escapeHTML(parts ? `${parts[1]}/${parts[2]}/${parts[3]}` : "未設定"); })()}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1261,7 +1257,11 @@ function editTrip(id) {
 
 
   document.getElementById("tripDeadline")
-    .value = trip.deadline || "";
+    .value = trip.deadline || trip.registrationDeadline || "";
+
+
+  document.getElementById("tripFormationConfirmDate")
+    .value = trip.formationConfirmDate || trip.confirmationDate || "";
 
 
   document.getElementById("tripStatus")
@@ -1313,55 +1313,45 @@ function editTrip(id) {
 // 刪除行程
 // =====================================================
 
-const deletingTripIds = new Set();
+async function deleteTrip(id) {
+  if (!confirm("確定要刪除此行程嗎？")) return;
 
-async function deleteTripImpl(id) {
-
-  if (!confirm("確定要刪除此行程嗎？")) {
-
+  const target = (Array.isArray(tripsData) ? tripsData : []).find(item =>
+    String(item.tripId || item.id || "") === String(id)
+  );
+  if (!target) {
+    alert("找不到目前列表中的行程資料，請先確認行程列表是否已更新。");
     return;
-
   }
 
+  const deleteKey = String(id);
+  if (deletingTripIds.has(deleteKey)) return;
+  deletingTripIds.add(deleteKey);
 
   try {
-
+    // 後端同時以 ID 及「行程名稱＋出發日期」核對，支援舊資料的 ID 欄位不一致。
     await apiPost({
-
       action: "deleteTrip",
-
       token: adminToken,
-
       tripId: id,
-      tripName: (() => { const t = tripsData.find(item => String(item.tripId || item.id || "") === String(id)) || {}; return t.name || t.title || ""; })(),
-      tripDate: (() => { const t = tripsData.find(item => String(item.tripId || item.id || "") === String(id)) || {}; return t.date || t.dateText || ""; })()
-
+      tripName: target.name || target.title || target.tripName || "",
+      tripDate: target.date || target.departureDate || target.tripDate || ""
     });
 
-
-    alert(
-      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
+    // API 已確認 GitHub trips.json 刪除成功：直接更新本頁，不整頁 reload、也不重新登入。
+    tripsData = tripsData.filter(item =>
+      String(item.tripId || item.id || "") !== String(id)
     );
-
-
-    await loadTrips();
-
+    renderTrips();
     updateDashboard();
-
     populateTripFilters();
-
-
+    updateTripLastUpdated();
   } catch (error) {
-
-    console.error(error);
-
-    alert(
-      "刪除行程失敗：\n\n" +
-      error.message
-    );
-
+    console.error("刪除行程失敗：", error);
+    alert("刪除行程失敗：\n\n" + (error.message || "未知錯誤"));
+  } finally {
+    deletingTripIds.delete(deleteKey);
   }
-
 }
 
 
@@ -1612,92 +1602,53 @@ function maskIdNumber(value) {
 function renderRegistrations() {
   const tbody = document.getElementById("registrationsTableBody");
   if (!tbody) return;
+
+  // 將原本的報名團體表格改為旅客個人資料表格
   const table = tbody.closest("table");
-  if (table?.querySelector("thead")) table.querySelector("thead").innerHTML = `<tr>
-    <th>行程</th><th>姓名</th><th>出生年月日</th><th>身分證字號</th>
-    <th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th><th>車次分配</th>
-  </tr>`;
-  const selectedTrip = document.getElementById("registrationTripFilter")?.value || "";
-  const rows = registrationData.filter(item => !selectedTrip || String(item.tripId) === String(selectedTrip) || item.tripName === selectedTrip);
-  if (!rows.length) tbody.innerHTML = `<tr><td colspan="10" class="empty-data">目前沒有報名資料</td></tr>`;
-  else tbody.innerHTML = rows.map(item => {
-    const tripId=String(item.tripId||""), cfg=vehicleManagementCache[tripId], vehicles=cfg?.vehicles||[];
-    const vid=String(item.vehicleId||""), label=vehicles.find(v=>String(v.id)===vid)?.name||(vid?`第${vid}車`:"尚未分車");
-    const assignment=vehicles.length?`<select class="registration-vehicle-select" data-trip-id="${escapeHTML(tripId)}" data-order-id="${escapeHTML(item.orderId||"")}" data-sheet-name="${escapeHTML(item.sheetName||"")}" data-row-number="${Number(item.rowNumber||0)}">
-      <option value="">尚未分車</option>${vehicles.map(v=>`<option value="${escapeHTML(v.id)}" ${String(v.id)===vid?"selected":""}>${escapeHTML(v.name)}（${Number(v.assigned||0)}/${Number(v.capacity||0)}）</option>`).join("")}</select>`:`<span>${escapeHTML(label)}</span>`;
-    return `<tr><td>${escapeHTML(item.tripName)}</td><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.birthDate)}</td>
-      <td><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td>
-      <td>${escapeHTML(item.phone)}</td><td>${escapeHTML(item.boarding1)}</td><td>${escapeHTML(item.boarding2)}</td>
-      <td>${escapeHTML(item.photoConsent)}</td><td>${escapeHTML(item.room)}</td><td>${assignment}</td></tr>`;
-  }).join("");
-  ensureVehicleManagementPanel();
-}
-
-function ensureVehicleManagementPanel() {
-  const table=document.getElementById("registrationsTableBody")?.closest("table");
-  if(!table)return;
-  let panel=document.getElementById("vehicleManagementPanel");
-  if(!panel){
-    panel=document.createElement("section");panel.id="vehicleManagementPanel";
-    panel.style.cssText="margin:14px 0;padding:16px;border:1px solid #e6cbd6;border-radius:15px;background:#fff8fb";
-    panel.innerHTML=`<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px"><strong style="font-size:18px;color:#994663">🚍 多車管理｜正式資料</strong><small style="color:#927784">寫入 Google Sheets，並同步 GitHub trips.json 總名額</small></div>
-      <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
-      <label style="display:grid;gap:5px;font-size:13px">行程<select id="vehicleTripSelect" style="min-width:220px;padding:9px;border:1px solid #dfc4ce;border-radius:9px"></select></label>
-      <label style="display:grid;gap:5px;font-size:13px">車輛數<input id="vehicleCountInput" type="number" min="1" max="12" value="1" style="width:90px;padding:9px;border:1px solid #dfc4ce;border-radius:9px"></label>
-      <label style="display:grid;gap:5px;font-size:13px">每車座位<input id="vehicleCapacityInput" type="number" min="1" max="70" value="40" style="width:105px;padding:9px;border:1px solid #dfc4ce;border-radius:9px"></label>
-      <button type="button" id="vehicleSaveBtn" class="admin-btn admin-btn-primary">儲存車輛設定</button><span id="vehicleManagementStatus" style="font-size:13px;color:#8c6b7b"></span></div>
-      <div id="vehicleManagementSummary" style="margin-top:12px;font-size:13px;color:#725663;line-height:1.8"></div>`;
-    table.parentElement.insertBefore(panel,table);
-    panel.querySelector("#vehicleTripSelect").addEventListener("change",()=>{selectedVehicleTripId=panel.querySelector("#vehicleTripSelect").value;loadVehicleManagement(selectedVehicleTripId);});
-    panel.querySelector("#vehicleSaveBtn").addEventListener("click",saveVehicleManagement);
+  if (table) {
+    const thead = table.querySelector("thead");
+    if (thead) {
+      thead.innerHTML = `<tr>
+        <th>行程</th><th>姓名</th><th>出生年月日</th><th>身分證字號</th>
+        <th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th>
+      </tr>`;
+    }
   }
-  const select=panel.querySelector("#vehicleTripSelect");
-  const prior=selectedVehicleTripId||select.value||document.getElementById("registrationTripFilter")?.value||"";
-  select.innerHTML='<option value="">請選擇行程</option>'+(tripsData||[]).map(t=>{const id=String(t.tripId||t.id||"");return `<option value="${escapeHTML(id)}">${escapeHTML(t.name||t.title||id)}</option>`;}).join("");
-  if(prior&&[...select.options].some(o=>o.value===prior))select.value=prior;else if(tripsData.length)select.value=String(tripsData[0].tripId||tripsData[0].id||"");
-  selectedVehicleTripId=select.value;
-  if(selectedVehicleTripId&&!vehicleManagementCache[selectedVehicleTripId])loadVehicleManagement(selectedVehicleTripId);
-  else if(selectedVehicleTripId)renderVehicleManagementSummary(vehicleManagementCache[selectedVehicleTripId]);
-}
-async function loadVehicleManagement(tripId){
-  if(!tripId)return;
-  const status=document.getElementById("vehicleManagementStatus");if(status)status.textContent="讀取車輛…";
-  try{const data=await adminGetVehicleManagement(tripId);vehicleManagementCache[tripId]=data;renderVehicleManagementSummary(data);renderRegistrations();if(status)status.textContent="已載入";}
-  catch(e){if(status)status.textContent="讀取失敗："+e.message;}
-}
-function renderVehicleManagementSummary(data){
-  if(!data)return;
-  const count=document.getElementById("vehicleCountInput"),cap=document.getElementById("vehicleCapacityInput");
-  if(count)count.value=data.vehicles.length;if(cap)cap.value=data.vehicles[0]?.capacity||40;
-  const summary=document.getElementById("vehicleManagementSummary");
-  if(summary)summary.innerHTML=data.vehicles.map(v=>`${escapeHTML(v.name)}：${Number(v.assigned||0)}/${Number(v.capacity||0)} 人，剩 ${Number(v.remaining||0)} 位`).join("　｜　")+`<br><b>整團容量：${Number(data.totalCapacity||0)} 人</b>`;
-}
-async function saveVehicleManagement(){
-  const tripId=document.getElementById("vehicleTripSelect")?.value||"",count=Math.max(1,Math.min(12,parseInt(document.getElementById("vehicleCountInput")?.value,10)||1)),capacity=Math.max(1,parseInt(document.getElementById("vehicleCapacityInput")?.value,10)||40);
-  if(!tripId){alert("請先選擇行程");return;}
-  const names=["第一車","第二車","第三車","第四車","第五車","第六車","第七車","第八車","第九車","第十車","第十一車","第十二車"];
-  const vehicles=Array.from({length:count},(_,i)=>({id:String(i+1),name:names[i],capacity}));
-  const btn=document.getElementById("vehicleSaveBtn"),status=document.getElementById("vehicleManagementStatus");if(btn)btn.disabled=true;if(status)status.textContent="儲存中…";
-  try{const result=await adminSaveTripVehicles(tripId,vehicles);vehicleManagementCache[tripId]=await adminGetVehicleManagement(tripId);await loadTrips();populateTripFilters();renderTrips();renderVehicleManagementSummary(vehicleManagementCache[tripId]);renderRegistrations();if(status)status.textContent=`已儲存｜全團 ${result.totalCapacity} 人`;alert(`已儲存車輛設定，行程總名額同步為 ${result.totalCapacity} 人。`);}
-  catch(e){if(status)status.textContent="儲存失敗";alert("儲存車輛失敗："+e.message);}
-  finally{if(btn)btn.disabled=false;}
-}
-document.getElementById("registrationsTableBody")?.addEventListener("change",async event=>{
-  const select=event.target.closest(".registration-vehicle-select");if(!select)return;
-  const payload={tripId:select.dataset.tripId,vehicleId:select.value,orderId:select.dataset.orderId,sheetName:select.dataset.sheetName,rowNumber:Number(select.dataset.rowNumber||0)};
-  select.disabled=true;
-  try{await adminAssignVehicle(payload);await loadRegistrations();await loadVehicleManagement(payload.tripId);alert("已更新車次；同一報名單的旅客會一起分車。");}
-  catch(e){alert("分車失敗："+e.message);renderRegistrations();}
-  finally{select.disabled=false;}
-});
-document.getElementById("registrationsTableBody")?.addEventListener("click",event=>{
-  const button=event.target.closest(".reveal-id-btn");if(!button)return;
-  const span=button.previousElementSibling;if(!span)return;
-  const revealed=button.dataset.revealed==="true";
-  span.textContent=revealed?maskIdNumber(span.dataset.fullId):span.dataset.fullId;
-  button.textContent=revealed?"查看":"遮蔽";button.dataset.revealed=revealed?"false":"true";
-});
 
+  const filter = document.getElementById("registrationTripFilter");
+  const selectedTrip = filter ? filter.value : "";
+  const rows = registrationData.filter(item => !selectedTrip || String(item.tripId) === String(selectedTrip) || item.tripName === selectedTrip);
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="9" class="empty-data">目前沒有報名資料</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(item => `
+    <tr>
+      <td>${escapeHTML(item.tripName)}</td>
+      <td>${escapeHTML(item.name)}</td>
+      <td>${escapeHTML(item.birthDate)}</td>
+      <td><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td>
+      <td>${escapeHTML(item.phone)}</td>
+      <td>${escapeHTML(item.boarding1)}</td>
+      <td>${escapeHTML(item.boarding2)}</td>
+      <td>${escapeHTML(item.photoConsent)}</td>
+      <td>${escapeHTML(item.room)}</td>
+    </tr>
+  `).join("");
+}
+
+document.getElementById("registrationsTableBody")?.addEventListener("click", event => {
+  const button = event.target.closest(".reveal-id-btn");
+  if (!button) return;
+  const span = button.previousElementSibling;
+  if (!span) return;
+  const isRevealed = button.dataset.revealed === "true";
+  span.textContent = isRevealed ? maskIdNumber(span.dataset.fullId) : span.dataset.fullId;
+  button.textContent = isRevealed ? "查看" : "遮蔽";
+  button.dataset.revealed = isRevealed ? "false" : "true";
+});
 
 // =====================================================
 // 繳費管理
@@ -1806,7 +1757,7 @@ function populateTripFilters() {
 }
 
 
-document.getElementById("registrationTripFilter")?.addEventListener("change", () => { renderRegistrations(); const tid=document.getElementById("registrationTripFilter")?.value; if(tid)loadVehicleManagement(tid); });
+document.getElementById("registrationTripFilter")?.addEventListener("change", renderRegistrations);
 
 
 // =====================================================
@@ -1957,6 +1908,7 @@ function initializeAdminLock() {
         await loadAllData();
       } catch (error) {
         adminToken = "";
+        sessionStorage.removeItem("xiliAdminToken");
         errorBox.textContent = "PIN 錯誤或登入失敗，請重新輸入。";
         passwordInput.value = "";
         passwordInput.focus();
@@ -1972,6 +1924,22 @@ function initializeAdminLock() {
   bindLoginForm("adminLoginForm", "adminLoginPassword", "adminLoginSubmit", "adminLoginError");
   bindLoginForm("adminLoginFormMobile", "adminLoginPasswordMobile", "adminLoginSubmitMobile", "adminLoginErrorMobile");
 
+  // 重新整理時先驗證分頁內保存的 token；有效就直接回到後台，避免每次都重登。
+  if (adminToken) {
+    (async () => {
+      try {
+        await apiPost({ action: "adminGetRegistrations", token: adminToken });
+        unlockAdminPage();
+        await loadAllData();
+      } catch (error) {
+        adminToken = "";
+        sessionStorage.removeItem("xiliAdminToken");
+        // Token 已逾期／失效，保留登入畫面讓管理員重新驗證。
+        if (loginOverlay) loginOverlay.style.display = "flex";
+      }
+    })();
+  }
+
   const desktopInput = document.getElementById("adminLoginPassword");
   if (window.matchMedia("(min-width: 701px)").matches) desktopInput.focus();
   else document.getElementById("adminLoginPasswordMobile").focus();
@@ -1985,14 +1953,3 @@ tripFormCard.style.display = "none";
 
 // 登入前不載入任何後台資料
 initializeAdminLock();
-
-async function deleteTrip(id) {
-  const key = String(id);
-  if (deletingTripIds.has(key)) return;
-  deletingTripIds.add(key);
-  try {
-    await deleteTripImpl(id);
-  } finally {
-    deletingTripIds.delete(key);
-  }
-}

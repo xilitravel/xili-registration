@@ -8881,3 +8881,46 @@ body.admin-body {
   letter-spacing:0 !important;
   white-space:nowrap !important;
 }
+
+
+/* v155｜報名管理標題字級與圖示尺寸精確比照行程管理 */
+#registrations .registration-page-title {
+  font-size:27px !important;
+  line-height:1.35 !important;
+  letter-spacing:.04em !important;
+  font-weight:900 !important;
+  gap:12px !important;
+}
+#registrations .registration-page-title > span {
+  font-size:27px !important;
+  line-height:1.35 !important;
+  letter-spacing:.04em !important;
+  font-weight:900 !important;
+}
+#registrations .registration-page-title .registration-title-icon {
+  width:27px !important;
+  height:27px !important;
+  min-width:27px !important;
+  max-width:27px !important;
+  flex:0 0 27px !important;
+  margin:0 !important;
+  stroke-width:2.3 !important;
+}
+#registrations .registration-heading-copy {
+  align-items:baseline !important;
+  gap:0 18px !important;
+}
+#registrations .registration-heading-copy > p.admin-description {
+  font-size:16px !important;
+  line-height:1.6 !important;
+  font-weight:400 !important;
+  padding-left:16px !important;
+  margin:0 !important;
+}
+
+
+/* v156｜行程列表顯示成團確認日期，日期格式清晰且不擠壓其他欄位 */
+#trips .trip-admin-table td:nth-child(2) .trip-formation-chip {
+  white-space:nowrap !important;
+  font-variant-numeric:tabular-nums !important;
+}
