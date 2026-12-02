@@ -8794,3 +8794,49 @@ body.admin-body .admin-table {
     margin-left:14px !important;
   }
 }
+
+
+/* v164｜三個頁面的雙分隔線長度、比例與管理總覽完全一致 */
+#registrations .shared-admin-page-title,
+#boarding .shared-admin-page-title,
+#settings .shared-admin-page-title {
+  border-right:0 !important;
+  padding-right:0 !important;
+  align-items:center !important;
+}
+#registrations .shared-admin-page-title::after,
+#boarding .shared-admin-page-title::after,
+#settings .shared-admin-page-title::after {
+  content:"" !important;
+  display:inline-block !important;
+  position:static !important;
+  box-sizing:border-box !important;
+  width:26px !important;
+  min-width:26px !important;
+  max-width:26px !important;
+  height:48px !important; /* dashboard reference: long line 48px */
+  flex:0 0 26px !important;
+  margin:0 0 0 14px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:
+    linear-gradient(#bd5268,#bd5268) 5px 0 / 2px 48px no-repeat,
+    linear-gradient(#bd5268,#bd5268) 20px 10px / 2px 28px no-repeat !important; /* short line 28px, centered */
+}
+/* Keep exact reference lengths at every viewport */
+@media (max-width:900px) {
+  #registrations .shared-admin-page-title::after,
+  #boarding .shared-admin-page-title::after,
+  #settings .shared-admin-page-title::after {
+    width:26px !important;min-width:26px !important;max-width:26px !important;
+    height:48px !important;flex-basis:26px !important;margin-left:14px !important;
+  }
+}
+@media (max-width:560px) {
+  #registrations .shared-admin-page-title::after,
+  #boarding .shared-admin-page-title::after,
+  #settings .shared-admin-page-title::after {
+    width:26px !important;min-width:26px !important;max-width:26px !important;
+    height:48px !important;flex-basis:26px !important;margin-left:14px !important;
+  }
+}
