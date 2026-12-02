@@ -38,18 +38,7 @@
     ],
     "registeredPeople": 0,
     "staffSeatIds": [],
-    "vehicles": [
-      {
-        "id": "1",
-        "name": "第一車",
-        "capacity": 2
-      },
-      {
-        "id": "2",
-        "name": "第二車",
-        "capacity": 2
-      }
-    ]
+    "vehicles": []
   },
   {
     "tripId": "4db645c5-dddc-46ac-b084-6547a48718d1",
