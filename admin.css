@@ -8788,3 +8788,9 @@ body.admin-body {
 #trips .trip-table-wrapper::-webkit-scrollbar-track {
   background: #f7e4e6 !important;
 }
+
+
+/* v152｜報名人數顏色說明標題改為香檳金棕色（非藍、非酒紅） */
+#trips .trip-count-legend > strong {
+  color: #A17A3D !important;
+}
