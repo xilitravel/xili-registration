@@ -7,10 +7,6 @@ const selectedTripId = registrationParams.get("trip");
 let selectedTrip = null;
 let selectedSeatIds = [];
 const seatActionsInFlight = new Set();
-// 同一座位的操作依點擊順序排隊送出，但不阻擋使用者連續點擊。
-const seatActionQueues = new Map();
-// 本機先行釋放：避免等 Apps Script 回應時，舊的 pending 樣式仍卡在畫面上。
-const locallyReleasedSeatIds = new Set();
 const SEAT_IDS = [
   "1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"
 ];
@@ -19,7 +15,7 @@ function renderSeatMap(occupied) {
   if (!root) return;
   const isPendingStatus = x => x.status === "pending" || x.status === "held";
   const unavailable = new Set((occupied || []).filter(x => (isPendingStatus(x) || x.status === "confirmed") && !x.mine).map(x => String(x.seatId)));
-  const pendingSeats = new Set((occupied || []).filter(x => isPendingStatus(x) && !locallyReleasedSeatIds.has(String(x.seatId))).map(x => String(x.seatId)));
+  const pendingSeats = new Set((occupied || []).filter(isPendingStatus).map(x => String(x.seatId)));
   const confirmedSeats = new Set((occupied || []).filter(x => x.status === "confirmed").map(x => String(x.seatId)));
   const apiStaffSeats = (occupied || []).filter(x => x.status === "staff").map(x => String(x.seatId));
   const staffSeats = new Set([...(selectedTrip?.staffSeatIds || []).map(String), ...apiStaffSeats]);
@@ -30,9 +26,7 @@ function renderSeatMap(occupied) {
     const pending = pendingSeats.has(id);
     const confirmed = confirmedSeats.has(id);
     const ownPending = pending && (occupied || []).some(x => String(x.seatId) === id && x.mine);
-    // 第一次送出只會建立待確認報名單；在使用者按下「確認無誤，完成報名」前，
-    // 自己選取的座位仍維持橘色。只有最終確認後才結束本次暫選畫面。
-    const chosen = selectedSeatIds.includes(id) && !registrationFinalized;
+    const chosen = selectedSeatIds.includes(id) && !(hasSubmittedOrder && ownPending);
     // 座位表先立即顯示；行程設定尚未載入前暫時不能點選，
     // 避免 2-1／2-2 等工作人員座位在設定讀取前被誤選。
     const tripReady = !!selectedTrip;
@@ -60,14 +54,14 @@ function renderSeatMap(occupied) {
   root.querySelectorAll('button[data-seat]').forEach(btn => btn.addEventListener('click', async () => {
     const id = btn.dataset.seat;
 
-    // 即使同一座位的上一個請求尚未完成，也接受這次點擊；
-    // 伺服器操作會依點擊順序排隊，畫面則立即更新。
+    // 同一個座位的同步請求尚未完成時，避免重複送出；
+    // 不停用按鈕，讓取消／換位的畫面反應保持即時。
+    if (seatActionsInFlight.has(id)) return;
+
     const wasSelected = selectedSeatIds.includes(id);
     if (wasSelected) {
       selectedSeatIds = selectedSeatIds.filter(x => x !== id);
-      locallyReleasedSeatIds.add(id);
     } else if (selectedSeatIds.length < Number(peopleCountSelect.value || 1)) {
-      locallyReleasedSeatIds.delete(id);
       selectedSeatIds.push(id);
     } else {
       alert('選擇座位數不可超過報名人數');
@@ -77,58 +71,34 @@ function renderSeatMap(occupied) {
     // 先更新畫面及草稿，不等待伺服器；本機選取一律先顯示橘色。
     refreshSeatSelection();
     saveRegistrationDraft();
+    seatActionsInFlight.add(id);
 
-    const action = wasSelected ? "releaseSeatSelection" : "selectSeat";
-    enqueueSeatAction(action, id);
+    try {
+      const action = wasSelected ? "releaseSeatSelection" : "selectSeat";
+      await postSeatAction(action, id);
+      await loadSeatStatus();
+    } catch (error) {
+      // 只回復這一個座位，避免覆蓋使用者在等待期間選取的其他座位。
+      if (wasSelected) {
+        if (!selectedSeatIds.includes(id)) selectedSeatIds.push(id);
+      } else {
+        selectedSeatIds = selectedSeatIds.filter(x => x !== id);
+      }
+      refreshSeatSelection();
+      saveRegistrationDraft();
+      await loadSeatStatus();
+      alert(error.message || "座位同步失敗，請重新選擇");
+    } finally {
+      seatActionsInFlight.delete(id);
+      refreshSeatSelection();
+    }
   }));
   refreshSeatSelection();
 }
 
 function refreshSeatSelection(){
-  document.querySelectorAll('#seatMap button[data-seat]').forEach(b=>{
-    const id = b.dataset.seat;
-    const selected = selectedSeatIds.includes(id);
-    b.classList.toggle('selected', selected);
-    // 已在本機取消的座位，立即移除舊的藍色 pending 樣式並恢復可點選。
-    if (locallyReleasedSeatIds.has(id) && !selected) {
-      b.classList.remove('pending');
-      if (!b.classList.contains('taken') && !b.classList.contains('staff-only')) {
-        b.disabled = false;
-        b.title = id;
-      }
-    }
-  });
+  document.querySelectorAll('#seatMap button[data-seat]').forEach(b=>b.classList.toggle('selected',selectedSeatIds.includes(b.dataset.seat)));
   const el=document.getElementById('seatSelectionText');if(el)el.textContent=selectedSeatIds.length?`已選座位：${selectedSeatIds.join('、')}`:'尚未選擇座位';
-}
-
-// 同一座位可連續操作：例如「選 A → 立刻取消 A」，
-// UI 立即反映最後一次點擊，API 則依序完成 select 再 release，避免請求順序顛倒。
-function enqueueSeatAction(action, seatId) {
-  const queue = seatActionQueues.get(seatId) || [];
-  queue.push(action);
-  seatActionQueues.set(seatId, queue);
-  if (seatActionsInFlight.has(seatId)) return;
-
-  seatActionsInFlight.add(seatId);
-  (async () => {
-    try {
-      while (queue.length) {
-        const nextAction = queue.shift();
-        try {
-          await postSeatAction(nextAction, seatId);
-        } catch (error) {
-          console.warn(`座位 ${seatId} 同步失敗（${nextAction}）：`, error);
-          alert(error.message || "座位同步失敗，請稍後確認座位狀態");
-        }
-      }
-    } finally {
-      seatActionQueues.delete(seatId);
-      seatActionsInFlight.delete(seatId);
-      refreshSeatSelection();
-      // 請求全部完成後再用伺服器狀態校正，避免舊狀態覆蓋尚未送出的操作。
-      loadSeatStatus();
-    }
-  })();
 }
 
 async function postSeatAction(action, seatId) {
@@ -144,8 +114,7 @@ async function postSeatAction(action, seatId) {
 
 let seatStatusLoading = false;
 async function loadSeatStatus(){
-  // 有座位操作正在送出時，暫停背景查詢，避免與後端共用的 ScriptLock 互相排隊。
-  if(!selectedTrip?.id || seatStatusLoading || seatActionsInFlight.size > 0) return;
+  if(!selectedTrip?.id || seatStatusLoading) return;
   seatStatusLoading = true;
   try {
     const response = await fetch(SUBMIT_API_URL, {
@@ -163,8 +132,6 @@ async function loadSeatStatus(){
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
     const status = result.data || [];
-    // 狀態查詢已在操作完成後執行，交由伺服器最新結果接管畫面。
-    locallyReleasedSeatIds.clear();
     selectedTrip.staffSeatIds = status.filter(x => x.status === "staff").map(x => String(x.seatId));
     renderSeatMap(status);
   } catch (error) {
@@ -402,8 +369,7 @@ async function loadSelectedTrip() {
     loadBoardingPointsInBackground();
 
     try {
-        // 每次開啟報名頁都向 GitHub Pages 取得最新行程，避免瀏覽器/CDN 快取舊清單。
-        const response = await fetch(TRIPS_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
+        const response = await fetch(TRIPS_JSON_URL, { cache: "default" });
         if (!response.ok) throw new Error("讀取行程資料失敗（HTTP " + response.status + "）");
         const trips = await response.json();
         if (!Array.isArray(trips)) throw new Error("trips.json 格式錯誤");
@@ -447,6 +413,34 @@ async function loadSelectedTrip() {
     }
 }
 
+
+/* 出團日期顯示星期：以行程日期的年月日建立本地日期，避免時區造成日期偏移 */
+function formatTripDateWithWeekday(value) {
+    if (!value) return "待設定";
+
+    const raw = String(value).trim();
+    const match = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+
+    if (!match) return raw;
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(year, month - 1, day);
+
+    if (
+        date.getFullYear() !== year ||
+        date.getMonth() !== month - 1 ||
+        date.getDate() !== day
+    ) {
+        return raw;
+    }
+
+    const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}（${weekdays[date.getDay()]}）`;
+}
+
+
 /* =====================================================
    2. 顯示選擇的行程
 ===================================================== */
@@ -462,7 +456,7 @@ function renderSelectedTrip() {
 
             <p>
                 📅 <strong>出團日期：</strong>
-                ${selectedTrip.dateText || "待設定"}
+                ${formatTripDateWithWeekday(selectedTrip.date || selectedTrip.dateText)}
             </p>
 
             <p>
@@ -668,7 +662,6 @@ function renderTravelers() {
                     type="text"
                     id="travelerName${i}"
                     name="travelerName${i}"
-                    autocomplete="name"
                     required
                     placeholder="請輸入旅客姓名"
                 >
@@ -692,7 +685,6 @@ function renderTravelers() {
                         type="text"
                         id="travelerBirth${i}"
                         name="travelerBirth${i}"
-                        autocomplete="off"
                         required
                         maxlength="9"
                         placeholder="民國 84/06/24"
@@ -762,7 +754,6 @@ function renderTravelers() {
                     type="tel"
                     id="travelerPhone${i}"
                     name="travelerPhone${i}"
-                    autocomplete="off"
                     ${isMainContact ? 'required' : ''}
                     placeholder="請輸入聯絡電話"
                 >
@@ -1516,7 +1507,11 @@ registrationForm.addEventListener(
             hasSubmittedOrder = !!currentOrderId;
             seatHeldByThisTab.clear();
             saveRegistrationDraft();
-            // 不等待額外的座位狀態 API；報名已由伺服器成功寫入，先立即顯示確認畫面。
+            // 報名成功後，座位狀態由後端訂單保留紀錄決定；此時已不是橘色暫選。
+            await loadSeatStatus();
+            await new Promise(resolve => setTimeout(resolve, 350));
+            await loadSeatStatus();
+
             const registrationData = {
                 trip: {
                     id: selectedTrip.id,
@@ -1541,8 +1536,6 @@ registrationForm.addEventListener(
             };
 
             showRegistrationConfirmation(registrationData);
-            // 座位狀態改為背景同步，不再讓客人等兩次 API 才看到成功畫面。
-            loadSeatStatus().catch(error => console.warn("報名後座位狀態背景同步失敗：", error));
 
         } catch (error) {
             console.error("報名送出錯誤：", error);
@@ -1958,13 +1951,13 @@ peopleCountSelect?.addEventListener("change", function(){
   if(selectedSeatIds.length>Number(this.value||1)){selectedSeatIds=selectedSeatIds.slice(0,Number(this.value||1));refreshSeatSelection();}
 });
 
-// 座位狀態定期同步；避免過密查詢與選位／取消共用後端鎖。
+// 座位狀態近即時同步：頁面開啟時每 3 秒更新；切到背景分頁時降低頻率。
 let seatSyncTimer = null;
 function startSeatStatusSync(){
   if(seatSyncTimer) clearInterval(seatSyncTimer);
   seatSyncTimer = setInterval(() => {
     if(document.visibilityState === "visible") loadSeatStatus();
-  }, 5000);
+  }, 2000);
 }
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible") loadSeatStatus();
