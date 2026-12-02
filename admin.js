@@ -451,14 +451,14 @@ function getTaipeiTodayDateString() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-function getDaysUntilNearestFormationConfirm() {
+function getDaysUntilNearestDeadline() {
   const todayText = getTaipeiTodayDateString();
   const [year, month, day] = todayText.split("-").map(Number);
   const today = Date.UTC(year, month - 1, day);
 
   const deadlines = (Array.isArray(tripsData) ? tripsData : [])
     .filter(trip => !["已取消", "已下架", "已截止", "取消"].includes(String(trip.status || "").trim()))
-    .map(trip => String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10))
+    .map(trip => String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10))
     .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
     .map(value => {
       const [y, m, d] = value.split("-").map(Number);
@@ -493,13 +493,13 @@ function getDashboardTripStats(trip) {
     return status && !["已結清", "已付款", "已繳費", "已取消"].includes(status);
   }).length;
 
-  const deadline = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
+  const deadline = String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
   let deadlineText = "未設定";
   if (/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
     const [dy, dm, dd] = deadline.split("-").map(Number);
     const [yy, mm, today] = getTaipeiTodayDateString().split("-").map(Number);
     const days = Math.round((Date.UTC(dy, dm - 1, dd) - Date.UTC(yy, mm - 1, today)) / 86400000);
-    deadlineText = days < 0 ? "確認日已過" : days === 0 ? "今天確認" : `${days} 天`;
+    deadlineText = days < 0 ? "已截止" : days === 0 ? "今天截止" : `${days} 天`;
   }
 
   return {
@@ -587,25 +587,25 @@ function renderDashboardDetailStats(trip) {
 
   root.innerHTML = `
     <div class="dashboard-detail-grid">
-      <article class="dashboard-detail-card boarding-detail"><h4 class="dashboard-detail-heading-art"><img src="01_boarding-point.webp" alt="上車地點" draggable="false"></h4>
+      <article class="dashboard-detail-card boarding-detail"><h4 class="dashboard-detail-heading-art"><img src="02_上車地點.png" alt="上車地點" draggable="false"></h4>
         ${barRows(boarding,boardingTotal)}
         ${boarding.length?`<div class="dashboard-detail-total"><b>合計</b><strong>${boardingTotal} 人次</strong></div>`:""}
       </article>
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="02_room-type.webp" alt="房型" draggable="false"></h4>
+      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_房型.png" alt="房型" draggable="false"></h4>
         ${rooms.length?`<div class="dashboard-room-head"><span>房型</span><span>房間數*</span><span>入住人數</span></div>${rooms.map(([name,count])=>{const m=name.match(/(\d+)\s*人/);const cap=m?Number(m[1]):(name.includes("雙")?2:name.includes("三")?3:name.includes("四")?4:1);return `<div class="dashboard-room-row"><span>${escapeHTML(name)}</span><b>${Math.ceil(count/Math.max(1,cap))} 間</b><b>${count} 人</b></div>`}).join("")}<div class="dashboard-detail-total"><b>合計</b><strong>${roomCount} 間　${roomTotalPeople} 人</strong></div><small class="dashboard-stat-footnote">* 房間數依房型人數估算</small>`:'<div class="dashboard-stat-empty">此行程尚無房型／住宿資料</div>'}
       </article>
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.webp" alt="餐食" draggable="false"></h4>
+      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_餐食.png" alt="餐食" draggable="false"></h4>
         <div class="dashboard-meal-row"><span>葷食</span><strong>${meat} 人</strong></div>
         <div class="dashboard-meal-row"><span>素食</span><strong>${vegetarian} 人</strong></div>
         ${mealOther?`<div class="dashboard-meal-row muted"><span>未填／其他</span><strong>${mealOther} 人</strong></div>`:""}
         <div class="dashboard-detail-total"><b>合計</b><strong>${meat+vegetarian+mealOther} 人</strong></div>
       </article>
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_payment-method.webp" alt="付款方式" draggable="false"></h4>
+      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="05_付款方式.png" alt="付款方式" draggable="false"></h4>
         ${payGroups.size?[...payGroups.entries()].map(([name,count])=>`<div class="dashboard-meal-row"><span>${escapeHTML(name)}</span><strong>${count} 人</strong></div>`).join(""):'<div class="dashboard-stat-empty">目前沒有付款資料</div>'}
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
       </article>
     </div>
-    <article class="dashboard-detail-card dashboard-reminder-card"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.webp" alt="重點提醒" draggable="false"></h4>
+    <article class="dashboard-detail-card dashboard-reminder-card"><h4 class="dashboard-detail-heading-art"><img src="06_重點提醒.png" alt="重點提醒" draggable="false"></h4>
       ${notes.length?`<ul>${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
     </article>`;
 }
@@ -919,12 +919,9 @@ tripForm.addEventListener("submit", async event => {
           .value || 0
       ),
 
-    formationConfirmDate:
-      document.getElementById("tripFormationConfirmDate")
+    deadline:
+      document.getElementById("tripDeadline")
         .value,
-
-    // 成團確認日不是報名截止日；清除舊截止值，避免日期一到就停止報名。
-    deadline: "",
 
     status:
       document.getElementById("tripStatus")
@@ -1041,6 +1038,21 @@ function renderTrips() {
     const da = String(a.date || "9999-99-99");
     const db = String(b.date || "9999-99-99");
     if (sortMode === "name") return String(a.name || a.title || "").localeCompare(String(b.name || b.title || ""), "zh-Hant");
+    if (sortMode === "formation") {
+      // 成團狀態優先：已成團 → 即將成團 → 尚未成團；其他特殊狀態排在最後。
+      const formationRank = status => {
+        const value = String(status || "").trim();
+        if (value === "已成團") return 0;
+        if (value === "即將成團") return 1;
+        if (value === "尚未成團" || value === "") return 2;
+        if (value === "已取消") return 4;
+        if (value === "已截止" || value === "已額滿") return 3;
+        return 2;
+      };
+      const rankDiff = formationRank(a.status) - formationRank(b.status);
+      if (rankDiff !== 0) return rankDiff;
+      return da.localeCompare(db);
+    }
     return sortMode === "desc" ? db.localeCompare(da) : da.localeCompare(db);
   });
 
@@ -1076,16 +1088,13 @@ function renderTrips() {
       status === "籌備中" ? "籌備中" :
       status === "已額滿" || (capacity > 0 && people >= capacity) ? "已額滿" :
       "可報名";
-    const confirmDate = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
-    const confirmDateMatch = confirmDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    const confirmDateDisplay = confirmDateMatch ? `${confirmDateMatch[1]}/${confirmDateMatch[2]}/${confirmDateMatch[3]}` : "尚未設定";
     const dateParts = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     const dateDisplay = dateParts ? `${dateParts[2]}/${dateParts[3]}` : date;
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(confirmDateDisplay)}</span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(status === "已成團" ? "已成團" : status === "即將成團" ? "即將成團" : status === "已取消" ? "已取消" : status === "已截止" ? "已截止" : status === "已額滿" ? "已額滿" : "尚未成團")}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1165,8 +1174,8 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
 
 
-  document.getElementById("tripFormationConfirmDate")
-    .value = trip.formationConfirmDate || trip.confirmationDate || "";
+  document.getElementById("tripDeadline")
+    .value = trip.deadline || "";
 
 
   document.getElementById("tripStatus")
