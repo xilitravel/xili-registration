@@ -8632,87 +8632,156 @@ body.admin-body .admin-table {
 }
 
 
-/* v148｜管理總覽依使用者確認：只留首頁圖示＋標題，移除說明與所有標題分隔線 */
-#dashboard .dashboard-heading {
+/* FINAL PATCH 2026-12-02 — 對照管理總覽統一各頁標題，並落實指定色彩 */
+:root {
+  --xili-champagne: #b9975b;
+  --xili-champagne-bg: #f8edda;
+  --xili-blue: #2457A6;
+}
+
+/* 其他管理頁：只保留「圖示＋標題」，取消舊說明、垂直分隔線及多餘裝飾 */
+#trips .trip-management-header,
+#registrations .shared-admin-section-heading,
+#payments .shared-admin-section-heading,
+#boarding .shared-admin-section-heading,
+#settings .shared-admin-section-heading {
   display: flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  gap: 20px !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  min-height: 0 !important;
+  margin: 0 0 14px !important;
+  padding: 0 0 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(197,143,142,.30) !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
-#dashboard .dashboard-heading > div:first-child {
+
+#trips .trip-heading-copy,
+#registrations .shared-admin-heading-copy,
+#payments .shared-admin-heading-copy,
+#boarding .shared-admin-heading-copy,
+#settings .shared-admin-heading-copy {
   display: flex !important;
   align-items: center !important;
   gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
   min-width: 0 !important;
 }
-#dashboard .dashboard-heading h2 {
+
+#trips .trip-heading-copy > p,
+#trips .trip-heading-copy .trip-heading-description,
+#registrations .shared-admin-section-heading .admin-description,
+#payments .shared-admin-section-heading .admin-description,
+#boarding .shared-admin-section-heading .admin-description,
+#settings .shared-admin-section-heading .admin-description {
+  display: none !important;
+}
+
+#trips .trip-page-title,
+#registrations .shared-admin-page-title,
+#payments .shared-admin-page-title,
+#boarding .shared-admin-page-title,
+#settings .shared-admin-page-title {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  gap: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
   border-right: 0 !important;
-  border-inline-end: 0 !important;
   box-shadow: none !important;
-  background: transparent !important;
+  color: #8d3f55 !important;
+  font-size: 36px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
 }
-#dashboard .dashboard-heading h2::before,
-#dashboard .dashboard-heading h2::after {
+
+/* 清除標題任何偽元素直線；不讓各頁再出現一長一短或雙線 */
+#trips .trip-page-title::before,
+#trips .trip-page-title::after,
+#registrations .shared-admin-page-title::before,
+#registrations .shared-admin-page-title::after,
+#payments .shared-admin-page-title::before,
+#payments .shared-admin-page-title::after,
+#boarding .shared-admin-page-title::before,
+#boarding .shared-admin-page-title::after,
+#settings .shared-admin-page-title::before,
+#settings .shared-admin-page-title::after {
   content: none !important;
   display: none !important;
-}
-#dashboard .dashboard-heading .admin-description {
-  display: none !important;
-}
-#dashboard .dashboard-heading .dashboard-title-home-icon {
-  display: block !important;
-  width: 40px !important;
-  height: 40px !important;
-  min-width: 40px !important;
-  max-width: 40px !important;
-  flex: 0 0 40px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  object-fit: contain !important;
-}
-@media (max-width: 900px) {
-  #dashboard .dashboard-heading h2 {
-    font-size: 36px !important;
-  }
-  #dashboard .dashboard-heading .dashboard-title-home-icon {
-    width: 40px !important;
-    height: 40px !important;
-    min-width: 40px !important;
-    max-width: 40px !important;
-    flex-basis: 40px !important;
-  }
-}
-
-
-/* v149｜固定報名人數說明色：不使用綠色、藍色、酒紅色 */
-.trip-count-legend .count-red {
-  background: #fbe0e6 !important;
-  color: #c84f69 !important;
-}
-.trip-count-legend .count-green {
-  background: #fbe8d2 !important;
-  color: #a96b2f !important;
-}
-.trip-count-legend .count-blue {
-  background: #fff0c9 !important;
-  color: #9b7624 !important;
-}
-.trip-count-legend .count-purple {
-  background: #eee2f7 !important;
-  color: #80549c !important;
-}
-.trip-count-legend .trip-count-key {
-  border-color: transparent !important;
+  border: 0 !important;
   box-shadow: none !important;
 }
 
-/* 報名截止日已取消顯示，保留隱藏欄位供既有資料/程式相容 */
-.obsolete-trip-deadline-field {
+/* 將目前 HTML 中誤複製成同一顆齒輪的子頁圖示，改為各功能自己的彩色符號；
+   不套用單一紫色濾鏡 */
+#trips .trip-page-title > svg,
+#registrations .shared-admin-page-title > svg,
+#payments .shared-admin-page-title > svg,
+#boarding .shared-admin-page-title > svg,
+#settings .shared-admin-page-title > svg {
   display: none !important;
+}
+#trips .trip-page-title > span,
+#registrations .shared-admin-page-title > span,
+#payments .shared-admin-page-title > span,
+#boarding .shared-admin-page-title > span,
+#settings .shared-admin-page-title > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+#trips .trip-page-title > span::before { content: "📅"; }
+#registrations .shared-admin-page-title > span::before { content: "📋"; }
+#payments .shared-admin-page-title > span::before { content: "💳"; }
+#boarding .shared-admin-page-title > span::before { content: "📍"; }
+#settings .shared-admin-page-title > span::before { content: "⚙️"; }
+#trips .trip-page-title > span::before,
+#registrations .shared-admin-page-title > span::before,
+#payments .shared-admin-page-title > span::before,
+#boarding .shared-admin-page-title > span::before,
+#settings .shared-admin-page-title > span::before {
+  display: inline-block !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  font-size: 32px !important;
+  line-height: 34px !important;
+  text-align: center !important;
+  margin: 0 12px 0 0 !important;
+}
+
+/* 人數色票全部改為香檳金色系：取消原本酒紅、綠、藍、紫 */
+#trips .trip-count-legend strong {
+  color: var(--xili-champagne) !important;
+}
+#trips .trip-count-key,
+#trips .trip-count-key.count-red,
+#trips .trip-count-key.count-green,
+#trips .trip-count-key.count-blue,
+#trips .trip-count-key.count-purple {
+  color: #94713e !important;
+  background: #f8edda !important;
+  border: 1px solid #e5d0a8 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75) !important;
+}
+
+/* 行程列表標題、圖示與人數統計團名固定使用寶藍色 */
+#trips .trip-list-heading h3,
+#trips .trip-list-heading h3 small,
+#trips .trip-list-heading h3 svg,
+#trips .trip-list-note {
+  color: var(--xili-blue) !important;
+}
+#trips .trip-list-heading h3 svg {
+  stroke: var(--xili-blue) !important;
+}
+#trips .trip-admin-table thead th {
+  color: #854052 !important;
 }
