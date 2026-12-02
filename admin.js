@@ -932,6 +932,11 @@ tripForm.addEventListener("submit", async event => {
       document.getElementById("tripDeadline")
         .value,
 
+    // 成團確認日期：和報名截止日分開保存
+    formationConfirmDate:
+      document.getElementById("tripFormationConfirmDate")
+        .value || "",
+
     status:
       document.getElementById("tripStatus")
         .value,
@@ -1138,11 +1143,16 @@ function renderTrips() {
       "可報名";
     const dateParts = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     const dateDisplay = dateParts ? `${dateParts[2]}/${dateParts[3]}` : date;
+    const formationDateRaw = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
+    const formationDateParts = formationDateRaw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const formationDateDisplay = formationDateParts
+      ? `${formationDateParts[1]}/${formationDateParts[2]}/${formationDateParts[3]}`
+      : "尚未成團";
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(status === "已成團" ? "已成團" : status === "即將成團" ? "即將成團" : status === "已取消" ? "已取消" : status === "已截止" ? "已截止" : status === "已額滿" ? "已額滿" : "尚未成團")}</span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1213,6 +1223,9 @@ function editTrip(id) {
   document.getElementById("tripDate")
     .value = trip.date || "";
 
+  // 舊資料兼容 confirmationDate；新資料統一使用 formationConfirmDate
+  document.getElementById("tripFormationConfirmDate")
+    .value = String(trip.formationConfirmDate || trip.confirmationDate || "").slice(0, 10);
 
   document.getElementById("tripPrice")
     .value = trip.price || 0;
