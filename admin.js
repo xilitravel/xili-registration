@@ -583,11 +583,16 @@ function renderDashboardDetailStats(trip) {
 
   // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
   // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
-  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
+  const lodgingValue = String(trip.lodging ?? "").trim().toLowerCase();
+  const lodgingEnabled = trip.lodging === true || ["true", "1", "yes", "需要住宿", "住宿", "是"].includes(lodgingValue);
   const configuredRoomTypes = Array.isArray(trip.roomTypes)
     ? trip.roomTypes.filter(value => String(value || "").trim())
-    : [];
-  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
+    : (typeof trip.roomTypes === "string"
+        ? trip.roomTypes.split(/[、,，;；\n]/).map(value => value.trim()).filter(Boolean)
+        : []);
+  // 客人已實際選填房型時，不能因行程設定欄位格式／資料缺漏而隱藏統計卡。
+  // 沒有住宿設定、沒有房型選項且沒有任何房型報名資料，才隱藏房型卡。
+  const showRoomStatsCard = rooms.length > 0 || (lodgingEnabled && configuredRoomTypes.length > 0);
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
