@@ -8754,3 +8754,43 @@ body.admin-body .admin-table {
 }
 @media(max-width:900px){.dashboard-heading h2,.dashboard-heading h2>span,#trips .trip-management-header .trip-page-title,#trips .trip-management-header .trip-page-title>span,.shared-admin-page-title,.shared-admin-page-title>span{font-size:36px!important}.dashboard-heading h2 img.shared-admin-heading-icon,#trips .trip-management-header .trip-page-title img.shared-admin-heading-icon,.shared-admin-page-title img.shared-admin-heading-icon{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}}
 @media(max-width:560px){.dashboard-heading h2,.dashboard-heading h2>span,#trips .trip-management-header .trip-page-title,#trips .trip-management-header .trip-page-title>span,.shared-admin-page-title,.shared-admin-page-title>span{font-size:36px!important}.dashboard-heading h2 img.shared-admin-heading-icon,#trips .trip-management-header .trip-page-title img.shared-admin-heading-icon,.shared-admin-page-title img.shared-admin-heading-icon{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}}
+
+
+/* v163｜報名、上車地點、系統設定：補回行程管理標題右側的一長一短雙分隔線 */
+#registrations .shared-admin-page-title::after,
+#boarding .shared-admin-page-title::after,
+#settings .shared-admin-page-title::after {
+  content:"" !important;
+  display:inline-block !important;
+  flex:0 0 26px !important;
+  width:26px !important;
+  height:48px !important;
+  margin-left:14px !important;
+  vertical-align:middle !important;
+  background:
+    linear-gradient(#bd5268,#bd5268) 5px 0 / 2px 48px no-repeat,
+    linear-gradient(#bd5268,#bd5268) 20px 12px / 2px 28px no-repeat !important;
+  border:0 !important;
+  position:static !important;
+}
+/* Keep divider proportion and spacing unchanged on smaller screens */
+@media (max-width:900px) {
+  #registrations .shared-admin-page-title::after,
+  #boarding .shared-admin-page-title::after,
+  #settings .shared-admin-page-title::after {
+    width:26px !important;
+    height:48px !important;
+    flex-basis:26px !important;
+    margin-left:14px !important;
+  }
+}
+@media (max-width:560px) {
+  #registrations .shared-admin-page-title::after,
+  #boarding .shared-admin-page-title::after,
+  #settings .shared-admin-page-title::after {
+    width:26px !important;
+    height:48px !important;
+    flex-basis:26px !important;
+    margin-left:14px !important;
+  }
+}
