@@ -8840,3 +8840,55 @@ body.admin-body .admin-table {
     height:48px !important;flex-basis:26px !important;margin-left:14px !important;
   }
 }
+
+
+/* v165｜用實際 DOM 線條匹配管理總覽；不依賴可能被覆蓋的 ::after */
+#registrations .shared-admin-page-title .dashboard-matched-divider-pair,
+#boarding .shared-admin-page-title .dashboard-matched-divider-pair,
+#settings .shared-admin-page-title .dashboard-matched-divider-pair {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:26px !important;
+  min-width:26px !important;
+  max-width:26px !important;
+  height:44px !important; /* 管理總覽標題右側長線約為 36px × 1.2 */
+  flex:0 0 26px !important;
+  margin:0 0 0 14px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  vertical-align:middle !important;
+}
+#registrations .shared-admin-page-title .divider-long,
+#boarding .shared-admin-page-title .divider-long,
+#settings .shared-admin-page-title .divider-long {
+  display:block !important;
+  width:2px !important;
+  height:44px !important;
+  flex:0 0 2px !important;
+  background:#bd5268 !important;
+}
+#registrations .shared-admin-page-title .divider-short,
+#boarding .shared-admin-page-title .divider-short,
+#settings .shared-admin-page-title .divider-short {
+  display:block !important;
+  width:2px !important;
+  height:28px !important; /* 管理總覽說明分隔線的高度 */
+  flex:0 0 2px !important;
+  background:#bd5268 !important;
+}
+@media (max-width:900px), (max-width:560px) {
+  #registrations .shared-admin-page-title .dashboard-matched-divider-pair,
+  #boarding .shared-admin-page-title .dashboard-matched-divider-pair,
+  #settings .shared-admin-page-title .dashboard-matched-divider-pair {
+    width:26px !important;min-width:26px !important;max-width:26px !important;
+    height:44px !important;flex-basis:26px !important;margin-left:14px !important;
+  }
+  #registrations .shared-admin-page-title .divider-long,
+  #boarding .shared-admin-page-title .divider-long,
+  #settings .shared-admin-page-title .divider-long {height:44px !important;}
+  #registrations .shared-admin-page-title .divider-short,
+  #boarding .shared-admin-page-title .divider-short,
+  #settings .shared-admin-page-title .divider-short {height:28px !important;}
+}
