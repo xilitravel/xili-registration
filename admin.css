@@ -8924,3 +8924,60 @@ body.admin-body {
   white-space:nowrap !important;
   font-variant-numeric:tabular-nums !important;
 }
+
+
+/* v157｜使用者確認尺寸：管理總覽／行程管理標題 36px，圖示 34px；所有裝置一致 */
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header .trip-page-title {
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
+#dashboard .dashboard-heading h2 > span,
+#trips .trip-management-header .trip-page-title > span {
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
+#dashboard .dashboard-heading h2 > svg.ui-icon,
+#trips .trip-management-header .trip-page-title > svg.ui-icon {
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  flex:0 0 34px !important;
+  box-sizing:border-box !important;
+}
+/* 明確覆蓋舊的平板／手機縮小規則；圖示造型與顏色沿用原設定 */
+@media (max-width:900px) {
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size:36px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon {
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    max-width:34px !important;
+    flex-basis:34px !important;
+  }
+}
+@media (max-width:560px) {
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size:36px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon {
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    max-width:34px !important;
+    flex-basis:34px !important;
+  }
+}
