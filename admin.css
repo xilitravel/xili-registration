@@ -8770,3 +8770,21 @@ body.admin-body {
 #trips .trip-count-legend > strong {
   color: #91435f !important;
 }
+
+
+/* v151｜行程列表操作欄右側白縫：取消穩定保留的白色捲軸槽，讓表頭底色完整 */
+#trips .trip-table-wrapper {
+  scrollbar-gutter: auto !important;
+  background: #f7e4e6 !important;
+}
+#trips .trip-admin-table {
+  background: #f7e4e6 !important;
+}
+#trips .trip-admin-table thead,
+#trips .trip-admin-table thead tr,
+#trips .trip-admin-table thead th:last-child {
+  background: #f7e4e6 !important;
+}
+#trips .trip-table-wrapper::-webkit-scrollbar-track {
+  background: #f7e4e6 !important;
+}
