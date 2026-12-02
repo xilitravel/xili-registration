@@ -9054,3 +9054,11 @@ body.admin-body .admin-table {
   line-height:1.2 !important;
   font-weight:900 !important;
 }
+
+
+/* Final visual alignment: move the dashboard icon + title up to match
+   the vertical placement of the 行程管理 heading. Keep toolbar and divider unchanged. */
+#dashboard .dashboard-heading h2 {
+  position: relative !important;
+  top: -5px !important;
+}
