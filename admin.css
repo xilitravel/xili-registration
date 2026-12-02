@@ -8729,3 +8729,48 @@ body.admin-body .admin-table {
 #trips .trip-count-legend .trip-count-key {
   font-weight: 850 !important;
 }
+
+/* =========================================================
+   v148｜跨裝置固定桌面版：手機／平板不再切換另一套響應式版面
+   HTML viewport 固定 1450px，瀏覽器依裝置寬度等比例縮放。
+   此處只固定桌面幾何尺寸，不改色彩、元件或既有功能。
+========================================================= */
+html {
+  min-width: 1450px !important;
+  width: 1450px !important;
+}
+body.admin-body {
+  min-width: 1450px !important;
+  width: 1450px !important;
+}
+.admin-header-inner {
+  width: 100% !important;
+  max-width: 1400px !important;
+}
+.admin-container {
+  width: 1450px !important;
+  max-width: 1450px !important;
+  grid-template-columns: 230px minmax(0, 1fr) !important;
+  gap: 22px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.admin-stats,
+.dashboard-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.dashboard-panels {
+  grid-template-columns: minmax(280px, .9fr) minmax(0, 1.3fr) !important;
+}
+.admin-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.admin-filter {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.login-mobile-form {
+  display: none !important;
+}
+#adminLoginForm.login-hotspots {
+  display: block !important;
+}

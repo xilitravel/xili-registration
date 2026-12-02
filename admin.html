@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1450, initial-scale=1">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,8 +10,27 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261202-v145-detail-card-images-layout">
+<link rel="stylesheet" href="admin.css?v=20261202-fixed-desktop-all-devices">
 <meta name="xili-admin-build" content="v110-unique-script-and-style">
+
+  <!-- 囍莉旅遊｜所有裝置固定使用桌面版 1450px 版面，依螢幕寬度等比例縮放 -->
+  <script>
+    (function () {
+      var desktopWidth = 1450;
+      var screenWidth = Math.max(320, Number(window.screen && window.screen.width) || 390);
+      var scale = Math.min(1, screenWidth / desktopWidth);
+      var viewport = document.querySelector('meta[name="viewport"]');
+      if (viewport) {
+        viewport.setAttribute(
+          'content',
+          'width=' + desktopWidth +
+          ', initial-scale=' + scale.toFixed(4) +
+          ', minimum-scale=0.1, maximum-scale=5, user-scalable=yes'
+        );
+      }
+    })();
+  </script>
+
 </head>
 
 <body class="admin-body">
