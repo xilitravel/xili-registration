@@ -8572,154 +8572,41 @@ body.admin-body .admin-table {
 }
 
 
-/* v141｜最終強制統一「管理總覽」與「行程管理」標題尺寸
-   兩個標題文字相同大小；兩個圖示相同大小；保留原本圖示造型與顏色 */
-#dashboard .dashboard-heading h2,
-#trips .trip-management-header .trip-heading-copy .trip-page-title,
-#trips .trip-management-header .trip-page-title {
-  font-size: 36px !important;
-  line-height: 1.2 !important;
-  font-weight: 900 !important;
-  letter-spacing: .02em !important;
+/* v145｜統計卡片回到穩定的兩欄自然排列；隱藏房型後其他卡片自動補位 */
+.dashboard-trip-stats-content .dashboard-detail-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  gap: 12px !important;
 }
-
-#dashboard .dashboard-heading h2 > span,
-#trips .trip-management-header .trip-page-title > span {
-  display: inline !important;
-  font-size: 36px !important;
-  line-height: 1.2 !important;
-  font-weight: 900 !important;
-  letter-spacing: .02em !important;
-}
-
-#dashboard .dashboard-heading h2 > svg.ui-icon,
-#trips .trip-management-header .trip-page-title > svg.ui-icon,
-#trips .trip-management-header .trip-page-title > svg.trip-calendar-icon {
-  display: block !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  max-width: 34px !important;
-  min-height: 34px !important;
-  max-height: 34px !important;
-  flex: 0 0 34px !important;
-  margin: 0 12px 0 0 !important;
-  padding: 0 !important;
+.dashboard-trip-stats-content .dashboard-detail-card {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
   box-sizing: border-box !important;
 }
-
-@media (max-width: 900px) {
-  #dashboard .dashboard-heading h2,
-  #trips .trip-management-header .trip-heading-copy .trip-page-title,
-  #trips .trip-management-header .trip-page-title,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header .trip-page-title > span {
-    font-size: 31px !important;
-  }
-  #dashboard .dashboard-heading h2 > svg.ui-icon,
-  #trips .trip-management-header .trip-page-title > svg.ui-icon,
-  #trips .trip-management-header .trip-page-title > svg.trip-calendar-icon {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    max-width: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-    flex-basis: 32px !important;
-  }
-}
-
-@media (max-width: 560px) {
-  #dashboard .dashboard-heading h2,
-  #trips .trip-management-header .trip-heading-copy .trip-page-title,
-  #trips .trip-management-header .trip-page-title,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header .trip-page-title > span {
-    font-size: 26px !important;
-  }
-  #dashboard .dashboard-heading h2 > svg.ui-icon,
-  #trips .trip-management-header .trip-page-title > svg.ui-icon,
-  #trips .trip-management-header .trip-page-title > svg.trip-calendar-icon {
-    width: 29px !important;
-    height: 29px !important;
-    min-width: 29px !important;
-    max-width: 29px !important;
-    min-height: 29px !important;
-    max-height: 29px !important;
-    flex-basis: 29px !important;
-    margin-right: 9px !important;
-  }
-}
-
-
-/* v144｜針對實際頁面標題結構，強制兩頁使用同一組尺寸。
-   桌機：標題 36px、圖示 34px；平板與手機同步等比例縮小。 */
-#dashboard .dashboard-heading h2,
-#trips .trip-management-header h2.trip-page-title {
+.dashboard-trip-stats-content .dashboard-detail-heading-art {
   display: flex !important;
   align-items: center !important;
-  font-size: 36px !important;
-  line-height: 1.2 !important;
-  font-weight: 900 !important;
-  letter-spacing: .02em !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-height: 62px !important;
+  height: 62px !important;
+  overflow: hidden !important;
 }
-
-#dashboard .dashboard-heading h2 > span,
-#trips .trip-management-header h2.trip-page-title > span {
-  display: inline-block !important;
-  font-size: 36px !important;
-  line-height: 1.2 !important;
-  font-weight: 900 !important;
-}
-
-#dashboard .dashboard-heading h2 > svg.ui-icon,
-#trips .trip-management-header h2.trip-page-title > svg.ui-icon {
+.dashboard-trip-stats-content .dashboard-detail-heading-art img {
   display: block !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  max-width: 34px !important;
-  min-height: 34px !important;
-  max-height: 34px !important;
-  flex: 0 0 34px !important;
-  margin-right: 12px !important;
+  width: auto !important;
+  height: 58px !important;
+  max-width: min(100%, 230px) !important;
+  object-fit: contain !important;
+  object-position: left center !important;
 }
-
 @media (max-width: 900px) {
-  #dashboard .dashboard-heading h2,
-  #trips .trip-management-header h2.trip-page-title,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header h2.trip-page-title > span {
-    font-size: 31px !important;
-  }
-  #dashboard .dashboard-heading h2 > svg.ui-icon,
-  #trips .trip-management-header h2.trip-page-title > svg.ui-icon {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    max-width: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-    flex-basis: 32px !important;
-  }
-}
-
-@media (max-width: 560px) {
-  #dashboard .dashboard-heading h2,
-  #trips .trip-management-header h2.trip-page-title,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header h2.trip-page-title > span {
-    font-size: 26px !important;
-  }
-  #dashboard .dashboard-heading h2 > svg.ui-icon,
-  #trips .trip-management-header h2.trip-page-title > svg.ui-icon {
-    width: 29px !important;
-    height: 29px !important;
-    min-width: 29px !important;
-    max-width: 29px !important;
-    min-height: 29px !important;
-    max-height: 29px !important;
-    flex-basis: 29px !important;
-    margin-right: 9px !important;
+  .dashboard-trip-stats-content .dashboard-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
