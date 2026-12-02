@@ -8764,3 +8764,9 @@ body.admin-body {
 .admin-filter { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .login-mobile-form { display: none !important; }
 #adminLoginForm.login-hotspots { display: block !important; }
+
+
+/* v150｜報名人數顏色說明標題改為主題玫瑰酒紅，避免使用藍色 */
+#trips .trip-count-legend > strong {
+  color: #91435f !important;
+}
