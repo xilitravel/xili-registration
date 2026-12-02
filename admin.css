@@ -8816,3 +8816,177 @@ body.admin-body .admin-table {
   content: none !important;
   display: none !important;
 }
+
+
+/* FINAL TARGETED CORRECTION — preserve the current trip page flow and sidebar artwork */
+/* Keep the legend in its original document position: after filters, before trip list. */
+#trips .trip-filter-bar { position:relative !important; order:initial !important; float:none !important; }
+#trips .trip-count-legend {
+  position:relative !important;
+  inset:auto !important;
+  order:initial !important;
+  float:none !important;
+  transform:none !important;
+  margin:0 0 15px !important;
+}
+#trips .trip-list-heading { position:relative !important; order:initial !important; float:none !important; }
+
+/* Restore the original individual count bands: rose, green, blue, purple.
+   The legend label itself keeps the separately requested champagne tone. */
+#trips .trip-count-legend .trip-count-key.count-red {
+  color:#c72e48 !important; background:#ffe1e5 !important;
+}
+#trips .trip-count-legend .trip-count-key.count-green {
+  color:#287a3d !important; background:#e0f3df !important;
+}
+#trips .trip-count-legend .trip-count-key.count-blue {
+  color:#1266b1 !important; background:#dcefff !important;
+}
+#trips .trip-count-legend .trip-count-key.count-purple {
+  color:#7c3d9b !important; background:#f0e2fa !important;
+}
+
+/* Trip page heading: show only its real calendar image and title, no duplicated gear/pseudo icon. */
+#trips .trip-management-header .trip-page-title {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-right:0 !important;
+  border-inline-end:0 !important;
+  box-shadow:none !important;
+}
+#trips .trip-management-header .trip-page-title::before,
+#trips .trip-management-header .trip-page-title::after,
+#trips .trip-management-header .trip-page-title > span::before,
+#trips .trip-management-header .trip-page-title > span::after {
+  content:none !important;
+  display:none !important;
+}
+#trips .trip-management-header .trip-page-title > img.shared-admin-heading-icon {
+  display:inline-block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  flex:0 0 34px !important;
+  margin:0 !important;
+  object-fit:contain !important;
+  filter:none !important;
+}
+#trips .trip-management-header .trip-page-title > span {
+  display:inline !important;
+  margin:0 !important;
+  padding:0 !important;
+  gap:0 !important;
+}
+
+/* FINAL user-requested correction: overview uses the exact sidebar house image, no divider;
+   trip heading retains its original one-row layout and action cluster at the right. */
+#dashboard .dashboard-heading h2 {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  border:0 !important;
+  border-right:0 !important;
+  border-inline-end:0 !important;
+  box-shadow:none !important;
+}
+#dashboard .dashboard-heading h2::before,
+#dashboard .dashboard-heading h2::after,
+#dashboard .dashboard-heading h2 > span::before,
+#dashboard .dashboard-heading h2 > span::after {
+  content:none !important;
+  display:none !important;
+}
+#dashboard .dashboard-heading h2 > img.dashboard-house-icon {
+  display:inline-block !important;
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  object-fit:contain !important;
+  flex:0 0 34px !important;
+  margin:0 !important;
+  filter:none !important;
+}
+#dashboard .dashboard-heading h2 > span {
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+
+/* Keep the trip header as a single desktop row: title/description left,
+   timestamp and both buttons in their established right-hand action group. */
+#trips .trip-management-header {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+  gap:18px !important;
+}
+#trips .trip-heading-copy {
+  display:flex !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  flex-wrap:nowrap !important;
+  gap:14px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+#trips .trip-page-title {
+  flex:0 0 auto !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:12px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-right:0 !important;
+  border-inline-end:0 !important;
+  box-shadow:none !important;
+}
+#trips .trip-page-title::before,
+#trips .trip-page-title::after,
+#trips .trip-page-title > span::before,
+#trips .trip-page-title > span::after {
+  content:none !important;
+  display:none !important;
+}
+#trips .trip-page-title > img.shared-admin-heading-icon {
+  display:inline-block !important;
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  flex:0 0 34px !important;
+  object-fit:contain !important;
+  margin:0 !important;
+  filter:none !important;
+}
+#trips .trip-heading-copy > .admin-description {
+  display:block !important;
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  white-space:nowrap !important;
+}
+#trips .trip-heading-actions {
+  display:flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:12px !important;
+  margin-left:auto !important;
+}
