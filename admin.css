@@ -8810,3 +8810,31 @@ body.admin-body .admin-table {
    flex-wrap:nowrap!important;white-space:nowrap!important;
  }
 }
+
+/* Dashboard title simplified per request: icon + heading only */
+#dashboard .dashboard-heading {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+}
+#dashboard .dashboard-heading > div:first-child {
+  display:flex!important;align-items:center!important;flex-direction:row!important;
+  gap:0!important;margin:0!important;padding:0!important;border:0!important;
+}
+#dashboard .dashboard-heading h2 {
+  display:inline-flex!important;align-items:center!important;gap:12px!important;
+  margin:0!important;padding:0!important;border:0!important;
+  font-size:36px!important;line-height:1.2!important;font-weight:900!important;
+  color:#87465c!important;white-space:nowrap!important;
+}
+#dashboard .dashboard-heading h2 img.shared-admin-heading-icon {
+  display:inline-block!important;width:34px!important;height:34px!important;
+  min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;
+  object-fit:contain!important;margin:0!important;padding:0!important;
+  filter:none!important;vertical-align:middle!important;
+}
+#dashboard .dashboard-heading h2::before,
+#dashboard .dashboard-heading h2::after,
+#dashboard .dashboard-heading > div:first-child::before,
+#dashboard .dashboard-heading > div:first-child::after {
+  content:none!important;display:none!important;
+}
+#dashboard .dashboard-heading .admin-description {display:none!important;}
