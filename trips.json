@@ -51,9 +51,10 @@
     "price": 1000,
     "priceText": "$1,000",
     "deadline": "",
+    "formationConfirmDate": "2026-12-13",
     "maxPeople": 4,
     "status": "報名中",
-    "sheetName": "12-31 123",
+    "sheetName": "123",
     "departure": "台南",
     "description": "",
     "highlights": [],
@@ -90,7 +91,6 @@
       }
     ],
     "registeredPeople": 0,
-    "staffSeatIds": [],
-    "vehicles": []
+    "staffSeatIds": []
   }
 ]
