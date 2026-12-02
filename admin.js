@@ -1098,7 +1098,17 @@ function renderTrips() {
       if (canonicalSheetName && itemSheet === canonicalSheetName) return true;
       return !itemId && String(item.tripName || "").trim() === name.trim();
     });
-    const people = tripRegistrations.length;
+
+    // RegistrationOrders 是每張報名單的主資料；當舊旅客分頁未成功映射時，
+    // 以相同行程 ID 的旅客人數補足，取消的報名單不列入人數。
+    const tripOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order =>
+      String(order.tripId || order.trip_id || "").trim() === tripId &&
+      !order.cancelledAt &&
+      !["已取消", "取消", "已作廢"].includes(String(order.paymentStatus || order.status || "").trim())
+    );
+    const orderPeople = tripOrders.reduce((sum, order) =>
+      sum + Math.max(0, Number(order.travelerCount || order.peopleCount || order.count || 0)), 0);
+    const people = tripRegistrations.length > 0 ? tripRegistrations.length : orderPeople;
     const countClass = people >= 40 ? "count-purple" : people >= 30 ? "count-blue" : people >= 20 ? "count-green" : "count-red";
     const countText = capacity > 0 ? `${people} / ${capacity} 人` : `${people} 人`;
     const registrationStatusText =
@@ -1528,6 +1538,7 @@ async function deleteBoardingLocation(id) {
 async function loadRegistrations() {
   registrationData = await adminGetRegistrations();
   renderRegistrations();
+  renderTrips();
   renderDashboardTripList();
   renderDashboardRecentTrips();
 }
@@ -1596,6 +1607,7 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
 async function loadPayments() {
   paymentData = await apiPost({ action: "adminGetOrders", token: adminToken });
   renderPayments();
+  renderTrips();
   renderDashboardTripList();
   renderDashboardRecentTrips();
 }
