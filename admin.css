@@ -8993,3 +8993,10 @@ body.admin-body .admin-table {
   content:none!important;
   display:none!important;
 }
+
+/* Report-count legend label: muted champagne/caramel, not green/blue/burgundy */
+#trips .trip-count-legend > strong,
+#trips .trip-count-legend strong,
+#trips .trip-count-legend-label {
+  color: #A17B45 !important;
+}
