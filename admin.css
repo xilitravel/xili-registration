@@ -8918,48 +8918,78 @@ body.admin-body .admin-table {
   color: #687f55 !important;
 }
 
-/* 2026-12-02 FINAL TITLE ALIGNMENT: equal icon-to-label gap, remove trip title divider */
-#trips h2.trip-page-title,
-#registrations h2.shared-admin-page-title,
-#payments h2.shared-admin-page-title,
-#boarding h2.shared-admin-page-title,
-#settings h2.shared-admin-page-title {
-  display:inline-flex!important;
-  flex-direction:row!important;
+/* FINAL: force all six page heading rows to the same compact icon/title alignment */
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header h2.trip-page-title,
+#registrations .shared-admin-section-heading h2.shared-admin-page-title,
+#payments .shared-admin-section-heading h2.shared-admin-page-title,
+#boarding .shared-admin-section-heading h2.shared-admin-page-title,
+#settings .shared-admin-section-heading h2.shared-admin-page-title {
+  display:flex!important;
   align-items:center!important;
   justify-content:flex-start!important;
-  gap:12px!important;
+  flex-direction:row!important;
+  gap:14px!important;
   margin:0!important;
   padding:0!important;
+  min-height:0!important;
+  height:auto!important;
+  font-size:36px!important;
+  line-height:1.2!important;
   border:0!important;
-  border-right:0!important;
-  border-left:0!important;
-  box-sizing:border-box!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  position:relative!important;
 }
-#trips h2.trip-page-title img.shared-admin-heading-icon,
-#registrations h2.shared-admin-page-title img.shared-admin-heading-icon,
-#payments h2.shared-admin-page-title img.shared-admin-heading-icon,
-#boarding h2.shared-admin-page-title img.shared-admin-heading-icon,
-#settings h2.shared-admin-page-title img.shared-admin-heading-icon {
-  display:block!important;
-  width:34px!important;height:34px!important;
-  min-width:34px!important;max-width:34px!important;
-  min-height:34px!important;max-height:34px!important;
+#dashboard .dashboard-heading h2 .shared-admin-heading-icon,
+#trips .trip-management-header h2 .shared-admin-heading-icon,
+#registrations .shared-admin-section-heading h2 .shared-admin-heading-icon,
+#payments .shared-admin-section-heading h2 .shared-admin-heading-icon,
+#boarding .shared-admin-section-heading h2 .shared-admin-heading-icon,
+#settings .shared-admin-section-heading h2 .shared-admin-heading-icon {
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  min-height:34px!important;
+  max-width:34px!important;
+  max-height:34px!important;
   flex:0 0 34px!important;
-  margin:0!important;padding:0!important;
+  display:block!important;
   object-fit:contain!important;
+  margin:0!important;
+  padding:0!important;
 }
-#trips h2.trip-page-title::before,
-#trips h2.trip-page-title::after,
+#trips .trip-management-header,
+#trips .trip-heading-copy,
+#registrations .shared-admin-section-heading,
+#registrations .shared-admin-heading-copy,
+#payments .shared-admin-section-heading,
+#payments .shared-admin-heading-copy,
+#boarding .shared-admin-section-heading,
+#boarding .shared-admin-heading-copy,
+#settings .shared-admin-section-heading,
+#settings .shared-admin-heading-copy {
+  display:flex!important;
+  align-items:center!important;
+  flex-direction:row!important;
+  gap:0!important;
+  border:0!important;
+  border-left:0!important;
+  border-right:0!important;
+  box-shadow:none!important;
+}
+#trips .trip-management-header h2::before,
+#trips .trip-management-header h2::after,
 #trips .trip-heading-copy::before,
-#trips .trip-heading-copy::after {
-  content:none!important;display:none!important;
-}
-#trips .trip-heading-copy {
-  display:flex!important;align-items:center!important;
-  flex-direction:row!important;gap:0!important;
-  margin:0!important;padding:0!important;border:0!important;
-}
-#trips .trip-management-header {
-  border-bottom:0!important;
+#trips .trip-heading-copy::after,
+#registrations .shared-admin-section-heading h2::before,
+#registrations .shared-admin-section-heading h2::after,
+#payments .shared-admin-section-heading h2::before,
+#payments .shared-admin-section-heading h2::after,
+#boarding .shared-admin-section-heading h2::before,
+#boarding .shared-admin-section-heading h2::after,
+#settings .shared-admin-section-heading h2::before,
+#settings .shared-admin-section-heading h2::after {
+  content:none!important;
+  display:none!important;
 }
