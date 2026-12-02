@@ -8814,3 +8814,70 @@ body.admin-body {
   color: #927b83 !important;
   vertical-align: middle !important;
 }
+
+
+/* v154｜報名管理標題列比照行程管理：圖示＋大標＋直線分隔＋說明 */
+#registrations .registration-management-header {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:20px !important;
+  min-height:66px !important;
+  margin:0 0 13px !important;
+  padding:0 4px 9px !important;
+  border-bottom:1px solid rgba(197,143,142,.30) !important;
+}
+#registrations .registration-heading-copy {
+  display:flex !important;
+  align-items:center !important;
+  gap:16px !important;
+  flex-wrap:nowrap !important;
+  min-width:0 !important;
+}
+#registrations .registration-page-title {
+  display:flex !important;
+  align-items:center !important;
+  margin:0 !important;
+  color:#963f55 !important;
+  font-family:inherit !important;
+  font-size:32px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+  letter-spacing:.02em !important;
+  white-space:nowrap !important;
+}
+#registrations .registration-page-title > span {
+  color:#963f55 !important;
+  -webkit-text-fill-color:#963f55 !important;
+  font-size:32px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
+#registrations .registration-page-title .registration-title-icon {
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  flex:0 0 36px !important;
+  margin:0 12px 0 0 !important;
+  fill:none !important;
+  stroke:#a64a60 !important;
+  stroke-width:3 !important;
+  stroke-linecap:round !important;
+  stroke-linejoin:round !important;
+}
+#registrations .registration-heading-copy > p.admin-description {
+  display:inline-block !important;
+  margin:0 !important;
+  padding:0 0 0 16px !important;
+  border-left:2px solid #bd5268 !important;
+  color:#382d2e !important;
+  -webkit-text-fill-color:#382d2e !important;
+  font-family:inherit !important;
+  font-size:17px !important;
+  font-weight:400 !important;
+  line-height:1.5 !important;
+  letter-spacing:0 !important;
+  white-space:nowrap !important;
+}
