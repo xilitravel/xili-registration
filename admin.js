@@ -581,6 +581,14 @@ function renderDashboardDetailStats(trip) {
   const payTotal=[...payGroups.values()].reduce((a,b)=>a+b,0);
   const notes=Array.isArray(trip.notes)?trip.notes.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).filter(Boolean):String(trip.notes||"").split(/\n/).map(x=>x.trim()).filter(Boolean);
 
+  // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
+  // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
+  const configuredRoomTypes = Array.isArray(trip.roomTypes)
+    ? trip.roomTypes.filter(value => String(value || "").trim())
+    : [];
+  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
+
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
     `<div class="dashboard-stat-bar-row"><span>${escapeHTML(name)}</span><span class="dashboard-stat-bar"><i style="width:${Math.max(3,Math.round(count/Math.max(1,total)*100))}%"></i></span><strong>${count} 人</strong></div>`
   ).join("") : '<div class="dashboard-stat-empty">目前沒有統計資料</div>';
@@ -591,9 +599,9 @@ function renderDashboardDetailStats(trip) {
         ${barRows(boarding,boardingTotal)}
         ${boarding.length?`<div class="dashboard-detail-total"><b>合計</b><strong>${boardingTotal} 人次</strong></div>`:""}
       </article>
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_房型.png" alt="房型" draggable="false"></h4>
+${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_房型.png" alt="房型" draggable="false"></h4>
         ${rooms.length?`<div class="dashboard-room-head"><span>房型</span><span>房間數*</span><span>入住人數</span></div>${rooms.map(([name,count])=>{const m=name.match(/(\d+)\s*人/);const cap=m?Number(m[1]):(name.includes("雙")?2:name.includes("三")?3:name.includes("四")?4:1);return `<div class="dashboard-room-row"><span>${escapeHTML(name)}</span><b>${Math.ceil(count/Math.max(1,cap))} 間</b><b>${count} 人</b></div>`}).join("")}<div class="dashboard-detail-total"><b>合計</b><strong>${roomCount} 間　${roomTotalPeople} 人</strong></div><small class="dashboard-stat-footnote">* 房間數依房型人數估算</small>`:'<div class="dashboard-stat-empty">此行程尚無房型／住宿資料</div>'}
-      </article>
+      </article>` : ""}
       <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_餐食.png" alt="餐食" draggable="false"></h4>
         <div class="dashboard-meal-row"><span>葷食</span><strong>${meat} 人</strong></div>
         <div class="dashboard-meal-row"><span>素食</span><strong>${vegetarian} 人</strong></div>
@@ -1038,21 +1046,6 @@ function renderTrips() {
     const da = String(a.date || "9999-99-99");
     const db = String(b.date || "9999-99-99");
     if (sortMode === "name") return String(a.name || a.title || "").localeCompare(String(b.name || b.title || ""), "zh-Hant");
-    if (sortMode === "formation") {
-      // 成團狀態優先：已成團 → 即將成團 → 尚未成團；其他特殊狀態排在最後。
-      const formationRank = status => {
-        const value = String(status || "").trim();
-        if (value === "已成團") return 0;
-        if (value === "即將成團") return 1;
-        if (value === "尚未成團" || value === "") return 2;
-        if (value === "已取消") return 4;
-        if (value === "已截止" || value === "已額滿") return 3;
-        return 2;
-      };
-      const rankDiff = formationRank(a.status) - formationRank(b.status);
-      if (rankDiff !== 0) return rankDiff;
-      return da.localeCompare(db);
-    }
     return sortMode === "desc" ? db.localeCompare(da) : da.localeCompare(db);
   });
 
