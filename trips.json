@@ -10,7 +10,7 @@
     "price": 1000,
     "priceText": "$1,000",
     "deadline": "2026-11-27",
-    "maxPeople": 40,
+    "maxPeople": 80,
     "status": "報名中",
     "sheetName": "147",
     "departure": "台南",
@@ -37,7 +37,19 @@
       }
     ],
     "registeredPeople": 0,
-    "staffSeatIds": []
+    "staffSeatIds": [],
+    "vehicles": [
+      {
+        "id": "1",
+        "name": "第一車",
+        "capacity": 40
+      },
+      {
+        "id": "2",
+        "name": "第二車",
+        "capacity": 40
+      }
+    ]
   },
   {
     "tripId": "4db645c5-dddc-46ac-b084-6547a48718d1",
