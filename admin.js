@@ -458,7 +458,7 @@ function getDaysUntilNearestDeadline() {
 
   const deadlines = (Array.isArray(tripsData) ? tripsData : [])
     .filter(trip => !["已取消", "已下架", "已截止", "取消"].includes(String(trip.status || "").trim()))
-    .map(trip => String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10))
+    .map(trip => String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10))
     .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
     .map(value => {
       const [y, m, d] = value.split("-").map(Number);
@@ -493,7 +493,7 @@ function getDashboardTripStats(trip) {
     return status && !["已結清", "已付款", "已繳費", "已取消"].includes(status);
   }).length;
 
-  const deadline = String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
+  const deadline = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
   let deadlineText = "未設定";
   if (/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
     const [dy, dm, dd] = deadline.split("-").map(Number);
