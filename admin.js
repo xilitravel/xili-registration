@@ -589,6 +589,7 @@ function renderDashboardDetailStats(trip) {
     : [];
   const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
 
+
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
     `<div class="dashboard-stat-bar-row"><span>${escapeHTML(name)}</span><span class="dashboard-stat-bar"><i style="width:${Math.max(3,Math.round(count/Math.max(1,total)*100))}%"></i></span><strong>${count} 人</strong></div>`
   ).join("") : '<div class="dashboard-stat-empty">目前沒有統計資料</div>';
@@ -1046,6 +1047,22 @@ function renderTrips() {
     const da = String(a.date || "9999-99-99");
     const db = String(b.date || "9999-99-99");
     if (sortMode === "name") return String(a.name || a.title || "").localeCompare(String(b.name || b.title || ""), "zh-Hant");
+    if (sortMode === "formationAsc" || sortMode === "formationDesc") {
+      // 依「成團確認日」日期排序；未設定日期的行程固定排在最後。
+      // 這個日期與報名截止日不同，不會因排序而改變報名規則。
+      const getFormationDate = trip => {
+        const value = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
+        return /^\\d{4}-\\d{2}-\\d{2}$/.test(value) ? value : "";
+      };
+      const ca = getFormationDate(a);
+      const cb = getFormationDate(b);
+      if (!ca && cb) return 1;
+      if (ca && !cb) return -1;
+      if (ca && cb && ca !== cb) {
+        return sortMode === "formationDesc" ? cb.localeCompare(ca) : ca.localeCompare(cb);
+      }
+      return da.localeCompare(db);
+    }
     return sortMode === "desc" ? db.localeCompare(da) : da.localeCompare(db);
   });
 
