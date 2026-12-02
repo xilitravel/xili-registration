@@ -8990,3 +8990,58 @@ body.admin-body .admin-table {
   gap:12px !important;
   margin-left:auto !important;
 }
+
+
+/* Final screenshot corrections: dashboard/trip heading is icon + title only.
+   Do not show separator lines or subtitle text in these two header areas. */
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header .trip-page-title {
+  border:0 !important;
+  border-right:0 !important;
+  border-inline-end:0 !important;
+  box-shadow:none !important;
+}
+#dashboard .dashboard-heading h2::before,
+#dashboard .dashboard-heading h2::after,
+#dashboard .dashboard-heading h2 > span::before,
+#dashboard .dashboard-heading h2 > span::after,
+#trips .trip-management-header .trip-page-title::before,
+#trips .trip-management-header .trip-page-title::after,
+#trips .trip-management-header .trip-page-title > span::before,
+#trips .trip-management-header .trip-page-title > span::after {
+  content:none !important;
+  display:none !important;
+}
+#dashboard .dashboard-heading > div:first-child > .admin-description,
+#trips .trip-heading-copy > .admin-description {
+  display:none !important;
+}
+#dashboard .dashboard-heading,
+#trips .trip-management-header {
+  border-bottom:1px solid rgba(151,72,99,.22) !important;
+}
+/* Section headings use the exact matching icons from the sidebar navigation. */
+#registrations .shared-admin-page-title,
+#payments .shared-admin-page-title,
+#boarding .shared-admin-page-title,
+#settings .shared-admin-page-title {
+  display:flex !important;
+  align-items:center !important;
+  gap:12px !important;
+}
+#registrations .shared-admin-page-title > img.shared-admin-heading-icon,
+#payments .shared-admin-page-title > img.shared-admin-heading-icon,
+#boarding .shared-admin-page-title > img.shared-admin-heading-icon,
+#settings .shared-admin-page-title > img.shared-admin-heading-icon {
+  display:inline-block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  flex:0 0 34px !important;
+  object-fit:contain !important;
+  margin:0 !important;
+  filter:none !important;
+}
