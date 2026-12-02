@@ -928,9 +928,9 @@ tripForm.addEventListener("submit", async event => {
           .value || 0
       ),
 
+    // 報名截止日期欄位已依需求移除；舊版資料仍保留相容性，沒有欄位時送空值。
     deadline:
-      document.getElementById("tripDeadline")
-        .value,
+      document.getElementById("tripDeadline")?.value || "",
 
     status:
       document.getElementById("tripStatus")
@@ -1022,6 +1022,14 @@ tripForm.addEventListener("submit", async event => {
 // =====================================================
 // 顯示行程列表
 // =====================================================
+
+function formatFormationConfirmDate(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "未設定";
+  const match = raw.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);
+  if (match) return `${match[1]}/${String(match[2]).padStart(2, "0")}/${String(match[3]).padStart(2, "0")}`;
+  return raw;
+}
 
 function renderTrips() {
   const tbody = document.getElementById("tripsTableBody");
@@ -1123,7 +1131,7 @@ function renderTrips() {
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(status === "已成團" ? "已成團" : status === "即將成團" ? "即將成團" : status === "已取消" ? "已取消" : status === "已截止" ? "已截止" : status === "已額滿" ? "已額滿" : "尚未成團")}</span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(formatFormationConfirmDate(trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || ""))}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1203,8 +1211,9 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
 
 
-  document.getElementById("tripDeadline")
-    .value = trip.deadline || "";
+  // 報名截止日期欄位已移除；若舊版 HTML 尚有欄位則填入舊資料。
+  const deadlineInput = document.getElementById("tripDeadline");
+  if (deadlineInput) deadlineInput.value = trip.deadline || "";
 
 
   document.getElementById("tripStatus")
@@ -1257,52 +1266,25 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
-
-  if (!confirm("確定要刪除此行程嗎？")) {
-
-    return;
-
-  }
-
-
+  if (!confirm("確定要刪除此行程嗎？")) return;
   try {
-
-    await apiPost({
-
-      action: "deleteTrip",
-
-      token: adminToken,
-
-      tripId: id
-
-    });
-
-
-    alert(
-      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
+    await apiPost({ action: "deleteTrip", token: adminToken, tripId: id });
+    const deletedId = String(id);
+    tripsData = (Array.isArray(tripsData) ? tripsData : []).filter(trip =>
+      String(trip.tripId || trip.id || "") !== deletedId
     );
-
-
-    await loadTrips();
-
+    renderTrips();
+    renderDashboardTripList();
+    renderDashboardRecentTrips();
     updateDashboard();
-
     populateTripFilters();
-
-
+    updateTripLastUpdated();
+    alert("行程已刪除，後台列表已同步更新。");
   } catch (error) {
-
     console.error(error);
-
-    alert(
-      "刪除行程失敗：\n\n" +
-      error.message
-    );
-
+    alert("刪除行程失敗：\\n\\n" + error.message);
   }
-
 }
-
 
 // =====================================================
 // 上車地點管理
