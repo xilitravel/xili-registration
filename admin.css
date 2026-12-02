@@ -8491,3 +8491,67 @@ body.admin-body .admin-table {
     font-size: 24px !important;
   }
 }
+
+
+/* v137｜管理總覽與行程管理標題、圖示統一 */
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header .trip-page-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+  font-size: 32px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  letter-spacing: .02em !important;
+}
+#dashboard .dashboard-heading h2 > span,
+#trips .trip-management-header .trip-page-title > span {
+  font-size: 32px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+}
+#dashboard .dashboard-heading h2 > svg.ui-icon,
+#trips .trip-management-header .trip-page-title > svg.ui-icon {
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  flex: 0 0 36px !important;
+  margin: 0 12px 0 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 900px) {
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size: 29px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    flex-basis: 34px !important;
+  }
+}
+@media (max-width: 560px) {
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size: 25px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    max-width: 30px !important;
+    flex-basis: 30px !important;
+    margin-right: 9px !important;
+  }
+}
