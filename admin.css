@@ -8632,42 +8632,22 @@ body.admin-body .admin-table {
 }
 
 
-/* v147｜報名、繳費、上車地點、系統設定：標題列統一比照行程管理 */
-#registrations .shared-admin-section-heading,
-#payments .shared-admin-section-heading,
-#boarding .shared-admin-section-heading,
-#settings .shared-admin-section-heading {
+/* v148｜管理總覽依使用者確認：只留首頁圖示＋標題，移除說明與所有標題分隔線 */
+#dashboard .dashboard-heading {
   display: flex !important;
   align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 18px !important;
-  min-height: 52px !important;
-  margin: 2px 0 16px !important;
-  padding: 0 3px 8px !important;
-  border: 0 !important;
-  border-bottom: 1px solid rgba(198,145,151,.25) !important;
-  box-shadow: none !important;
-  box-sizing: border-box !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
 }
-
-#registrations .shared-admin-heading-copy,
-#payments .shared-admin-heading-copy,
-#boarding .shared-admin-heading-copy,
-#settings .shared-admin-heading-copy {
+#dashboard .dashboard-heading > div:first-child {
   display: flex !important;
   align-items: center !important;
-  flex-wrap: nowrap !important;
-  gap: 0 18px !important;
+  gap: 0 !important;
   min-width: 0 !important;
 }
-
-#registrations h2.shared-admin-page-title,
-#payments h2.shared-admin-page-title,
-#boarding h2.shared-admin-page-title,
-#settings h2.shared-admin-page-title {
+#dashboard .dashboard-heading h2 {
   display: inline-flex !important;
   align-items: center !important;
-  justify-content: flex-start !important;
   gap: 12px !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -8676,81 +8656,35 @@ body.admin-body .admin-table {
   border-inline-end: 0 !important;
   box-shadow: none !important;
   background: transparent !important;
-  color: #8d3f55 !important;
-  font-size: 32px !important;
-  font-weight: 900 !important;
-  line-height: 1.2 !important;
-  letter-spacing: .02em !important;
-  white-space: nowrap !important;
 }
-
-#registrations h2.shared-admin-page-title::before,
-#registrations h2.shared-admin-page-title::after,
-#payments h2.shared-admin-page-title::before,
-#payments h2.shared-admin-page-title::after,
-#boarding h2.shared-admin-page-title::before,
-#boarding h2.shared-admin-page-title::after,
-#settings h2.shared-admin-page-title::before,
-#settings h2.shared-admin-page-title::after {
+#dashboard .dashboard-heading h2::before,
+#dashboard .dashboard-heading h2::after {
   content: none !important;
   display: none !important;
 }
-
-#registrations .shared-admin-heading-icon,
-#payments .shared-admin-heading-icon,
-#boarding .shared-admin-heading-icon,
-#settings .shared-admin-heading-icon {
+#dashboard .dashboard-heading .admin-description {
+  display: none !important;
+}
+#dashboard .dashboard-heading .dashboard-title-home-icon {
   display: block !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  max-width: 36px !important;
-  flex: 0 0 36px !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  flex: 0 0 40px !important;
   margin: 0 !important;
   padding: 0 !important;
-  box-sizing: border-box !important;
+  object-fit: contain !important;
 }
-
-#registrations .shared-admin-page-title > span,
-#payments .shared-admin-page-title > span,
-#boarding .shared-admin-page-title > span,
-#settings .shared-admin-page-title > span {
-  font: inherit !important;
-  line-height: inherit !important;
-  color: inherit !important;
-}
-
-#registrations .shared-admin-heading-copy > .admin-description,
-#payments .shared-admin-heading-copy > .admin-description,
-#boarding .shared-admin-heading-copy > .admin-description,
-#settings .shared-admin-heading-copy > .admin-description {
-  display: inline-block !important;
-  margin: 0 !important;
-  padding: 0 0 0 18px !important;
-  border: 0 !important;
-  border-left: 1px solid #c58a9b !important;
-  color: #8d747d !important;
-  font-size: 16px !important;
-  line-height: 1.6 !important;
-  white-space: nowrap !important;
-}
-
-/* 固定版面：四頁標題在桌機、平板、手機維持相同大小與排列 */
 @media (max-width: 900px) {
-  #registrations h2.shared-admin-page-title,
-  #payments h2.shared-admin-page-title,
-  #boarding h2.shared-admin-page-title,
-  #settings h2.shared-admin-page-title {
-    font-size: 32px !important;
+  #dashboard .dashboard-heading h2 {
+    font-size: 36px !important;
   }
-  #registrations .shared-admin-heading-icon,
-  #payments .shared-admin-heading-icon,
-  #boarding .shared-admin-heading-icon,
-  #settings .shared-admin-heading-icon {
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    max-width: 36px !important;
-    flex-basis: 36px !important;
+  #dashboard .dashboard-heading .dashboard-title-home-icon {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    flex-basis: 40px !important;
   }
 }
