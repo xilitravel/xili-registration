@@ -8729,72 +8729,84 @@ body.admin-body .admin-table {
 #trips .trip-count-legend .trip-count-key {
   font-weight: 850 !important;
 }
-/* Title icon correction: use same dimensional artwork and original color palette as each sidebar icon */
-.dashboard-heading h2 img.shared-admin-heading-icon,
-#trips .trip-management-header .trip-page-title img.shared-admin-heading-icon,
-.shared-admin-page-title img.shared-admin-heading-icon {
- display:inline-block!important;object-fit:contain!important;
- width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;
- flex:0 0 34px!important;margin:0 10px 0 0!important;vertical-align:middle!important;filter:none!important;
-}
-.dashboard-heading h2,#trips .trip-management-header .trip-page-title,.shared-admin-page-title {
- display:inline-flex!important;align-items:center!important;gap:0!important;
- font-size:36px!important;line-height:1.2!important;font-weight:900!important;
- border-right:0!important;padding-right:0!important;
-}
-.dashboard-heading h2>span,#trips .trip-management-header .trip-page-title>span,.shared-admin-page-title>span {
- font-size:36px!important;line-height:1.2!important;font-weight:900!important;
-}
-.dashboard-heading h2::after,#trips .trip-management-header .trip-page-title::after,.shared-admin-page-title::after {
- content:none!important;display:none!important;
-}
-.shared-admin-heading-copy>.admin-description,#trips .trip-management-header .trip-heading-copy>.admin-description {
- border-left:2px solid #bd5268!important;padding-left:16px!important;margin:0!important;
- font-size:16px!important;line-height:1.6!important;white-space:nowrap!important;
-}
-@media(max-width:900px){.dashboard-heading h2,.dashboard-heading h2>span,#trips .trip-management-header .trip-page-title,#trips .trip-management-header .trip-page-title>span,.shared-admin-page-title,.shared-admin-page-title>span{font-size:36px!important}.dashboard-heading h2 img.shared-admin-heading-icon,#trips .trip-management-header .trip-page-title img.shared-admin-heading-icon,.shared-admin-page-title img.shared-admin-heading-icon{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}}
-@media(max-width:560px){.dashboard-heading h2,.dashboard-heading h2>span,#trips .trip-management-header .trip-page-title,#trips .trip-management-header .trip-page-title>span,.shared-admin-page-title,.shared-admin-page-title>span{font-size:36px!important}.dashboard-heading h2 img.shared-admin-heading-icon,#trips .trip-management-header .trip-page-title img.shared-admin-heading-icon,.shared-admin-page-title img.shared-admin-heading-icon{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex-basis:34px!important}}
 
-
-
-/* Final rebuild｜same one-row heading composition as 管理總覽; exactly two title strokes */
+/* Clean shared heading spec — matched to 管理總覽 reference */
 #registrations .shared-admin-section-heading,
+#payments .shared-admin-section-heading,
 #boarding .shared-admin-section-heading,
 #settings .shared-admin-section-heading {
-  display:flex!important;align-items:center!important;justify-content:flex-start!important;
-  gap:0!important;margin:0 0 20px!important;width:100%!important;
+  display:flex!important;align-items:center!important;width:100%!important;
+  margin:0 0 20px!important;padding:0!important;
 }
 #registrations .shared-admin-heading-copy,
+#payments .shared-admin-heading-copy,
 #boarding .shared-admin-heading-copy,
 #settings .shared-admin-heading-copy {
   display:flex!important;flex-direction:row!important;align-items:center!important;
-  flex-wrap:nowrap!important;gap:0!important;width:100%!important;min-width:0!important;
+  flex-wrap:nowrap!important;gap:0!important;min-width:0!important;width:100%!important;
 }
 #registrations .shared-admin-page-title,
+#payments .shared-admin-page-title,
 #boarding .shared-admin-page-title,
 #settings .shared-admin-page-title {
   display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;
   white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important;
-  font-size:36px!important;line-height:1.2!important;font-weight:900!important;
+  color:#87465c!important;font-size:36px!important;line-height:1.2!important;font-weight:900!important;
 }
 #registrations .shared-admin-page-title>span:first-of-type,
+#payments .shared-admin-page-title>span:first-of-type,
 #boarding .shared-admin-page-title>span:first-of-type,
 #settings .shared-admin-page-title>span:first-of-type {
-  font-size:36px!important;line-height:1.2!important;font-weight:900!important;
+  color:#87465c!important;font-size:36px!important;line-height:1.2!important;font-weight:900!important;
 }
+#registrations .shared-admin-page-title::before,
+#payments .shared-admin-page-title::before,
+#boarding .shared-admin-page-title::before,
+#settings .shared-admin-page-title::before,
 #registrations .shared-admin-page-title::after,
+#payments .shared-admin-page-title::after,
 #boarding .shared-admin-page-title::after,
 #settings .shared-admin-page-title::after {content:none!important;display:none!important;}
+#registrations .shared-admin-page-title .dashboard-standard-title-divider,
+#payments .shared-admin-page-title .dashboard-standard-title-divider,
+#boarding .shared-admin-page-title .dashboard-standard-title-divider,
+#settings .shared-admin-page-title .dashboard-standard-title-divider {
+  display:inline-flex!important;align-items:center!important;justify-content:space-between!important;
+  flex:0 0 26px!important;width:26px!important;min-width:26px!important;height:44px!important;
+  margin:0 0 0 14px!important;padding:0!important;border:0!important;background:none!important;
+}
+#registrations .dashboard-standard-title-divider .divider-tall,
+#payments .dashboard-standard-title-divider .divider-tall,
+#boarding .dashboard-standard-title-divider .divider-tall,
+#settings .dashboard-standard-title-divider .divider-tall {
+  display:block!important;width:2px!important;height:44px!important;flex:0 0 2px!important;
+  background:#bd5268!important;border:0!important;
+}
+#registrations .dashboard-standard-title-divider .divider-short,
+#payments .dashboard-standard-title-divider .divider-short,
+#boarding .dashboard-standard-title-divider .divider-short,
+#settings .dashboard-standard-title-divider .divider-short {
+  display:block!important;width:2px!important;height:28px!important;flex:0 0 2px!important;
+  background:#bd5268!important;border:0!important;
+}
 #registrations .shared-admin-heading-copy>.admin-description,
+#payments .shared-admin-heading-copy>.admin-description,
 #boarding .shared-admin-heading-copy>.admin-description,
 #settings .shared-admin-heading-copy>.admin-description {
   display:inline-block!important;flex:0 1 auto!important;white-space:nowrap!important;
   margin:0 0 0 16px!important;padding:0 0 0 16px!important;
-  border-left:2px solid #bd5268!important;font-size:16px!important;line-height:1.6!important;
+  border-left:2px solid #bd5268!important;color:#8d747d!important;
+  font-size:16px!important;line-height:1.6!important;
+}
+#registrations .shared-admin-page-title img.shared-admin-heading-icon,
+#payments .shared-admin-page-title img.shared-admin-heading-icon,
+#boarding .shared-admin-page-title img.shared-admin-heading-icon,
+#settings .shared-admin-page-title img.shared-admin-heading-icon {
+  width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;
+  flex:0 0 34px!important;object-fit:contain!important;filter:none!important;margin:0 10px 0 0!important;
 }
 @media(max-width:900px) {
- #registrations .shared-admin-section-heading,#boarding .shared-admin-section-heading,#settings .shared-admin-section-heading,
- #registrations .shared-admin-heading-copy,#boarding .shared-admin-heading-copy,#settings .shared-admin-heading-copy {
+ #registrations .shared-admin-heading-copy,#payments .shared-admin-heading-copy,#boarding .shared-admin-heading-copy,#settings .shared-admin-heading-copy {
    flex-wrap:nowrap!important;white-space:nowrap!important;
  }
 }
