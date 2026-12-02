@@ -8794,3 +8794,23 @@ body.admin-body {
 #trips .trip-count-legend > strong {
   color: #A17A3D !important;
 }
+
+
+/* v153｜修正空行程列表下方大片粉色：捲動容器底色改為淡白，避免空表高度區顯粉 */
+#trips .trip-table-wrapper {
+  background: #fffafb !important;
+}
+#trips .trip-admin-table {
+  background: #fffafb !important;
+}
+#trips .trip-admin-table tbody {
+  background: #fffafb !important;
+}
+#trips .trip-table-wrapper::-webkit-scrollbar-track {
+  background: #fffafb !important;
+}
+#trips .trip-admin-table .empty-data {
+  background: #fffafb !important;
+  color: #927b83 !important;
+  vertical-align: middle !important;
+}
