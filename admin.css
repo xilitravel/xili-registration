@@ -8555,3 +8555,18 @@ body.admin-body .admin-table {
     margin-right: 9px !important;
   }
 }
+
+
+/* v138｜成團狀態欄 */
+.trip-formation-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #fce8ef;
+  color: #a84665;
+  font-weight: 800;
+  white-space: nowrap;
+}
