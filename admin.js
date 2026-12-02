@@ -451,14 +451,14 @@ function getTaipeiTodayDateString() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-function getDaysUntilNearestDeadline() {
+function getDaysUntilNearestFormationConfirm() {
   const todayText = getTaipeiTodayDateString();
   const [year, month, day] = todayText.split("-").map(Number);
   const today = Date.UTC(year, month - 1, day);
 
   const deadlines = (Array.isArray(tripsData) ? tripsData : [])
     .filter(trip => !["已取消", "已下架", "已截止", "取消"].includes(String(trip.status || "").trim()))
-    .map(trip => String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10))
+    .map(trip => String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10))
     .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
     .map(value => {
       const [y, m, d] = value.split("-").map(Number);
@@ -493,13 +493,13 @@ function getDashboardTripStats(trip) {
     return status && !["已結清", "已付款", "已繳費", "已取消"].includes(status);
   }).length;
 
-  const deadline = String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
+  const deadline = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
   let deadlineText = "未設定";
   if (/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
     const [dy, dm, dd] = deadline.split("-").map(Number);
     const [yy, mm, today] = getTaipeiTodayDateString().split("-").map(Number);
     const days = Math.round((Date.UTC(dy, dm - 1, dd) - Date.UTC(yy, mm - 1, today)) / 86400000);
-    deadlineText = days < 0 ? "已截止" : days === 0 ? "今天截止" : `${days} 天`;
+    deadlineText = days < 0 ? "確認日已過" : days === 0 ? "今天確認" : `${days} 天`;
   }
 
   return {
@@ -919,9 +919,12 @@ tripForm.addEventListener("submit", async event => {
           .value || 0
       ),
 
-    deadline:
-      document.getElementById("tripDeadline")
+    formationConfirmDate:
+      document.getElementById("tripFormationConfirmDate")
         .value,
+
+    // 成團確認日不是報名截止日；清除舊截止值，避免日期一到就停止報名。
+    deadline: "",
 
     status:
       document.getElementById("tripStatus")
@@ -1073,13 +1076,16 @@ function renderTrips() {
       status === "籌備中" ? "籌備中" :
       status === "已額滿" || (capacity > 0 && people >= capacity) ? "已額滿" :
       "可報名";
+    const confirmDate = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
+    const confirmDateMatch = confirmDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const confirmDateDisplay = confirmDateMatch ? `${confirmDateMatch[1]}/${confirmDateMatch[2]}/${confirmDateMatch[3]}` : "尚未設定";
     const dateParts = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     const dateDisplay = dateParts ? `${dateParts[2]}/${dateParts[3]}` : date;
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(status === "已成團" ? "已成團" : status === "即將成團" ? "即將成團" : status === "已取消" ? "已取消" : status === "已截止" ? "已截止" : status === "已額滿" ? "已額滿" : "尚未成團")}</span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(confirmDateDisplay)}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1159,8 +1165,8 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
 
 
-  document.getElementById("tripDeadline")
-    .value = trip.deadline || "";
+  document.getElementById("tripFormationConfirmDate")
+    .value = trip.formationConfirmDate || trip.confirmationDate || "";
 
 
   document.getElementById("tripStatus")
