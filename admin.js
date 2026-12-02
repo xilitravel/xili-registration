@@ -1313,7 +1313,9 @@ function editTrip(id) {
 // 刪除行程
 // =====================================================
 
-async function deleteTrip(id) {
+const deletingTripIds = new Set();
+
+async function deleteTripImpl(id) {
 
   if (!confirm("確定要刪除此行程嗎？")) {
 
@@ -1330,7 +1332,9 @@ async function deleteTrip(id) {
 
       token: adminToken,
 
-      tripId: id
+      tripId: id,
+      tripName: (() => { const t = tripsData.find(item => String(item.tripId || item.id || "") === String(id)) || {}; return t.name || t.title || ""; })(),
+      tripDate: (() => { const t = tripsData.find(item => String(item.tripId || item.id || "") === String(id)) || {}; return t.date || t.dateText || ""; })()
 
     });
 
@@ -1981,3 +1985,14 @@ tripFormCard.style.display = "none";
 
 // 登入前不載入任何後台資料
 initializeAdminLock();
+
+async function deleteTrip(id) {
+  const key = String(id);
+  if (deletingTripIds.has(key)) return;
+  deletingTripIds.add(key);
+  try {
+    await deleteTripImpl(id);
+  } finally {
+    deletingTripIds.delete(key);
+  }
+}
