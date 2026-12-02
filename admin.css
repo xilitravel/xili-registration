@@ -8610,3 +8610,25 @@ body.admin-body .admin-table {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* v146｜行程列表標題：寶藍色強調＋清單勾選圖示 */
+.trip-list-heading h3 {
+  color: #2457A6 !important;
+}
+.trip-list-heading h3 .trip-list-icon {
+  color: #2457A6 !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 2.2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+.trip-list-heading h3 .trip-list-icon {
+  width: 25px !important;
+  height: 25px !important;
+  flex: 0 0 25px !important;
+}
+.trip-list-heading h3 small {
+  color: #2457A6 !important;
+}
