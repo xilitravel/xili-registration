@@ -8981,3 +8981,44 @@ body.admin-body {
     flex-basis:34px !important;
   }
 }
+
+
+/* v158｜繳費管理、上車地點管理、系統設定：標題統一 36px，原圖示／emoji 34px */
+#payments > h2,
+#boarding > h2,
+#settings > h2 {
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
+#payments > h2::first-letter,
+#boarding > h2::first-letter,
+#settings > h2::first-letter {
+  font-size:34px !important;
+  line-height:1 !important;
+}
+/* 手機與桌面保持相同設定 */
+@media (max-width:900px) {
+  #payments > h2,
+  #boarding > h2,
+  #settings > h2 {
+    font-size:36px !important;
+  }
+  #payments > h2::first-letter,
+  #boarding > h2::first-letter,
+  #settings > h2::first-letter {
+    font-size:34px !important;
+  }
+}
+@media (max-width:560px) {
+  #payments > h2,
+  #boarding > h2,
+  #settings > h2 {
+    font-size:36px !important;
+  }
+  #payments > h2::first-letter,
+  #boarding > h2::first-letter,
+  #settings > h2::first-letter {
+    font-size:34px !important;
+  }
+}
