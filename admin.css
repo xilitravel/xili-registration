@@ -8570,3 +8570,83 @@ body.admin-body .admin-table {
   font-weight: 800;
   white-space: nowrap;
 }
+
+
+/* v141｜最終強制統一「管理總覽」與「行程管理」標題尺寸
+   兩個標題文字相同大小；兩個圖示相同大小；保留原本圖示造型與顏色 */
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header .trip-heading-copy .trip-page-title,
+#trips .trip-management-header .trip-page-title {
+  font-size: 36px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  letter-spacing: .02em !important;
+}
+
+#dashboard .dashboard-heading h2 > span,
+#trips .trip-management-header .trip-page-title > span {
+  display: inline !important;
+  font-size: 36px !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+  letter-spacing: .02em !important;
+}
+
+#dashboard .dashboard-heading h2 > svg.ui-icon,
+#trips .trip-management-header .trip-page-title > svg.ui-icon,
+#trips .trip-management-header .trip-page-title > svg.trip-calendar-icon {
+  display: block !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  flex: 0 0 34px !important;
+  margin: 0 12px 0 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-heading-copy .trip-page-title,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size: 31px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.trip-calendar-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    flex-basis: 32px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-heading-copy .trip-page-title,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size: 26px !important;
+  }
+  #dashboard .dashboard-heading h2 > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.ui-icon,
+  #trips .trip-management-header .trip-page-title > svg.trip-calendar-icon {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+    max-width: 29px !important;
+    min-height: 29px !important;
+    max-height: 29px !important;
+    flex-basis: 29px !important;
+    margin-right: 9px !important;
+  }
+}
