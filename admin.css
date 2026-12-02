@@ -9066,3 +9066,80 @@ body.admin-body {
     font-size:34px !important;
   }
 }
+
+
+/* v160｜統一管理頁標題：照「行程管理」實際樣式做共用標準，不再用 first-letter 假調 emoji */
+.shared-admin-section-heading {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  min-height:52px !important;
+  gap:18px !important;
+  margin:2px 0 16px !important;
+  padding:0 3px 8px !important;
+  border-bottom:1px solid rgba(198,145,151,.25) !important;
+}
+.shared-admin-heading-copy {
+  display:flex !important;
+  align-items:baseline !important;
+  flex-wrap:wrap !important;
+  gap:0 18px !important;
+  min-width:0 !important;
+}
+.shared-admin-page-title {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  margin:0 !important;
+  color:#8d3f55 !important;
+  font-family:inherit !important;
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+  letter-spacing:.04em !important;
+  white-space:nowrap !important;
+}
+.shared-admin-page-title > span {
+  color:#8d3f55 !important;
+  -webkit-text-fill-color:#8d3f55 !important;
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
+.shared-admin-heading-icon {
+  display:block !important;
+  width:34px !important;
+  height:34px !important;
+  min-width:34px !important;
+  max-width:34px !important;
+  flex:0 0 34px !important;
+  margin:0 !important;
+  overflow:visible !important;
+}
+.shared-admin-heading-copy > .admin-description {
+  display:inline-block !important;
+  margin:0 !important;
+  padding:0 0 0 16px !important;
+  border-left:2px solid #bd5268 !important;
+  color:#382d2e !important;
+  -webkit-text-fill-color:#382d2e !important;
+  font-family:inherit !important;
+  font-size:16px !important;
+  font-weight:400 !important;
+  line-height:1.6 !important;
+  letter-spacing:0 !important;
+  white-space:nowrap !important;
+}
+@media (max-width:900px), (max-width:560px) {
+  .shared-admin-page-title,
+  .shared-admin-page-title > span {
+    font-size:36px !important;
+  }
+  .shared-admin-heading-icon {
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    max-width:34px !important;
+    flex-basis:34px !important;
+  }
+}
