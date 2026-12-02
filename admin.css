@@ -9045,3 +9045,12 @@ body.admin-body .admin-table {
   margin:0 !important;
   filter:none !important;
 }
+
+
+/* Match 管理總覽 title text size to the other admin page headings. */
+#dashboard .dashboard-heading h2,
+#dashboard .dashboard-heading h2 > span {
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+}
