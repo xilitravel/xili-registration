@@ -8687,3 +8687,45 @@ body.admin-body .admin-table {
     margin-right: 9px !important;
   }
 }
+
+
+/* v147｜行程管理：圖示與標題垂直置中、色彩加強並固定覆蓋 */
+#trips .trip-list-heading h3 {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  line-height: 1.2 !important;
+  vertical-align: middle !important;
+  color: #2457A6 !important;
+  font-weight: 900 !important;
+}
+#trips .trip-list-heading h3 .trip-list-icon,
+#trips .trip-list-heading h3 svg.trip-calendar-icon {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  min-width: 25px !important;
+  flex: 0 0 25px !important;
+  margin: 0 !important;
+  align-self: center !important;
+  color: #2457A6 !important;
+  stroke: currentColor !important;
+  vertical-align: middle !important;
+}
+#trips .trip-list-heading h3 small {
+  color: #66758D !important;
+  font-size: .78em !important;
+  font-weight: 700 !important;
+  align-self: center !important;
+}
+#trips .trip-count-legend {
+  align-items: center !important;
+}
+#trips .trip-count-legend > strong {
+  color: #2457A6 !important;
+  font-weight: 900 !important;
+}
+#trips .trip-count-legend .trip-count-key {
+  font-weight: 850 !important;
+}
