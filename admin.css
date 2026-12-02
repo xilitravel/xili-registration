@@ -8785,3 +8785,34 @@ body.admin-body .admin-table {
 #trips .trip-admin-table thead th {
   color: #854052 !important;
 }
+
+
+/* Corrective icon patch: heading uses the SAME artwork files already displayed
+   in the live sidebar. Do not replace these images with emoji or inline redraws. */
+#trips .trip-page-title .shared-admin-heading-icon,
+#registrations .shared-admin-page-title .shared-admin-heading-icon,
+#payments .shared-admin-page-title .shared-admin-heading-icon,
+#boarding .shared-admin-page-title .shared-admin-heading-icon,
+#settings .shared-admin-page-title .shared-admin-heading-icon {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  object-fit: contain !important;
+  flex: 0 0 34px !important;
+  margin: 0 12px 0 0 !important;
+  filter: none !important;
+}
+
+/* Remove the previous pseudo-icon substitutions completely. */
+#trips .trip-page-title > span::before,
+#registrations .shared-admin-page-title > span::before,
+#payments .shared-admin-page-title > span::before,
+#boarding .shared-admin-page-title > span::before,
+#settings .shared-admin-page-title > span::before {
+  content: none !important;
+  display: none !important;
+}
