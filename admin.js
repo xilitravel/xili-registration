@@ -25,7 +25,6 @@ let registrationData = [];
 
 let paymentData = [];
 let adminToken = "";
-let dashboardReminderCache = {};
 
 
 // =====================================================
@@ -459,7 +458,7 @@ function getDaysUntilNearestDeadline() {
 
   const deadlines = (Array.isArray(tripsData) ? tripsData : [])
     .filter(trip => !["已取消", "已下架", "已截止", "取消"].includes(String(trip.status || "").trim()))
-    .map(trip => String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10))
+    .map(trip => String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10))
     .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
     .map(value => {
       const [y, m, d] = value.split("-").map(Number);
@@ -494,7 +493,7 @@ function getDashboardTripStats(trip) {
     return status && !["已結清", "已付款", "已繳費", "已取消"].includes(status);
   }).length;
 
-  const deadline = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
+  const deadline = String(trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
   let deadlineText = "未設定";
   if (/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
     const [dy, dm, dd] = deadline.split("-").map(Number);
@@ -580,20 +579,15 @@ function renderDashboardDetailStats(trip) {
     payGroups.set(method,(payGroups.get(method)||0)+people);
   });
   const payTotal=[...payGroups.values()].reduce((a,b)=>a+b,0);
-  const tripReminders = dashboardReminderCache[tripId] || [];
+  const notes=Array.isArray(trip.notes)?trip.notes.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).filter(Boolean):String(trip.notes||"").split(/\n/).map(x=>x.trim()).filter(Boolean);
 
   // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
   // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
-  const lodgingValue = String(trip.lodging ?? "").trim().toLowerCase();
-  const lodgingEnabled = trip.lodging === true || ["true", "1", "yes", "需要住宿", "住宿", "是"].includes(lodgingValue);
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
   const configuredRoomTypes = Array.isArray(trip.roomTypes)
     ? trip.roomTypes.filter(value => String(value || "").trim())
-    : (typeof trip.roomTypes === "string"
-        ? trip.roomTypes.split(/[、,，;；\n]/).map(value => value.trim()).filter(Boolean)
-        : []);
-  // 客人已實際選填房型時，不能因行程設定欄位格式／資料缺漏而隱藏統計卡。
-  // 沒有住宿設定、沒有房型選項且沒有任何房型報名資料，才隱藏房型卡。
-  const showRoomStatsCard = rooms.length > 0 || (lodgingEnabled && configuredRoomTypes.length > 0);
+    : [];
+  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
@@ -620,8 +614,8 @@ ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
       </article>
     </div>
-    <article class="dashboard-detail-card dashboard-reminder-card"><div class="dashboard-reminder-heading-row"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4><button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button></div>
-      <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${tripReminders.length?tripReminders.map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>
+    <article class="dashboard-detail-card dashboard-reminder-card"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
+      ${notes.length?`<ul>${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
     </article>`;
 }
 
@@ -646,65 +640,7 @@ function renderSelectedDashboardTripStats(tripId) {
   if (pendingEl) pendingEl.textContent = String(stats.pendingCount);
   if (deadlineEl) deadlineEl.textContent = stats.deadlineText;
   renderDashboardDetailStats(trip);
-  loadDashboardTripReminders(String(trip.tripId || trip.id || ""));
 }
-
-async function loadDashboardTripReminders(tripId) {
-  if (!tripId || !adminToken) return;
-  try {
-    const rows = await apiPost({ action: "adminGetTripReminders", token: adminToken, tripId });
-    dashboardReminderCache[String(tripId)] = Array.isArray(rows) ? rows : [];
-    const selected = document.querySelector("#dashboardTripList .dashboard-trip-item.is-selected")?.dataset.tripId;
-    if (String(selected || "") === String(tripId)) {
-      const trip = tripsData.find(item => String(item.tripId || item.id || "") === String(tripId));
-      if (trip) renderDashboardDetailStats(trip);
-    }
-  } catch (error) {
-    console.error("載入管理員提醒失敗", error);
-    dashboardReminderCache[String(tripId)] = [];
-    const list = document.querySelector(`[data-reminder-list="${CSS.escape(String(tripId))}"]`);
-    if (list) list.innerHTML = '<div class="dashboard-stat-empty">提醒讀取失敗，請重新整理</div>';
-  }
-}
-
-async function saveDashboardTripReminder(tripId, reminderId, content) {
-  if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入");
-  await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
-  await loadDashboardTripReminders(tripId);
-}
-
-// 管理員提醒操作：僅寫入獨立的管理員提醒表，不修改 trip.notes（客人注意事項）。
-document.addEventListener("click", async event => {
-  const add = event.target.closest("[data-reminder-add]");
-  const edit = event.target.closest("[data-reminder-edit]");
-  const del = event.target.closest("[data-reminder-delete]");
-  try {
-    if (add) {
-      const tripId = add.dataset.reminderAdd;
-      const content = prompt("新增管理員提醒（僅後台可見）：");
-      if (content === null || !content.trim()) return;
-      await saveDashboardTripReminder(tripId, "", content.trim());
-      return;
-    }
-    if (edit) {
-      const tripId = edit.dataset.tripId;
-      const existing = (dashboardReminderCache[String(tripId)] || []).find(item => String(item.id) === String(edit.dataset.reminderEdit));
-      if (!existing) return alert("找不到這筆提醒，請重新整理後再試。");
-      const content = prompt("修改管理員提醒：", existing.content || "");
-      if (content === null || !content.trim()) return;
-      await saveDashboardTripReminder(tripId, existing.id, content.trim());
-      return;
-    }
-    if (del) {
-      if (!confirm("確定刪除這則管理員提醒？")) return;
-      const tripId = del.dataset.tripId;
-      await apiPost({ action: "adminDeleteTripReminder", token: adminToken, tripId, reminderId: del.dataset.reminderDelete });
-      await loadDashboardTripReminders(tripId);
-    }
-  } catch (error) {
-    alert("提醒儲存失敗：" + (error.message || error));
-  }
-});
 
 function formatDashboardTripDateWithWeekday(value) {
   const base = formatDashboardTripDate(value);
@@ -992,8 +928,9 @@ tripForm.addEventListener("submit", async event => {
           .value || 0
       ),
 
-    formationConfirmDate:
-      document.getElementById("tripFormationConfirmDate")?.value || "",
+    deadline:
+      document.getElementById("tripDeadline")
+        .value,
 
     status:
       document.getElementById("tripStatus")
@@ -1035,20 +972,28 @@ tripForm.addEventListener("submit", async event => {
 
   try {
 
-    await apiPost({
-
+    const saveResult = await apiPost({
       action: "saveTrip",
-
       token: adminToken,
-
       trip: trip
-
     });
 
-
-    alert(
-      "行程已成功發布！\n\n網站行程資料已更新，不會寫入行程管理工作表。\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
+    // Apps Script 回傳完整行程後先更新前端列表，不等待 GitHub Pages CDN。
+    const savedTrip = saveResult && saveResult.trip ? saveResult.trip : trip;
+    const savedId = String(savedTrip.tripId || savedTrip.id || tripId || "");
+    const existingIndex = tripsData.findIndex(item =>
+      String(item.tripId || item.id || "") === savedId
     );
+    if (existingIndex >= 0) tripsData[existingIndex] = savedTrip;
+    else tripsData.push(savedTrip);
+    tripsData.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    renderTrips();
+    renderDashboardTripList();
+    renderDashboardRecentTrips();
+    updateDashboard();
+    populateTripFilters();
+
+    alert("行程已儲存！列表已即時更新，Google Sheets 行程列與旅客分頁已同步。");
 
 
     tripForm.reset();
@@ -1058,12 +1003,7 @@ tripForm.addEventListener("submit", async event => {
     tripFormCard.style.display = "none";
 
 
-    await loadTrips();
-
-    updateDashboard();
-
-    populateTripFilters();
-
+    updateTripLastUpdated();
 
   } catch (error) {
 
@@ -1147,11 +1087,17 @@ function renderTrips() {
     const status = String(trip.status || "");
     const capacity = Number(trip.maxPeople || trip.capacity || 0);
     const tripId = String(trip.tripId || trip.id || "");
-    const tripRegistrations = registrations.filter(item =>
-      (tripId && String(item.tripId || "") === tripId) ||
-      (tripId && !item.tripId && String(item.tripName || "").trim() === name.trim()) ||
-      (!tripId && String(item.tripName || "").trim() === name.trim())
-    );
+    const tripSheetBase = String(trip.sheetName || name).replace(/[\\\/\?\*\[\]:]/g, "").substring(0, 75);
+    const compactTripId = tripId.replace(/-/g, "").substring(0, 8);
+    const canonicalSheetName = compactTripId ? `${tripSheetBase}_${compactTripId}` : "";
+    const tripRegistrations = registrations.filter(item => {
+      const itemId = String(item.tripId || item.trip_id || item.id || "").trim();
+      const itemSheet = String(item.sheetName || "").trim();
+      if (tripId && itemId === tripId) return true;
+      // 用行程專屬工作表名稱作精準備援，避免只靠同名行程誤合併。
+      if (canonicalSheetName && itemSheet === canonicalSheetName) return true;
+      return !itemId && String(item.tripName || "").trim() === name.trim();
+    });
     const people = tripRegistrations.length;
     const countClass = people >= 40 ? "count-purple" : people >= 30 ? "count-blue" : people >= 20 ? "count-green" : "count-red";
     const countText = capacity > 0 ? `${people} / ${capacity} 人` : `${people} 人`;
@@ -1247,10 +1193,8 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
 
 
-  const formationDateInput = document.getElementById("tripFormationConfirmDate");
-  if (formationDateInput) {
-    formationDateInput.value = trip.formationConfirmDate || trip.confirmationDate || "";
-  }
+  document.getElementById("tripDeadline")
+    .value = trip.deadline || "";
 
 
   document.getElementById("tripStatus")
