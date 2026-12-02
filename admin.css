@@ -9022,3 +9022,47 @@ body.admin-body {
     font-size:34px !important;
   }
 }
+
+
+/* v159｜FIX: force three section headings to 36px, emoji glyph 34px.
+   HTML cache-bust accompanies this CSS so the browser loads these rules. */
+#payments.admin-section > h2,
+#boarding.admin-section > h2,
+#settings.admin-section > h2 {
+  display:block !important;
+  font-size:36px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+  letter-spacing:.02em !important;
+}
+#payments.admin-section > h2::first-letter,
+#boarding.admin-section > h2::first-letter,
+#settings.admin-section > h2::first-letter {
+  font-size:34px !important;
+  line-height:1 !important;
+}
+/* Keep the exact same sizes at mobile/tablet breakpoints */
+@media (max-width:900px) {
+  #payments.admin-section > h2,
+  #boarding.admin-section > h2,
+  #settings.admin-section > h2 {
+    font-size:36px !important;
+  }
+  #payments.admin-section > h2::first-letter,
+  #boarding.admin-section > h2::first-letter,
+  #settings.admin-section > h2::first-letter {
+    font-size:34px !important;
+  }
+}
+@media (max-width:560px) {
+  #payments.admin-section > h2,
+  #boarding.admin-section > h2,
+  #settings.admin-section > h2 {
+    font-size:36px !important;
+  }
+  #payments.admin-section > h2::first-letter,
+  #boarding.admin-section > h2::first-letter,
+  #settings.admin-section > h2::first-letter {
+    font-size:34px !important;
+  }
+}
