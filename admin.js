@@ -332,11 +332,13 @@ async function refreshDashboardLiveData() {
   const updatedEl = document.getElementById("dashboardLastUpdated");
   if (updatedEl) updatedEl.textContent = "更新中…";
   try {
-    // 先確保 token 完成，再平行讀取；避免繳費請求先用空 token 發出。
+    // One authenticated Apps Script request returns both live datasets.
+    // This avoids two simultaneous GAS executions and their cold-start/queue overhead.
     await ensureAdminToken();
-    await Promise.all([loadRegistrations(), loadPayments()]);
+    const live = await apiPost({ action: "adminGetDashboardLiveData", token: adminToken });
+    registrationData = Array.isArray(live?.registrations) ? live.registrations : [];
+    paymentData = Array.isArray(live?.orders) ? live.orders : [];
     updateDashboard();
-    populateTripFilters();
     updateSectionRefreshTimestamp("dashboard", "success");
     updateSectionRefreshTimestamp("registrations", "success");
     updateSectionRefreshTimestamp("payments", "success");
