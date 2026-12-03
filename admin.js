@@ -1320,50 +1320,42 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
+  if (!confirm("確定要刪除此行程嗎？")) return;
 
-  if (!confirm("確定要刪除此行程嗎？")) {
-
-    return;
-
-  }
-
+  // 先在畫面上立即移除，避免等待 GitHub API 後才刷新列表。
+  const key = String(id);
+  const previousTrips = tripsData.slice();
+  tripsData = tripsData.filter(item =>
+    String(item.tripId || item.id) !== key
+  );
+  renderTrips();
+  updateDashboard();
+  populateTripFilters();
 
   try {
-
     await apiPost({
-
       action: "deleteTrip",
-
       token: adminToken,
-
       tripId: id
-
     });
 
+    alert("行程已刪除，Google Sheets 行程列表已同步。網站公開頁面可能仍需等待 GitHub Pages 部署更新。");
 
-    alert(
-      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
-    );
-
-
-    await loadTrips();
-
-    updateDashboard();
-
-    populateTripFilters();
-
-
+    // 成功後背景重新核對資料，不阻塞已更新的列表畫面。
+    loadTrips().then(() => {
+      renderTrips();
+      updateDashboard();
+      populateTripFilters();
+    }).catch(error => console.warn("刪除後背景刷新失敗：", error));
   } catch (error) {
-
     console.error(error);
-
-    alert(
-      "刪除行程失敗：\n\n" +
-      error.message
-    );
-
+    // API 失敗時還原列表，避免前端顯示與後端不一致。
+    tripsData = previousTrips;
+    renderTrips();
+    updateDashboard();
+    populateTripFilters();
+    alert("刪除行程失敗，列表已還原：\n\n" + error.message);
   }
-
 }
 
 
