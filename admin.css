@@ -8784,3 +8784,33 @@ table#tripsTable thead th {
   top: 0;
   z-index: 5;
 }
+
+
+/* v149｜修正固定桌面版在寬螢幕右側留白／標題操作被裁切
+   保留桌面版幾何、側欄與卡片排列；讓主容器使用整個 1450px CSS 視窗寬度。 */
+html {
+  width: 100% !important;
+  min-width: 1450px !important;
+}
+body.admin-body {
+  width: 100% !important;
+  min-width: 1450px !important;
+  overflow-x: auto !important;
+}
+.admin-header-inner {
+  width: 100% !important;
+  max-width: none !important;
+}
+.admin-container {
+  width: 100% !important;
+  min-width: 1450px !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.admin-main,
+.admin-content,
+.admin-main-content {
+  min-width: 0 !important;
+  max-width: none !important;
+}
