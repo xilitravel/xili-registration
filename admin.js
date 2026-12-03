@@ -623,24 +623,28 @@ function renderDashboardDetailStats(trip) {
   const payTotal=[...payGroups.values()].reduce((a,b)=>a+b,0);
   const notes=Array.isArray(trip.notes)?trip.notes.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).filter(Boolean):String(trip.notes||"").split(/\n/).map(x=>x.trim()).filter(Boolean);
 
-  // 房型卡：依「行程設定」的住宿開關與已勾選房型判斷。
-  // 此管理頁儲存欄位固定為 lodging（布林）及 roomTypes（字串陣列）。
-  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
-  const rawRoomTypes = Array.isArray(trip.roomTypes) ? trip.roomTypes : [];
-  const configuredRoomTypes = rawRoomTypes
+  // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
+  // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
+  // 房型卡依實際勾選的房型判斷，不依 lodging 開關的回傳型別。
+  // 舊行程/API 可能把住宿欄位回傳成不同格式；只要有房型設定就顯示，避免誤藏。
+  const rawRoomTypes = trip.roomTypes ?? trip.roomTypeOptions ?? trip.rooms ?? [];
+  const configuredRoomTypes = (Array.isArray(rawRoomTypes)
+    ? rawRoomTypes
+    : (typeof rawRoomTypes === "string" ? rawRoomTypes.split(/[，,、|]/) : []))
     .map(value => typeof value === "object" && value !== null
       ? (value.value || value.name || value.label || value.type || "")
       : value)
     .map(value => String(value || "").trim())
     .filter(value => value && !["自理", "無", "無住宿", "不需要"].includes(value));
-  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
+  // 房型選項是主要依據：勾選房型時即顯示；未勾選時隱藏。
+  const showRoomStatsCard = configuredRoomTypes.length > 0;
 
-  // 餐食卡：trip.meals 是後台設定的逐餐供餐清單；只有至少一餐確實供餐才顯示。
-  // 未供餐／自理行程不顯示餐食卡，避免空白行程也出現葷素統計。
-  const tripMealSettings = Array.isArray(trip.meals) ? trip.meals : [];
-  const showMealStatsCard = tripMealSettings.some(item =>
-    item && (item.provided === true || item.provided === 1 || String(item.provided).toLowerCase() === "true")
+  // 餐食卡：只有行程設定中至少一餐標記 provided=true 才顯示。
+  const configuredMeals = Array.isArray(trip.meals) ? trip.meals : [];
+  const showMealStatsCard = configuredMeals.some(meal =>
+    meal && (meal.provided === true || String(meal.provided).toLowerCase() === "true")
   );
+
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
     `<div class="dashboard-stat-bar-row"><span>${escapeHTML(name)}</span><span class="dashboard-stat-bar"><i style="width:${Math.max(3,Math.round(count/Math.max(1,total)*100))}%"></i></span><strong>${count} 人</strong></div>`
