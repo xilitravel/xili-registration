@@ -18,6 +18,8 @@ const TRIPS_JSON_URL = "https://xilitravel.github.io/xili-registration/trips.jso
 // =====================================================
 
 let tripsData = [];
+// 儲存成功後先立即更新列表；GitHub Pages JSON 部署期間保留本次資料，避免列表空等。
+let optimisticSavedTrips = [];
 
 let boardingData = [];
 
@@ -301,7 +303,24 @@ async function loadTrips() {
   if (!response.ok) throw new Error("讀取 trips.json 失敗（HTTP " + response.status + "）");
   const data = await response.json();
   if (!Array.isArray(data)) throw new Error("trips.json 格式錯誤");
-  tripsData = data;
+  const now = Date.now();
+  optimisticSavedTrips = optimisticSavedTrips.filter(item => item.expiresAt > now);
+  tripsData = data.slice();
+  optimisticSavedTrips = optimisticSavedTrips.filter(item => {
+    const pending = item.trip;
+    const pendingId = String(pending.tripId || pending.id || "");
+    const pendingName = String(pending.name || pending.title || "").trim();
+    const pendingDate = String(pending.date || "").slice(0, 10);
+    const existsOnServer = tripsData.some(serverTrip => {
+      const serverId = String(serverTrip.tripId || serverTrip.id || "");
+      const serverName = String(serverTrip.name || serverTrip.title || "").trim();
+      const serverDate = String(serverTrip.date || "").slice(0, 10);
+      return (pendingId && !pendingId.startsWith("pending-") && serverId === pendingId)
+        || (pendingName && serverName === pendingName && serverDate === pendingDate);
+    });
+    if (!existsOnServer) tripsData.push(pending);
+    return !existsOnServer;
+  });
   renderTrips();
   // 行程資料先到就先顯示左側清單，不必等報名／繳費 API 全部完成。
   renderDashboardTripList();
@@ -451,6 +470,29 @@ function getTaipeiTodayDateString() {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+
+function getTripFormationConfirmDate(trip) {
+  const candidates = [
+    trip && trip.formationConfirmDate,
+    trip && trip.confirmationDate,
+    trip && trip.formationDate,
+    trip && trip.teamConfirmDate,
+    trip && trip.confirmDate,
+    trip && trip.confirmedDate,
+    // Backward compatibility: the previous form saved this date as deadline.
+    trip && trip.deadline,
+    trip && trip.registrationDeadline
+  ];
+  for (const candidate of candidates) {
+    const value = String(candidate || "").trim().slice(0, 10);
+    const match = value.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (match) {
+      return `${match[1]}-${String(match[2]).padStart(2, "0")}-${String(match[3]).padStart(2, "0")}`;
+    }
+  }
+  return "";
+}
+
 function getDaysUntilNearestDeadline() {
   const todayText = getTaipeiTodayDateString();
   const [year, month, day] = todayText.split("-").map(Number);
@@ -458,7 +500,7 @@ function getDaysUntilNearestDeadline() {
 
   const deadlines = (Array.isArray(tripsData) ? tripsData : [])
     .filter(trip => !["已取消", "已下架", "已截止", "取消"].includes(String(trip.status || "").trim()))
-    .map(trip => String(trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.groupConfirmationDate || trip.confirmDate || "").trim().slice(0, 10))
+    .map(trip => getTripFormationConfirmDate(trip))
     .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
     .map(value => {
       const [y, m, d] = value.split("-").map(Number);
@@ -493,13 +535,13 @@ function getDashboardTripStats(trip) {
     return status && !["已結清", "已付款", "已繳費", "已取消"].includes(status);
   }).length;
 
-  const deadline = String(trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.groupConfirmationDate || trip.confirmDate || "").trim().slice(0, 10);
+  const deadline = getTripFormationConfirmDate(trip);
   let deadlineText = "未設定";
   if (/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
     const [dy, dm, dd] = deadline.split("-").map(Number);
     const [yy, mm, today] = getTaipeiTodayDateString().split("-").map(Number);
     const days = Math.round((Date.UTC(dy, dm - 1, dd) - Date.UTC(yy, mm - 1, today)) / 86400000);
-    deadlineText = days < 0 ? "已截止" : days === 0 ? "今天截止" : `${days} 天`;
+    deadlineText = days < 0 ? "已過成團日" : days === 0 ? "今天成團" : `${days} 天`;
   }
 
   return {
@@ -928,9 +970,18 @@ tripForm.addEventListener("submit", async event => {
           .value || 0
       ),
 
-    // 報名截止日期欄位已依需求移除；舊版資料仍保留相容性，沒有欄位時送空值。
+    // 成團確定日是獨立欄位；deadline 僅作舊版 trips.json 相容別名。
+    formationConfirmDate:
+      document.getElementById("tripDeadline").value,
+
+    confirmationDate:
+      document.getElementById("tripDeadline").value,
+
+    formationDate:
+      document.getElementById("tripDeadline").value,
+
     deadline:
-      document.getElementById("tripDeadline")?.value || "",
+      document.getElementById("tripDeadline").value,
 
     status:
       document.getElementById("tripStatus")
@@ -972,38 +1023,61 @@ tripForm.addEventListener("submit", async event => {
 
   try {
 
-    const saveResult = await apiPost({
+    const savedResult = await apiPost({
       action: "saveTrip",
       token: adminToken,
       trip: trip
     });
 
-    // Apps Script 回傳完整行程後先更新前端列表，不等待 GitHub Pages CDN。
-    const savedTrip = saveResult && saveResult.trip ? saveResult.trip : trip;
-    const savedId = String(savedTrip.tripId || savedTrip.id || tripId || "");
+    // 後端若回傳更新後的 trip，優先採用；沒有回傳完整物件時使用表單值。
+    const returnedTrip = savedResult && typeof savedResult === "object"
+      ? (savedResult.trip && typeof savedResult.trip === "object" ? savedResult.trip : savedResult)
+      : {};
+    const returnedId = returnedTrip.tripId || returnedTrip.id || trip.tripId || "";
+    const optimisticTrip = {
+      ...trip,
+      ...returnedTrip,
+      tripId: returnedId || `pending-${Date.now()}`,
+      formationConfirmDate: returnedTrip.formationConfirmDate
+        || returnedTrip.confirmationDate
+        || trip.formationConfirmDate,
+      confirmationDate: returnedTrip.confirmationDate
+        || returnedTrip.formationConfirmDate
+        || trip.formationConfirmDate
+    };
+
+    // 編輯更新既有項目；新增則立即插入，不等 Pages/CDN 更新 trips.json。
     const existingIndex = tripsData.findIndex(item =>
-      String(item.tripId || item.id || "") === savedId
+      String(item.tripId || item.id || "") === String(tripId)
+      && String(tripId) !== ""
     );
-    if (existingIndex >= 0) tripsData[existingIndex] = savedTrip;
-    else tripsData.push(savedTrip);
-    tripsData.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+    if (existingIndex >= 0) tripsData[existingIndex] = optimisticTrip;
+    else tripsData.unshift(optimisticTrip);
+
+    optimisticSavedTrips.push({
+      trip: optimisticTrip,
+      expiresAt: Date.now() + 120000
+    });
+
+    tripForm.reset();
+    document.getElementById("tripId").value = "";
+    tripFormCard.style.display = "none";
+
     renderTrips();
-    renderDashboardTripList();
-    renderDashboardRecentTrips();
     updateDashboard();
     populateTripFilters();
 
-    alert("行程已儲存！列表已即時更新，Google Sheets 行程列與旅客分頁已同步。");
+    // 背景重新同步；不阻塞行程列表顯示，也不等待其他統計 API。
+    loadTrips()
+      .then(() => {
+        renderTrips();
+        updateDashboard();
+        populateTripFilters();
+      })
+      .catch(error => console.warn("行程已先更新畫面，背景同步稍後重試：", error));
 
+    alert("行程已成功儲存！行程列表已立即更新。");
 
-    tripForm.reset();
-
-    document.getElementById("tripId").value = "";
-
-    tripFormCard.style.display = "none";
-
-
-    updateTripLastUpdated();
 
   } catch (error) {
 
@@ -1022,14 +1096,6 @@ tripForm.addEventListener("submit", async event => {
 // =====================================================
 // 顯示行程列表
 // =====================================================
-
-function formatFormationConfirmDate(value) {
-  const raw = String(value || "").trim();
-  if (!raw) return "未設定";
-  const match = raw.match(/^(\\d{4})[-/](\\d{1,2})[-/](\\d{1,2})/);
-  if (match) return `${match[1]}/${String(match[2]).padStart(2, "0")}/${String(match[3]).padStart(2, "0")}`;
-  return raw;
-}
 
 function renderTrips() {
   const tbody = document.getElementById("tripsTableBody");
@@ -1062,7 +1128,7 @@ function renderTrips() {
       // 依「成團確認日」日期排序；未設定日期的行程固定排在最後。
       // 這個日期與報名截止日不同，不會因排序而改變報名規則。
       const getFormationDate = trip => {
-        const value = String(trip.formationConfirmDate || trip.confirmationDate || "").trim().slice(0, 10);
+        const value = String(trip.formationConfirmDate || trip.confirmationDate || trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
         return /^\\d{4}-\\d{2}-\\d{2}$/.test(value) ? value : "";
       };
       const ca = getFormationDate(a);
@@ -1093,30 +1159,19 @@ function renderTrips() {
     const type = String(trip.type || "");
     const departure = String(trip.departure || "台南");
     const status = String(trip.status || "");
+    const formationDate = getTripFormationConfirmDate(trip);
+    const formationDateParts = formationDate.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    const formationDateDisplay = formationDateParts
+      ? `${formationDateParts[1]}-${String(formationDateParts[2]).padStart(2, "0")}-${String(formationDateParts[3]).padStart(2, "0")}`
+      : "未設定";
     const capacity = Number(trip.maxPeople || trip.capacity || 0);
     const tripId = String(trip.tripId || trip.id || "");
-    const tripSheetBase = String(trip.sheetName || name).replace(/[\\\/\?\*\[\]:]/g, "").substring(0, 75);
-    const compactTripId = tripId.replace(/-/g, "").substring(0, 8);
-    const canonicalSheetName = compactTripId ? `${tripSheetBase}_${compactTripId}` : "";
-    const tripRegistrations = registrations.filter(item => {
-      const itemId = String(item.tripId || item.trip_id || item.id || "").trim();
-      const itemSheet = String(item.sheetName || "").trim();
-      if (tripId && itemId === tripId) return true;
-      // 用行程專屬工作表名稱作精準備援，避免只靠同名行程誤合併。
-      if (canonicalSheetName && itemSheet === canonicalSheetName) return true;
-      return !itemId && String(item.tripName || "").trim() === name.trim();
-    });
-
-    // RegistrationOrders 是每張報名單的主資料；當舊旅客分頁未成功映射時，
-    // 以相同行程 ID 的旅客人數補足，取消的報名單不列入人數。
-    const tripOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order =>
-      String(order.tripId || order.trip_id || "").trim() === tripId &&
-      !order.cancelledAt &&
-      !["已取消", "取消", "已作廢"].includes(String(order.paymentStatus || order.status || "").trim())
+    const tripRegistrations = registrations.filter(item =>
+      (tripId && String(item.tripId || "") === tripId) ||
+      (tripId && !item.tripId && String(item.tripName || "").trim() === name.trim()) ||
+      (!tripId && String(item.tripName || "").trim() === name.trim())
     );
-    const orderPeople = tripOrders.reduce((sum, order) =>
-      sum + Math.max(0, Number(order.travelerCount || order.peopleCount || order.count || 0)), 0);
-    const people = tripRegistrations.length > 0 ? tripRegistrations.length : orderPeople;
+    const people = tripRegistrations.length;
     const countClass = people >= 40 ? "count-purple" : people >= 30 ? "count-blue" : people >= 20 ? "count-green" : "count-red";
     const countText = capacity > 0 ? `${people} / ${capacity} 人` : `${people} 人`;
     const registrationStatusText =
@@ -1131,7 +1186,7 @@ function renderTrips() {
     return `
       <tr class="trip-list-row">
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(formatFormationConfirmDate(trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || ""))}</span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
@@ -1211,9 +1266,8 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
 
 
-  // 報名截止日期欄位已移除；若舊版 HTML 尚有欄位則填入舊資料。
-  const deadlineInput = document.getElementById("tripDeadline");
-  if (deadlineInput) deadlineInput.value = trip.deadline || "";
+  document.getElementById("tripDeadline")
+    .value = getTripFormationConfirmDate(trip);
 
 
   document.getElementById("tripStatus")
@@ -1266,25 +1320,52 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
-  if (!confirm("確定要刪除此行程嗎？")) return;
-  try {
-    await apiPost({ action: "deleteTrip", token: adminToken, tripId: id });
-    const deletedId = String(id);
-    tripsData = (Array.isArray(tripsData) ? tripsData : []).filter(trip =>
-      String(trip.tripId || trip.id || "") !== deletedId
-    );
-    renderTrips();
-    renderDashboardTripList();
-    renderDashboardRecentTrips();
-    updateDashboard();
-    populateTripFilters();
-    updateTripLastUpdated();
-    alert("行程已刪除，後台列表已同步更新。");
-  } catch (error) {
-    console.error(error);
-    alert("刪除行程失敗：\\n\\n" + error.message);
+
+  if (!confirm("確定要刪除此行程嗎？")) {
+
+    return;
+
   }
+
+
+  try {
+
+    await apiPost({
+
+      action: "deleteTrip",
+
+      token: adminToken,
+
+      tripId: id
+
+    });
+
+
+    alert(
+      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
+    );
+
+
+    await loadTrips();
+
+    updateDashboard();
+
+    populateTripFilters();
+
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      "刪除行程失敗：\n\n" +
+      error.message
+    );
+
+  }
+
 }
+
 
 // =====================================================
 // 上車地點管理
@@ -1520,7 +1601,6 @@ async function deleteBoardingLocation(id) {
 async function loadRegistrations() {
   registrationData = await adminGetRegistrations();
   renderRegistrations();
-  renderTrips();
   renderDashboardTripList();
   renderDashboardRecentTrips();
 }
@@ -1589,7 +1669,6 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
 async function loadPayments() {
   paymentData = await apiPost({ action: "adminGetOrders", token: adminToken });
   renderPayments();
-  renderTrips();
   renderDashboardTripList();
   renderDashboardRecentTrips();
 }
