@@ -249,6 +249,31 @@
  .section-refresh-updated{white-space:normal !important}
 }
 </style>
+<style id="other-four-header-spacing-v21">
+/* Only the four secondary pages: preserve dashboard and trip-management exactly. */
+#registrations .section-refresh-head,
+#payments .section-refresh-head,
+#boarding .section-refresh-head,
+#settings .section-refresh-head{
+  padding-top:9px !important;
+  padding-bottom:9px !important;
+  margin-top:0 !important;
+  border-bottom:0 !important;
+  box-shadow:none !important;
+}
+#registrations .section-refresh-head::before,
+#registrations .section-refresh-head::after,
+#payments .section-refresh-head::before,
+#payments .section-refresh-head::after,
+#boarding .section-refresh-head::before,
+#boarding .section-refresh-head::after,
+#settings .section-refresh-head::before,
+#settings .section-refresh-head::after{
+  border:0 !important;
+  box-shadow:none !important;
+  background:none !important;
+}
+</style>
 </head>
 
 <body class="admin-body">
