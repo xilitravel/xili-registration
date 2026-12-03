@@ -9494,171 +9494,67 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
 @media(max-width:760px){#dashboard .dashboard-heading,#trips .admin-section-header.trip-management-header{height:auto!important;min-height:66px!important;flex-wrap:wrap!important}#dashboard .dashboard-heading>div:first-child,#trips .trip-management-header .trip-heading-copy{width:100%!important;justify-content:flex-start!important}#dashboard .dashboard-heading h2.admin-page-title,#trips .trip-management-header .trip-heading-copy h2.admin-page-title,#registrations>h2.admin-page-title,#payments>h2.admin-page-title,#boarding>h2.admin-page-title,#settings>h2.admin-page-title{font-size:32px!important}}
 
 
-/* 2026-12-03｜V4：六頁標題以 admin-main 同一基準線定位
-   清除歷次疊加的標題位移；只調標題列，不改卡片、表格或功能。 */
-.admin-main > .admin-section {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
+/* ===== 2026-12-03 FINAL V5: title glyphs align to the same main-content x-axis =====
+   This is a deliberate end-of-file override of accumulated legacy heading patches.
+   The screenshot offsets were: trips/boarding +17px, registrations/payments +78px,
+   settings +60px. Move only title nodes/groups, not section contents or action toolbars. */
+#dashboard > .dashboard-heading > div:first-child {
+  position: relative !important;
+  left: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
 }
-#dashboard > .dashboard-heading,
-#trips > .trip-management-header,
-#registrations > h2.admin-page-title,
-#payments > h2.admin-page-title,
-#boarding > h2.admin-page-title,
+#trips > .trip-management-header > .trip-heading-copy {
+  position: relative !important;
+  left: -17px !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+#registrations > h2.admin-page-title {
+  position: relative !important;
+  left: -78px !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: calc(100% + 78px) !important;
+}
+#payments > h2.admin-page-title {
+  position: relative !important;
+  left: -78px !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: calc(100% + 78px) !important;
+}
+#boarding > h2.admin-page-title {
+  position: relative !important;
+  left: -17px !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: calc(100% + 17px) !important;
+}
 #settings > h2.admin-page-title {
   position: relative !important;
-  inset: auto !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  transform: none !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 66px !important;
-  height: 66px !important;
-  margin: 0 0 22px 0 !important;
-  padding: 0 0 10px 0 !important;
-  border: 0 !important;
-  border-bottom: 1px solid #e5bdc9 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  align-items: center !important;
-}
-#dashboard > .dashboard-heading,
-#trips > .trip-management-header {
-  display: flex !important;
-  justify-content: space-between !important;
-  gap: 14px !important;
-}
-#dashboard > .dashboard-heading > div:first-child,
-#trips > .trip-management-header > .trip-heading-copy {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  left: -60px !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  width: calc(100% + 60px) !important;
 }
 #dashboard > .dashboard-heading h2.admin-page-title,
-#trips > .trip-management-header h2.admin-page-title,
+#trips > .trip-management-header .trip-heading-copy h2.admin-page-title,
 #registrations > h2.admin-page-title,
 #payments > h2.admin-page-title,
 #boarding > h2.admin-page-title,
 #settings > h2.admin-page-title {
-  position: static !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex: 0 0 auto !important;
-  width: auto !important;
-  height: 48px !important;
-  min-height: 48px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
   transform: none !important;
-  gap: 12px !important;
-  color: #963f55 !important;
-  font-family: inherit !important;
-  font-size: 36px !important;
-  font-weight: 900 !important;
-  line-height: 1.2 !important;
-  letter-spacing: .02em !important;
-  white-space: nowrap !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title > span,
-#trips > .trip-management-header h2.admin-page-title > span,
-#registrations > h2.admin-page-title > span,
-#payments > h2.admin-page-title > span,
-#boarding > h2.admin-page-title > span,
-#settings > h2.admin-page-title > span {
-  display: inline-block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  font: inherit !important;
-  line-height: 1.2 !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
-#trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
-#registrations > h2.admin-page-title img.admin-page-title-icon,
-#payments > h2.admin-page-title img.admin-page-title-icon,
-#boarding > h2.admin-page-title img.admin-page-title-icon,
-#settings > h2.admin-page-title img.admin-page-title-icon {
-  display: block !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  max-width: 36px !important;
-  flex: 0 0 36px !important;
-  object-fit: contain !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title::before,
-#dashboard > .dashboard-heading h2.admin-page-title::after,
-#trips > .trip-management-header h2.admin-page-title::before,
-#trips > .trip-management-header h2.admin-page-title::after,
-#registrations > h2.admin-page-title::before,
-#registrations > h2.admin-page-title::after,
-#payments > h2.admin-page-title::before,
-#payments > h2.admin-page-title::after,
-#boarding > h2.admin-page-title::before,
-#boarding > h2.admin-page-title::after,
-#settings > h2.admin-page-title::before,
-#settings > h2.admin-page-title::after {
-  content: none !important;
-  display: none !important;
-  border: 0 !important;
-}
-@media (max-width: 900px) {
-  #dashboard > .dashboard-heading h2.admin-page-title,
-  #trips > .trip-management-header h2.admin-page-title,
-  #registrations > h2.admin-page-title,
-  #payments > h2.admin-page-title,
-  #boarding > h2.admin-page-title,
-  #settings > h2.admin-page-title {
-    font-size: 31px !important;
-  }
-  #dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
-  #trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
-  #registrations > h2.admin-page-title img.admin-page-title-icon,
-  #payments > h2.admin-page-title img.admin-page-title-icon,
-  #boarding > h2.admin-page-title img.admin-page-title-icon,
-  #settings > h2.admin-page-title img.admin-page-title-icon {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    max-width: 34px !important;
-    flex-basis: 34px !important;
-  }
+  border-left: 0 !important;
+  border-right: 0 !important;
 }
 @media (max-width: 760px) {
-  #dashboard > .dashboard-heading,
-  #trips > .trip-management-header {
-    height: auto !important;
-    min-height: 66px !important;
-    flex-wrap: wrap !important;
-  }
-  #dashboard > .dashboard-heading > div:first-child,
-  #trips > .trip-management-header > .trip-heading-copy {
-    width: 100% !important;
-  }
-  #dashboard > .dashboard-heading h2.admin-page-title,
-  #trips > .trip-management-header h2.admin-page-title,
+  #trips > .trip-management-header > .trip-heading-copy { left: 0 !important; }
   #registrations > h2.admin-page-title,
   #payments > h2.admin-page-title,
   #boarding > h2.admin-page-title,
   #settings > h2.admin-page-title {
-    font-size: 28px !important;
+    left: 0 !important;
+    width: 100% !important;
   }
 }
