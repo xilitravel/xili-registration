@@ -11,29 +11,54 @@
   <title>管理後台｜囍莉旅遊</title>
   
 <link rel="stylesheet" href="admin.css?v=20261203-heading-unified-v4">
-<meta name="xili-admin-build" content="v110-unique-script-and-style">
+<meta name="xili-admin-build" content="v13-header-hitarea-logout-fix">
 
 
-  <!-- V12：透明點擊區以整個頁首定位，對齊背景圖上的兩顆按鈕 -->
-  <style>
-    .admin-header {
+  <!-- V13：頁首透明點擊區與背景圖按鈕尺寸對齊 -->
+  <style id="header-hitarea-align-v13">
+    .admin-header-inner {
       position: relative !important;
     }
-    .admin-header > .admin-header-actions {
+    .admin-header-actions {
       position: absolute !important;
       top: 0 !important;
       right: 1.3% !important;
       height: 100% !important;
-      z-index: 10030 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.85vw !important;
+      z-index: 20 !important;
       pointer-events: none !important;
     }
-    .admin-header > .admin-header-actions .admin-btn {
-      position: relative !important;
+    .admin-header-actions .admin-btn {
+      display: inline-flex !important;
+      flex: 0 0 auto !important;
+      min-width: 0 !important;
+      height: clamp(40px, 3vw, 52px) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      opacity: 0 !important;
       pointer-events: auto !important;
       cursor: pointer !important;
+      transform: none !important;
     }
-    .admin-header > .admin-header-actions .admin-btn > * {
+    .admin-header-actions a.admin-btn-light {
+      width: 10.6vw !important;
+    }
+    .admin-header-actions #logoutBtn {
+      width: 8.9vw !important;
+    }
+    .admin-header-actions .admin-btn > * {
       pointer-events: none !important;
+    }
+    @media (max-width: 900px) {
+      .admin-header-actions { gap: 7px !important; right: 1.3% !important; }
+      .admin-header-actions a.admin-btn-light { width: 10.6vw !important; }
+      .admin-header-actions #logoutBtn { width: 8.9vw !important; }
+      .admin-header-actions .admin-btn { height: 42px !important; }
     }
   </style>
 
@@ -688,7 +713,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261203-header-hitarea-align-v12"></script>
+  <script src="admin.js?v=20261203-header-hitarea-logout-v13"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -717,16 +742,5 @@
     @media(max-width:1100px){#registrations .registration-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#registrations .registration-search-group{grid-column:1/-1}}
     @media(max-width:620px){#registrations .registration-filter-grid{grid-template-columns:1fr}#registrations .registration-search-group{grid-column:auto}#registrations .registration-trip-summary td{padding:10px 7px}}
   </style>
-
-  <script>
-    // 將頁首透明點擊區掛在全寬 header，而不是受 max-width 限制的 inner 容器。
-    document.addEventListener("DOMContentLoaded", function () {
-      const header = document.querySelector(".admin-header");
-      const actions = document.querySelector(".admin-header-actions");
-      if (header && actions && actions.parentElement !== header) {
-        header.appendChild(actions);
-      }
-    });
-  </script>
 \n</body>
 </html>

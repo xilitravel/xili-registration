@@ -1841,7 +1841,12 @@ document.getElementById("logoutBtn")
   .addEventListener("click", () => {
     adminToken = "";
     registrationData = [];
-    lockAdminPage();
+    // 登入成功後 overlay 已被移除；登出時重新建立登入畫面，再鎖定後台。
+    if (!loginOverlay) {
+      initializeAdminLock();
+    } else {
+      lockAdminPage();
+    }
   });
 
 
