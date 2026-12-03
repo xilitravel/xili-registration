@@ -8923,7 +8923,123 @@ body.admin-body .admin-table {
 }
 
 
-/* User-confirmed trip table wording and champagne legend title */
-.trip-count-legend > strong {
-  color: #b18a43 !important;
+/* FINAL PATCH 2026-12-03: dashboard + trips heading wrappers aligned */
+#dashboard .dashboard-heading,
+#trips .trip-management-header {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  width:100% !important;
+  min-height:66px !important;
+  box-sizing:border-box !important;
+  margin:0 0 20px !important;
+  padding:0 4px 12px !important;
+  border:0 !important;
+  border-bottom:1px solid #e6b8c7 !important;
+  border-left:0 !important;
+  border-right:0 !important;
+  border-top:0 !important;
+}
+#dashboard .dashboard-heading > div:first-child,
+#trips .trip-management-header .trip-heading-copy {
+  display:flex !important;
+  align-items:center !important;
+  flex:0 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+#dashboard .dashboard-heading .admin-page-title,
+#trips .trip-management-header .admin-page-title,
+#trips .trip-management-header .trip-page-title {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  font-size:36px !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+}
+#dashboard .dashboard-heading .admin-page-title > span,
+#trips .trip-management-header .admin-page-title > span,
+#trips .trip-management-header .trip-page-title > span {
+  display:inline-block !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  font-size:36px !important;
+  line-height:1.2 !important;
+}
+#dashboard .dashboard-heading .admin-page-title .admin-page-title-icon,
+#trips .trip-management-header .admin-page-title .admin-page-title-icon {
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  flex:0 0 36px !important;
+  object-fit:contain !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#dashboard .dashboard-heading .admin-page-title::before,
+#dashboard .dashboard-heading .admin-page-title::after,
+#trips .trip-management-header .admin-page-title::before,
+#trips .trip-management-header .admin-page-title::after {
+  content:none !important;
+  display:none !important;
+}
+#dashboard .dashboard-heading .dashboard-toolbar,
+#trips .trip-management-header .trip-heading-actions {
+  display:flex !important;
+  align-items:center !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+}
+@media (max-width:900px) {
+  #dashboard .dashboard-heading,
+  #trips .trip-management-header {
+    min-height:60px !important;
+    padding-bottom:10px !important;
+  }
+  #dashboard .dashboard-heading .admin-page-title,
+  #trips .trip-management-header .admin-page-title,
+  #trips .trip-management-header .trip-page-title,
+  #dashboard .dashboard-heading .admin-page-title > span,
+  #trips .trip-management-header .admin-page-title > span,
+  #trips .trip-management-header .trip-page-title > span {
+    font-size:29px !important;
+  }
+  #dashboard .dashboard-heading .admin-page-title .admin-page-title-icon,
+  #trips .trip-management-header .admin-page-title .admin-page-title-icon {
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    max-width:34px !important;
+    flex-basis:34px !important;
+  }
+}
+@media (max-width:760px) {
+  #dashboard .dashboard-heading,
+  #trips .trip-management-header {
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    gap:10px !important;
+  }
+  #dashboard .dashboard-heading .dashboard-toolbar,
+  #trips .trip-management-header .trip-heading-actions {
+    width:100% !important;
+    justify-content:flex-start !important;
+  }
 }
