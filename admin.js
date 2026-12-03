@@ -640,7 +640,7 @@ function renderDashboardDetailStats(trip) {
   const configuredRoomTypes = Array.isArray(trip.roomTypes)
     ? trip.roomTypes.filter(value => String(value || "").trim())
     : [];
-  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
+  const showRoomStatsCard = true; // 房型統計固定顯示，避免資料格式不同時整張卡消失。
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
