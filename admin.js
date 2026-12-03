@@ -1125,14 +1125,10 @@ function renderTrips() {
     const db = String(b.date || "9999-99-99");
     if (sortMode === "name") return String(a.name || a.title || "").localeCompare(String(b.name || b.title || ""), "zh-Hant");
     if (sortMode === "formationAsc" || sortMode === "formationDesc") {
-      // 依「成團確認日」日期排序；未設定日期的行程固定排在最後。
-      // 這個日期與報名截止日不同，不會因排序而改變報名規則。
-      const getFormationDate = trip => {
-        const value = String(trip.formationConfirmDate || trip.confirmationDate || trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
-        return /^\\d{4}-\\d{2}-\\d{2}$/.test(value) ? value : "";
-      };
-      const ca = getFormationDate(a);
-      const cb = getFormationDate(b);
+      // 使用与表格显示相同的成团确认日字段及日期正規化。
+      // 未设日期固定排最后；相同日期再按出发日期排序。
+      const ca = getTripFormationConfirmDate(a);
+      const cb = getTripFormationConfirmDate(b);
       if (!ca && cb) return 1;
       if (ca && !cb) return -1;
       if (ca && cb && ca !== cb) {
