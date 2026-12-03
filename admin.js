@@ -1320,43 +1320,61 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
-  if (!confirm("確定要刪除此行程嗎？")) return;
 
-  const key = String(id);
+  if (!confirm("確定要刪除此行程嗎？")) {
+
+    return;
+
+  }
+
+
   try {
-    const response = await apiPost({
+
+    const targetTrip = (Array.isArray(tripsData) ? tripsData : []).find(
+      trip => String(trip.tripId || trip.id) === String(id)
+    );
+    await apiPost({
       action: "deleteTrip",
       token: adminToken,
-      tripId: id
+      tripId: id,
+      tripName: targetTrip ? (targetTrip.name || targetTrip.title || "") : "",
+      tripDate: targetTrip ? (targetTrip.date || targetTrip.departureDate || "") : ""
     });
 
-    // API 回報成功後，立即從目前資料移除；不再等待整份列表重新載入。
-    tripsData = (Array.isArray(tripsData) ? tripsData : []).filter(trip =>
-      String(trip.tripId || trip.id) !== key
+    // 後端成功回覆後立即更新畫面，背景再載入確認。
+    tripsData = (Array.isArray(tripsData) ? tripsData : []).filter(
+      trip => String(trip.tripId || trip.id) !== String(id)
     );
     renderTrips();
     updateDashboard();
     populateTripFilters();
 
-    const cleanup = response && response.sheetCleanup;
-    if (cleanup && cleanup.errors && cleanup.errors.length) {
-      alert("網站行程已刪除，但 Google Sheets 有清理項目未完成：\\n\\n" +
-        cleanup.errors.join("\\n"));
-    } else {
-      alert("行程已刪除，網站列表與 Google Sheets 對應工作表已同步。");
-    }
 
-    // 背景刷新只作核對，不影響剛完成的畫面更新。
+    alert(
+      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
+    );
+
+
     loadTrips().then(() => {
       renderTrips();
       updateDashboard();
       populateTripFilters();
-    }).catch(error => console.warn("刪除後背景重新載入失敗：", error));
+    }).catch(err => console.warn("刪除後背景同步刷新失敗", err));
+
+
   } catch (error) {
+
     console.error(error);
-    alert("刪除行程失敗：\\n\\n" + error.message);
+
+    alert(
+      "刪除行程失敗：\n\n" +
+      error.message
+    );
+
   }
+
 }
+
 
 // =====================================================
 // 上車地點管理
