@@ -928,9 +928,9 @@ tripForm.addEventListener("submit", async event => {
           .value || 0
       ),
 
+    // 報名截止日期欄位已依需求移除；舊版資料仍保留相容性，沒有欄位時送空值。
     deadline:
-      document.getElementById("tripDeadline")
-        .value,
+      document.getElementById("tripDeadline")?.value || "",
 
     status:
       document.getElementById("tripStatus")
@@ -1211,8 +1211,9 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
 
 
-  document.getElementById("tripDeadline")
-    .value = trip.deadline || "";
+  // 報名截止日期欄位已移除；若舊版 HTML 尚有欄位則填入舊資料。
+  const deadlineInput = document.getElementById("tripDeadline");
+  if (deadlineInput) deadlineInput.value = trip.deadline || "";
 
 
   document.getElementById("tripStatus")
