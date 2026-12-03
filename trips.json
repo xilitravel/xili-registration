@@ -40,46 +40,6 @@
     "staffSeatIds": []
   },
   {
-    "tripId": "1a4462cc-6f9d-431a-a10c-c9d9b28d1e55",
-    "id": "1a4462cc-6f9d-431a-a10c-c9d9b28d1e55",
-    "name": "1234",
-    "title": "1234",
-    "date": "2026-12-12",
-    "dateText": "2026-12-12",
-    "type": "一日遊",
-    "price": 100,
-    "priceText": "$100",
-    "deadline": "2026-12-06",
-    "maxPeople": 3,
-    "status": "報名中",
-    "sheetName": "12-121234",
-    "departure": "台南",
-    "description": "",
-    "highlights": [],
-    "boardingPoints": [],
-    "notes": [],
-    "image": "",
-    "days": 1,
-    "lodging": false,
-    "roomTypes": [],
-    "meals": [
-      {
-        "key": "day1_早餐",
-        "provided": false
-      },
-      {
-        "key": "day1_午餐",
-        "provided": false
-      },
-      {
-        "key": "day1_晚餐",
-        "provided": false
-      }
-    ],
-    "registeredPeople": 0,
-    "staffSeatIds": []
-  },
-  {
     "tripId": "be73ad19-e616-4b4c-87d0-7741e78c3efe",
     "id": "be73ad19-e616-4b4c-87d0-7741e78c3efe",
     "name": "000",
