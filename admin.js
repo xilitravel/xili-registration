@@ -198,6 +198,20 @@ document.querySelectorAll("[data-jump-section]").forEach(button => {
 
 let dashboardLoadInProgress = false;
 
+function updateAllSectionRefreshTimestamps(status = "success") {
+  const stamp = new Date().toLocaleString("zh-TW", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  });
+  ["dashboard","trips","registrations","payments","boarding","settings"].forEach(section => {
+    const el = document.getElementById("refreshTimestamp-" + section);
+    if (!el) return;
+    el.textContent = status === "success" ? stamp : "更新失敗";
+    el.classList.toggle("is-error", status !== "success");
+    el.title = status === "success" ? "報名、繳費、行程與上車資料已重新載入" : String(status);
+  });
+}
+
 async function loadAllData() {
   if (dashboardLoadInProgress) return;
   dashboardLoadInProgress = true;
@@ -241,6 +255,7 @@ async function loadAllData() {
       })
     ]);
 
+    updateAllSectionRefreshTimestamps("success");
     if (updatedEl) {
       updatedEl.textContent = "更新於 " + new Date().toLocaleString("zh-TW", {
         timeZone: "Asia/Taipei",
@@ -255,6 +270,7 @@ async function loadAllData() {
       updatedEl.title = "資料已成功載入";
     }
   } catch (error) {
+    updateAllSectionRefreshTimestamps(error && error.message ? error.message : "資料載入失敗");
     console.error("管理總覽資料載入失敗：", error);
     if (updatedEl) {
       updatedEl.textContent = "更新失敗，請重新整理";
@@ -336,13 +352,15 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
   const originalHTML = button.innerHTML;
   button.disabled = true;
   button.classList.add("is-loading");
-  button.innerHTML = '<span aria-hidden="true">↻</span> 更新中…';
+  button.innerHTML = '<svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 5l3 2M4 17l3 2a7 7 0 0 0 11.5-4"/></svg><span>更新中…</span>';
   try {
     await Promise.all([loadTrips(), loadRegistrations(), loadPayments()]);
     renderTrips();
     updateDashboard();
     updateTripLastUpdated();
+    updateAllSectionRefreshTimestamps("success");
   } catch (error) {
+    updateAllSectionRefreshTimestamps(error && error.message ? error.message : "資料載入失敗");
     console.error("行程管理重新整理失敗：", error);
     alert("重新整理失敗，請稍後再試。\n\n" + (error?.message || "未知錯誤"));
   } finally {
@@ -353,6 +371,23 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
 });
 
 
+
+document.querySelectorAll("[data-refresh-data]").forEach(button => {
+  if (button.id === "dashboardRefreshBtn" || button.id === "tripsRefreshBtn") return;
+  button.addEventListener("click", async () => {
+    if (dashboardLoadInProgress) return;
+    const oldHTML = button.innerHTML;
+    button.disabled = true;
+    button.classList.add("is-loading");
+    button.innerHTML = '<svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 5l3 2M4 17l3 2a7 7 0 0 0 11.5-4"/></svg><span>更新中…</span>';
+    try { await loadAllData(); }
+    finally {
+      button.disabled = false;
+      button.classList.remove("is-loading");
+      button.innerHTML = oldHTML;
+    }
+  });
+});
 
 // =====================================================
 // 管理總覽｜近期出團行程（最近 5 筆）
