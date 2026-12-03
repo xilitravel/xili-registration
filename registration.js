@@ -68,30 +68,10 @@ function renderSeatMap(occupied) {
       return;
     }
 
-    // 先更新畫面及草稿，不等待伺服器；本機選取一律先顯示橘色。
+    // 選位立即在本頁更新，不呼叫目前後端不存在的 selectSeat/releaseSeatSelection。
+    // 送出報名時由 Apps Script 在鎖定區段再次檢查座位，並保留 24 小時。
     refreshSeatSelection();
     saveRegistrationDraft();
-    seatActionsInFlight.add(id);
-
-    try {
-      const action = wasSelected ? "releaseSeatSelection" : "selectSeat";
-      await postSeatAction(action, id);
-      await loadSeatStatus();
-    } catch (error) {
-      // 只回復這一個座位，避免覆蓋使用者在等待期間選取的其他座位。
-      if (wasSelected) {
-        if (!selectedSeatIds.includes(id)) selectedSeatIds.push(id);
-      } else {
-        selectedSeatIds = selectedSeatIds.filter(x => x !== id);
-      }
-      refreshSeatSelection();
-      saveRegistrationDraft();
-      await loadSeatStatus();
-      alert(error.message || "座位同步失敗，請重新選擇");
-    } finally {
-      seatActionsInFlight.delete(id);
-      refreshSeatSelection();
-    }
   }));
   refreshSeatSelection();
 }
@@ -117,17 +97,15 @@ async function loadSeatStatus(){
   if(!selectedTrip?.id || seatStatusLoading) return;
   seatStatusLoading = true;
   try {
-    const response = await fetch(SUBMIT_API_URL, {
-      method: "POST",
-      cache: "no-store",
-      headers: {"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({
-        action: "seatStatus",
-        tripId: selectedTrip.id,
-        sessionId: seatSessionId,
-        orderId: currentOrderId || "",
-        requestId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random())
-      })
+    // Apps Script 目前的 seatStatus 是 doGet action；改用 GET，
+    // 避免 POST 被 doPost 判成「未知的 API action」而讓座位一直停在 disabled。
+    const statusUrl = SUBMIT_API_URL
+      + "?action=seatStatus"
+      + "&tripId=" + encodeURIComponent(selectedTrip.id)
+      + "&_ts=" + Date.now();
+    const response = await fetch(statusUrl, {
+      method: "GET",
+      cache: "no-store"
     });
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
