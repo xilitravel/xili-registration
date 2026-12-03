@@ -1773,8 +1773,6 @@ async function deleteBoardingLocation(id) {
 async function loadRegistrations() {
   registrationData = await adminGetRegistrations();
   renderRegistrations();
-  renderDashboardTripList();
-  renderDashboardRecentTrips();
 }
 
 function maskIdNumber(value) {
@@ -1841,8 +1839,6 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
 async function loadPayments() {
   paymentData = await apiPost({ action: "adminGetOrders", token: adminToken });
   renderPayments();
-  renderDashboardTripList();
-  renderDashboardRecentTrips();
 }
 
 function renderPayments() {
