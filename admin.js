@@ -634,13 +634,18 @@ function renderDashboardDetailStats(trip) {
   const payTotal=[...payGroups.values()].reduce((a,b)=>a+b,0);
   const notes=Array.isArray(trip.notes)?trip.notes.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).filter(Boolean):String(trip.notes||"").split(/\n/).map(x=>x.trim()).filter(Boolean);
 
-  // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
-  // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
-  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
+  // 房型卡：行程未安排住宿，或未設定房型時不顯示。
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).trim().toLowerCase() === "true";
   const configuredRoomTypes = Array.isArray(trip.roomTypes)
     ? trip.roomTypes.filter(value => String(value || "").trim())
     : [];
-  const showRoomStatsCard = true; // 房型統計固定顯示，避免資料格式不同時整張卡消失。
+  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
+
+  // 餐食卡：只有行程至少安排一餐時才顯示；全日餐食自理（全部未勾選）就隱藏。
+  const configuredMeals = Array.isArray(trip.meals) ? trip.meals : [];
+  const showMealStatsCard = configuredMeals.some(item =>
+    item && (item.provided === true || String(item.provided).trim().toLowerCase() === "true")
+  );
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
@@ -656,12 +661,12 @@ function renderDashboardDetailStats(trip) {
 ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="02_room-type.png" alt="房型" draggable="false"></h4>
         ${rooms.length?`<div class="dashboard-room-head"><span>房型</span><span>房間數*</span><span>入住人數</span></div>${rooms.map(([name,count])=>{const m=name.match(/(\d+)\s*人/);const cap=m?Number(m[1]):(name.includes("雙")?2:name.includes("三")?3:name.includes("四")?4:1);return `<div class="dashboard-room-row"><span>${escapeHTML(name)}</span><b>${Math.ceil(count/Math.max(1,cap))} 間</b><b>${count} 人</b></div>`}).join("")}<div class="dashboard-detail-total"><b>合計</b><strong>${roomCount} 間　${roomTotalPeople} 人</strong></div><small class="dashboard-stat-footnote">* 房間數依房型人數估算</small>`:'<div class="dashboard-stat-empty">此行程尚無房型／住宿資料</div>'}
       </article>` : ""}
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.png" alt="餐食" draggable="false"></h4>
+${showMealStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.png" alt="餐食" draggable="false"></h4>
         <div class="dashboard-meal-row"><span>葷食</span><strong>${meat} 人</strong></div>
         <div class="dashboard-meal-row"><span>素食</span><strong>${vegetarian} 人</strong></div>
         ${mealOther?`<div class="dashboard-meal-row muted"><span>未填／其他</span><strong>${mealOther} 人</strong></div>`:""}
         <div class="dashboard-detail-total"><b>合計</b><strong>${meat+vegetarian+mealOther} 人</strong></div>
-      </article>
+      </article>` : ""}
       <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_payment-method.png" alt="付款方式" draggable="false"></h4>
         ${payGroups.size?[...payGroups.entries()].map(([name,count])=>`<div class="dashboard-meal-row"><span>${escapeHTML(name)}</span><strong>${count} 人</strong></div>`).join(""):'<div class="dashboard-stat-empty">目前沒有付款資料</div>'}
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
