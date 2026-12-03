@@ -525,7 +525,6 @@ function getDashboardTripMatch(item, tripId, tripName) {
 
 function getDashboardTripStats(trip) {
   const tripId = String(trip.tripId || trip.id || "");
-  root.dataset.currentTripId = tripId;
   const tripName = trip.name || trip.title || trip.tripName || "未命名行程";
   const registrations = Array.isArray(registrationData) ? registrationData : [];
   const orders = Array.isArray(paymentData) ? paymentData : [];
@@ -629,6 +628,7 @@ function renderDashboardDetailStats(trip) {
     return;
   }
   const tripId = String(trip.tripId || trip.id || "");
+  root.dataset.currentTripId = tripId;
   const tripName = trip.name || trip.title || trip.tripName || "未命名行程";
   if (title) title.textContent = tripName;
 
