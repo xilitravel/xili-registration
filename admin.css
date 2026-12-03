@@ -8612,703 +8612,107 @@ body.admin-body .admin-table {
 }
 
 
-/* v146｜最後覆蓋：管理總覽／行程管理標題尺寸完全統一（修正前面重複版本互相覆蓋） */
-#dashboard .dashboard-heading h2,
-#dashboard .dashboard-heading h2 > span,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
-#trips .trip-management-header .trip-page-title,
-#trips .trip-management-header .trip-page-title > span {
-  font-size: 36px !important;
-  line-height: 1.2 !important;
-  font-weight: 900 !important;
-  letter-spacing: .02em !important;
-}
-#dashboard .dashboard-heading h2 > svg.ui-icon,
-#dashboard .dashboard-heading h2 > .ui-icon,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title > svg.ui-icon,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title .trip-calendar-icon,
-#trips .trip-management-header .trip-page-title > svg.ui-icon,
-#trips .trip-management-header .trip-page-title .trip-calendar-icon {
-  display: inline-flex !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  max-width: 34px !important;
-  min-height: 34px !important;
-  max-height: 34px !important;
-  flex: 0 0 34px !important;
-  margin-right: 12px !important;
-  padding: 0 !important;
+/* 2026-12-03｜依最新管理總覽標題位置統一六頁標題列 */
+:root { --admin-heading-rule: #e7bdc9; }
+#dashboard > .dashboard-heading,
+#trips > .trip-management-header,
+#registrations > h2,
+#payments > h2,
+#boarding > h2,
+#settings > h2 {
   box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-height: 60px !important;
+  margin: 0 0 20px !important;
+  padding: 0 0 10px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--admin-heading-rule) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  position: relative !important;
 }
-@media (max-width: 900px) {
-  #dashboard .dashboard-heading h2,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
-  #trips .trip-management-header .trip-page-title,
-  #trips .trip-management-header .trip-page-title > span {
-    font-size: 36px !important;
-  }
-  #dashboard .dashboard-heading h2 > svg.ui-icon,
-  #dashboard .dashboard-heading h2 > .ui-icon,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > svg.ui-icon,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title .trip-calendar-icon,
-  #trips .trip-management-header .trip-page-title > svg.ui-icon,
-  #trips .trip-management-header .trip-page-title .trip-calendar-icon {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    max-width: 34px !important;
-    flex-basis: 34px !important;
-  }
+/* Dashboard heading and its divider move up together; other page headings follow this baseline. */
+#dashboard > .dashboard-heading {
+  margin-top: -12px !important;
+  padding-top: 0 !important;
 }
-@media (max-width: 560px) {
-  #dashboard .dashboard-heading h2,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
-  #trips .trip-management-header .trip-page-title,
-  #trips .trip-management-header .trip-page-title > span {
-    font-size: 36px !important;
-  }
-  #dashboard .dashboard-heading h2 > svg.ui-icon,
-  #dashboard .dashboard-heading h2 > .ui-icon,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > svg.ui-icon,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title .trip-calendar-icon,
-  #trips .trip-management-header .trip-page-title > svg.ui-icon,
-  #trips .trip-management-header .trip-page-title .trip-calendar-icon {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    max-width: 34px !important;
-    flex-basis: 34px !important;
-    margin-right: 9px !important;
-  }
+#dashboard > .dashboard-heading > div:first-child,
+#trips > .trip-management-header > .trip-heading-copy {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
 }
-
-
-/* v147｜行程管理：圖示與標題垂直置中、色彩加強並固定覆蓋 */
-#trips .trip-list-heading h3 {
+#dashboard > .dashboard-heading h2,
+#trips > .trip-management-header h2.trip-page-title,
+#registrations > h2,
+#payments > h2,
+#boarding > h2,
+#settings > h2 {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 10px !important;
-  line-height: 1.2 !important;
-  vertical-align: middle !important;
-  color: #2457A6 !important;
-  font-weight: 900 !important;
-}
-#trips .trip-list-heading h3 .trip-list-icon,
-#trips .trip-list-heading h3 svg.trip-calendar-icon {
-  display: block !important;
-  width: 25px !important;
-  height: 25px !important;
-  min-width: 25px !important;
-  flex: 0 0 25px !important;
+  flex: 0 0 auto !important;
+  gap: 12px !important;
+  height: auto !important;
+  min-height: 0 !important;
   margin: 0 !important;
-  align-self: center !important;
-  color: #2457A6 !important;
-  stroke: currentColor !important;
-  vertical-align: middle !important;
-}
-#trips .trip-list-heading h3 small {
-  color: #66758D !important;
-  font-size: .78em !important;
-  font-weight: 700 !important;
-  align-self: center !important;
-}
-#trips .trip-count-legend {
-  align-items: center !important;
-}
-#trips .trip-count-legend > strong {
-  color: #2457A6 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-right: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 37px !important;
+  line-height: 1.15 !important;
   font-weight: 900 !important;
+  letter-spacing: .035em !important;
+  color: #963f55 !important;
+  white-space: nowrap !important;
 }
-#trips .trip-count-legend .trip-count-key {
-  font-weight: 850 !important;
+#dashboard > .dashboard-heading h2 > svg.ui-icon,
+#trips > .trip-management-header h2.trip-page-title > svg.ui-icon {
+  display: block !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  max-width: 40px !important;
+  flex: 0 0 40px !important;
+  margin: 0 12px 0 0 !important;
 }
-
-/* v148｜12/03：依最新側邊欄圖示統一六個頁面標題；徹底移除標題右側直線 */
-.admin-section > h2.admin-page-title,
-#dashboard .dashboard-heading h2,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:12px !important;
-  box-sizing:border-box !important;
-  border-right:0 !important;
-  border-left:0 !important;
-  padding-right:0 !important;
-  margin-right:0 !important;
-  font-family:inherit !important;
-  font-size:36px !important;
-  font-weight:800 !important;
-  line-height:1.18 !important;
-  color:#913f50 !important;
-  white-space:nowrap !important;
-}
-.admin-section > h2.admin-page-title .admin-page-title-icon,
-#dashboard .dashboard-heading h2 .admin-page-title-icon,
-#trips .trip-management-header .trip-heading-copy h2 .admin-page-title-icon {
-  display:block !important;
-  width:36px !important;
-  height:36px !important;
-  min-width:36px !important;
-  max-width:36px !important;
-  object-fit:contain !important;
-  flex:0 0 36px !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-.admin-section > h2.admin-page-title::before,
-.admin-section > h2.admin-page-title::after,
-#dashboard .dashboard-heading h2::before,
-#dashboard .dashboard-heading h2::after,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title::before,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title::after {
-  content:none !important;
-  display:none !important;
-  border:0 !important;
-  width:0 !important;
-}
-#dashboard .dashboard-heading h2,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title {
-  flex:0 0 auto !important;
-}
-#dashboard .dashboard-heading h2 > span,
-#trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
-.admin-section > h2.admin-page-title > span {
-  display:inline-block !important;
-  border:0 !important;
-  padding:0 !important;
-  margin:0 !important;
-  font-size:36px !important;
-  line-height:1.18 !important;
-  font-weight:800 !important;
-}
-@media (max-width:900px) {
-  .admin-section > h2.admin-page-title,
-  #dashboard .dashboard-heading h2,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title,
-  .admin-section > h2.admin-page-title > span,
-  #dashboard .dashboard-heading h2 > span,
-  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > span {
-    font-size:36px !important;
-  }
-}
-
-/* v149｜12/03：標題區保留整段水平底線（依使用者截圖）；不加標題旁直線或個別裝飾線 */
-#dashboard .dashboard-heading {
-  border-bottom: 1px solid #ead8df !important;
-  padding-bottom: 16px !important;
-  margin-bottom: 20px !important;
+/* Prevent the old trip-heading separator and its description divider from returning. */
+#trips > .trip-management-header .trip-heading-copy > p,
+#trips > .trip-management-header .trip-heading-copy > p.admin-description {
   border-left: 0 !important;
   border-right: 0 !important;
-}
-/* 六個頁面標題不顯示說明文字；表單內的行程介紹等欄位不受影響 */
-#dashboard > .dashboard-heading .admin-description,
-#trips > .trip-management-header .admin-description,
-#registrations > .admin-description,
-#payments > .admin-description,
-#boarding > .admin-description,
-#settings > .admin-description {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
   display: none !important;
 }
-
-
-/* === FINAL: consistent page-heading layout across all six admin sections === */
-.admin-section .admin-page-title,
-#dashboard .dashboard-heading .admin-page-title,
-#trips .trip-management-header .admin-page-title {
-  display:flex !important;
-  align-items:center !important;
-  gap:12px !important;
-  width:100% !important;
-  min-height:58px !important;
-  box-sizing:border-box !important;
-  margin:0 0 22px !important;
-  padding:0 0 14px !important;
-  border:0 !important;
-  border-bottom:2px solid #e6b8c7 !important;
-  border-right:0 !important;
-  border-left:0 !important;
-  border-top:0 !important;
-  color:#963f55 !important;
-  font-size:36px !important;
-  line-height:1.18 !important;
-  font-weight:900 !important;
-  letter-spacing:.02em !important;
+#trips > .trip-management-header { gap: 0 !important; }
+#trips > .trip-management-header .trip-heading-actions { margin-left: auto !important; }
+#dashboard > .dashboard-heading .dashboard-toolbar { margin-left: auto !important; }
+#registrations > h2, #payments > h2, #boarding > h2, #settings > h2 { gap: 12px !important; }
+@media (max-width: 900px) {
+  #dashboard > .dashboard-heading h2,
+  #trips > .trip-management-header h2.trip-page-title,
+  #registrations > h2, #payments > h2, #boarding > h2, #settings > h2 { font-size: 29px !important; }
+  #dashboard > .dashboard-heading h2 > svg.ui-icon,
+  #trips > .trip-management-header h2.trip-page-title > svg.ui-icon { width: 34px !important; height: 34px !important; min-width: 34px !important; max-width: 34px !important; flex-basis: 34px !important; }
 }
-.admin-section .admin-page-title > span,
-#dashboard .dashboard-heading .admin-page-title > span,
-#trips .trip-management-header .admin-page-title > span {
-  display:inline-block !important;
-  border:0 !important;
-  padding:0 !important;
-  margin:0 !important;
-  color:#963f55 !important;
-  font-size:36px !important;
-  line-height:1.18 !important;
-  font-weight:900 !important;
-}
-.admin-page-title .admin-page-title-icon {
-  display:block !important;
-  width:36px !important;
-  height:36px !important;
-  min-width:36px !important;
-  max-width:36px !important;
-  flex:0 0 36px !important;
-  object-fit:contain !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-#trips .trip-management-header,
-#trips .trip-heading-copy {
-  display:block !important;
-  width:100% !important;
-  border:0 !important;
-  margin:0 0 22px !important;
-  padding:0 !important;
-}
-#trips .trip-management-header .trip-heading-copy .trip-page-title,
-#trips .trip-management-header .trip-heading-copy > h2.trip-page-title,
-#trips .trip-management-header .trip-page-title {
-  border:0 !important;
-  border-right:0 !important;
-  border-left:0 !important;
-  padding:0 0 14px !important;
-  margin:0 !important;
-  width:100% !important;
-}
-#trips .trip-heading-copy .admin-description,
-#trips .trip-heading-copy > p,
-#trips .admin-description,
-#registrations > .admin-description,
-#payments > .admin-description,
-#boarding > .admin-description,
-#settings > .admin-description {
-  display:none !important;
-}
-#dashboard .dashboard-heading {
-  width:100% !important;
-  border:0 !important;
-  border-bottom:2px solid #e6b8c7 !important;
-  padding-bottom:14px !important;
-  margin-bottom:22px !important;
-}
-#dashboard .dashboard-heading .admin-page-title {
-  border-bottom:0 !important;
-  margin-bottom:0 !important;
-  padding-bottom:0 !important;
-}
-@media (max-width: 700px) {
-  .admin-section .admin-page-title,
-  #dashboard .dashboard-heading .admin-page-title,
-  #trips .trip-management-header .admin-page-title,
-  .admin-section .admin-page-title > span,
-  #dashboard .dashboard-heading .admin-page-title > span,
-  #trips .trip-management-header .admin-page-title > span {
-    font-size:29px !important;
-  }
-  .admin-page-title .admin-page-title-icon {
-    width:32px !important;
-    height:32px !important;
-    min-width:32px !important;
-    max-width:32px !important;
-    flex-basis:32px !important;
-  }
-}
-
-
-/* FINAL PATCH 2026-12-03: dashboard + trips heading wrappers aligned */
-#dashboard .dashboard-heading,
-#trips .trip-management-header {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:18px !important;
-  width:100% !important;
-  min-height:66px !important;
-  box-sizing:border-box !important;
-  margin:0 0 20px !important;
-  padding:0 4px 12px !important;
-  border:0 !important;
-  border-bottom:1px solid #e6b8c7 !important;
-  border-left:0 !important;
-  border-right:0 !important;
-  border-top:0 !important;
-}
-#dashboard .dashboard-heading > div:first-child,
-#trips .trip-management-header .trip-heading-copy {
-  display:flex !important;
-  align-items:center !important;
-  flex:0 1 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-}
-#dashboard .dashboard-heading .admin-page-title,
-#trips .trip-management-header .admin-page-title,
-#trips .trip-management-header .trip-page-title {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:12px !important;
-  width:auto !important;
-  min-width:0 !important;
-  min-height:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  background:none !important;
-  box-shadow:none !important;
-  font-size:36px !important;
-  line-height:1.2 !important;
-  white-space:nowrap !important;
-}
-#dashboard .dashboard-heading .admin-page-title > span,
-#trips .trip-management-header .admin-page-title > span,
-#trips .trip-management-header .trip-page-title > span {
-  display:inline-block !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  font-size:36px !important;
-  line-height:1.2 !important;
-}
-#dashboard .dashboard-heading .admin-page-title .admin-page-title-icon,
-#trips .trip-management-header .admin-page-title .admin-page-title-icon {
-  display:block !important;
-  width:36px !important;
-  height:36px !important;
-  min-width:36px !important;
-  max-width:36px !important;
-  flex:0 0 36px !important;
-  object-fit:contain !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-#dashboard .dashboard-heading .admin-page-title::before,
-#dashboard .dashboard-heading .admin-page-title::after,
-#trips .trip-management-header .admin-page-title::before,
-#trips .trip-management-header .admin-page-title::after {
-  content:none !important;
-  display:none !important;
-}
-#dashboard .dashboard-heading .dashboard-toolbar,
-#trips .trip-management-header .trip-heading-actions {
-  display:flex !important;
-  align-items:center !important;
-  flex:0 0 auto !important;
-  margin:0 !important;
-}
-@media (max-width:900px) {
-  #dashboard .dashboard-heading,
-  #trips .trip-management-header {
-    min-height:60px !important;
-    padding-bottom:10px !important;
-  }
-  #dashboard .dashboard-heading .admin-page-title,
-  #trips .trip-management-header .admin-page-title,
-  #trips .trip-management-header .trip-page-title,
-  #dashboard .dashboard-heading .admin-page-title > span,
-  #trips .trip-management-header .admin-page-title > span,
-  #trips .trip-management-header .trip-page-title > span {
-    font-size:29px !important;
-  }
-  #dashboard .dashboard-heading .admin-page-title .admin-page-title-icon,
-  #trips .trip-management-header .admin-page-title .admin-page-title-icon {
-    width:34px !important;
-    height:34px !important;
-    min-width:34px !important;
-    max-width:34px !important;
-    flex-basis:34px !important;
-  }
-}
-@media (max-width:760px) {
-  #dashboard .dashboard-heading,
-  #trips .trip-management-header {
-    flex-direction:column !important;
-    align-items:flex-start !important;
-    gap:10px !important;
-  }
-  #dashboard .dashboard-heading .dashboard-toolbar,
-  #trips .trip-management-header .trip-heading-actions {
-    width:100% !important;
-    justify-content:flex-start !important;
-  }
-}
-
-
-/* FINAL BASELINE — match dashboard + trips headings to the registration heading row.
-   One shared row geometry for all six sections; only the content/actions differ. */
-:root { --admin-heading-rule: #e5bdc9; }
-#dashboard > .dashboard-heading,
-#trips > .trip-management-header,
-#registrations > h2.admin-page-title,
-#payments > h2.admin-page-title,
-#boarding > h2.admin-page-title,
-#settings > h2.admin-page-title {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:16px !important;
-  width:100% !important;
-  min-height:68px !important;
-  height:auto !important;
-  box-sizing:border-box !important;
-  margin:0 0 22px !important;
-  padding:0 0 14px !important;
-  border:0 !important;
-  border-bottom:1px solid var(--admin-heading-rule) !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-}
-#dashboard > .dashboard-heading > div:first-child,
-#trips > .trip-management-header > .trip-heading-copy {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  flex:0 0 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title,
-#trips > .trip-management-header h2.admin-page-title,
-#registrations > h2.admin-page-title,
-#payments > h2.admin-page-title,
-#boarding > h2.admin-page-title,
-#settings > h2.admin-page-title {
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:12px !important;
-  flex:0 0 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  min-height:0 !important;
-  height:auto !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  background:none !important;
-  box-shadow:none !important;
-  color:#963f55 !important;
-  font-family:inherit !important;
-  font-size:36px !important;
-  font-weight:900 !important;
-  line-height:1.2 !important;
-  letter-spacing:.02em !important;
-  white-space:nowrap !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title > span,
-#trips > .trip-management-header h2.admin-page-title > span,
-#registrations > h2.admin-page-title > span,
-#payments > h2.admin-page-title > span,
-#boarding > h2.admin-page-title > span,
-#settings > h2.admin-page-title > span {
-  display:inline-block !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  color:inherit !important;
-  font:inherit !important;
-  line-height:1.2 !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
-#trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
-#registrations > h2.admin-page-title img.admin-page-title-icon,
-#payments > h2.admin-page-title img.admin-page-title-icon,
-#boarding > h2.admin-page-title img.admin-page-title-icon,
-#settings > h2.admin-page-title img.admin-page-title-icon {
-  display:block !important;
-  width:36px !important;
-  height:36px !important;
-  min-width:36px !important;
-  max-width:36px !important;
-  flex:0 0 36px !important;
-  object-fit:contain !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-/* The toolbar stays on the same heading row, but cannot change title position. */
-#dashboard > .dashboard-heading > .dashboard-toolbar,
-#trips > .trip-management-header > .trip-heading-actions {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:flex-end !important;
-  gap:12px !important;
-  flex:0 0 auto !important;
-  width:auto !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-/* Explicitly remove historical pseudo-lines/vertical separators on titles. */
-#dashboard > .dashboard-heading h2.admin-page-title::before,
-#dashboard > .dashboard-heading h2.admin-page-title::after,
-#trips > .trip-management-header h2.admin-page-title::before,
-#trips > .trip-management-header h2.admin-page-title::after,
-#registrations > h2.admin-page-title::before,
-#registrations > h2.admin-page-title::after,
-#payments > h2.admin-page-title::before,
-#payments > h2.admin-page-title::after,
-#boarding > h2.admin-page-title::before,
-#boarding > h2.admin-page-title::after,
-#settings > h2.admin-page-title::before,
-#settings > h2.admin-page-title::after {
-  content:none !important;
-  display:none !important;
-  border:0 !important;
-}
-@media (max-width:900px) {
-  #dashboard > .dashboard-heading,
-  #trips > .trip-management-header,
-  #registrations > h2.admin-page-title,
-  #payments > h2.admin-page-title,
-  #boarding > h2.admin-page-title,
-  #settings > h2.admin-page-title {
-    min-height:62px !important;
-    padding-bottom:12px !important;
-  }
-  #dashboard > .dashboard-heading h2.admin-page-title,
-  #trips > .trip-management-header h2.admin-page-title,
-  #registrations > h2.admin-page-title,
-  #payments > h2.admin-page-title,
-  #boarding > h2.admin-page-title,
-  #settings > h2.admin-page-title { font-size:32px !important; }
-  #dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
-  #trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
-  #registrations > h2.admin-page-title img.admin-page-title-icon,
-  #payments > h2.admin-page-title img.admin-page-title-icon,
-  #boarding > h2.admin-page-title img.admin-page-title-icon,
-  #settings > h2.admin-page-title img.admin-page-title-icon {
-    width:34px !important; height:34px !important; min-width:34px !important; max-width:34px !important; flex-basis:34px !important;
-  }
-}
-@media (max-width:760px) {
-  #dashboard > .dashboard-heading,
-  #trips > .trip-management-header { flex-wrap:wrap !important; }
-  #dashboard > .dashboard-heading > .dashboard-toolbar,
-  #trips > .trip-management-header > .trip-heading-actions {
-    width:100% !important; justify-content:flex-start !important; flex-wrap:wrap !important;
-  }
-}
-
-
-/* FINAL USER SCREENSHOT MATCH — headings follow Registration/Payments geometry */
-#dashboard > .dashboard-heading,
-#trips > .trip-management-header {
-  position:relative !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  flex-wrap:nowrap !important;
-  width:100% !important;
-  min-height:68px !important;
-  height:auto !important;
-  margin:0 0 22px !important;
-  padding:0 0 14px !important;
-  box-sizing:border-box !important;
-  border:0 !important;
-  border-bottom:1px solid #e5bdc9 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-}
-#dashboard > .dashboard-heading {
-  /* Dashboard's premium container previously added its own top/side offsets. */
-  padding-top:22px !important;
-}
-#dashboard > .dashboard-heading > div:first-child,
-#trips > .trip-management-header > .trip-heading-copy {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  flex:0 0 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  background:transparent !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title,
-#trips > .trip-management-header h2.admin-page-title,
-#registrations > h2.admin-page-title,
-#payments > h2.admin-page-title {
-  position:relative !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  flex:0 0 auto !important;
-  width:max-content !important;
-  min-width:0 !important;
-  min-height:0 !important;
-  height:auto !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  border-right:0 !important;
-  background:none !important;
-  box-shadow:none !important;
-  white-space:nowrap !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title::before,
-#dashboard > .dashboard-heading h2.admin-page-title::after,
-#trips > .trip-management-header h2.admin-page-title::before,
-#trips > .trip-management-header h2.admin-page-title::after {
-  content:none !important;
-  display:none !important;
-  border:0 !important;
-  width:0 !important;
-}
-#dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
-#trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
-#registrations > h2.admin-page-title img.admin-page-title-icon,
-#payments > h2.admin-page-title img.admin-page-title-icon {
-  display:block !important;
-  width:36px !important;
-  height:36px !important;
-  min-width:36px !important;
-  max-width:36px !important;
-  flex:0 0 36px !important;
-  object-fit:contain !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-#dashboard > .dashboard-heading > .dashboard-toolbar,
-#trips > .trip-management-header > .trip-heading-actions {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:flex-end !important;
-  flex:0 0 auto !important;
-  width:auto !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-}
-@media (max-width:760px) {
-  #dashboard > .dashboard-heading,
-  #trips > .trip-management-header {
-    flex-wrap:wrap !important;
-  }
-  #dashboard > .dashboard-heading > .dashboard-toolbar,
-  #trips > .trip-management-header > .trip-heading-actions {
-    width:100% !important;
-    justify-content:flex-start !important;
-  }
-}
-
-/* User requested champagne gold for the registration-count legend heading only */
-#trips .trip-count-legend > strong {
-  color: #C6A46A !important;
+@media (max-width: 560px) {
+  #dashboard > .dashboard-heading h2,
+  #trips > .trip-management-header h2.trip-page-title,
+  #registrations > h2, #payments > h2, #boarding > h2, #settings > h2 { font-size: 25px !important; }
+  #dashboard > .dashboard-heading h2 > svg.ui-icon,
+  #trips > .trip-management-header h2.trip-page-title > svg.ui-icon { width: 30px !important; height: 30px !important; min-width: 30px !important; max-width: 30px !important; flex-basis: 30px !important; }
 }
