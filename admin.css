@@ -9043,3 +9043,162 @@ body.admin-body .admin-table {
     justify-content:flex-start !important;
   }
 }
+
+
+/* FINAL BASELINE — match dashboard + trips headings to the registration heading row.
+   One shared row geometry for all six sections; only the content/actions differ. */
+:root { --admin-heading-rule: #e5bdc9; }
+#dashboard > .dashboard-heading,
+#trips > .trip-management-header,
+#registrations > h2.admin-page-title,
+#payments > h2.admin-page-title,
+#boarding > h2.admin-page-title,
+#settings > h2.admin-page-title {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  width:100% !important;
+  min-height:68px !important;
+  height:auto !important;
+  box-sizing:border-box !important;
+  margin:0 0 22px !important;
+  padding:0 0 14px !important;
+  border:0 !important;
+  border-bottom:1px solid var(--admin-heading-rule) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#dashboard > .dashboard-heading > div:first-child,
+#trips > .trip-management-header > .trip-heading-copy {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+#dashboard > .dashboard-heading h2.admin-page-title,
+#trips > .trip-management-header h2.admin-page-title,
+#registrations > h2.admin-page-title,
+#payments > h2.admin-page-title,
+#boarding > h2.admin-page-title,
+#settings > h2.admin-page-title {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  color:#963f55 !important;
+  font-family:inherit !important;
+  font-size:36px !important;
+  font-weight:900 !important;
+  line-height:1.2 !important;
+  letter-spacing:.02em !important;
+  white-space:nowrap !important;
+}
+#dashboard > .dashboard-heading h2.admin-page-title > span,
+#trips > .trip-management-header h2.admin-page-title > span,
+#registrations > h2.admin-page-title > span,
+#payments > h2.admin-page-title > span,
+#boarding > h2.admin-page-title > span,
+#settings > h2.admin-page-title > span {
+  display:inline-block !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  color:inherit !important;
+  font:inherit !important;
+  line-height:1.2 !important;
+}
+#dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
+#trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
+#registrations > h2.admin-page-title img.admin-page-title-icon,
+#payments > h2.admin-page-title img.admin-page-title-icon,
+#boarding > h2.admin-page-title img.admin-page-title-icon,
+#settings > h2.admin-page-title img.admin-page-title-icon {
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  flex:0 0 36px !important;
+  object-fit:contain !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+/* The toolbar stays on the same heading row, but cannot change title position. */
+#dashboard > .dashboard-heading > .dashboard-toolbar,
+#trips > .trip-management-header > .trip-heading-actions {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:12px !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+/* Explicitly remove historical pseudo-lines/vertical separators on titles. */
+#dashboard > .dashboard-heading h2.admin-page-title::before,
+#dashboard > .dashboard-heading h2.admin-page-title::after,
+#trips > .trip-management-header h2.admin-page-title::before,
+#trips > .trip-management-header h2.admin-page-title::after,
+#registrations > h2.admin-page-title::before,
+#registrations > h2.admin-page-title::after,
+#payments > h2.admin-page-title::before,
+#payments > h2.admin-page-title::after,
+#boarding > h2.admin-page-title::before,
+#boarding > h2.admin-page-title::after,
+#settings > h2.admin-page-title::before,
+#settings > h2.admin-page-title::after {
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+}
+@media (max-width:900px) {
+  #dashboard > .dashboard-heading,
+  #trips > .trip-management-header,
+  #registrations > h2.admin-page-title,
+  #payments > h2.admin-page-title,
+  #boarding > h2.admin-page-title,
+  #settings > h2.admin-page-title {
+    min-height:62px !important;
+    padding-bottom:12px !important;
+  }
+  #dashboard > .dashboard-heading h2.admin-page-title,
+  #trips > .trip-management-header h2.admin-page-title,
+  #registrations > h2.admin-page-title,
+  #payments > h2.admin-page-title,
+  #boarding > h2.admin-page-title,
+  #settings > h2.admin-page-title { font-size:32px !important; }
+  #dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
+  #trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
+  #registrations > h2.admin-page-title img.admin-page-title-icon,
+  #payments > h2.admin-page-title img.admin-page-title-icon,
+  #boarding > h2.admin-page-title img.admin-page-title-icon,
+  #settings > h2.admin-page-title img.admin-page-title-icon {
+    width:34px !important; height:34px !important; min-width:34px !important; max-width:34px !important; flex-basis:34px !important;
+  }
+}
+@media (max-width:760px) {
+  #dashboard > .dashboard-heading,
+  #trips > .trip-management-header { flex-wrap:wrap !important; }
+  #dashboard > .dashboard-heading > .dashboard-toolbar,
+  #trips > .trip-management-header > .trip-heading-actions {
+    width:100% !important; justify-content:flex-start !important; flex-wrap:wrap !important;
+  }
+}
