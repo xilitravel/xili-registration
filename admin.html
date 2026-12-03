@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,25 +10,8 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261202-remove-trip-deadline">
+<link rel="stylesheet" href="admin.css?v=20261203-headings-unified-no-divider">
 <meta name="xili-admin-build" content="v110-unique-script-and-style">
-
-  <!-- 桌機保留原生寬度；平板／手機使用 1450px 桌面畫布並整體縮放，不切換窄版排版 -->
-  <script>
-    (function () {
-      var desktopCanvas = 1450;
-      var screenWidth = Math.max(320, Number(window.screen && window.screen.width) || 390);
-      var viewport = document.querySelector('meta[name="viewport"]');
-      if (!viewport) return;
-      if (screenWidth > desktopCanvas) {
-        viewport.setAttribute('content', 'width=device-width, initial-scale=1, minimum-scale=0.1, maximum-scale=5, user-scalable=yes');
-      } else {
-        var scale = screenWidth / desktopCanvas;
-        viewport.setAttribute('content', 'width=' + desktopCanvas + ', initial-scale=' + scale.toFixed(4) + ', minimum-scale=0.1, maximum-scale=5, user-scalable=yes');
-      }
-    })();
-  </script>
-
 </head>
 
 <body class="admin-body">
@@ -104,7 +87,8 @@
 
         <div class="dashboard-heading">
           <div>
-            <h2><img class="shared-admin-heading-icon dashboard-house-icon" src="sidebar-icon-dashboard.png" alt="" aria-hidden="true" width="34" height="34"><span>管理總覽</span></h2>
+            <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-dashboard.png" alt="" aria-hidden="true"><span>管理總覽</span></h2>
+            <p class="admin-description">歡迎使用囍莉旅遊管理後台，以下為最新的行程與報名統計。</p>
           </div>
           <div class="dashboard-toolbar">
             <div class="dashboard-updated"><span class="calendar-small" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M15 5v9M33 5v9M6 18h36M15 26h5m8 0h5M15 34h5m8 0h5"/></svg></span><span class="dashboard-updated-text">資料更新：<time id="dashboardLastUpdated" aria-live="polite">載入中…</time></span></div>
@@ -161,7 +145,8 @@
         <div class="admin-section-header trip-management-header">
 
           <div class="trip-heading-copy">
-            <h2 class="trip-page-title"><img class="shared-admin-heading-icon" src="sidebar-icon-trips.png" alt="" aria-hidden="true" width="34" height="34"><span>行程管理</span></h2>
+            <h2 class="trip-page-title admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-trips.png" alt="" aria-hidden="true"><span>行程管理</span></h2>
+            <p class="admin-description">新增、修改及管理旅遊行程。</p>
           </div>
 
           <div class="trip-heading-actions">
@@ -225,10 +210,11 @@
               </div>
 
               <div class="admin-form-group">
-                <label for="tripFormationConfirmDate">成團確認日期</label>
-                <input type="date" id="tripFormationConfirmDate">
+                <label for="tripDeadline">報名截止日期</label>
+                <input type="date" id="tripDeadline">
               </div>
-<div class="admin-form-group">
+
+              <div class="admin-form-group">
                 <label for="tripStatus">行程狀態</label>
 
                 <select id="tripStatus">
@@ -366,7 +352,7 @@
         <div class="admin-card trip-list-card">
           <div class="admin-table-wrapper trip-table-wrapper">
             <table class="admin-table trip-admin-table">
-              <thead><tr><th>出發日期</th><th>成團確認日期</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
+              <thead><tr><th>出發日期</th><th>成團狀態</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
               <tbody id="tripsTableBody">
                 <tr><td colspan="8" class="empty-data">目前尚無行程資料</td></tr>
               </tbody>
@@ -380,12 +366,11 @@
       <!-- 報名管理 -->
       <section class="admin-section" id="registrations">
 
-        <div class="shared-admin-section-heading">
-          <div class="shared-admin-heading-copy">
-            <h2 class="shared-admin-page-title"><img class="shared-admin-heading-icon" src="sidebar-icon-registrations.png" alt="" aria-hidden="true" width="34" height="34"><span>報名管理</span></h2>
-            <p class="admin-description">查看所有報名資料及旅客資訊。</p>
-          </div>
-        </div>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-registrations.png" alt="" aria-hidden="true"><span>報名管理</span></h2>
+
+        <p class="admin-description">
+          查看所有報名資料及旅客資訊。
+        </p>
 
 
         <div class="admin-filter">
@@ -480,12 +465,11 @@
       <!-- 繳費管理 -->
       <section class="admin-section" id="payments">
 
-        <div class="shared-admin-section-heading">
-          <div class="shared-admin-heading-copy">
-            <h2 class="shared-admin-page-title"><img class="shared-admin-heading-icon" src="sidebar-icon-payments.png" alt="" aria-hidden="true" width="34" height="34"><span>繳費管理</span></h2>
-            <p class="admin-description">管理每筆報名單的付款、座位保留期限及取消紀錄。</p>
-          </div>
-        </div>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-payments.png" alt="" aria-hidden="true"><span>繳費管理</span></h2>
+
+        <p class="admin-description">
+          管理每筆報名單的付款、座位保留期限及取消紀錄。
+        </p>
 
 
         <div class="admin-filter">
@@ -557,12 +541,11 @@
       <!-- 上車地點管理 -->
       <section class="admin-section" id="boarding">
 
-        <div class="shared-admin-section-heading">
-          <div class="shared-admin-heading-copy">
-            <h2 class="shared-admin-page-title"><img class="shared-admin-heading-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true" width="34" height="34"><span>上車地點管理</span></h2>
-            <p class="admin-description">管理常用上車地點及各行程的上車地點。</p>
-          </div>
-        </div>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true"><span>上車地點管理</span></h2>
+
+        <p class="admin-description">
+          管理常用上車地點及各行程的上車地點。
+        </p>
 
 
         <div class="admin-card">
@@ -638,11 +621,7 @@
       <!-- 系統設定 -->
       <section class="admin-section" id="settings">
 
-        <div class="shared-admin-section-heading">
-          <div class="shared-admin-heading-copy">
-            <h2 class="shared-admin-page-title"><img class="shared-admin-heading-icon" src="sidebar-icon-settings-v48.png?v=20261126-v48" alt="" aria-hidden="true" width="34" height="34"><span>系統設定</span></h2>
-          </div>
-        </div>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-settings-v48.png?v=20261126-v48" alt="" aria-hidden="true"><span>系統設定</span></h2>
 
         <div class="admin-card">
 
@@ -710,7 +689,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261202-save-trip-formation-date-fix-1402"></script>
+  <script src="admin.js?v=20261202-v145-detail-card-images-layout"></script>
 
 </body>
 </html>

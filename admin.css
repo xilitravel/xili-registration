@@ -8730,87 +8730,72 @@ body.admin-body .admin-table {
   font-weight: 850 !important;
 }
 
-/* =========================================================
-   v148｜跨裝置固定桌面版：手機／平板不再切換另一套響應式版面
-   HTML viewport 固定 1450px，瀏覽器依裝置寬度等比例縮放。
-   此處只固定桌面幾何尺寸，不改色彩、元件或既有功能。
-========================================================= */
-html {
-  min-width: 1450px !important;
-  width: 1450px !important;
+/* v148｜12/03：依最新側邊欄圖示統一六個頁面標題；徹底移除標題右側直線 */
+.admin-section > h2.admin-page-title,
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  box-sizing:border-box !important;
+  border-right:0 !important;
+  border-left:0 !important;
+  padding-right:0 !important;
+  margin-right:0 !important;
+  font-family:inherit !important;
+  font-size:36px !important;
+  font-weight:800 !important;
+  line-height:1.18 !important;
+  color:#913f50 !important;
+  white-space:nowrap !important;
 }
-body.admin-body {
-  min-width: 1450px !important;
-  width: 1450px !important;
+.admin-section > h2.admin-page-title .admin-page-title-icon,
+#dashboard .dashboard-heading h2 .admin-page-title-icon,
+#trips .trip-management-header .trip-heading-copy h2 .admin-page-title-icon {
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  object-fit:contain !important;
+  flex:0 0 36px !important;
+  margin:0 !important;
+  padding:0 !important;
 }
-.admin-header-inner {
-  width: 100% !important;
-  max-width: 1400px !important;
+.admin-section > h2.admin-page-title::before,
+.admin-section > h2.admin-page-title::after,
+#dashboard .dashboard-heading h2::before,
+#dashboard .dashboard-heading h2::after,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title::before,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title::after {
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  width:0 !important;
 }
-.admin-container {
-  width: 1450px !important;
-  max-width: 1450px !important;
-  grid-template-columns: 230px minmax(0, 1fr) !important;
-  gap: 22px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+#dashboard .dashboard-heading h2,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title {
+  flex:0 0 auto !important;
 }
-.admin-stats,
-.dashboard-stats {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+#dashboard .dashboard-heading h2 > span,
+#trips .trip-management-header .trip-heading-copy h2.trip-page-title > span,
+.admin-section > h2.admin-page-title > span {
+  display:inline-block !important;
+  border:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  font-size:36px !important;
+  line-height:1.18 !important;
+  font-weight:800 !important;
 }
-.dashboard-panels {
-  grid-template-columns: minmax(280px, .9fr) minmax(0, 1.3fr) !important;
-}
-.admin-form-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-.admin-filter {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-}
-.login-mobile-form {
-  display: none !important;
-}
-#adminLoginForm.login-hotspots {
-  display: block !important;
-}
-
-/* Keep the trip table's column header visible while its rows scroll */
-#tripsTableContainer thead th,
-.trips-table-container thead th,
-#tripsTable thead th,
-table#tripsTable thead th {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
-
-/* v149｜修正固定桌面版在寬螢幕右側留白／標題操作被裁切
-   保留桌面版幾何、側欄與卡片排列；讓主容器使用整個 1450px CSS 視窗寬度。 */
-html {
-  width: 100% !important;
-  min-width: 1450px !important;
-}
-body.admin-body {
-  width: 100% !important;
-  min-width: 1450px !important;
-  overflow-x: auto !important;
-}
-.admin-header-inner {
-  width: 100% !important;
-  max-width: none !important;
-}
-.admin-container {
-  width: 100% !important;
-  min-width: 1450px !important;
-  max-width: none !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-.admin-main,
-.admin-content,
-.admin-main-content {
-  min-width: 0 !important;
-  max-width: none !important;
+@media (max-width:900px) {
+  .admin-section > h2.admin-page-title,
+  #dashboard .dashboard-heading h2,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title,
+  .admin-section > h2.admin-page-title > span,
+  #dashboard .dashboard-heading h2 > span,
+  #trips .trip-management-header .trip-heading-copy h2.trip-page-title > span {
+    font-size:36px !important;
+  }
 }
