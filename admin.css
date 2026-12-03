@@ -9492,3 +9492,28 @@ display:flex!important;align-items:center!important;justify-content:flex-start!i
 width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;flex:0 0 36px!important;margin:0!important;padding:0!important;object-fit:contain!important;vertical-align:middle!important}
 #dashboard .dashboard-heading h2.admin-page-title:before,#dashboard .dashboard-heading h2.admin-page-title:after,#trips .trip-management-header .trip-heading-copy h2.admin-page-title:before,#trips .trip-management-header .trip-heading-copy h2.admin-page-title:after,#registrations>h2.admin-page-title:before,#registrations>h2.admin-page-title:after,#payments>h2.admin-page-title:before,#payments>h2.admin-page-title:after,#boarding>h2.admin-page-title:before,#boarding>h2.admin-page-title:after,#settings>h2.admin-page-title:before,#settings>h2.admin-page-title:after{content:none!important;display:none!important}
 @media(max-width:760px){#dashboard .dashboard-heading,#trips .admin-section-header.trip-management-header{height:auto!important;min-height:66px!important;flex-wrap:wrap!important}#dashboard .dashboard-heading>div:first-child,#trips .trip-management-header .trip-heading-copy{width:100%!important;justify-content:flex-start!important}#dashboard .dashboard-heading h2.admin-page-title,#trips .trip-management-header .trip-heading-copy h2.admin-page-title,#registrations>h2.admin-page-title,#payments>h2.admin-page-title,#boarding>h2.admin-page-title,#settings>h2.admin-page-title{font-size:32px!important}}
+
+
+/* V6｜依 12/03 最新回傳畫面：直接標題頁與管理總覽標題原點對齊
+   僅平移標題列（含底線），不改 section、內容卡片、篩選器或工具列的排版流。 */
+#registrations > h2.admin-page-title,
+#payments > h2.admin-page-title,
+#boarding > h2.admin-page-title,
+#settings > h2.admin-page-title {
+  position: relative !important;
+  left: 16px !important;
+  top: 15px !important;
+  width: calc(100% - 16px) !important;
+  margin-bottom: 7px !important;
+}
+@media (max-width: 760px) {
+  #registrations > h2.admin-page-title,
+  #payments > h2.admin-page-title,
+  #boarding > h2.admin-page-title,
+  #settings > h2.admin-page-title {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin-bottom: 22px !important;
+  }
+}
