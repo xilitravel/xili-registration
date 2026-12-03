@@ -118,7 +118,21 @@
     }
   </style>
 
-</head>
+  <style id="manual-reminder-delete-v16">
+    .dashboard-manual-reminder-list { list-style: none; padding-left: 0; }
+    .dashboard-manual-reminder-list li {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 7px 10px; border-bottom: 1px solid #f0dce3;
+    }
+    .dashboard-manual-reminder-list li > span { min-width: 0; overflow-wrap: anywhere; }
+    .dashboard-reminder-delete-one {
+      flex: 0 0 auto; border: 1px solid #dba0b4; border-radius: 14px;
+      background: #fff5f8; color: #a34e6d; padding: 4px 11px;
+      font: inherit; font-size: 12px; cursor: pointer;
+    }
+    .dashboard-reminder-delete-one:disabled { opacity: .6; cursor: wait; }
+  </style>
+\n</head>
 
 <body class="admin-body">
 
@@ -769,7 +783,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-manual-reminder-v15"></script>
+  <script src="admin.js?v=20261204-reminder-delete-v16"></script>
 
 
   <style id="registration-grouped-layout-v1">

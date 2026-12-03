@@ -584,13 +584,37 @@ function renderDashboardDetailStats(trip) {
         if (editor) editor.hidden = true;
         return;
       }
-      if (action !== "save") return;
+      if (action !== "save" && action !== "delete") return;
       const selectedId = String(root.dataset.selectedTripId || "");
       const selectedTrip = (Array.isArray(tripsData) ? tripsData : []).find(item =>
         String(item.tripId || item.id || "") === selectedId
       );
       if (!selectedTrip) {
         alert("請先選取左側行程，再新增提醒。");
+        return;
+      }
+      if (action === "delete") {
+        const removeIndex = Number(button.dataset.reminderIndex);
+        const currentNotes = Array.isArray(selectedTrip.notes)
+          ? selectedTrip.notes.map(value => typeof value === "string" ? value : (value?.text || value?.content || "")).filter(Boolean)
+          : String(selectedTrip.notes || "").split(/\\r?\\n/).map(value => value.trim()).filter(Boolean);
+        if (!Number.isInteger(removeIndex) || removeIndex < 0 || removeIndex >= currentNotes.length) return;
+        const updatedTrip = { ...selectedTrip, notes: currentNotes.filter((_, index) => index !== removeIndex) };
+        button.disabled = true;
+        button.textContent = "刪除中…";
+        try {
+          await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
+          const index = tripsData.findIndex(item =>
+            String(item.tripId || item.id || "") === selectedId
+          );
+          if (index >= 0) tripsData[index] = updatedTrip;
+          optimisticSavedTrips.push({ trip: updatedTrip, expiresAt: Date.now() + 120000 });
+          renderDashboardDetailStats(updatedTrip);
+        } catch (error) {
+          alert("刪除提醒失敗：" + (error && error.message ? error.message : error));
+          button.disabled = false;
+          button.textContent = "刪除";
+        }
         return;
       }
       const reminderLines = String(input ? input.value : "")
@@ -727,7 +751,7 @@ ${showMealStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
     <article class="dashboard-detail-card dashboard-reminder-card">
       <h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
       <button type="button" class="dashboard-manual-reminder-open" data-manual-reminder="open">＋手動新增／編輯</button>
-      ${notes.length?`<ul>${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
+      ${notes.length?`<ul class="dashboard-manual-reminder-list">${notes.map((n,i)=>`<li><span>${escapeHTML(n)}</span><button type="button" class="dashboard-reminder-delete-one" data-manual-reminder="delete" data-reminder-index="${i}" aria-label="刪除這則提醒" title="刪除這則提醒">刪除</button></li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
       <div class="dashboard-manual-reminder-editor" hidden>
         <label class="dashboard-manual-reminder-label" for="dashboardManualReminderInput">提醒內容（每行一則）</label>
         <textarea id="dashboardManualReminderInput" class="dashboard-manual-reminder-input" rows="4" placeholder="輸入提醒內容">${escapeHTML(notes.join("\n"))}</textarea>
