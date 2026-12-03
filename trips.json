@@ -17,7 +17,9 @@
     "description": "",
     "highlights": [],
     "boardingPoints": [],
-    "notes": [],
+    "notes": [
+      "123456"
+    ],
     "image": "",
     "days": 1,
     "lodging": false,
