@@ -91,8 +91,13 @@
 
   <style id="manual-reminder-editor-v15">
     .dashboard-reminder-card { position: relative; }
+    .dashboard-reminder-heading-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; width: 100%;
+    }
+    .dashboard-reminder-heading-row img { flex: 0 0 auto; max-width: 45%; }
     .dashboard-manual-reminder-open {
-      float: right; margin: 8px 12px 8px 8px; position: relative; z-index: 3;
+      float: none; margin: 0 10px 0 auto; position: relative; z-index: 3;
       border: 1px solid #dca2b6; border-radius: 18px; background: #fff7fa;
       color: #8b4265; padding: 7px 14px; font: inherit; font-size: 13px;
       font-weight: 600; cursor: pointer;
@@ -783,7 +788,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-reminder-delete-v16"></script>
+  <script src="admin.js?v=20261204-reminder-fast-inline-v17"></script>
 
 
   <style id="registration-grouped-layout-v1">
