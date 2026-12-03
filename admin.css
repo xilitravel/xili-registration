@@ -8921,3 +8921,9 @@ body.admin-body .admin-table {
     flex-basis:32px !important;
   }
 }
+
+
+/* User-confirmed trip table wording and champagne legend title */
+.trip-count-legend > strong {
+  color: #b18a43 !important;
+}
