@@ -8799,3 +8799,21 @@ body.admin-body .admin-table {
     font-size:36px !important;
   }
 }
+
+/* v149｜12/03：標題區保留整段水平底線（依使用者截圖）；不加標題旁直線或個別裝飾線 */
+#dashboard .dashboard-heading {
+  border-bottom: 1px solid #ead8df !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 20px !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+/* 六個頁面標題不顯示說明文字；表單內的行程介紹等欄位不受影響 */
+#dashboard > .dashboard-heading .admin-description,
+#trips > .trip-management-header .admin-description,
+#registrations > .admin-description,
+#payments > .admin-description,
+#boarding > .admin-description,
+#settings > .admin-description {
+  display: none !important;
+}
