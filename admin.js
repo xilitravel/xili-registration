@@ -1863,11 +1863,21 @@ function renderRegistrations() {
     const tripName = String(item.tripName ?? item.tripId ?? "未命名行程");
     const boarding = [item.boarding1, item.boarding2, item.boardingPoint, item.boarding].filter(Boolean).join(" ");
     const status = String(item.paymentStatus ?? item.paymentState ?? item.status ?? "");
-    const tripState = String(item.tripState ?? item.tripStatus ?? item.registrationState ?? "");
+    const linkedTrip = (Array.isArray(tripsData) ? tripsData : []).find(trip =>
+      String(trip.id ?? trip.tripId ?? "") === tripId ||
+      String(trip.name ?? trip.title ?? "").trim() === tripName.trim()
+    );
+    const tripState = String(item.tripState ?? item.tripStatus ?? item.registrationState ??
+      linkedTrip?.tripState ?? linkedTrip?.tripStatus ?? linkedTrip?.status ?? "");
+    const normalizedTripState = tripState.toLowerCase();
+    const stateMatches = !stateFilter || stateFilter === "all" ||
+      (stateFilter === "active" && !/(cancel|取消|刪除|封存|archive)/i.test(normalizedTripState)) ||
+      (stateFilter === "cancelled" && /(cancel|取消)/i.test(normalizedTripState)) ||
+      (stateFilter === "archived" && /(archive|刪除|封存|歷史)/i.test(normalizedTripState));
     const searchText = [tripName,item.name,item.phone,item.orderId,item.registrationId,item.boarding1,item.boarding2].join(" ").toLowerCase();
     return (!tripFilter || tripId === String(tripFilter) || tripName === String(tripFilter))
       && (!boardingFilter || boarding.includes(boardingFilter))
-      && (!stateFilter || tripState === stateFilter)
+      && stateMatches
       && (!paymentFilter || status === paymentFilter)
       && (!search || searchText.includes(search));
   });
