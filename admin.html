@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261203-heading-top-aligned-final">
+<link rel="stylesheet" href="admin.css?v=20261203-sheet-tab-date-champagne">
 <meta name="xili-admin-build" content="v110-unique-script-and-style">
 </head>
 
@@ -87,8 +87,7 @@
 
         <div class="dashboard-heading">
           <div>
-            <h2><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 21 24 5l19 16"/><path d="M10 19v23h28V19M19 42V27h10v15"/></svg><span>管理總覽</span></h2>
-            
+            <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-dashboard.png" alt="" aria-hidden="true"><span>管理總覽</span></h2>
           </div>
           <div class="dashboard-toolbar">
             <div class="dashboard-updated"><span class="calendar-small" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M15 5v9M33 5v9M6 18h36M15 26h5m8 0h5M15 34h5m8 0h5"/></svg></span><span class="dashboard-updated-text">資料更新：<time id="dashboardLastUpdated" aria-live="polite">載入中…</time></span></div>
@@ -111,7 +110,7 @@
           </div>
           <div class="admin-stat-card stat-blue">
             <div class="stat-icon" aria-hidden="true"><img src="03_待確認報名_霧藍核取板.png" alt="霧藍核取板" loading="eager" draggable="false"></div>
-            <div><div class="admin-stat-title">距離截止日</div><div class="admin-stat-number" id="deadlineDays">—</div></div>
+            <div><div class="admin-stat-title">距離成團確定日</div><div class="admin-stat-number" id="deadlineDays">—</div></div>
           </div>
         </div>
 
@@ -145,8 +144,7 @@
         <div class="admin-section-header trip-management-header">
 
           <div class="trip-heading-copy">
-            <h2 class="trip-page-title"><svg class="ui-icon trip-calendar-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M15 5v9M33 5v9M6 18h36"/></svg><span>行程管理</span></h2>
-            
+            <h2 class="trip-page-title admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-trips.png" alt="" aria-hidden="true"><span>行程管理</span></h2>
           </div>
 
           <div class="trip-heading-actions">
@@ -210,7 +208,7 @@
               </div>
 
               <div class="admin-form-group">
-                <label for="tripDeadline">報名截止日期</label>
+                <label for="tripDeadline">成團確定日</label>
                 <input type="date" id="tripDeadline">
               </div>
 
@@ -345,14 +343,14 @@
         </div>
 
         <div class="trip-list-heading">
-          <h3><svg class="trip-calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg> 行程列表 <small id="tripListCount">（共 0 筆）</small></h3>
+          <h3><svg class="trip-calendar-icon trip-list-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 5.8 1.2 1.2 2-2.4M3.5 11.8 4.7 13l2-2.4M3.5 17.8 4.7 19l2-2.4"/></svg> 行程列表 <small id="tripListCount">（共 0 筆）</small></h3>
           <span class="trip-list-note">可使用上方條件快速尋找行程</span>
         </div>
 
         <div class="admin-card trip-list-card">
           <div class="admin-table-wrapper trip-table-wrapper">
             <table class="admin-table trip-admin-table">
-              <thead><tr><th>出發日期</th><th>成團狀態</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
+              <thead><tr><th>出發日期</th><th>成團確定日</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
               <tbody id="tripsTableBody">
                 <tr><td colspan="8" class="empty-data">目前尚無行程資料</td></tr>
               </tbody>
@@ -366,11 +364,9 @@
       <!-- 報名管理 -->
       <section class="admin-section" id="registrations">
 
-        <h2>📝 報名管理</h2>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-registrations.png" alt="" aria-hidden="true"><span>報名管理</span></h2>
 
-        <p class="admin-description">
-          查看所有報名資料及旅客資訊。
-        </p>
+        
 
 
         <div class="admin-filter">
@@ -465,11 +461,9 @@
       <!-- 繳費管理 -->
       <section class="admin-section" id="payments">
 
-        <h2>💰 繳費管理</h2>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-payments.png" alt="" aria-hidden="true"><span>繳費管理</span></h2>
 
-        <p class="admin-description">
-          管理每筆報名單的付款、座位保留期限及取消紀錄。
-        </p>
+        
 
 
         <div class="admin-filter">
@@ -541,11 +535,9 @@
       <!-- 上車地點管理 -->
       <section class="admin-section" id="boarding">
 
-        <h2>📍 上車地點管理</h2>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true"><span>上車地點管理</span></h2>
 
-        <p class="admin-description">
-          管理常用上車地點及各行程的上車地點。
-        </p>
+        
 
 
         <div class="admin-card">
@@ -621,7 +613,7 @@
       <!-- 系統設定 -->
       <section class="admin-section" id="settings">
 
-        <h2>⚙️ 系統設定</h2>
+        <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-settings-v48.png?v=20261126-v48" alt="" aria-hidden="true"><span>系統設定</span></h2>
 
         <div class="admin-card">
 
@@ -689,7 +681,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261202-v145-detail-card-images-layout"></script>
+  <script src="admin.js?v=20261203-formation-date-persist-v2"></script>
 
 </body>
 </html>
