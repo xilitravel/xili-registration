@@ -636,8 +636,10 @@ function renderDashboardDetailStats(trip) {
       : value)
     .map(value => String(value || "").trim())
     .filter(value => value && !["自理", "無", "無住宿", "不需要"].includes(value));
-  // 房型選項是主要依據：勾選房型時即顯示；未勾選時隱藏。
-  const showRoomStatsCard = configuredRoomTypes.length > 0;
+  // 房型卡：行程有住宿設定，或已設定房型選項時顯示。
+  // lodging 兼容布林值與字串 "true"，避免後端資料格式不同造成卡片消失。
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
+  const showRoomStatsCard = lodgingEnabled;
 
   // 餐食卡：只有行程設定中至少一餐標記 provided=true 才顯示。
   const configuredMeals = Array.isArray(trip.meals) ? trip.meals : [];
