@@ -68,8 +68,8 @@ function renderSeatMap(occupied) {
       return;
     }
 
-    // 選位立即在本頁更新，不呼叫目前後端不存在的 selectSeat/releaseSeatSelection。
-    // 送出報名時由 Apps Script 在鎖定區段再次檢查座位，並保留 24 小時。
+    // 前端選位即時更新；目前 Apps Script 沒有 selectSeat/releaseSeatSelection action。
+    // 實際座位占用由 submitRegistration 後端鎖定檢查，避免重複分配。
     refreshSeatSelection();
     saveRegistrationDraft();
   }));
@@ -97,16 +97,11 @@ async function loadSeatStatus(){
   if(!selectedTrip?.id || seatStatusLoading) return;
   seatStatusLoading = true;
   try {
-    // Apps Script 目前的 seatStatus 是 doGet action；改用 GET，
-    // 避免 POST 被 doPost 判成「未知的 API action」而讓座位一直停在 disabled。
+    // Apps Script 的 seatStatus 實際由 doGet 提供；使用 GET 才會進入正確分支。
     const statusUrl = SUBMIT_API_URL
-      + "?action=seatStatus"
-      + "&tripId=" + encodeURIComponent(selectedTrip.id)
+      + "?action=seatStatus&tripId=" + encodeURIComponent(selectedTrip.id)
       + "&_ts=" + Date.now();
-    const response = await fetch(statusUrl, {
-      method: "GET",
-      cache: "no-store"
-    });
+    const response = await fetch(statusUrl, { method: "GET", cache: "no-store" });
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
     const status = result.data || [];
@@ -291,6 +286,8 @@ function showSelectedTrip(apiTrip) {
     selectedTrip = normalizeSelectedTrip(apiTrip);
     registrationForm.style.display = "";
     renderSelectedTrip();
+    // 行程資料已載入，重繪座位元件，解除初始 selectedTrip=null 造成的 disabled。
+    renderSeatMap([]);
     return true;
 }
 
