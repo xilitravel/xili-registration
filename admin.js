@@ -1330,24 +1330,15 @@ async function deleteTrip(id) {
 
   try {
 
-    const targetTrip = (Array.isArray(tripsData) ? tripsData : []).find(
-      trip => String(trip.tripId || trip.id) === String(id)
-    );
     await apiPost({
-      action: "deleteTrip",
-      token: adminToken,
-      tripId: id,
-      tripName: targetTrip ? (targetTrip.name || targetTrip.title || "") : "",
-      tripDate: targetTrip ? (targetTrip.date || targetTrip.departureDate || "") : ""
-    });
 
-    // 後端成功回覆後立即更新畫面，背景再載入確認。
-    tripsData = (Array.isArray(tripsData) ? tripsData : []).filter(
-      trip => String(trip.tripId || trip.id) !== String(id)
-    );
-    renderTrips();
-    updateDashboard();
-    populateTripFilters();
+      action: "deleteTrip",
+
+      token: adminToken,
+
+      tripId: id
+
+    });
 
 
     alert(
@@ -1355,11 +1346,11 @@ async function deleteTrip(id) {
     );
 
 
-    loadTrips().then(() => {
-      renderTrips();
-      updateDashboard();
-      populateTripFilters();
-    }).catch(err => console.warn("刪除後背景同步刷新失敗", err));
+    await loadTrips();
+
+    updateDashboard();
+
+    populateTripFilters();
 
 
   } catch (error) {
