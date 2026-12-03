@@ -1682,7 +1682,7 @@ function registrationRowsMatchFilters(group, item) {
   const boardingFilter = document.getElementById("registrationBoardingFilter")?.value || "";
   const paymentFilter = document.getElementById("registrationStatusFilter")?.value || "";
   const search = (document.getElementById("registrationSearch")?.value || "").trim().toLowerCase();
-  const stateFilter = document.getElementById("registrationTripStateFilter")?.value || "active";
+  const stateFilter = document.getElementById("registrationTripStateFilter")?.value || "all";
   if (tripFilter && String(group.tripId || group.key) !== String(tripFilter)) return false;
   if (stateFilter !== "all" && group.tripState !== stateFilter) return false;
   if (boardingFilter && ![item.boarding1, item.boarding2].some(value => String(value || "").trim() === boardingFilter)) return false;
