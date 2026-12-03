@@ -623,22 +623,46 @@ function renderDashboardDetailStats(trip) {
   const payTotal=[...payGroups.values()].reduce((a,b)=>a+b,0);
   const notes=Array.isArray(trip.notes)?trip.notes.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).filter(Boolean):String(trip.notes||"").split(/\n/).map(x=>x.trim()).filter(Boolean);
 
-  // 房型卡片：只有行程確實需要住宿，且後台有勾選房型時才顯示。
-  // 未設定住宿或房型選項時，整張卡片移除，其他卡片自然補位。
-  // 房型卡依實際勾選的房型判斷，不依 lodging 開關的回傳型別。
-  // 舊行程/API 可能把住宿欄位回傳成不同格式；只要有房型設定就顯示，避免誤藏。
-  const rawRoomTypes = trip.roomTypes ?? trip.roomTypeOptions ?? trip.rooms ?? [];
-  const configuredRoomTypes = (Array.isArray(rawRoomTypes)
-    ? rawRoomTypes
-    : (typeof rawRoomTypes === "string" ? rawRoomTypes.split(/[，,、|]/) : []))
-    .map(value => typeof value === "object" && value !== null
-      ? (value.value || value.name || value.label || value.type || "")
-      : value)
-    .map(value => String(value || "").trim())
-    .filter(value => value && !["自理", "無", "無住宿", "不需要"].includes(value));
-  // 房型選項是主要依據：勾選房型時即顯示；未勾選時隱藏。
-  const showRoomStatsCard = configuredRoomTypes.length > 0;
+  // 房型卡判斷：以行程表單實際勾選的房型為主。
+  // 各版本 trips.json/API 可能使用不同欄位；空 roomTypes 不阻斷其他已存欄位。
+  const roomConfigSources = [
+    trip.roomTypes, trip.selectedRoomTypes, trip.roomTypesSelected,
+    trip.roomTypeOptions, trip.lodgingRoomTypes, trip.roomType, trip.roomName,
+    trip.rooms, trip.room && trip.room.types,
+    trip.accommodation && trip.accommodation.roomTypes
+  ];
 
+  const parseRoomConfig = value => {
+    if (value === undefined || value === null || value === false) return [];
+    if (typeof value === "string") {
+      const text = value.trim();
+      if (!text || ["false", "0", "無", "無住宿", "自理", "不需要"].includes(text)) return [];
+      if ((text.startsWith("[") && text.endsWith("]")) ||
+          (text.startsWith("{") && text.endsWith("}"))) {
+        try { return parseRoomConfig(JSON.parse(text)); } catch (_) {}
+      }
+      return text.split(/[，,、|;]/).map(x => x.trim()).filter(Boolean);
+    }
+    if (Array.isArray(value)) return value.flatMap(parseRoomConfig);
+    if (typeof value === "object") {
+      const selectedKeys = Object.entries(value)
+        .filter(([key, item]) => item === true || item === 1 || item === "true" || item?.checked === true || item?.selected === true)
+        .map(([key]) => key);
+      if (selectedKeys.length) return selectedKeys;
+      if (value.checked === false || value.selected === false || value.enabled === false) return [];
+      return parseRoomConfig(value.value || value.name || value.label || value.type || value.roomType || "");
+    }
+    return [];
+  };
+
+  const configuredRoomTypes = [...new Set(
+    roomConfigSources.flatMap(parseRoomConfig)
+      .map(value => String(value || "").trim())
+      .filter(value => value && !["自理", "無", "無住宿", "不需要", "false", "0"].includes(value.toLowerCase()))
+  )];
+
+  // 有明確勾選房型才顯示；沒有住宿／沒有勾選仍隱藏。
+  const showRoomStatsCard = configuredRoomTypes.length > 0;
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
     `<div class="dashboard-stat-bar-row"><span>${escapeHTML(name)}</span><span class="dashboard-stat-bar"><i style="width:${Math.max(3,Math.round(count/Math.max(1,total)*100))}%"></i></span><strong>${count} 人</strong></div>`
