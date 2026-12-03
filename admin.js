@@ -20,6 +20,8 @@ const TRIPS_JSON_URL = "https://xilitravel.github.io/xili-registration/trips.jso
 let tripsData = [];
 // 儲存成功後先立即更新列表；GitHub Pages JSON 部署期間保留本次資料，避免列表空等。
 let optimisticSavedTrips = [];
+// GitHub Pages 的 trips.json 可能短暫延遲更新；刪除成功後先在管理畫面隱藏該行程。
+const recentlyDeletedTripIds = new Set();
 
 let boardingData = [];
 
@@ -305,7 +307,14 @@ async function loadTrips() {
   if (!Array.isArray(data)) throw new Error("trips.json 格式錯誤");
   const now = Date.now();
   optimisticSavedTrips = optimisticSavedTrips.filter(item => item.expiresAt > now);
-  tripsData = data.slice();
+  // 若 GitHub Pages CDN 尚未更新，暫時不讓已成功刪除的行程被舊 JSON 重新顯示。
+  const liveIds = new Set(data.map(item => String(item.tripId || item.id || "")));
+  recentlyDeletedTripIds.forEach(id => {
+    if (!liveIds.has(id)) recentlyDeletedTripIds.delete(id);
+  });
+  tripsData = data.filter(item =>
+    !recentlyDeletedTripIds.has(String(item.tripId || item.id || ""))
+  );
   optimisticSavedTrips = optimisticSavedTrips.filter(item => {
     const pending = item.trip;
     const pendingId = String(pending.tripId || pending.id || "");
@@ -1125,10 +1134,14 @@ function renderTrips() {
     const db = String(b.date || "9999-99-99");
     if (sortMode === "name") return String(a.name || a.title || "").localeCompare(String(b.name || b.title || ""), "zh-Hant");
     if (sortMode === "formationAsc" || sortMode === "formationDesc") {
-      // 使用与表格显示相同的成团确认日字段及日期正規化。
-      // 未设日期固定排最后；相同日期再按出发日期排序。
-      const ca = getTripFormationConfirmDate(a);
-      const cb = getTripFormationConfirmDate(b);
+      // 依「成團確認日」日期排序；未設定日期的行程固定排在最後。
+      // 這個日期與報名截止日不同，不會因排序而改變報名規則。
+      const getFormationDate = trip => {
+        const value = String(trip.formationConfirmDate || trip.confirmationDate || trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
+        return /^\\d{4}-\\d{2}-\\d{2}$/.test(value) ? value : "";
+      };
+      const ca = getFormationDate(a);
+      const cb = getFormationDate(b);
       if (!ca && cb) return 1;
       if (ca && !cb) return -1;
       if (ca && cb && ca !== cb) {
@@ -1336,6 +1349,14 @@ async function deleteTrip(id) {
 
     });
 
+    // 立即從目前畫面及統計移除，避免 GitHub Pages CDN 暫時回傳舊 trips.json。
+    recentlyDeletedTripIds.add(String(id));
+    tripsData = tripsData.filter(item =>
+      String(item.tripId || item.id || "") !== String(id)
+    );
+    renderTrips();
+    renderDashboardTripList();
+    renderDashboardRecentTrips();
 
     alert(
       "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
