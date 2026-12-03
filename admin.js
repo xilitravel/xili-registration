@@ -525,6 +525,7 @@ function getDashboardTripMatch(item, tripId, tripName) {
 
 function getDashboardTripStats(trip) {
   const tripId = String(trip.tripId || trip.id || "");
+  root.dataset.currentTripId = tripId;
   const tripName = trip.name || trip.title || trip.tripName || "未命名行程";
   const registrations = Array.isArray(registrationData) ? registrationData : [];
   const orders = Array.isArray(paymentData) ? paymentData : [];
@@ -566,6 +567,62 @@ function renderDashboardDetailStats(trip) {
   const root = document.getElementById("dashboardTripStatsContent");
   const title = document.getElementById("dashboardStatsTripName");
   if (!root) return;
+
+  // 管理總覽「重點提醒」直接編輯；事件委派確保重新 render 後仍可操作。
+  if (!root.dataset.reminderEditorBound) {
+    root.dataset.reminderEditorBound = "1";
+    root.addEventListener("click", async event => {
+      const control = event.target.closest("[data-reminder-action]");
+      if (!control) return;
+      const action = control.dataset.reminderAction;
+      const editor = root.querySelector(".dashboard-reminder-editor");
+      const textarea = root.querySelector(".dashboard-reminder-text");
+      if (action === "edit") {
+        if (editor) editor.style.display = "block";
+        if (textarea) textarea.focus();
+        return;
+      }
+      if (action === "cancel") {
+        if (editor) editor.style.display = "none";
+        return;
+      }
+      if (action !== "save") return;
+
+      const currentId = String(root.dataset.currentTripId || "");
+      const currentTrip = (Array.isArray(tripsData) ? tripsData : []).find(item =>
+        String(item.tripId || item.id || "") === currentId
+      );
+      if (!currentTrip) {
+        alert("找不到目前選取的行程，請重新選擇後再儲存。");
+        return;
+      }
+      const newNotes = String(textarea?.value || "")
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean);
+      control.disabled = true;
+      const originalLabel = control.textContent;
+      control.textContent = "儲存中…";
+      try {
+        const updatedTrip = { ...currentTrip, notes: newNotes };
+        await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
+        const index = tripsData.findIndex(item =>
+          String(item.tripId || item.id || "") === currentId
+        );
+        if (index >= 0) tripsData[index] = updatedTrip;
+        optimisticSavedTrips.push({
+          trip: updatedTrip,
+          expiresAt: Date.now() + 120000
+        });
+        renderDashboardDetailStats(updatedTrip);
+        alert("重點提醒已儲存並同步到網站。");
+      } catch (error) {
+        alert("提醒儲存失敗：" + (error?.message || error));
+        control.disabled = false;
+        control.textContent = originalLabel;
+      }
+    });
+  }
   if (!trip) {
     if (title) title.textContent = "請選擇左側行程";
     root.innerHTML = '<div class="dashboard-stats-placeholder">請選擇左側行程</div>';
@@ -672,8 +729,18 @@ ${showMealStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
       </article>
     </div>
-    <article class="dashboard-detail-card dashboard-reminder-card"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
+    <article class="dashboard-detail-card dashboard-reminder-card">
+      <h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
+      <button type="button" class="dashboard-reminder-edit-btn" data-reminder-action="edit">＋新增／編輯提醒</button>
       ${notes.length?`<ul>${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
+      <div class="dashboard-reminder-editor" style="display:none">
+        <label class="dashboard-reminder-editor-label" for="dashboardReminderText">提醒內容（每行一則）</label>
+        <textarea class="dashboard-reminder-text" id="dashboardReminderText" rows="4" placeholder="輸入要顯示在管理總覽的提醒內容">${escapeHTML(notes.join("\n"))}</textarea>
+        <div class="dashboard-reminder-editor-actions">
+          <button type="button" class="dashboard-reminder-save-btn" data-reminder-action="save">儲存提醒</button>
+          <button type="button" class="dashboard-reminder-cancel-btn" data-reminder-action="cancel">取消</button>
+        </div>
+      </div>
     </article>`;
 }
 

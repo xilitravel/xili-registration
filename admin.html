@@ -11,7 +11,7 @@
   <title>管理後台｜囍莉旅遊</title>
   
 <link rel="stylesheet" href="admin.css?v=20261203-heading-unified-v4">
-<meta name="xili-admin-build" content="v14-separated-hitboxes">
+<meta name="xili-admin-build" content="v15-dashboard-reminder-editor">
 
 
   <!-- V14：以整組按鈕總寬度定位，兩個透明點擊區分開且對齊底圖 -->
@@ -85,6 +85,46 @@
         flex-basis: 8.9vw !important;
         width: 8.9vw !important;
         max-width: 8.9vw !important;
+      }
+    }
+  </style>
+
+
+
+  <!-- V15：管理總覽重點提醒可直接手動新增／編輯 -->
+  <style id="dashboard-reminder-editor-v15">
+    .dashboard-reminder-card { position: relative; }
+    .dashboard-reminder-card > .dashboard-reminder-edit-btn {
+      position: absolute; top: 15px; right: 16px;
+      z-index: 2; border: 1px solid #dca2b6; border-radius: 18px;
+      background: #fff7fa; color: #8b4265; padding: 7px 14px;
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .dashboard-reminder-editor {
+      margin-top: 12px; padding: 12px; border: 1px solid #e6bdcc;
+      border-radius: 12px; background: #fff9fb;
+    }
+    .dashboard-reminder-editor-label {
+      display: block; margin-bottom: 7px; color: #8b4265; font-size: 13px;
+    }
+    .dashboard-reminder-text {
+      display: block; width: 100%; min-height: 90px; box-sizing: border-box;
+      border: 1px solid #dfb7c6; border-radius: 9px; padding: 9px 11px;
+      background: #fff; color: #553b46; font: inherit; resize: vertical;
+    }
+    .dashboard-reminder-editor-actions {
+      display: flex; justify-content: flex-end; gap: 8px; margin-top: 9px;
+    }
+    .dashboard-reminder-editor-actions button {
+      border: 1px solid #dca2b6; border-radius: 16px; padding: 6px 13px;
+      background: #fff; color: #8b4265; font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .dashboard-reminder-editor-actions .dashboard-reminder-save-btn {
+      background: #c86f91; color: #fff; border-color: #c86f91;
+    }
+    @media (max-width: 700px) {
+      .dashboard-reminder-card > .dashboard-reminder-edit-btn {
+        position: static; display: inline-flex; margin: 8px 0;
       }
     }
   </style>
@@ -740,7 +780,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-header-hitboxes-v14"></script>
+  <script src="admin.js?v=20261204-dashboard-reminder-v15"></script>
 
 
   <style id="registration-grouped-layout-v1">
