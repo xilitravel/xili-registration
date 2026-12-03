@@ -14,22 +14,26 @@
 <meta name="xili-admin-build" content="v110-unique-script-and-style">
 
 
-  <!-- V11：確保「查看網站」整顆按鈕都可點擊，避免標頭裝飾層遮住左側 -->
+  <!-- V12：透明點擊區以整個頁首定位，對齊背景圖上的兩顆按鈕 -->
   <style>
-    .admin-header-actions {
-      position: relative;
-      z-index: 10020;
+    .admin-header {
+      position: relative !important;
     }
-    .admin-header-actions a.admin-btn-light[href="index.html"] {
-      position: relative;
-      z-index: 10021;
-      display: inline-flex;
-      align-items: center;
-      pointer-events: auto;
-      cursor: pointer;
+    .admin-header > .admin-header-actions {
+      position: absolute !important;
+      top: 0 !important;
+      right: 1.3% !important;
+      height: 100% !important;
+      z-index: 10030 !important;
+      pointer-events: none !important;
     }
-    .admin-header-actions a.admin-btn-light[href="index.html"] > * {
-      pointer-events: none;
+    .admin-header > .admin-header-actions .admin-btn {
+      position: relative !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+    .admin-header > .admin-header-actions .admin-btn > * {
+      pointer-events: none !important;
     }
   </style>
 
@@ -684,7 +688,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261203-room-card-by-lodging-v10"></script>
+  <script src="admin.js?v=20261203-header-hitarea-align-v12"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -714,5 +718,15 @@
     @media(max-width:620px){#registrations .registration-filter-grid{grid-template-columns:1fr}#registrations .registration-search-group{grid-column:auto}#registrations .registration-trip-summary td{padding:10px 7px}}
   </style>
 
-</body>
+  <script>
+    // 將頁首透明點擊區掛在全寬 header，而不是受 max-width 限制的 inner 容器。
+    document.addEventListener("DOMContentLoaded", function () {
+      const header = document.querySelector(".admin-header");
+      const actions = document.querySelector(".admin-header-actions");
+      if (header && actions && actions.parentElement !== header) {
+        header.appendChild(actions);
+      }
+    });
+  </script>
+\n</body>
 </html>
