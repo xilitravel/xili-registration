@@ -9312,3 +9312,163 @@ body.admin-body .admin-table {
 #trips .trip-count-legend > strong {
   color: #C6A46A !important;
 }
+
+
+/* 2026-12-03｜最終標題定位：六頁完全共用管理總覽的標題軸線 */
+#dashboard > .dashboard-heading,
+#trips > .trip-management-header,
+#registrations > h2.admin-page-title,
+#payments > h2.admin-page-title,
+#boarding > h2.admin-page-title,
+#settings > h2.admin-page-title {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-height:68px !important;
+  height:auto !important;
+  margin:0 0 22px 0 !important;
+  padding:22px 0 14px 0 !important;
+  border:0 !important;
+  border-bottom:1px solid #e5bdc9 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  position:relative !important;
+  left:0 !important;
+  transform:none !important;
+}
+
+/* 總覽／行程頁：標題與右側工具列同列，標題不被工具列推擠 */
+#dashboard > .dashboard-heading,
+#trips > .trip-management-header {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+}
+#dashboard > .dashboard-heading > div:first-child,
+#trips > .trip-management-header > .trip-heading-copy {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:auto !important;
+  min-width:0 !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+
+/* 六頁標題共用相同的文字起點與垂直中心 */
+#dashboard h2.admin-page-title,
+#trips h2.admin-page-title,
+#registrations > h2.admin-page-title,
+#payments > h2.admin-page-title,
+#boarding > h2.admin-page-title,
+#settings > h2.admin-page-title {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  box-sizing:border-box !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-right:0 !important;
+  border-left:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  line-height:1.18 !important;
+  font-family:inherit !important;
+  font-size:36px !important;
+  font-weight:800 !important;
+  color:#913f50 !important;
+  white-space:nowrap !important;
+  transform:none !important;
+}
+#dashboard h2.admin-page-title > span,
+#trips h2.admin-page-title > span,
+#registrations > h2.admin-page-title > span,
+#payments > h2.admin-page-title > span,
+#boarding > h2.admin-page-title > span,
+#settings > h2.admin-page-title > span {
+  display:inline-block !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  font-size:36px !important;
+  line-height:1.18 !important;
+  font-weight:800 !important;
+}
+
+/* 六個圖示固定同一個 36×36 圖框；圖框與文字間距一致 */
+#dashboard h2.admin-page-title img.admin-page-title-icon,
+#trips h2.admin-page-title img.admin-page-title-icon,
+#registrations > h2.admin-page-title img.admin-page-title-icon,
+#payments > h2.admin-page-title img.admin-page-title-icon,
+#boarding > h2.admin-page-title img.admin-page-title-icon,
+#settings > h2.admin-page-title img.admin-page-title-icon {
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  flex:0 0 36px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+
+/* 不允許標題偽元素產生直線或額外裝飾 */
+#dashboard h2.admin-page-title::before,
+#dashboard h2.admin-page-title::after,
+#trips h2.admin-page-title::before,
+#trips h2.admin-page-title::after,
+#registrations > h2.admin-page-title::before,
+#registrations > h2.admin-page-title::after,
+#payments > h2.admin-page-title::before,
+#payments > h2.admin-page-title::after,
+#boarding > h2.admin-page-title::before,
+#boarding > h2.admin-page-title::after,
+#settings > h2.admin-page-title::before,
+#settings > h2.admin-page-title::after {
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  width:0 !important;
+}
+
+/* 頁面標題不顯示說明文字，工具列與表單內容維持原樣 */
+#dashboard > .dashboard-heading .admin-description,
+#trips > .trip-management-header .admin-description,
+#registrations > .admin-description,
+#payments > .admin-description,
+#boarding > .admin-description,
+#settings > .admin-description { display:none !important; }
+
+@media (max-width:760px) {
+  #dashboard > .dashboard-heading,
+  #trips > .trip-management-header { flex-wrap:wrap !important; }
+  #dashboard > .dashboard-heading > .dashboard-toolbar,
+  #trips > .trip-management-header > .trip-heading-actions {
+    width:100% !important;
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+  #dashboard h2.admin-page-title,
+  #trips h2.admin-page-title,
+  #registrations > h2.admin-page-title,
+  #payments > h2.admin-page-title,
+  #boarding > h2.admin-page-title,
+  #settings > h2.admin-page-title,
+  #dashboard h2.admin-page-title > span,
+  #trips h2.admin-page-title > span,
+  #registrations > h2.admin-page-title > span,
+  #payments > h2.admin-page-title > span,
+  #boarding > h2.admin-page-title > span,
+  #settings > h2.admin-page-title > span { font-size:32px !important; }
+}
