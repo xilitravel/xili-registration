@@ -212,6 +212,20 @@ function updateAllSectionRefreshTimestamps(status = "success") {
   });
 }
 
+function updateSectionRefreshTimestamp(section, status = "success") {
+  const stamp = new Date().toLocaleString("zh-TW", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  });
+  new Set([section, "dashboard"]).forEach(name => {
+    const el = document.getElementById("refreshTimestamp-" + name);
+    if (!el) return;
+    el.textContent = status === "success" ? stamp : "更新失敗";
+    el.classList.toggle("is-error", status !== "success");
+    el.title = status === "success" ? "此頁資料已重新載入" : String(status);
+  });
+}
+
 async function loadAllData() {
   if (dashboardLoadInProgress) return;
   dashboardLoadInProgress = true;
@@ -352,7 +366,7 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
   const originalHTML = button.innerHTML;
   button.disabled = true;
   button.classList.add("is-loading");
-  button.innerHTML = '<svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 5l3 2M4 17l3 2a7 7 0 0 0 11.5-4"/></svg><span>更新中…</span>';
+  button.innerHTML = '<svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>更新中…</span>';
   try {
     await Promise.all([loadTrips(), loadRegistrations(), loadPayments()]);
     renderTrips();
@@ -375,13 +389,30 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
 document.querySelectorAll("[data-refresh-data]").forEach(button => {
   if (button.id === "dashboardRefreshBtn" || button.id === "tripsRefreshBtn") return;
   button.addEventListener("click", async () => {
-    if (dashboardLoadInProgress) return;
+    if (dashboardLoadInProgress || button.disabled) return;
+    const section = button.closest("[data-refresh-section]")?.dataset.refreshSection || "";
     const oldHTML = button.innerHTML;
     button.disabled = true;
     button.classList.add("is-loading");
-    button.innerHTML = '<svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 5l3 2M4 17l3 2a7 7 0 0 0 11.5-4"/></svg><span>更新中…</span>';
-    try { await loadAllData(); }
-    finally {
+    button.innerHTML = '<svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>同步中…</span>';
+    try {
+      // 僅重載目前頁面需要的資料，減少不必要的 API 請求與整頁重繪。
+      if (section === "registrations") {
+        await loadRegistrations();
+      } else if (section === "payments") {
+        await loadPayments();
+      } else if (section === "boarding") {
+        await loadBoardingLocations();
+        populateTripFilters();
+      } else {
+        await loadAllData();
+      }
+      updateSectionRefreshTimestamp(section, "success");
+    } catch (error) {
+      updateSectionRefreshTimestamp(section, error && error.message ? error.message : "資料載入失敗");
+      console.error(section + " 即時更新失敗：", error);
+      alert("即時更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
+    } finally {
       button.disabled = false;
       button.classList.remove("is-loading");
       button.innerHTML = oldHTML;
