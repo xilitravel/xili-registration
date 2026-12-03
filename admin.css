@@ -9494,17 +9494,28 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
 @media(max-width:760px){#dashboard .dashboard-heading,#trips .admin-section-header.trip-management-header{height:auto!important;min-height:66px!important;flex-wrap:wrap!important}#dashboard .dashboard-heading>div:first-child,#trips .trip-management-header .trip-heading-copy{width:100%!important;justify-content:flex-start!important}#dashboard .dashboard-heading h2.admin-page-title,#trips .trip-management-header .trip-heading-copy h2.admin-page-title,#registrations>h2.admin-page-title,#payments>h2.admin-page-title,#boarding>h2.admin-page-title,#settings>h2.admin-page-title{font-size:32px!important}}
 
 
-/* V6｜依 12/03 最新回傳畫面：直接標題頁與管理總覽標題原點對齊
-   僅平移標題列（含底線），不改 section、內容卡片、篩選器或工具列的排版流。 */
-#registrations > h2.admin-page-title,
-#payments > h2.admin-page-title,
-#boarding > h2.admin-page-title,
+/* V7｜僅校正四個指定頁面的標題起點。管理總覽、行程管理完全不套用。
+   依使用者最新截圖：四頁原點分別偏右，移回主內容共同左基準；
+   transform/relative 位移不改卡片、篩選器或表格的排版流。 */
+#registrations > h2.admin-page-title {
+  position: relative !important;
+  left: -37px !important;
+  top: -9px !important;
+}
+#payments > h2.admin-page-title {
+  position: relative !important;
+  left: -24px !important;
+  top: -4px !important;
+}
+#boarding > h2.admin-page-title {
+  position: relative !important;
+  left: -15px !important;
+  top: 0 !important;
+}
 #settings > h2.admin-page-title {
   position: relative !important;
-  left: 16px !important;
-  top: 15px !important;
-  width: calc(100% - 16px) !important;
-  margin-bottom: 7px !important;
+  left: -48px !important;
+  top: -22px !important;
 }
 @media (max-width: 760px) {
   #registrations > h2.admin-page-title,
@@ -9513,7 +9524,5 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   #settings > h2.admin-page-title {
     left: 0 !important;
     top: 0 !important;
-    width: 100% !important;
-    margin-bottom: 22px !important;
   }
 }
