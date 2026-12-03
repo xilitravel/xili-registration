@@ -9307,3 +9307,8 @@ body.admin-body .admin-table {
     justify-content:flex-start !important;
   }
 }
+
+/* User requested champagne gold for the registration-count legend heading only */
+#trips .trip-count-legend > strong {
+  color: #C6A46A !important;
+}
