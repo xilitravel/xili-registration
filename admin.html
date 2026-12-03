@@ -1056,7 +1056,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-refresh-timestamp-font-v30"></script>
+  <script src="admin.js?v=20261204-refresh-timestamp-font-v31"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -1086,15 +1086,16 @@
     @media(max-width:620px){#registrations .registration-filter-grid{grid-template-columns:1fr}#registrations .registration-search-group{grid-column:auto}#registrations .registration-trip-summary td{padding:10px 7px}}
   </style>
 \n
-<style id="refresh-timestamp-font-match-dashboard-v30">
-/* Match the refresh timestamp text on the five remaining pages to Dashboard's visual scale.
-   Dashboard and Trip Management remain untouched. */
-#trips .section-refresh-updated,
-#registrations .section-refresh-updated,
-#payments .section-refresh-updated,
-#boarding .section-refresh-updated,
-#settings .section-refresh-updated {
-  font-size:14px !important;
+
+<style id="refresh-timestamp-font-match-dashboard-v31">
+/* Dashboard and Trip Management remain the reference and are not changed.
+   Apply the same 13px base text size to the four secondary-page timestamps,
+   targeting their actual data-refresh-section wrappers. */
+[data-refresh-section="registrations"] .section-refresh-updated,
+[data-refresh-section="payments"] .section-refresh-updated,
+[data-refresh-section="boarding"] .section-refresh-updated,
+[data-refresh-section="settings"] .section-refresh-updated {
+  font-size:13px !important;
   line-height:1.35 !important;
 }
 </style>
