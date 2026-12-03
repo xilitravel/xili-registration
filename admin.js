@@ -26,6 +26,7 @@ const recentlyDeletedTripIds = new Set();
 let boardingData = [];
 
 let registrationData = [];
+let registrationGroupCache = new Map();
 
 let paymentData = [];
 let adminToken = "";
@@ -230,6 +231,7 @@ async function loadAllData() {
       ]);
       updateDashboard();
       populateTripFilters();
+      renderRegistrations();
     })();
 
     // 避免 API 或網路沒有回應時，畫面永遠停留在載入中。
@@ -1628,47 +1630,134 @@ function maskIdNumber(value) {
   return id.slice(0, 3) + "＊".repeat(Math.max(0, id.length - 5)) + id.slice(-2);
 }
 
+function registrationTripStatus(trip) {
+  const status = String(trip?.status || "").trim();
+  return ["已取消", "已下架", "取消"].includes(status) ? "cancelled" : "active";
+}
+
+function registrationBuildGroups() {
+  const tripById = new Map();
+  const tripByName = new Map();
+  (Array.isArray(tripsData) ? tripsData : []).forEach(trip => {
+    const id = String(trip.tripId || trip.id || "").trim();
+    const name = String(trip.name || trip.title || "").trim();
+    if (id) tripById.set(id, trip);
+    if (name) tripByName.set(name, trip);
+  });
+  const groups = new Map();
+  registrationData.forEach(item => {
+    const id = String(item.tripId || "").trim();
+    const name = String(item.tripName || item.sheetName || "未歸屬行程").trim();
+    const trip = (id && tripById.get(id)) || tripByName.get(name) || null;
+    const key = id ? `id:${id}` : `name:${name}`;
+    if (!groups.has(key)) {
+      groups.set(key, {
+        key, tripId: id, name: String(trip?.name || trip?.title || name),
+        date: String(trip?.date || ""), capacity: Number(trip?.maxPeople || trip?.capacity || 0),
+        trip, tripState: trip ? registrationTripStatus(trip) : "archived", rows: []
+      });
+    }
+    groups.get(key).rows.push(item);
+  });
+  const orderById = new Map((Array.isArray(paymentData) ? paymentData : []).map(order => [String(order.orderId || ""), order]));
+  groups.forEach(group => {
+    group.rows.forEach(item => {
+      const order = item.orderId ? orderById.get(String(item.orderId)) : null;
+      item.__paymentStatus = String(order?.paymentStatus || order?.status || "未建立付款單").trim();
+    });
+    group.paidCount = group.rows.filter(item => ["已結清", "已付款", "已繳費"].includes(item.__paymentStatus)).length;
+    group.cancelledCount = group.rows.filter(item => item.__paymentStatus === "已取消").length;
+    group.pendingCount = group.rows.filter(item => !["已結清", "已付款", "已繳費", "已取消"].includes(item.__paymentStatus)).length;
+  });
+  return [...groups.values()].sort((a,b) => {
+    if (a.date && b.date && a.date !== b.date) return a.date.localeCompare(b.date);
+    if (a.date && !b.date) return -1;
+    if (!a.date && b.date) return 1;
+    return a.name.localeCompare(b.name,"zh-Hant");
+  });
+}
+
+function registrationRowsMatchFilters(group, item) {
+  const tripFilter = document.getElementById("registrationTripFilter")?.value || "";
+  const boardingFilter = document.getElementById("registrationBoardingFilter")?.value || "";
+  const paymentFilter = document.getElementById("registrationStatusFilter")?.value || "";
+  const search = (document.getElementById("registrationSearch")?.value || "").trim().toLowerCase();
+  const stateFilter = document.getElementById("registrationTripStateFilter")?.value || "active";
+  if (tripFilter && String(group.tripId || group.key) !== String(tripFilter)) return false;
+  if (stateFilter !== "all" && group.tripState !== stateFilter) return false;
+  if (boardingFilter && ![item.boarding1, item.boarding2].some(value => String(value || "").trim() === boardingFilter)) return false;
+  if (paymentFilter && item.__paymentStatus !== paymentFilter) return false;
+  if (search) {
+    const searchable = [group.name,item.name,item.phone,item.orderId,item.registrationId,item.idNumber].join(" ").toLowerCase();
+    if (!searchable.includes(search)) return false;
+  }
+  return true;
+}
+
+function registrationExportRows(rows, fileName) {
+  if (!rows.length) { alert("目前沒有可匯出的報名資料。"); return; }
+  const headers = ["行程", "姓名", "出生年月日", "身分證字號（遮蔽）", "電話", "上車點1", "上車點2", "同意人鏡", "房型", "繳費狀態", "報名編號"];
+  const csvRows = [headers, ...rows.map(item => [item.tripName, item.name, item.birthDate, maskIdNumber(item.idNumber), item.phone, item.boarding1, item.boarding2, item.photoConsent, item.room, item.__paymentStatus || "未建立付款單", item.orderId || item.registrationId])];
+  const csv = "\uFEFF" + csvRows.map(row => row.map(value => `"${String(value ?? "").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a"); link.href=url; link.download=fileName; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderRegistrations() {
   const tbody = document.getElementById("registrationsTableBody");
   if (!tbody) return;
-
-  // 將原本的報名團體表格改為旅客個人資料表格
-  const table = tbody.closest("table");
-  if (table) {
-    const thead = table.querySelector("thead");
-    if (thead) {
-      thead.innerHTML = `<tr>
-        <th>行程</th><th>姓名</th><th>出生年月日</th><th>身分證字號</th>
-        <th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th>
-      </tr>`;
-    }
-  }
-
-  const filter = document.getElementById("registrationTripFilter");
-  const selectedTrip = filter ? filter.value : "";
-  const rows = registrationData.filter(item => !selectedTrip || String(item.tripId) === String(selectedTrip) || item.tripName === selectedTrip);
-
-  if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="9" class="empty-data">目前沒有報名資料</td></tr>`;
+  registrationGroupCache = new Map();
+  const groups = registrationBuildGroups();
+  const selectedGroups = groups.map(group => ({...group, rows:group.rows.filter(item => registrationRowsMatchFilters(group,item))})).filter(group => group.rows.length);
+  const visiblePeople = selectedGroups.reduce((sum,group)=>sum+group.rows.length,0);
+  const heading = document.querySelector("#registrations .admin-section-header h3");
+  if (heading) heading.textContent = `報名資料列表｜${selectedGroups.length} 團・${visiblePeople} 人`;
+  if (!selectedGroups.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty-data">此分類目前沒有報名資料</td></tr>`;
     return;
   }
-
-  tbody.innerHTML = rows.map(item => `
-    <tr>
-      <td>${escapeHTML(item.tripName)}</td>
-      <td>${escapeHTML(item.name)}</td>
-      <td>${escapeHTML(item.birthDate)}</td>
-      <td><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td>
-      <td>${escapeHTML(item.phone)}</td>
-      <td>${escapeHTML(item.boarding1)}</td>
-      <td>${escapeHTML(item.boarding2)}</td>
-      <td>${escapeHTML(item.photoConsent)}</td>
-      <td>${escapeHTML(item.room)}</td>
+  tbody.innerHTML = selectedGroups.map((group,index) => {
+    const key = `reggroup-${index}`;
+    registrationGroupCache.set(key,group.rows);
+    const people = group.rows.length;
+    const capacityText = group.capacity ? `${people} / ${group.capacity} 人` : `${people} 人`;
+    const tripDate = group.date ? `${group.date}｜` : "";
+    const tripLabel = `${tripDate}${group.name}`;
+    const tripStatus = group.tripState === "cancelled" ? "已取消行程" : group.tripState === "archived" ? "歷史／已刪除行程" : "正常行程";
+    const paySummary = `已結清 ${group.paidCount} ・待付款 ${group.pendingCount}${group.cancelledCount ? ` ・已取消 ${group.cancelledCount}` : ""}`;
+    return `<tr class="registration-trip-summary" data-group-row="${key}">
+      <td><div class="registration-trip-main"><button type="button" class="registration-expand-btn" data-expand-group="${key}" aria-expanded="false">＋ 展開</button><div><span class="registration-trip-name">${escapeHTML(tripLabel)}</span><small class="registration-trip-meta">${escapeHTML(tripStatus)}${group.trip?.type ? `・${escapeHTML(group.trip.type)}` : ""}</small></div></div></td>
+      <td><span class="registration-count-pill">${escapeHTML(capacityText)}</span></td>
+      <td><span class="registration-status-pill ${group.pendingCount===0 && group.cancelledCount===0 ? "paid" : ""}">${escapeHTML(paySummary)}</span></td>
+      <td><div class="registration-group-actions"><button type="button" class="admin-btn admin-btn-light" data-export-group="${key}">匯出本團</button></div></td>
     </tr>
-  `).join("");
+    <tr class="registration-detail-row" data-detail-row="${key}" hidden><td colspan="4"><div class="registration-detail-wrap">
+      <table class="registration-detail-table"><thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th><th>繳費狀態</th></tr></thead>
+      <tbody>${group.rows.map(item=>`<tr><td>${escapeHTML(item.name)}</td><td>${escapeHTML(item.birthDate)}</td><td><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td><td>${escapeHTML(item.phone)}</td><td>${escapeHTML(item.boarding1)}</td><td>${escapeHTML(item.boarding2)}</td><td>${escapeHTML(item.photoConsent)}</td><td>${escapeHTML(item.room)}</td><td>${escapeHTML(item.__paymentStatus || "未建立付款單")}</td></tr>`).join("")}</tbody></table>
+      </div></td></tr>`;
+  }).join("");
 }
 
 document.getElementById("registrationsTableBody")?.addEventListener("click", event => {
+  const expand = event.target.closest("[data-expand-group]");
+  if (expand) {
+    const key = expand.dataset.expandGroup;
+    const detail = document.querySelector(`[data-detail-row="${key}"]`);
+    if (detail) {
+      const isOpen = !detail.hidden;
+      detail.hidden = isOpen;
+      expand.setAttribute("aria-expanded", String(!isOpen));
+      expand.textContent = isOpen ? "＋ 展開" : "－ 收合";
+    }
+    return;
+  }
+  const exportButton = event.target.closest("[data-export-group]");
+  if (exportButton) {
+    registrationExportRows(registrationGroupCache.get(exportButton.dataset.exportGroup) || [], `囍莉旅遊_本團報名名單.csv`);
+    return;
+  }
   const button = event.target.closest(".reveal-id-btn");
   if (!button) return;
   const span = button.previousElementSibling;
@@ -1686,6 +1775,7 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
 async function loadPayments() {
   paymentData = await apiPost({ action: "adminGetOrders", token: adminToken });
   renderPayments();
+  renderRegistrations();
   renderDashboardTripList();
   renderDashboardRecentTrips();
 }
@@ -1728,91 +1818,54 @@ document.getElementById("paymentStatusFilter")?.addEventListener("change",render
 // =====================================================
 
 function populateTripFilters() {
-
-  const filters = [
-
-    document.getElementById("registrationTripFilter"),
-
-    document.getElementById("paymentTripFilter")
-
-  ];
-
-
-  filters.forEach(select => {
-
-    if (!select) return;
-
-
-    const currentValue =
-      select.value;
-
-
-    select.innerHTML = `
-
-      <option value="">
-        所有行程
-      </option>
-
-    `;
-
-
-    tripsData.forEach(trip => {
-
-      const id =
-        trip.tripId || trip.id || "";
-
-      const name =
-        trip.name || trip.title || "";
-
-
-      const option =
-        document.createElement("option");
-
-
-      option.value = id;
-
-      option.textContent = name;
-
-
-      select.appendChild(option);
-
+  const registrationSelect = document.getElementById("registrationTripFilter");
+  if (registrationSelect) {
+    const current = registrationSelect.value;
+    registrationSelect.innerHTML = `<option value="">所有行程</option>`;
+    registrationBuildGroups().forEach(group => {
+      const option = document.createElement("option");
+      option.value = String(group.tripId || group.key);
+      option.textContent = `${group.date ? `${group.date}｜` : ""}${group.name}${group.tripState === "cancelled" ? "（已取消）" : group.tripState === "archived" ? "（歷史）" : ""}`;
+      registrationSelect.appendChild(option);
     });
-
-
-    select.value = currentValue;
-
-  });
-
+    registrationSelect.value = current;
+  }
+  const paymentSelect = document.getElementById("paymentTripFilter");
+  if (paymentSelect) {
+    const current = paymentSelect.value;
+    paymentSelect.innerHTML = `<option value="">所有行程</option>`;
+    tripsData.forEach(trip => {
+      const id = String(trip.tripId || trip.id || "");
+      const option = document.createElement("option");
+      option.value = id;
+      option.textContent = `${trip.date ? `${trip.date}｜` : ""}${trip.name || trip.title || id}`;
+      paymentSelect.appendChild(option);
+    });
+    paymentSelect.value = current;
+  }
+  const boardingSelect = document.getElementById("registrationBoardingFilter");
+  if (boardingSelect) {
+    const current = boardingSelect.value;
+    const registeredPoints = (Array.isArray(registrationData)?registrationData:[]).flatMap(item=>[item.boarding1,item.boarding2]);
+    const managedPoints = (Array.isArray(boardingData)?boardingData:[]).map(item=>item.name || item.location || item.boardingPoint || "");
+    const points = [...new Set([...registeredPoints,...managedPoints].map(value=>String(value||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    boardingSelect.innerHTML = `<option value="">所有上車地點</option>` + points.map(point=>`<option value="${escapeHTML(point)}">${escapeHTML(point)}</option>`).join("");
+    boardingSelect.value = current;
+  }
 }
 
-
-document.getElementById("registrationTripFilter")?.addEventListener("change", renderRegistrations);
-
+["registrationTripFilter","registrationBoardingFilter","registrationTripStateFilter","registrationStatusFilter"].forEach(id=>document.getElementById(id)?.addEventListener("change",renderRegistrations));
+document.getElementById("registrationSearch")?.addEventListener("input",renderRegistrations);
 
 // =====================================================
 // 報名資料匯出
 // =====================================================
 
-document.getElementById("exportRegistrationBtn")
-  .addEventListener("click", () => {
-    const filter = document.getElementById("registrationTripFilter");
-    const selectedTrip = filter ? filter.value : "";
-    const rows = registrationData.filter(item => !selectedTrip || String(item.tripId) === String(selectedTrip) || item.tripName === selectedTrip);
-    if (!rows.length) {
-      alert("目前沒有可匯出的報名資料。");
-      return;
-    }
-    const headers = ["行程", "姓名", "出生年月日", "身分證字號", "電話", "上車點1", "上車點2", "同意人鏡", "房型"];
-    const csvRows = [headers, ...rows.map(item => [item.tripName, item.name, item.birthDate, maskIdNumber(item.idNumber), item.phone, item.boarding1, item.boarding2, item.photoConsent, item.room])];
-    const csv = "\uFEFF" + csvRows.map(row => row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "囍莉旅遊_報名資料.csv";
-    link.click();
-    URL.revokeObjectURL(url);
-  });
+document.getElementById("exportRegistrationBtn")?.addEventListener("click", () => {
+  const groups = registrationBuildGroups();
+  const rows = groups.flatMap(group=>group.rows.filter(item=>registrationRowsMatchFilters(group,item)));
+  registrationExportRows(rows,"囍莉旅遊_報名名單_目前篩選.csv");
+});
 
 
 // =====================================================

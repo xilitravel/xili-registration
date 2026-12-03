@@ -369,45 +369,39 @@
         
 
 
-        <div class="admin-filter">
-
+        <div class="admin-filter registration-filter-grid">
+          <div class="admin-form-group registration-search-group">
+            <label for="registrationSearch">快速搜尋</label>
+            <input id="registrationSearch" type="search" placeholder="姓名、電話、報名編號或行程名稱…" autocomplete="off">
+          </div>
           <div class="admin-form-group">
-
             <label for="registrationTripFilter">選擇行程</label>
-
-            <select id="registrationTripFilter">
-              <option value="">所有行程</option>
-            </select>
-
+            <select id="registrationTripFilter"><option value="">所有行程</option></select>
           </div>
-
-
           <div class="admin-form-group">
-
             <label for="registrationBoardingFilter">上車地點</label>
-
-            <select id="registrationBoardingFilter">
-              <option value="">所有上車地點</option>
-            </select>
-
+            <select id="registrationBoardingFilter"><option value="">所有上車地點</option></select>
           </div>
-
-
           <div class="admin-form-group">
-
-            <label for="registrationStatusFilter">報名狀態</label>
-
+            <label for="registrationTripStateFilter">行程分類</label>
+            <select id="registrationTripStateFilter">
+              <option value="active">正常行程</option>
+              <option value="cancelled">已取消行程</option>
+              <option value="archived">已刪除／歷史行程</option>
+              <option value="all">全部行程</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="registrationStatusFilter">繳費狀態</label>
             <select id="registrationStatusFilter">
               <option value="">所有狀態</option>
-              <option value="待確認">待確認</option>
-              <option value="已確認">已確認</option>
+              <option value="待付款">待付款</option>
+              <option value="已結清">已結清</option>
               <option value="已取消">已取消</option>
+              <option value="未建立付款單">未建立付款單</option>
             </select>
-
           </div>
-
         </div>
-
 
         <div class="admin-card">
 
@@ -424,20 +418,8 @@
 
           <div class="admin-table-wrapper">
 
-            <table class="admin-table">
-
-              <thead>
-                <tr>
-                  <th>報名編號</th>
-                  <th>行程</th>
-                  <th>報名人</th>
-                  <th>電話</th>
-                  <th>人數</th>
-                  <th>第一上車地點</th>
-                  <th>報名狀態</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
+            <table class="admin-table registration-group-table">
+              <thead><tr><th>行程／名單</th><th>報名人數</th><th>繳費概況</th><th>操作</th></tr></thead>
 
               <tbody id="registrationsTableBody">
 
@@ -681,7 +663,35 @@
   </main>
 
 
-  <script src="admin.js?v=20261203-delete-trip-sync-v1"></script>
+  <script src="admin.js?v=20261203-registration-grouped-v1"></script>
+
+
+  <style id="registration-grouped-layout-v1">
+    #registrations .registration-filter-grid{display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(4,minmax(150px,1fr));gap:14px;align-items:end}
+    #registrations .registration-filter-grid .admin-form-group{min-width:0}
+    #registrations #registrationSearch{width:100%;min-height:46px;border:1px solid #ead5df;border-radius:14px;padding:10px 14px;background:#fffdfd;color:#63414f;font:inherit}
+    #registrations .registration-group-table{border-collapse:separate;border-spacing:0 9px}
+    #registrations .registration-trip-summary td{background:#fffdfd;border-top:1px solid #ead5df;border-bottom:1px solid #ead5df;padding:14px 12px;vertical-align:middle}
+    #registrations .registration-trip-summary td:first-child{border-left:1px solid #ead5df;border-radius:15px 0 0 15px}
+    #registrations .registration-trip-summary td:last-child{border-right:1px solid #ead5df;border-radius:0 15px 15px 0}
+    #registrations .registration-trip-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #registrations .registration-expand-btn{border:0;background:#f9e6ee;color:#984d6a;border-radius:10px;padding:8px 11px;font-weight:700;cursor:pointer;white-space:nowrap}
+    #registrations .registration-trip-name{font-weight:800;color:#714253}
+    #registrations .registration-trip-meta{display:block;color:#947887;font-size:12px;margin-top:3px}
+    #registrations .registration-count-pill,#registrations .registration-status-pill{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;background:#fbe8ef;color:#a64b6c;font-weight:700;white-space:nowrap}
+    #registrations .registration-status-pill.paid{background:#e5f3e8;color:#39774c}
+    #registrations .registration-status-pill.cancelled{background:#f0e8f5;color:#7b5790}
+    #registrations .registration-group-actions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+    #registrations .registration-detail-row>td{padding:0 8px 12px!important;background:transparent!important;border:0!important}
+    #registrations .registration-detail-wrap{border:1px solid #ead5df;border-radius:14px;background:#fff;padding:12px;overflow-x:auto}
+    #registrations .registration-detail-table{width:100%;min-width:900px;border-collapse:collapse}
+    #registrations .registration-detail-table th{background:#f7e7ec;color:#82485e;padding:10px;text-align:left;font-size:13px}
+    #registrations .registration-detail-table td{border-bottom:1px solid #f0e5e9;padding:10px;font-size:13px;vertical-align:middle}
+    #registrations .registration-detail-table tr:last-child td{border-bottom:0}
+    #registrations .registration-empty-note{padding:18px;text-align:center;color:#a58a96}
+    @media(max-width:1100px){#registrations .registration-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#registrations .registration-search-group{grid-column:1/-1}}
+    @media(max-width:620px){#registrations .registration-filter-grid{grid-template-columns:1fr}#registrations .registration-search-group{grid-column:auto}#registrations .registration-trip-summary td{padding:10px 7px}}
+  </style>
 
 </body>
 </html>
