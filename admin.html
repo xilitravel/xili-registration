@@ -12,6 +12,27 @@
   
 <link rel="stylesheet" href="admin.css?v=20261203-heading-unified-v4">
 <meta name="xili-admin-build" content="v110-unique-script-and-style">
+
+
+  <!-- V11：確保「查看網站」整顆按鈕都可點擊，避免標頭裝飾層遮住左側 -->
+  <style>
+    .admin-header-actions {
+      position: relative;
+      z-index: 10020;
+    }
+    .admin-header-actions a.admin-btn-light[href="index.html"] {
+      position: relative;
+      z-index: 10021;
+      display: inline-flex;
+      align-items: center;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .admin-header-actions a.admin-btn-light[href="index.html"] > * {
+      pointer-events: none;
+    }
+  </style>
+
 </head>
 
 <body class="admin-body">
