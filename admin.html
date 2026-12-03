@@ -274,6 +274,104 @@
   background:none !important;
 }
 </style>
+
+<style id="six-page-title-rule-alignment-v23">
+/* V23: align the four secondary-page refresh controls with the established
+   Dashboard/Trip Management header row; one consistent full-width underline. */
+#registrations .section-refresh-head,
+#payments .section-refresh-head,
+#boarding .section-refresh-head,
+#settings .section-refresh-head{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  padding:14px 0 12px !important;
+  margin:0 0 18px !important;
+  border-bottom:1px solid #ead4cf !important;
+  box-shadow:none !important;
+}
+#registrations .section-refresh-head > .admin-page-title,
+#payments .section-refresh-head > .admin-page-title,
+#boarding .section-refresh-head > .admin-page-title,
+#settings .section-refresh-head > .admin-page-title{
+  display:flex !important;
+  align-items:center !important;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+#registrations .section-refresh-head > .section-refresh-toolbar,
+#payments .section-refresh-head > .section-refresh-toolbar,
+#boarding .section-refresh-head > .section-refresh-toolbar,
+#settings .section-refresh-head > .section-refresh-toolbar{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  white-space:nowrap !important;
+}
+#registrations .section-refresh-head::before,
+#registrations .section-refresh-head::after,
+#payments .section-refresh-head::before,
+#payments .section-refresh-head::after,
+#boarding .section-refresh-head::before,
+#boarding .section-refresh-head::after,
+#settings .section-refresh-head::before,
+#settings .section-refresh-head::after{
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+@media(max-width:1100px){
+  #registrations .section-refresh-head,
+  #payments .section-refresh-head,
+  #boarding .section-refresh-head,
+  #settings .section-refresh-head{
+    flex-wrap:wrap !important;
+    row-gap:10px !important;
+  }
+  #registrations .section-refresh-head > .admin-page-title,
+  #payments .section-refresh-head > .admin-page-title,
+  #boarding .section-refresh-head > .admin-page-title,
+  #settings .section-refresh-head > .admin-page-title{
+    flex:1 1 100% !important;
+  }
+  #registrations .section-refresh-head > .section-refresh-toolbar,
+  #payments .section-refresh-head > .section-refresh-toolbar,
+  #boarding .section-refresh-head > .section-refresh-toolbar,
+  #settings .section-refresh-head > .section-refresh-toolbar{
+    flex:1 1 100% !important;
+    justify-content:flex-end !important;
+  }
+}
+@media(max-width:650px){
+  #registrations .section-refresh-head > .section-refresh-toolbar,
+  #payments .section-refresh-head > .section-refresh-toolbar,
+  #boarding .section-refresh-head > .section-refresh-toolbar,
+  #settings .section-refresh-head > .section-refresh-toolbar{
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+}
+</style>
+
 </head>
 
 <body class="admin-body">
@@ -929,7 +1027,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-reminder-fast-inline-v17"></script>
+  <script src="admin.js?v=20261204-refresh-header-v23"></script>
 
 
   <style id="registration-grouped-layout-v1">
