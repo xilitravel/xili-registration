@@ -9202,3 +9202,108 @@ body.admin-body .admin-table {
     width:100% !important; justify-content:flex-start !important; flex-wrap:wrap !important;
   }
 }
+
+
+/* FINAL USER SCREENSHOT MATCH — headings follow Registration/Payments geometry */
+#dashboard > .dashboard-heading,
+#trips > .trip-management-header {
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+  width:100% !important;
+  min-height:68px !important;
+  height:auto !important;
+  margin:0 0 22px !important;
+  padding:0 0 14px !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  border-bottom:1px solid #e5bdc9 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#dashboard > .dashboard-heading {
+  /* Dashboard's premium container previously added its own top/side offsets. */
+  padding-top:22px !important;
+}
+#dashboard > .dashboard-heading > div:first-child,
+#trips > .trip-management-header > .trip-heading-copy {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+#dashboard > .dashboard-heading h2.admin-page-title,
+#trips > .trip-management-header h2.admin-page-title,
+#registrations > h2.admin-page-title,
+#payments > h2.admin-page-title {
+  position:relative !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex:0 0 auto !important;
+  width:max-content !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-right:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  white-space:nowrap !important;
+}
+#dashboard > .dashboard-heading h2.admin-page-title::before,
+#dashboard > .dashboard-heading h2.admin-page-title::after,
+#trips > .trip-management-header h2.admin-page-title::before,
+#trips > .trip-management-header h2.admin-page-title::after {
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  width:0 !important;
+}
+#dashboard > .dashboard-heading h2.admin-page-title img.admin-page-title-icon,
+#trips > .trip-management-header h2.admin-page-title img.admin-page-title-icon,
+#registrations > h2.admin-page-title img.admin-page-title-icon,
+#payments > h2.admin-page-title img.admin-page-title-icon {
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  flex:0 0 36px !important;
+  object-fit:contain !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+#dashboard > .dashboard-heading > .dashboard-toolbar,
+#trips > .trip-management-header > .trip-heading-actions {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+@media (max-width:760px) {
+  #dashboard > .dashboard-heading,
+  #trips > .trip-management-header {
+    flex-wrap:wrap !important;
+  }
+  #dashboard > .dashboard-heading > .dashboard-toolbar,
+  #trips > .trip-management-header > .trip-heading-actions {
+    width:100% !important;
+    justify-content:flex-start !important;
+  }
+}
