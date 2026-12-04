@@ -402,14 +402,23 @@
 </style>
 
 
-<style id="trip-list-header-color-fix-v39">
-/* V39｜行程列表表頭回到柔和櫻花粉；補齊右側 scrollbar gutter 白縫 */
+<style id="trip-list-header-edge-fix-v40">
+/* V40｜移除 V39 固定尺寸偽元素造成的右側缺角，讓表格貼齊卡片右緣 */
+.trip-list-card {
+  padding-right: 0 !important;
+  overflow: hidden !important;
+}
 .trip-table-wrapper {
   width: 100% !important;
+  max-width: 100% !important;
   position: relative !important;
-  overflow-x: auto !important;
+  overflow: hidden !important;
+  margin-right: 0 !important;
 }
-.trip-admin-table { width: 100% !important; }
+.trip-admin-table {
+  width: 100% !important;
+  table-layout: auto;
+}
 .trip-admin-table thead,
 .trip-admin-table thead tr,
 .trip-admin-table thead th {
@@ -419,18 +428,7 @@
 .trip-admin-table thead th {
   color: #87485F !important;
 }
-/* 白色窄條來自表格容器右側可視空隙，不再對最後一格做超出容器的偽元素 */
-.trip-table-wrapper::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 22px;
-  height: 58px;
-  background: #F8E1E8;
-  pointer-events: none;
-  z-index: 2;
-}
+/* V39 的 ::after 固定 22px × 58px 色塊已移除；不再覆蓋或截斷表頭 */
 </style>
 
 </head>
