@@ -494,3 +494,13 @@ footer h2 { margin-bottom: 10px; }
 @media (max-width: 380px) {
   .brand-logo-image { width: min(82vw, 245px); }
 }
+
+
+/* ===== 囍莉旅遊｜精緻玫瑰導覽列（新版） ===== */
+.home-navbar { min-height:68px; background:#9b536c; box-shadow:0 2px 8px rgba(86,35,54,.10); border:0; }
+.home-navbar .nav-container { width:min(100%,1660px); min-height:68px; margin-inline:auto; padding:7px clamp(12px,2.2vw,34px); display:flex; align-items:center; justify-content:space-between; flex-wrap:nowrap; gap:clamp(4px,.7vw,14px); }
+.home-navbar a { min-height:50px; display:inline-flex; align-items:center; justify-content:center; flex:0 1 auto; padding:0 clamp(13px,1.5vw,25px); border-radius:999px; color:#fffaf8; font-size:clamp(13px,.88vw,16px); font-weight:700; letter-spacing:.025em; line-height:1.25; white-space:nowrap; transition:background-color .2s ease,color .2s ease; }
+.home-navbar a:hover,.home-navbar a:focus-visible,.home-navbar a.active { background:#fff8f4; color:#81364f; transform:none; outline:none; }
+.home-navbar a:focus-visible { box-shadow:0 0 0 3px rgba(255,255,255,.45); }
+@media (max-width:900px) { .home-navbar .nav-container { justify-content:flex-start; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-inline:12px; gap:5px; } .home-navbar .nav-container::-webkit-scrollbar { display:none; } .home-navbar a { flex:0 0 auto; min-height:46px; padding-inline:16px; font-size:14px; } }
+@media (max-width:480px) { .home-navbar,.home-navbar .nav-container { min-height:56px; } .home-navbar .nav-container { padding-block:5px; gap:3px; } .home-navbar a { min-height:42px; padding-inline:12px; font-size:12px; } }
