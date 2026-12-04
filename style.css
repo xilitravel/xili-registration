@@ -286,3 +286,37 @@ footer h2 { margin-bottom: 10px; }
   .xili-image-nav-grid { gap: 6px !important; }
   .xili-image-nav-grid a { flex-basis: 155px; }
 }
+
+
+/* FIX 2026-12-04：品牌 Logo 回到左上角品牌欄，禁止變成大橫幅 */
+.brand-header {
+  min-height: 82px !important;
+  height: auto !important;
+  padding: 8px clamp(16px, 3vw, 42px) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 18px !important;
+}
+.brand-logo {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 300px !important;
+  margin: 0 !important;
+}
+.brand-logo img {
+  width: clamp(190px, 18vw, 285px) !important;
+  max-width: 100% !important;
+  max-height: 72px !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+.header-actions { margin-left: auto !important; flex: 0 0 auto !important; }
+@media (max-width: 760px) {
+  .brand-header { flex-wrap: wrap !important; justify-content: space-between !important; padding: 8px 12px !important; min-height: 0 !important; }
+  .brand-logo { max-width: 220px !important; }
+  .brand-logo img { width: min(58vw, 220px) !important; max-height: 60px !important; }
+  .header-actions { margin-left: auto !important; width: auto !important; }
+}
