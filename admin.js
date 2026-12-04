@@ -28,6 +28,7 @@ let registrationData = [];
 let paymentData = [];
 let adminToken = "";
 let dashboardReminderCache = {};
+let dashboardReminderEditorState = { tripId: "", editId: "", content: "" };
 
 
 // =====================================================
@@ -720,8 +721,9 @@ function renderDashboardDetailStats(trip) {
       : value)
     .map(value => String(value || "").trim())
     .filter(value => value && !["自理", "無", "無住宿", "不需要"].includes(value));
-  // 房型選項是主要依據：勾選房型時即顯示；未勾選時隱藏。
-  const showRoomStatsCard = configuredRoomTypes.length > 0;
+  // 房型統計依行程「是否住宿」設定顯示；兼容布林值與字串 true。
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
+  const showRoomStatsCard = lodgingEnabled;
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
@@ -754,8 +756,8 @@ ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
         <button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="flex:0 0 auto;border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button>
       </div>
       <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${(dashboardReminderCache[String(tripId)]||[]).length?(dashboardReminderCache[String(tripId)]||[]).map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>
-      <div class="dashboard-reminder-editor" data-reminder-editor="${escapeHTML(tripId)}" hidden style="margin-top:10px;padding:10px;background:#fff8fb;border:1px solid #efd3df;border-radius:12px">
-        <textarea data-reminder-input="${escapeHTML(tripId)}" maxlength="1000" rows="3" placeholder="輸入提醒內容（僅後台可見）" style="display:block;width:100%;box-sizing:border-box;border:1px solid #dfb9ca;border-radius:10px;padding:10px;font:inherit;resize:vertical"></textarea>
+      <div class="dashboard-reminder-editor" data-reminder-editor="${escapeHTML(tripId)}" data-edit-id="${String(dashboardReminderEditorState.tripId) === String(tripId) ? escapeHTML(dashboardReminderEditorState.editId || "") : ""}" ${String(dashboardReminderEditorState.tripId) === String(tripId) ? "" : "hidden"} style="margin-top:10px;padding:10px;background:#fff8fb;border:1px solid #efd3df;border-radius:12px;display:${String(dashboardReminderEditorState.tripId) === String(tripId) ? "block" : "none"}">
+        <textarea data-reminder-input="${escapeHTML(tripId)}" maxlength="1000" rows="3" placeholder="輸入提醒內容（僅後台可見）" style="display:block;width:100%;box-sizing:border-box;border:1px solid #dfb9ca;border-radius:10px;padding:10px;font:inherit;resize:vertical">${String(dashboardReminderEditorState.tripId) === String(tripId) ? escapeHTML(dashboardReminderEditorState.content || "") : ""}</textarea>
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
           <button type="button" data-reminder-save="${escapeHTML(tripId)}" style="border:0;background:#d96d8d;color:#fff;border-radius:16px;padding:7px 14px;font-weight:700;cursor:pointer">儲存</button>
           <button type="button" data-reminder-cancel="${escapeHTML(tripId)}" style="border:1px solid #dfb9ca;background:#fff;color:#8c5268;border-radius:16px;padding:7px 14px;cursor:pointer">取消</button>
@@ -804,6 +806,7 @@ document.addEventListener("click", async event => {
       const feedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(String(tripId))}"]`);
       if (!editor || !input) return;
       editor.hidden = false;
+      editor.style.display = "block";
       editor.dataset.editId = edit ? String(edit.dataset.reminderEdit || "") : "";
       const current = edit ? (dashboardReminderCache[String(tripId)] || []).find(row => String(row.id) === String(edit.dataset.reminderEdit)) : null;
       if (edit && !current) {
@@ -811,19 +814,24 @@ document.addEventListener("click", async event => {
         loadDashboardTripReminders(tripId);
         return;
       }
-      input.value = current ? String(current.content || "") : "";
+      dashboardReminderEditorState = {
+        tripId: String(tripId),
+        editId: edit ? String(edit.dataset.reminderEdit || "") : "",
+        content: current ? String(current.content || "") : ""
+      };
+      input.value = dashboardReminderEditorState.content;
       if (feedback) feedback.textContent = "";
-      // 展開編輯區時不自動聚焦 textarea，避免瀏覽器第一次點擊就把畫面捲走。
-      // 使用者可直接點輸入框；編輯既有內容時聚焦但禁止捲動。
-      if (edit) {
-        try { input.focus({ preventScroll: true }); } catch (_) {}
-      }
+      // 新增／編輯第一次點擊就直接進入輸入狀態，且不讓焦點造成頁面跳位。
+      try { input.focus({ preventScroll: true }); } catch (_) {}
       return;
     }
     if (cancel) {
       const tripId = cancel.dataset.reminderCancel;
       const editor = document.querySelector(`[data-reminder-editor="${CSS.escape(String(tripId))}"]`);
-      if (editor) { editor.hidden = true; editor.dataset.editId = ""; }
+      if (editor) { editor.hidden = true; editor.style.display = "none"; editor.dataset.editId = ""; }
+      if (String(dashboardReminderEditorState.tripId) === String(tripId)) {
+        dashboardReminderEditorState = { tripId: "", editId: "", content: "" };
+      }
       return;
     }
     if (save) {
@@ -851,8 +859,11 @@ document.addEventListener("click", async event => {
         if (!reminderId && savedId) {
           dashboardReminderCache[key] = (dashboardReminderCache[key] || []).map(row => String(row.id) === tempId ? {...row,id:savedId} : row);
         }
+        if (String(dashboardReminderEditorState.tripId) === key) {
+          dashboardReminderEditorState = { tripId: "", editId: "", content: "" };
+        }
         if (trip) renderDashboardDetailStats(trip);
-        if (editor) { editor.hidden = true; editor.dataset.editId = ""; }
+        if (editor) { editor.hidden = true; editor.style.display = "none"; editor.dataset.editId = ""; }
       } catch (err) {
         dashboardReminderCache[key] = previous;
         if (trip) renderDashboardDetailStats(trip);
@@ -892,7 +903,20 @@ document.addEventListener("click", async event => {
   }
 });
 
+// Preserve in-progress reminder text if an async dashboard refresh redraws the detail panel.
+document.addEventListener("input", event => {
+  const input = event.target.closest("[data-reminder-input]");
+  if (!input) return;
+  const tripId = String(input.dataset.reminderInput || "");
+  if (String(dashboardReminderEditorState.tripId) === tripId) {
+    dashboardReminderEditorState.content = input.value;
+  }
+});
+
 function renderSelectedDashboardTripStats(tripId) {
+  if (dashboardReminderEditorState.tripId && String(dashboardReminderEditorState.tripId) !== String(tripId)) {
+    dashboardReminderEditorState = { tripId: "", editId: "", content: "" };
+  }
   const trip = (Array.isArray(tripsData) ? tripsData : []).find(item =>
     String(item.tripId || item.id || "") === String(tripId)
   );
