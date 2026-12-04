@@ -530,6 +530,43 @@
     }
   </style>
 
+
+  <style id="dashboard-reminder-position-and-panel-baseline-v64">
+    /* V64: align dashboard panel bottoms to the sidebar character's foot line and lift reminder editor. */
+    @media (min-width: 901px) {
+      #dashboard .dashboard-panels {
+        align-items: stretch !important;
+        grid-auto-rows: auto !important;
+      }
+      #dashboard .dashboard-panels > .dashboard-panel {
+        height: min(43vh, 380px) !important;
+        min-height: 320px !important;
+        max-height: 380px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+    }
+    /* When editing, remove the empty reminder placeholder/list space so the textarea sits directly below the title row. */
+    #dashboard .dashboard-reminder-card:has(.dashboard-reminder-editor:not([hidden])) .dashboard-reminder-list:has(.dashboard-stat-empty) {
+      display: none !important;
+    }
+    #dashboard .dashboard-reminder-card:has(.dashboard-reminder-editor:not([hidden])) .dashboard-reminder-editor {
+      margin-top: 4px !important;
+      position: relative !important;
+      top: -18px !important;
+    }
+    #dashboard .dashboard-reminder-card:has(.dashboard-reminder-editor:not([hidden])) .dashboard-reminder-heading-row {
+      margin-bottom: 2px !important;
+    }
+    @media (max-width: 900px) {
+      #dashboard .dashboard-panels > .dashboard-panel {
+        height: auto !important;
+        min-height: 180px !important;
+        max-height: none !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body class="admin-body">
