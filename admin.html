@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v42">
+<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v43">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -402,27 +402,29 @@
 </style>
 
 
-<style id="trip-list-edge-and-confirm-date-v42">
-/* V42：表格外層恢復白底，避免 V41 wrapper 粉色背景露出底邊 */
+<style id="trip-list-edge-and-confirm-date-v43">
+/* V43：表格本體右側比卡片短約 20px，向右延伸至卡片內緣 */
 .trip-list-card {
+  padding-left: 0 !important;
   padding-right: 0 !important;
   overflow: hidden !important;
   background-color: #FFFFFF !important;
 }
 .trip-list-card .trip-table-wrapper {
   box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  padding-right: 0 !important;
-  margin-right: 0 !important;
-  overflow: hidden !important;
+  width: calc(100% + 20px) !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 -20px 0 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
   background-color: #FFFFFF !important;
 }
 .trip-list-card .trip-admin-table {
   box-sizing: border-box !important;
   width: 100% !important;
   min-width: 100% !important;
-  max-width: 100% !important;
+  max-width: none !important;
   margin: 0 !important;
   border-spacing: 0 !important;
 }
@@ -432,7 +434,7 @@
   background-color: #F8E1E8 !important;
   background-image: none !important;
 }
-/* 成團確定日：改為淡奶油杏色；類型欄原有霧藍色不變 */
+/* 日期保持杏色、類型保持原本霧藍色 */
 .trip-list-card .trip-admin-table tbody td:nth-child(2) > span {
   background-color: #FFF0D8 !important;
   color: #8B6845 !important;
