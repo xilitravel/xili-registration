@@ -1320,23 +1320,63 @@ tripForm.addEventListener("submit", async event => {
   };
 
 
-  try {
+  // 先把新內容立即套用到後台本機資料，避免等待 Apps Script／GitHub 發布才更新列表。
+  const previousTrips = tripsData.slice();
+  const existingIndex = tripsData.findIndex(item =>
+    String(item.tripId || item.id || "") === String(tripId)
+    && String(tripId) !== ""
+  );
+  const localTripId = tripId || `local-${Date.now()}`;
+  const optimisticTrip = { ...trip, tripId: localTripId, id: trip.id || localTripId };
+  if (existingIndex >= 0) tripsData[existingIndex] = optimisticTrip;
+  else tripsData.unshift(optimisticTrip);
 
+  optimisticSavedTrips.push({
+    trip: optimisticTrip,
+    expiresAt: Date.now() + 120000
+  });
+
+  renderTrips();
+  updateDashboard();
+  populateTripFilters();
+  tripFormCard.style.display = "none";
+
+  const submitButton = tripForm.querySelector('button[type="submit"]');
+  const originalButtonText = submitButton ? submitButton.textContent : "";
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "同步發布中…";
+  }
+
+  // 使用頁面內提示，不跳出成功 alert；使用者可繼續操作其他頁面。
+  let saveNotice = document.getElementById("tripSaveInstantNotice");
+  if (!saveNotice) {
+    saveNotice = document.createElement("div");
+    saveNotice.id = "tripSaveInstantNotice";
+    saveNotice.setAttribute("role", "status");
+    saveNotice.style.cssText = "position:fixed;right:22px;bottom:22px;z-index:99999;padding:12px 18px;border:1px solid #dca2b6;border-radius:16px;background:#fff8fb;color:#8b4265;box-shadow:0 5px 20px #8b426522;font-weight:600;max-width:min(420px,90vw)";
+    document.body.appendChild(saveNotice);
+  }
+  saveNotice.textContent = "行程已立即更新列表，正在同步發布到網站…";
+
+  try {
     const savedResult = await apiPost({
       action: "saveTrip",
       token: adminToken,
       trip: trip
     });
 
-    // 後端若回傳更新後的 trip，優先採用；沒有回傳完整物件時使用表單值。
     const returnedTrip = savedResult && typeof savedResult === "object"
       ? (savedResult.trip && typeof savedResult.trip === "object" ? savedResult.trip : savedResult)
       : {};
-    const returnedId = returnedTrip.tripId || returnedTrip.id || trip.tripId || "";
-    const optimisticTrip = {
+    const returnedId = String(returnedTrip.tripId || returnedTrip.id || tripId || localTripId);
+    const committedTrip = {
+      ...optimisticTrip,
+      ...returnedTrip,
       ...trip,
       ...returnedTrip,
-      tripId: returnedId || `pending-${Date.now()}`,
+      tripId: returnedId,
+      id: returnedTrip.id || returnedId,
       formationConfirmDate: returnedTrip.formationConfirmDate
         || returnedTrip.confirmationDate
         || trip.formationConfirmDate,
@@ -1345,48 +1385,52 @@ tripForm.addEventListener("submit", async event => {
         || trip.formationConfirmDate
     };
 
-    // 編輯更新既有項目；新增則立即插入，不等 Pages/CDN 更新 trips.json。
-    const existingIndex = tripsData.findIndex(item =>
-      String(item.tripId || item.id || "") === String(tripId)
-      && String(tripId) !== ""
+    const committedIndex = tripsData.findIndex(item =>
+      String(item.tripId || item.id || "") === String(localTripId)
+      || String(item.tripId || item.id || "") === String(returnedId)
     );
-    if (existingIndex >= 0) tripsData[existingIndex] = optimisticTrip;
-    else tripsData.unshift(optimisticTrip);
+    if (committedIndex >= 0) tripsData[committedIndex] = committedTrip;
+    else tripsData.unshift(committedTrip);
 
     optimisticSavedTrips.push({
-      trip: optimisticTrip,
+      trip: committedTrip,
       expiresAt: Date.now() + 120000
     });
-
-    tripForm.reset();
-    document.getElementById("tripId").value = "";
-    tripFormCard.style.display = "none";
-
     renderTrips();
     updateDashboard();
     populateTripFilters();
 
-    // 背景重新同步；不阻塞行程列表顯示，也不等待其他統計 API。
+    // API 成功代表後端已完成儲存／發布；再背景拉取公開 JSON，確認前台資料一致。
     loadTrips()
       .then(() => {
         renderTrips();
         updateDashboard();
         populateTripFilters();
+        saveNotice.textContent = "行程已同步發布；網站資料正在更新。";
       })
-      .catch(error => console.warn("行程已先更新畫面，背景同步稍後重試：", error));
+      .catch(error => {
+        console.warn("行程已由後端儲存，公開 JSON 背景確認稍後重試：", error);
+        saveNotice.textContent = "行程已儲存，網站資料正在背景同步。";
+      });
 
-    alert("行程已成功儲存！行程列表已立即更新。");
-
-
+    // 提醒訊息保留一會兒，不用成功彈窗阻斷操作。
+    setTimeout(() => {
+      if (saveNotice && saveNotice.isConnected) saveNotice.remove();
+    }, 4500);
   } catch (error) {
-
     console.error(error);
-
-    alert(
-      "儲存行程失敗：\n\n" +
-      error.message
-    );
-
+    tripsData = previousTrips;
+    renderTrips();
+    updateDashboard();
+    populateTripFilters();
+    tripFormCard.style.display = "block";
+    saveNotice.textContent = "同步失敗，已還原列表；表單內容仍保留，請再儲存一次。";
+    alert("儲存／發布行程失敗：\n\n" + (error?.message || "未知錯誤"));
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText || "儲存行程";
+    }
   }
 
 });
