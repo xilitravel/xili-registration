@@ -27,6 +27,7 @@ let registrationData = [];
 
 let paymentData = [];
 let adminToken = "";
+let dashboardReminderCache = {};
 
 
 // =====================================================
@@ -664,10 +665,73 @@ ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
       </article>
     </div>
-    <article class="dashboard-detail-card dashboard-reminder-card"><h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
-      ${notes.length?`<ul>${notes.map(n=>`<li>${escapeHTML(n)}</li>`).join("")}</ul>`:'<div class="dashboard-stat-empty">此行程尚未設定重要提醒</div>'}
+    <article class="dashboard-detail-card dashboard-reminder-card">
+      <div class="dashboard-reminder-heading-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
+        <button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button>
+      </div>
+      <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${(dashboardReminderCache[String(tripId)]||[]).length?(dashboardReminderCache[String(tripId)]||[]).map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>
     </article>`;
 }
+
+async function loadDashboardTripReminders(tripId) {
+  if (!tripId || !adminToken) return;
+  try {
+    const rows = await apiPost({ action: "adminGetTripReminders", token: adminToken, tripId });
+    dashboardReminderCache[String(tripId)] = Array.isArray(rows) ? rows : [];
+    const selected = document.querySelector("#dashboardTripList .dashboard-trip-item.is-selected")?.dataset.tripId;
+    if (String(selected || "") === String(tripId)) {
+      const trip = tripsData.find(item => String(item.tripId || item.id || "") === String(tripId));
+      if (trip) renderDashboardDetailStats(trip);
+    }
+  } catch (error) {
+    console.error("載入管理員提醒失敗", error);
+    dashboardReminderCache[String(tripId)] = [];
+    const list = document.querySelector(`[data-reminder-list="${CSS.escape(String(tripId))}"]`);
+    if (list) list.innerHTML = '<div class="dashboard-stat-empty">提醒讀取失敗，請重新整理</div>';
+  }
+}
+
+async function saveDashboardTripReminder(tripId, reminderId, content) {
+  if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入");
+  await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
+  await loadDashboardTripReminders(tripId);
+}
+
+// 管理員提醒操作：僅寫入獨立的管理員提醒表，不修改 trip.notes（客人注意事項）。
+document.addEventListener("click", async event => {
+  const add = event.target.closest("[data-reminder-add]");
+  const edit = event.target.closest("[data-reminder-edit]");
+  const del = event.target.closest("[data-reminder-delete]");
+  try {
+    if (add) {
+      const tripId = add.dataset.reminderAdd;
+      const content = prompt("新增管理員提醒（僅後台可見）：");
+      if (content === null || !content.trim()) return;
+      await saveDashboardTripReminder(tripId, "", content.trim());
+      return;
+    }
+    if (edit) {
+      const tripId = edit.dataset.tripId;
+      const existing = (dashboardReminderCache[String(tripId)] || []).find(item => String(item.id) === String(edit.dataset.reminderEdit));
+      if (!existing) return alert("找不到這筆提醒，請重新整理後再試。");
+      const content = prompt("修改管理員提醒：", existing.content || "");
+      if (content === null || !content.trim()) return;
+      await saveDashboardTripReminder(tripId, existing.id, content.trim());
+      return;
+    }
+    if (del) {
+      if (!confirm("確定刪除這則管理員提醒？")) return;
+      const tripId = del.dataset.tripId;
+      await apiPost({ action: "adminDeleteTripReminder", token: adminToken, tripId, reminderId: del.dataset.reminderDelete });
+      await loadDashboardTripReminders(tripId);
+    }
+  } catch (error) {
+    alert("提醒儲存失敗：" + (error.message || error));
+  }
+});
+
+
 
 function renderSelectedDashboardTripStats(tripId) {
   const trip = (Array.isArray(tripsData) ? tripsData : []).find(item =>
@@ -690,6 +754,7 @@ function renderSelectedDashboardTripStats(tripId) {
   if (pendingEl) pendingEl.textContent = String(stats.pendingCount);
   if (deadlineEl) deadlineEl.textContent = stats.deadlineText;
   renderDashboardDetailStats(trip);
+  loadDashboardTripReminders(String(trip.tripId || trip.id || ""));
 }
 
 function formatDashboardTripDateWithWeekday(value) {
