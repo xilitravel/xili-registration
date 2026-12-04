@@ -73,18 +73,18 @@ footer h2 { margin-bottom: 10px; }
 .home-navbar a { color: #fff9f6; padding: 11px 18px; font-size: 16px; border-radius: 28px; }
 .home-navbar a:hover, .home-navbar a.active { background: #fff1ef; color: #8b2948; transform: none; }
 .home-hero {
-  min-height: 420px; position: relative; display: flex; flex-direction: column;
+  min-height: 350px; position: relative; display: flex; flex-direction: column;
   justify-content: center; align-items: center; text-align: center; overflow: hidden;
   padding: 42px 20px 55px;
   background:
-    linear-gradient(90deg, rgba(255,241,244,.18) 0%, rgba(255,241,244,.38) 38%, rgba(255,241,244,.12) 100%),
-    url("hero-sakura-travel.png") center 54% / cover no-repeat;
-  border-bottom: 6px solid #efd0d9;
+    linear-gradient(90deg, rgba(255,239,242,.08), rgba(255,239,242,.42), rgba(255,239,242,.05)),
+    url("flower.png") left bottom / 190px auto no-repeat,
+    linear-gradient(135deg, #f5d6df, #e8a7bd 50%, #f8e5e9);
+  border-bottom: 8px solid #f5d9dc;
 }
 .home-hero:before {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(255,247,246,.18), transparent 32%, rgba(117,38,62,.08)),
-             radial-gradient(ellipse at 50% 42%, rgba(255,250,248,.56) 0%, rgba(255,247,246,.24) 38%, transparent 70%);
+  background: radial-gradient(ellipse at center, #fff8f5c9 0%, #fff5f2a8 42%, transparent 78%);
   pointer-events: none;
 }
 .hero-copy, .hero-bottom-note { position: relative; z-index: 1; }
@@ -154,7 +154,7 @@ footer h2 { margin-bottom: 10px; }
   .line-button, .booking-button { padding: 10px 17px; font-size: 14px; }
   .home-navbar .nav-container { justify-content: center; gap: 3px; padding: 7px 4px; }
   .home-navbar a { font-size: 12px; padding: 9px 10px; }
-  .home-hero { min-height: 340px; padding: 45px 14px 35px; }
+  .home-hero { min-height: 300px; padding: 45px 14px 35px; }
   .home-hero h1 { letter-spacing: 1px; }
   .hero-description { letter-spacing: 0; }
   .hero-bottom-note { margin-top: 25px; font-size: 11px; line-height: 1.8; }
@@ -181,4 +181,286 @@ footer h2 { margin-bottom: 10px; }
   .home-about h2, .home-booking h2 { font-size: 21px; }
   .about-link { align-self: flex-end; }
   .home-booking .booking-button { align-self: stretch; }
+}
+
+
+/* =========================================================
+   囍莉旅遊｜精緻唯美首頁 + 響應式修整
+   純 CSS 視覺：不使用滿版底圖、卡通插畫或額外圖片
+   僅作用於 .home-page，其他內頁與功能維持原樣
+========================================================= */
+.home-page {
+  --xili-ink: #6f263f;
+  --xili-wine: #963e5c;
+  --xili-rose: #c66c88;
+  --xili-blush: #f4dfe5;
+  --xili-ivory: #fffaf6;
+  --xili-gold: #c5a16d;
+  background: #fffaf8;
+  color: var(--xili-ink);
+}
+.home-page a { -webkit-tap-highlight-color: transparent; }
+.home-page a:focus-visible {
+  outline: 3px solid #c5a16d;
+  outline-offset: 3px;
+}
+.brand-header {
+  min-height: 94px;
+  padding: 15px clamp(16px, 4.2vw, 64px);
+  gap: clamp(14px, 2.2vw, 32px);
+  background: rgba(255, 251, 248, .98);
+  border-bottom: 1px solid #f0e2e3;
+}
+.brand-flower {
+  color: #cf8298;
+  font-size: clamp(39px, 4vw, 53px);
+  text-shadow: none;
+}
+.brand-name {
+  color: #75283f;
+  letter-spacing: clamp(1px, .2vw, 3px);
+}
+.brand-slogan {
+  border-left-color: #d8b8bd;
+  color: #7a3449;
+  letter-spacing: .035em;
+}
+.header-actions { gap: 10px; }
+.line-button, .booking-button {
+  min-height: 44px;
+  padding: 11px 21px;
+  font-size: 15px;
+  box-shadow: 0 5px 15px rgba(105, 43, 64, .12);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.line-button { background: #32866a; }
+.booking-button { background: linear-gradient(125deg, #bd617e, #8d304f); }
+.line-button:hover, .booking-button:hover, .hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 19px rgba(105, 43, 64, .18);
+  filter: saturate(1.04);
+}
+.home-navbar {
+  background: linear-gradient(105deg, #96516a, #a85b73 50%, #945069);
+  box-shadow: 0 3px 12px rgba(105, 43, 64, .12);
+}
+.home-navbar .nav-container { max-width: 1320px; }
+.home-navbar a { font-size: 15px; letter-spacing: .02em; }
+.home-navbar a:hover, .home-navbar a.active {
+  background: #fff8f4;
+  color: #87344f;
+}
+.home-hero {
+  min-height: clamp(350px, 35vw, 465px);
+  padding: clamp(42px, 6vw, 76px) 22px clamp(38px, 5vw, 60px);
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255,255,255,.92) 0%, rgba(255,250,247,.52) 30%, transparent 68%),
+    radial-gradient(ellipse at 6% 100%, rgba(224,177,190,.25), transparent 42%),
+    radial-gradient(ellipse at 96% 0%, rgba(216,173,184,.2), transparent 38%),
+    linear-gradient(180deg, #fffaf7 0%, #f8e9ed 56%, #f2dfe5 100%);
+  border-bottom: 1px solid #e8cbd3;
+}
+.home-hero::before {
+  inset: 22px clamp(12px, 3.4vw, 48px);
+  border: 1px solid rgba(190, 151, 112, .35);
+  border-radius: 4px 42px 4px 42px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.18), transparent 38%, rgba(255,255,255,.12));
+  box-shadow: inset 0 0 0 5px rgba(255,255,255,.12);
+  z-index: -1;
+}
+.home-hero::after {
+  content: "✧";
+  position: absolute;
+  right: clamp(28px, 8vw, 118px);
+  bottom: clamp(24px, 5vw, 58px);
+  color: rgba(177, 132, 92, .55);
+  font: 400 clamp(34px, 5vw, 64px)/1 Georgia, serif;
+  pointer-events: none;
+}
+.hero-copy { max-width: 900px; }
+.hero-eyebrow {
+  margin-bottom: 13px;
+  color: #a16a79;
+  font-size: 11px;
+  letter-spacing: clamp(3px, .55vw, 6px);
+}
+.home-hero h1 {
+  color: #76283f;
+  font-size: clamp(39px, 6.1vw, 78px);
+  letter-spacing: clamp(1px, .55vw, 6px);
+  text-shadow: 0 1px 0 rgba(255,255,255,.8);
+}
+.hero-plane { color: #b76a82; }
+.hero-description {
+  margin: 18px 0 29px;
+  color: #784256;
+  font-size: clamp(17px, 2.15vw, 27px);
+  letter-spacing: clamp(0px, .25vw, 2px);
+  line-height: 1.6;
+}
+.hero-cta {
+  min-height: 48px;
+  padding: 14px 29px;
+  background: linear-gradient(125deg, #c66c88, #923652);
+  box-shadow: 0 6px 16px rgba(139, 50, 78, .18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.hero-bottom-note {
+  margin-top: clamp(25px, 3.6vw, 40px);
+  color: #8c5b6b;
+  font-size: clamp(12px, 1.2vw, 14px);
+  letter-spacing: .08em;
+}
+.recent-trips-section { padding-top: clamp(28px, 4vw, 48px); }
+.section-heading { border-bottom-color: #e4c6cf; }
+.heading-title h2 { color: #76283f; }
+.heading-icon { color: #b96a83; }
+.heading-flower { color: #d4a3b1; }
+.trip-list {
+  background: rgba(255, 253, 251, .94);
+  border-color: #ead9dc;
+  box-shadow: 0 12px 30px rgba(111, 38, 63, .055);
+}
+.trip-row { border-bottom-color: #eee1e3; transition: background .18s ease; }
+.trip-row:hover { background: #fff7f5; }
+.trip-photo { border-radius: 10px; }
+.trip-name { color: #6e2b43; }
+.trip-row-button {
+  background: linear-gradient(125deg, #c66c88, #923652);
+  box-shadow: 0 4px 10px rgba(145, 48, 79, .12);
+}
+.service-strip {
+  background: #fffdfb;
+  border-color: #eee0e2;
+  box-shadow: 0 8px 24px rgba(111, 38, 63, .035);
+}
+.service-strip span { color: #b96a83; }
+.home-about {
+  background: linear-gradient(115deg, #f8edef, #f4e4e8 70%, #f8f0eb);
+  border: 1px solid rgba(224, 198, 202, .55);
+}
+.home-booking {
+  background: linear-gradient(115deg, #f5e2e7, #eed1db);
+  border: 1px solid rgba(215, 178, 190, .55);
+}
+.home-footer { background: #85445b; }
+
+/* 平板：標頭允許自然換行，內容卡片改為較少欄位 */
+@media (max-width: 1024px) {
+  .brand-header { gap: 12px 20px; }
+  .brand-slogan { font-size: clamp(16px, 2vw, 21px); }
+  .home-navbar .nav-container { justify-content: center; }
+  .trip-row { grid-template-columns: 108px minmax(0, 1.3fr) minmax(120px, .9fr) 132px; }
+  .trip-detail:nth-of-type(2), .trip-status { display: none; }
+  .service-strip { margin-inline: 22px; }
+}
+@media (max-width: 760px) {
+  .brand-header {
+    min-height: 0;
+    padding: 14px 14px 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 10px 12px;
+  }
+  .brand-logo { gap: 8px; }
+  .brand-name { font-size: clamp(23px, 5vw, 30px); }
+  .brand-name small { font-size: 9px; letter-spacing: 3px; }
+  .brand-flower { font-size: 38px; }
+  .brand-slogan {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+    font-size: 15px;
+    white-space: normal;
+    text-align: center;
+  }
+  .header-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: auto;
+    margin: 0;
+  }
+  .line-button, .booking-button { min-height: 40px; padding: 9px 16px; font-size: 13px; }
+  .home-navbar { position: sticky; }
+  .home-navbar .nav-container {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 7px 9px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .home-navbar .nav-container::-webkit-scrollbar { display: none; }
+  .home-navbar a { flex: 0 0 auto; font-size: 12px; padding: 9px 11px; }
+  .home-hero {
+    min-height: 315px;
+    padding: 42px 15px 33px;
+  }
+  .home-hero::before { inset: 12px 9px; border-radius: 3px 25px 3px 25px; }
+  .home-hero::after { right: 18px; bottom: 18px; font-size: 30px; }
+  .hero-eyebrow { font-size: 9px; letter-spacing: 3px; }
+  .home-hero h1 { font-size: clamp(34px, 9vw, 52px); letter-spacing: 0; }
+  .hero-description { max-width: 340px; margin: 13px 0 22px; font-size: clamp(16px, 4.4vw, 20px); }
+  .hero-cta { min-height: 44px; padding: 12px 22px; font-size: 14px; }
+  .hero-bottom-note { max-width: 330px; margin-top: 24px; font-size: 10px; line-height: 1.9; letter-spacing: .03em; }
+  .recent-trips-section { padding: 25px 12px 18px; }
+  .section-heading { gap: 8px; align-items: center; }
+  .heading-title { min-width: 0; gap: 5px; }
+  .heading-title h2 { font-size: clamp(19px, 5.2vw, 24px); }
+  .heading-icon, .heading-flower { font-size: 22px; }
+  .more-trips { font-size: 11px; }
+  .more-trips span { width: 25px; height: 25px; font-size: 19px; }
+  .trip-list { padding: 5px 9px; border-radius: 16px; }
+  .trip-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 9px 10px;
+    padding: 11px 0;
+  }
+  .trip-photo { height: 62px; grid-row: 1 / 3; }
+  .trip-name { align-self: end; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+  .trip-name small { margin-top: 3px; font-size: 10px; line-height: 1.4; }
+  .trip-detail, .trip-status { display: none !important; }
+  .trip-row-button {
+    grid-column: 2;
+    justify-self: start;
+    align-self: start;
+    margin: 0;
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+  .trip-data-note { text-align: left; line-height: 1.65; font-size: 10px; }
+  .service-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 9px; margin: 14px 12px 25px; padding: 15px 10px; border-radius: 17px; }
+  .service-strip div { grid-template-columns: 28px minmax(0, 1fr); column-gap: 7px; }
+  .service-strip span { font-size: 23px; }
+  .service-strip strong { font-size: 12px; }
+  .service-strip small { font-size: 10px; line-height: 1.45; }
+  .home-about, .home-booking { margin: 0 12px 20px; padding: 20px 17px; border-radius: 17px; }
+  .home-about h2, .home-booking h2 { font-size: 19px; line-height: 1.5; }
+  .home-about p:not(.small-kicker), .home-booking p { font-size: 13px; line-height: 1.8; }
+  .about-link { align-self: flex-end; font-size: 13px; }
+  .home-booking { align-items: stretch; }
+  .home-booking .booking-button { align-self: stretch; }
+  .home-footer { padding: 24px 13px; }
+  .home-footer strong { font-size: 21px; }
+  .home-footer p { font-size: 11px; line-height: 1.7; }
+}
+@media (max-width: 380px) {
+  .brand-logo { gap: 5px; }
+  .brand-flower { font-size: 32px; }
+  .brand-name { font-size: 22px; }
+  .brand-slogan { font-size: 13px; }
+  .home-hero h1 { font-size: 32px; }
+  .heading-title h2 { font-size: 18px; }
+  .heading-icon, .heading-flower { font-size: 19px; }
+  .trip-row { grid-template-columns: 66px minmax(0, 1fr); gap: 8px; }
+  .trip-photo { height: 58px; }
+  .service-strip strong { font-size: 11px; }
+  .service-strip small { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page *, .home-page *::before, .home-page *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
