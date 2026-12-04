@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v41">
+<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v42">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -402,13 +402,13 @@
 </style>
 
 
-<style id="trip-list-header-edge-and-date-v41">
-/* V41：針對行程列表表格本身修正右側內縮，避免只補色卻仍留白 */
+<style id="trip-list-edge-and-confirm-date-v42">
+/* V42：表格外層恢復白底，避免 V41 wrapper 粉色背景露出底邊 */
 .trip-list-card {
   padding-right: 0 !important;
   overflow: hidden !important;
+  background-color: #FFFFFF !important;
 }
-.trip-list-card > .trip-table-wrapper,
 .trip-list-card .trip-table-wrapper {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -416,10 +416,9 @@
   padding-right: 0 !important;
   margin-right: 0 !important;
   overflow: hidden !important;
-  background: #F8E1E8 !important;
+  background-color: #FFFFFF !important;
 }
 .trip-list-card .trip-admin-table {
-  display: table !important;
   box-sizing: border-box !important;
   width: 100% !important;
   min-width: 100% !important;
@@ -430,19 +429,14 @@
 .trip-list-card .trip-admin-table thead,
 .trip-list-card .trip-admin-table thead tr,
 .trip-list-card .trip-admin-table thead th {
-  background: #F8E1E8 !important;
+  background-color: #F8E1E8 !important;
   background-image: none !important;
 }
-.trip-list-card .trip-admin-table thead th:last-child {
-  background-color: #F8E1E8 !important;
-}
-/* 成團確定日的日期膠囊：改成柔和霧藍紫，與櫻花粉表頭區分 */
-.trip-list-card .trip-admin-table tbody td:nth-child(2) span,
-.trip-list-card .trip-admin-table tbody td:nth-child(2) .date-badge,
-.trip-list-card .trip-admin-table tbody td:nth-child(2) .deadline-badge {
-  background-color: #E4EAF8 !important;
-  color: #596A9A !important;
-  border-color: #D5DDF1 !important;
+/* 成團確定日：改為淡奶油杏色；類型欄原有霧藍色不變 */
+.trip-list-card .trip-admin-table tbody td:nth-child(2) > span {
+  background-color: #FFF0D8 !important;
+  color: #8B6845 !important;
+  border-color: #F1DFC2 !important;
 }
 </style>
 
