@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v35">
+<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v37">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -402,18 +402,34 @@
 </style>
 
 
-<style id="trip-list-header-color-fix-v35">
-/* V35｜行程列表：標題列改為柔和霧玫瑰粉，並讓底色完整延伸至操作欄 */
+<style id="trip-list-header-color-fix-v37">
+/* V37｜行程列表表頭改為霧藕玫瑰粉；補齊操作欄右側底色缺口 */
 .trip-table-wrapper { width: 100%; }
 .trip-admin-table { width: 100%; }
 .trip-admin-table thead,
 .trip-admin-table thead tr,
 .trip-admin-table thead th {
-  background-color: #F1D9E2 !important;
+  background-color: #E9C9D5 !important;
   background-image: none !important;
 }
 .trip-admin-table thead th {
-  color: #85495F;
+  color: #7D4058 !important;
+}
+/* 最後一格表頭後面原本露出卡片白底；以延伸色塊填滿至表格右緣 */
+.trip-admin-table thead th:last-child {
+  position: relative !important;
+  overflow: visible !important;
+  background-color: #E9C9D5 !important;
+}
+.trip-admin-table thead th:last-child::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -24px;
+  width: 24px;
+  height: 100%;
+  background: #E9C9D5 !important;
+  pointer-events: none;
 }
 </style>
 
