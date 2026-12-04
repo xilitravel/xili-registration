@@ -287,18 +287,34 @@ document.getElementById("dashboardRefreshBtn")?.addEventListener("click", () => 
 // 行程管理
 // =====================================================
 
-function updateTripLastUpdated() {
-  const el = document.getElementById("tripLastUpdated");
+function updateTripLastUpdated(status = "success", error = null) {
+  const el = document.getElementById("refreshTimestamp-trips")
+    || document.getElementById("tripLastUpdated");
   if (!el) return;
+  el.classList.remove("is-error");
+  if (status === "loading") {
+    el.textContent = "更新中…";
+    el.removeAttribute("title");
+    return;
+  }
+  if (status === "error") {
+    el.textContent = "更新失敗，請重新整理";
+    el.classList.add("is-error");
+    el.title = error && error.message ? error.message : "行程資料載入失敗";
+    return;
+  }
   const stamp = new Date().toLocaleString("zh-TW", {
     timeZone: "Asia/Taipei",
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", hour12: false
   });
   el.textContent = "更新於 " + stamp;
+  el.title = "行程資料已成功載入";
 }
 
 async function loadTrips() {
+  updateTripLastUpdated("loading");
+  try {
   // 行程已由新增／編輯行程流程直接發布到 GitHub；讀取時不再重跑遷移 API。
   const response = await fetch(TRIPS_JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
   if (!response.ok) throw new Error("讀取 trips.json 失敗（HTTP " + response.status + "）");
@@ -327,6 +343,11 @@ async function loadTrips() {
   renderDashboardTripList();
   renderDashboardRecentTrips();
   updateTripLastUpdated();
+
+  } catch (error) {
+    updateTripLastUpdated("error", error);
+    throw error;
+  }
 }
 
 // 行程管理頁專用重新整理：不必切回管理總覽。
