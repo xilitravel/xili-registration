@@ -1688,52 +1688,64 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
+  if (!confirm("確定要刪除此行程嗎？")) return;
 
-  if (!confirm("確定要刪除此行程嗎？")) {
+  const targetId = String(id);
+  const previousTrips = tripsData.slice();
+  const previousCount = tripsData.length;
 
-    return;
+  // Optimistic UI: remove the trip from the local list immediately,
+  // before waiting for Apps Script / GitHub publishing.
+  tripsData = tripsData.filter(item =>
+    String(item.tripId || item.id || "") !== targetId
+  );
 
-  }
+  renderTrips();
+  updateDashboard();
+  populateTripFilters();
 
+  const deleteButtons = document.querySelectorAll(
+    `.trip-actions-cell button[onclick*="${CSS.escape(targetId)}"]`
+  );
+  deleteButtons.forEach(button => {
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+  });
 
   try {
-
     await apiPost({
-
       action: "deleteTrip",
-
       token: adminToken,
-
       tripId: id
-
     });
 
-
-    alert(
-      "行程已從網站下架！\nGitHub Pages 可能需要約 1～2 分鐘部署更新。"
-    );
-
-
-    await loadTrips();
-
-    updateDashboard();
-
-    populateTripFilters();
-
-
+    // Refresh in the background after backend confirmation; if public
+    // JSON is momentarily stale, don't restore the deleted row locally.
+    try {
+      const refreshed = await loadTrips();
+      if (Array.isArray(refreshed) && refreshed.length === 0 && previousCount > 0) {
+        // loadTrips commonly updates tripsData itself; keep optimistic result
+        // if it returned an empty/stale response during publication.
+        tripsData = tripsData.filter(item =>
+          String(item.tripId || item.id || "") !== targetId
+        );
+        renderTrips();
+        updateDashboard();
+        populateTripFilters();
+      }
+    } catch (refreshError) {
+      console.warn("行程已刪除，列表背景刷新稍後重試", refreshError);
+    }
   } catch (error) {
-
+    // Revert only on a definite backend failure.
+    tripsData = previousTrips;
+    renderTrips();
+    updateDashboard();
+    populateTripFilters();
     console.error(error);
-
-    alert(
-      "刪除行程失敗：\n\n" +
-      error.message
-    );
-
+    alert("刪除行程失敗：\n\n" + (error.message || error));
   }
-
 }
-
 
 // =====================================================
 // 上車地點管理
