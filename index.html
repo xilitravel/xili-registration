@@ -1,117 +1,43 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>囍莉旅遊｜跟著阿冷四處玩吧！</title>
-  <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>囍莉旅遊｜首頁導覽樣式預覽</title>
+<style>
+:root{--wine:#85334b;--rose:#d77a98;--cream:#fffaf7;--line:#ead6d1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--wine)}
+.header{background:rgba(255,250,247,.97);border-bottom:1px solid var(--line);padding:18px clamp(14px,4vw,56px) 14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:15px}
+.brand{font-size:clamp(19px,2vw,28px);font-weight:800;letter-spacing:.08em}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;margin-top:2px}
+.actions{display:flex;gap:10px}
+.pill{border:0;border-radius:30px;padding:12px 22px;color:white;font-weight:700;background:#15975b;box-shadow:0 4px 12px #0001}
+.pill.register{background:linear-gradient(120deg,#d45b83,#982d50)}
+.nav{max-width:1680px;margin:auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:center}
+.nav a{display:block;line-height:0;transition:transform .18s ease,filter .18s ease}
+.nav a:hover{transform:translateY(-2px);filter:brightness(1.03)}
+.nav img{width:100%;height:auto;display:block;object-fit:contain}
+.hero{min-height:310px;display:grid;place-items:center;text-align:center;padding:44px 18px;background:linear-gradient(180deg,#f8e4e9 0%,#f4d4df 100%)}
+.hero .eyebrow{letter-spacing:.28em;font-size:12px;margin-bottom:14px}
+.hero h1{font-family:serif;font-size:clamp(36px,5vw,66px);margin:0 0 12px}
+.hero p{font-family:serif;font-size:clamp(17px,2.2vw,27px);margin:0 0 24px}
+.cta{display:inline-block;background:linear-gradient(120deg,#d45b83,#982d50);color:#fff;text-decoration:none;padding:14px 30px;border-radius:28px;font-weight:700;box-shadow:0 8px 18px #8b2c4b26}
+.tags{margin-top:25px;font-size:14px;letter-spacing:.08em}
+.section{max-width:1320px;margin:38px auto;padding:0 20px}
+.section h2{font-family:serif;font-size:34px;border-bottom:1px solid #d8b9c3;padding-bottom:14px}
+.sample{border:1px solid #ead6d1;border-radius:24px;padding:20px;background:#fffdfb}
+@media(max-width:1350px){.nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:980px}}
+@media(max-width:620px){.header{padding:12px}.top{align-items:flex-start}.actions{gap:6px}.pill{padding:10px 12px;font-size:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.hero{min-height:280px}.hero h1{font-size:38px}.section h2{font-size:27px}}
+</style>
 </head>
-<body class="home-page">
-  <header class="brand-header">
-    <a class="brand-logo" href="index.html" aria-label="囍莉旅遊首頁">
-      <img src="xili-header-logo.webp" alt="囍莉旅遊 XILI TRAVEL 品牌標誌">
-    </a>
-    <div class="header-actions">
-      <a class="line-button" href="https://line.me/" target="_blank" rel="noopener">LINE 諮詢</a>
-      <a class="booking-button" href="registration.html">✎ 立即報名</a>
-    </div>
-  </header>
-
-  <nav class="navbar home-navbar xili-image-navbar" aria-label="主要導覽">
-    <div class="nav-container xili-image-nav-grid">
-      <a href="index.html" data-nav-page="index.html" class="active" aria-label="首頁"><img src="nav_home.webp" alt="首頁"></a>
-      <a href="trips.html" data-nav-page="trips.html" aria-label="旅遊行程"><img src="nav_trips.webp" alt="旅遊行程"></a>
-      <a href="notice.html" data-nav-page="notice.html" aria-label="報名須知"><img src="nav_notice.webp" alt="報名須知"></a>
-      <a href="process.html" data-nav-page="process.html" aria-label="報名流程"><img src="nav_process.webp" alt="報名流程"></a>
-      <a href="boarding.html" data-nav-page="boarding.html" aria-label="上車地點"><img src="nav_pickup.webp" alt="上車地點"></a>
-      <a href="faq.html" data-nav-page="faq.html" aria-label="常見問題"><img src="nav_faq.webp" alt="常見問題"></a>
-      <a href="about.html" data-nav-page="about.html" aria-label="關於我們"><img src="nav_about.webp" alt="關於我們"></a>
-    </div>
-  </nav>
-
-  <main>
-    <section class="home-hero" aria-label="囍莉旅遊品牌形象">
-      <div class="hero-copy">
-        <p class="hero-eyebrow">XILI TRAVEL · TAIWAN</p>
-        <h1>囍莉旅遊<span class="hero-plane">♡✈</span></h1>
-        <p class="hero-description">精選優質行程・安心出遊・服務貼心</p>
-        <a class="hero-cta" href="trips.html">瀏覽旅遊行程 <span>→</span></a>
-      </div>
-      <div class="hero-bottom-note">台南出發　｜　遊覽車旅行　｜　輕鬆慢遊　｜　溫暖同行</div>
-    </section>
-
-    <section class="recent-trips-section" id="recent-trips">
-      <div class="section-heading">
-        <div class="heading-title"><span class="heading-icon">▦</span><h2>近期出團行程</h2><span class="heading-flower">✿</span></div>
-        <a class="more-trips" href="trips.html">更多行程 <span>›</span></a>
-      </div>
-      <div class="trip-list">
-        <a class="trip-row" href="trips.html">
-          <span class="trip-photo photo-garden" aria-hidden="true"></span>
-          <span class="trip-name">查看最新出團行程<small>精選花季・自然景觀・輕鬆慢遊</small></span>
-          <span class="trip-detail"><b>▦</b> 出發日期請見行程頁</span>
-          <span class="trip-detail"><b>⌖</b> 台南周邊上車點</span>
-          <span class="trip-status">查看行程</span>
-          <span class="trip-row-button">立即查看　→</span>
-        </a>
-        <a class="trip-row" href="trips.html">
-          <span class="trip-photo photo-oldstreet" aria-hidden="true"></span>
-          <span class="trip-name">探索特色主題旅程<small>古鎮街景・文化體驗・美食之旅</small></span>
-          <span class="trip-detail"><b>▦</b> 多日期行程</span>
-          <span class="trip-detail"><b>⌖</b> 多站上車安排</span>
-          <span class="trip-status status-soft">行程一覽</span>
-          <span class="trip-row-button">立即查看　→</span>
-        </a>
-        <a class="trip-row" href="trips.html">
-          <span class="trip-photo photo-coast" aria-hidden="true"></span>
-          <span class="trip-name">尋找下一段旅行回憶<small>海岸風景・療癒景點・好友同行</small></span>
-          <span class="trip-detail"><b>▦</b> 最新日期以網站為準</span>
-          <span class="trip-detail"><b>⌖</b> 查看各行程集合點</span>
-          <span class="trip-status">自由挑選</span>
-          <span class="trip-row-button">立即查看　→</span>
-        </a>
-      </div>
-      <p class="trip-data-note">行程日期、團費、名額與報名狀態，請進入「旅遊行程」查看最新公告。</p>
-    </section>
-
-    <section class="service-strip" aria-label="囍莉旅遊服務特色">
-      <div><span>♡</span><strong>安心出遊</strong><small>重視旅程安全與舒適</small></div>
-      <div><span>♧</span><strong>貼心服務</strong><small>協助旅客順利報名</small></div>
-      <div><span>✿</span><strong>輕鬆慢遊</strong><small>把時間留給旅行體驗</small></div>
-      <div><span>▤</span><strong>資訊透明</strong><small>行程費用清楚說明</small></div>
-    </section>
-
-    <section class="home-about">
-      <div>
-        <p class="small-kicker">TRAVEL WITH XILI</p>
-        <h2>一起出發，收藏每一段美好旅程 ♡</h2>
-        <p>一個人也能自在出遊，少一點趕路，多一點旅行。囍莉希望每趟旅程都能讓您安心、舒服，留下值得回味的回憶。</p>
-      </div>
-      <a href="about.html" class="about-link">認識囍莉旅遊　→</a>
-    </section>
-
-    <section class="home-booking">
-      <div><h2>準備好一起出發了嗎？</h2><p>挑選喜歡的行程，輕鬆完成報名。</p></div>
-      <a class="booking-button" href="registration.html">✎ 我要報名</a>
-    </section>
-  </main>
-
-  <footer class="home-footer">
-    <strong>✿ 囍莉旅遊 <small>XILI TRAVEL</small></strong>
-    <p>跟著囍莉・開心出遊　｜　台南出發・溫暖同行</p>
-    <p>© 2026 囍莉旅遊 All Rights Reserved.</p>
-  </footer>
-
-<script>
-(() => {
-  const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const nav = document.querySelector('.xili-image-nav-grid');
-  if (!nav) return;
-  nav.querySelectorAll('[data-nav-page]').forEach(item => {
-    if (item.dataset.navPage.toLowerCase() === current) item.remove();
-  });
-})();
-</script>
-\n</body>
-</html>
+<body>
+<header class="header">
+ <div class="top"><div class="brand">囍莉旅遊 <small>XILI TRAVEL</small></div>
+ <div class="actions"><button class="pill">LINE 諮詢</button><button class="pill register">✎ 立即報名</button></div></div>
+ <nav class="nav" aria-label="網站主選單">
+<a href="#" aria-label="首頁"><img src="nav_01.webp" alt="首頁"></a>\n<a href="#" aria-label="旅遊行程"><img src="nav_02.webp" alt="旅遊行程"></a>\n<a href="#" aria-label="報名須知"><img src="nav_03.webp" alt="報名須知"></a>\n<a href="#" aria-label="報名流程"><img src="nav_04.webp" alt="報名流程"></a>\n<a href="#" aria-label="上車地點"><img src="nav_05.webp" alt="上車地點"></a>\n<a href="#" aria-label="旅遊相簿"><img src="nav_06.webp" alt="旅遊相簿"></a>\n<a href="#" aria-label="常見問題"><img src="nav_07.webp" alt="常見問題"></a>\n<a href="#" aria-label="關於我們"><img src="nav_08.webp" alt="關於我們"></a>\n</nav></header>
+<section class="hero"><div><div class="eyebrow">XILI TRAVEL · TAIWAN</div><h1>囍莉旅遊 ♡✈</h1><p>精選優質行程・安心出遊・服務貼心</p><a class="cta" href="#">瀏覽旅遊行程　→</a><div class="tags">台南出發　｜　遊覽車旅行　｜　輕鬆慢遊　｜　溫暖同行</div></div></section>
+<section class="section"><h2>近期出團行程 ✿</h2><div class="sample">首頁內容區預留：行程卡片、照片與影片主視覺可沿用原本設定。</div></section>
+</body></html>
