@@ -666,9 +666,9 @@ ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
       </article>
     </div>
     <article class="dashboard-detail-card dashboard-reminder-card">
-      <div class="dashboard-reminder-heading-row" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-        <h4 class="dashboard-detail-heading-art"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
-        <button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button>
+      <div class="dashboard-reminder-heading-row" style="display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;flex-wrap:nowrap!important;width:100%;min-width:0">
+        <h4 class="dashboard-detail-heading-art" style="margin:0!important;flex:0 0 auto!important;width:auto!important"><img src="05_important-reminder.png" alt="重點提醒" draggable="false"></h4>
+        <button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="flex:0 0 auto;border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button>
       </div>
       <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${(dashboardReminderCache[String(tripId)]||[]).length?(dashboardReminderCache[String(tripId)]||[]).map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>
       <div class="dashboard-reminder-editor" data-reminder-editor="${escapeHTML(tripId)}" hidden style="margin-top:10px;padding:10px;background:#fff8fb;border:1px solid #efd3df;border-radius:12px">
@@ -702,69 +702,97 @@ async function loadDashboardTripReminders(tripId) {
 
 async function saveDashboardTripReminder(tripId, reminderId, content) {
   if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入");
-  const key = String(tripId);
-  const rows = dashboardReminderCache[key] || [];
-  const previous = rows.slice();
-  const localId = reminderId || ("local-" + Date.now());
-  const localItem = { id: localId, tripId: key, content };
-  dashboardReminderCache[key] = reminderId
-    ? rows.map(item => String(item.id) === String(reminderId) ? {...item, content} : item)
-    : [...rows, localItem];
-  const trip = tripsData.find(item => String(item.tripId || item.id || "") === key);
-  if (trip) renderDashboardDetailStats(trip);
-  try {
-    const saved = await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
-    if (saved && saved.id) {
-      dashboardReminderCache[key] = (dashboardReminderCache[key] || []).map(item => String(item.id) === String(localId) ? {...item, id:saved.id} : item);
-    }
-    return true;
-  } catch (error) {
-    dashboardReminderCache[key] = previous;
-    if (trip) renderDashboardDetailStats(trip);
-    throw error;
-  }
+  return await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
 }
 
-// 管理員提醒操作：改為卡片內輸入，畫面先即時更新再背景儲存。
+// 提醒卡片內直接編輯；先更新畫面，再背景儲存，避免 prompt 及儲存後額外重讀造成等待。
 document.addEventListener("click", async event => {
-  const add=event.target.closest("[data-reminder-add]"), edit=event.target.closest("[data-reminder-edit]");
-  const del=event.target.closest("[data-reminder-delete]"), cancel=event.target.closest("[data-reminder-cancel]");
-  const save=event.target.closest("[data-reminder-save]");
+  const add = event.target.closest("[data-reminder-add]");
+  const edit = event.target.closest("[data-reminder-edit]");
+  const del = event.target.closest("[data-reminder-delete]");
+  const cancel = event.target.closest("[data-reminder-cancel]");
+  const save = event.target.closest("[data-reminder-save]");
+  const locate = (selector, tripId) => document.querySelector(`${selector}[data-${selector.slice(1)}="${CSS.escape(String(tripId))}"]`);
   try {
-    if(add||edit){
-      const tripId=add?add.dataset.reminderAdd:edit.dataset.tripId, key=String(tripId);
-      const editor=document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
-      const input=document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`);
-      const feedback=document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
-      if(!editor||!input)return;
-      const item=edit?(dashboardReminderCache[key]||[]).find(x=>String(x.id)===String(edit.dataset.reminderEdit)):null;
-      editor.hidden=false; editor.dataset.editId=item?item.id:""; input.value=item?(item.content||""):"";
-      if(feedback)feedback.textContent=""; input.focus(); return;
+    if (add || edit) {
+      const tripId = add ? add.dataset.reminderAdd : edit.dataset.tripId;
+      const editor = document.querySelector(`[data-reminder-editor="${CSS.escape(String(tripId))}"]`);
+      const input = document.querySelector(`[data-reminder-input="${CSS.escape(String(tripId))}"]`);
+      const feedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(String(tripId))}"]`);
+      if (!editor || !input) return;
+      editor.hidden = false;
+      editor.dataset.editId = edit ? String(edit.dataset.reminderEdit || "") : "";
+      const current = edit ? (dashboardReminderCache[String(tripId)] || []).find(row => String(row.id) === String(edit.dataset.reminderEdit)) : null;
+      if (edit && !current) {
+        if (feedback) feedback.textContent = "這筆提醒資料已更新，請重新整理提醒清單後再編輯。";
+        loadDashboardTripReminders(tripId);
+        return;
+      }
+      input.value = current ? String(current.content || "") : "";
+      if (feedback) feedback.textContent = "";
+      input.focus();
+      return;
     }
-    if(cancel){
-      const key=String(cancel.dataset.reminderCancel), editor=document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
-      if(editor){editor.hidden=true;editor.dataset.editId="";} return;
+    if (cancel) {
+      const tripId = cancel.dataset.reminderCancel;
+      const editor = document.querySelector(`[data-reminder-editor="${CSS.escape(String(tripId))}"]`);
+      if (editor) { editor.hidden = true; editor.dataset.editId = ""; }
+      return;
     }
-    if(save){
-      const key=String(save.dataset.reminderSave), editor=document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
-      const input=document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`), feedback=document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
-      const content=(input?.value||"").trim();
-      if(!content){if(feedback)feedback.textContent="請輸入提醒內容";input?.focus();return;}
-      const reminderId=editor?.dataset.editId||"";
-      save.disabled=true;save.textContent="同步中…";if(feedback)feedback.textContent="已即時顯示，正在背景儲存";
-      await saveDashboardTripReminder(key,reminderId,content);
-      if(editor){editor.hidden=true;editor.dataset.editId="";}return;
+    if (save) {
+      const tripId = String(save.dataset.reminderSave || "");
+      const key = tripId;
+      const editor = document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
+      const input = document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`);
+      const feedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+      const content = String(input?.value || "").trim();
+      if (!content) { if (feedback) feedback.textContent = "請輸入提醒內容"; input?.focus(); return; }
+      if (content.length > 1000) { if (feedback) feedback.textContent = "提醒最多 1000 字"; return; }
+      const reminderId = String(editor?.dataset.editId || "");
+      const previous = (dashboardReminderCache[key] || []).slice();
+      const tempId = reminderId || ("pending-" + Date.now());
+      dashboardReminderCache[key] = reminderId
+        ? previous.map(row => String(row.id) === reminderId ? {...row,content} : row)
+        : [...previous,{id:tempId,tripId:key,content}];
+      const trip = tripsData.find(row => String(row.tripId || row.id || "") === key);
+      if (trip) renderDashboardDetailStats(trip);
+      save.disabled = true;
+      if (feedback) feedback.textContent = "已即時更新畫面，正在儲存…";
+      try {
+        const result = await saveDashboardTripReminder(tripId, reminderId, content);
+        const savedId = result && result.id ? String(result.id) : reminderId;
+        if (!reminderId && savedId) {
+          dashboardReminderCache[key] = (dashboardReminderCache[key] || []).map(row => String(row.id) === tempId ? {...row,id:savedId} : row);
+        }
+        if (trip) renderDashboardDetailStats(trip);
+        if (editor) { editor.hidden = true; editor.dataset.editId = ""; }
+      } catch (err) {
+        dashboardReminderCache[key] = previous;
+        if (trip) renderDashboardDetailStats(trip);
+        if (feedback) feedback.textContent = "儲存失敗：" + (err.message || err);
+      } finally {
+        save.disabled = false;
+      }
+      return;
     }
-    if(del){
-      const key=String(del.dataset.tripId), id=String(del.dataset.reminderDelete), old=(dashboardReminderCache[key]||[]).slice();
-      dashboardReminderCache[key]=old.filter(item=>String(item.id)!==id);
-      const trip=tripsData.find(item=>String(item.tripId||item.id||"")===key);if(trip)renderDashboardDetailStats(trip);
-      del.disabled=true;
-      try{await apiPost({action:"adminDeleteTripReminder",token:adminToken,tripId:key,reminderId:id});}
-      catch(err){dashboardReminderCache[key]=old;if(trip)renderDashboardDetailStats(trip);throw err;}
+    if (del) {
+      const tripId = String(del.dataset.tripId || ""), key = tripId, reminderId = String(del.dataset.reminderDelete || "");
+      const previous = (dashboardReminderCache[key] || []).slice();
+      dashboardReminderCache[key] = previous.filter(row => String(row.id) !== reminderId);
+      const trip = tripsData.find(row => String(row.tripId || row.id || "") === key);
+      if (trip) renderDashboardDetailStats(trip);
+      del.disabled = true;
+      try {
+        await apiPost({ action: "adminDeleteTripReminder", token: adminToken, tripId, reminderId });
+      } catch (err) {
+        dashboardReminderCache[key] = previous;
+        if (trip) renderDashboardDetailStats(trip);
+        alert("刪除失敗，提醒清單已還原：" + (err.message || err));
+      } finally { del.disabled = false; }
     }
-  }catch(error){alert("提醒儲存失敗："+(error.message||error));}
-  finally{document.querySelectorAll("[data-reminder-save]").forEach(b=>{b.disabled=false;if(b.textContent==="同步中…")b.textContent="儲存";});}
+  } catch (error) {
+    alert("提醒操作失敗：" + (error.message || error));
+  }
 });
 
 function renderSelectedDashboardTripStats(tripId) {
