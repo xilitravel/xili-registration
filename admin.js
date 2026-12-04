@@ -203,7 +203,7 @@ async function loadAllData() {
   if (dashboardLoadInProgress) return;
   dashboardLoadInProgress = true;
 
-  const updatedEl = document.getElementById("dashboardLastUpdated");
+  const updatedEl = document.getElementById("refreshTimestamp-dashboard");
   const refreshBtn = document.getElementById("dashboardRefreshBtn");
   const originalButtonText = refreshBtn ? refreshBtn.innerHTML : "";
 
