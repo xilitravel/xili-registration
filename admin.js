@@ -218,27 +218,24 @@ async function loadTrips() {
 
 
 function updateDashboard() {
+  // 部分頁面版本沒有某些統計卡片，缺少元素時略過，避免整個資料載入中斷。
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
 
-  document.getElementById("totalTrips")
-    .textContent = tripsData.length;
+  const safeTrips = Array.isArray(tripsData) ? tripsData : [];
+  const safeRegistrations = Array.isArray(registrationData) ? registrationData : [];
+  const safePayments = Array.isArray(paymentData) ? paymentData : [];
 
-  document.getElementById("totalRegistrations")
-    .textContent = registrationData.length;
-
-  document.getElementById("pendingRegistrations")
-    .textContent = registrationData.filter(item => {
-
-      return item.status === "待確認";
-
-    }).length;
-
-  document.getElementById("pendingPayments")
-    .textContent = paymentData.filter(item => {
-
-      return item.status === "未繳費";
-
-    }).length;
-
+  setText("totalTrips", safeTrips.length);
+  setText("totalRegistrations", safeRegistrations.length);
+  setText("pendingRegistrations", safeRegistrations.filter(item =>
+    item && item.status === "待確認"
+  ).length);
+  setText("pendingPayments", safePayments.filter(item =>
+    item && item.status === "未繳費"
+  ).length);
 }
 
 
