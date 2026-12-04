@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v37">
+<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v39">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -402,34 +402,34 @@
 </style>
 
 
-<style id="trip-list-header-color-fix-v38">
-/* V38｜行程列表表頭改為奶油香檳金；保留操作欄右側補色 */
-.trip-table-wrapper { width: 100%; }
-.trip-admin-table { width: 100%; }
+<style id="trip-list-header-color-fix-v39">
+/* V39｜行程列表表頭回到柔和櫻花粉；補齊右側 scrollbar gutter 白縫 */
+.trip-table-wrapper {
+  width: 100% !important;
+  position: relative !important;
+  overflow-x: auto !important;
+}
+.trip-admin-table { width: 100% !important; }
 .trip-admin-table thead,
 .trip-admin-table thead tr,
 .trip-admin-table thead th {
-  background-color: #F3E5C8 !important;
+  background-color: #F8E1E8 !important;
   background-image: none !important;
 }
 .trip-admin-table thead th {
-  color: #76533A !important;
+  color: #87485F !important;
 }
-/* 最後一格表頭後面原本露出卡片白底；以延伸色塊填滿至表格右緣 */
-.trip-admin-table thead th:last-child {
-  position: relative !important;
-  overflow: visible !important;
-  background-color: #F3E5C8 !important;
-}
-.trip-admin-table thead th:last-child::after {
+/* 白色窄條來自表格容器右側可視空隙，不再對最後一格做超出容器的偽元素 */
+.trip-table-wrapper::after {
   content: "";
   position: absolute;
   top: 0;
-  right: -24px;
-  width: 24px;
-  height: 100%;
-  background: #F3E5C8 !important;
+  right: 0;
+  width: 22px;
+  height: 58px;
+  background: #F8E1E8;
   pointer-events: none;
+  z-index: 2;
 }
 </style>
 
