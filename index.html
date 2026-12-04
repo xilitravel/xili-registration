@@ -22,13 +22,13 @@
 
   <nav class="navbar home-navbar xili-image-navbar" aria-label="主要導覽">
     <div class="nav-container xili-image-nav-grid">
-      <a href="index.html" class="active" aria-label="首頁"><img src="nav_home.webp" alt="首頁"></a>
-      <a href="trips.html" aria-label="旅遊行程"><img src="nav_trips.webp" alt="旅遊行程"></a>
-      <a href="notice.html" aria-label="報名須知"><img src="nav_notice.webp" alt="報名須知"></a>
-      <a href="process.html" aria-label="報名流程"><img src="nav_process.webp" alt="報名流程"></a>
-      <a href="boarding.html" aria-label="上車地點"><img src="nav_pickup.webp" alt="上車地點"></a>
-      <a href="faq.html" aria-label="常見問題"><img src="nav_faq.webp" alt="常見問題"></a>
-      <a href="about.html" aria-label="關於我們"><img src="nav_about.webp" alt="關於我們"></a>
+      <a href="index.html" data-nav-page="index.html" aria-label="首頁"><img src="nav_home.webp" alt="首頁"></a>
+      <a href="trips.html" data-nav-page="trips.html" aria-label="旅遊行程"><img src="nav_trips.webp" alt="旅遊行程"></a>
+      <a href="notice.html" data-nav-page="notice.html" aria-label="報名須知"><img src="nav_notice.webp" alt="報名須知"></a>
+      <a href="process.html" data-nav-page="process.html" aria-label="報名流程"><img src="nav_process.webp" alt="報名流程"></a>
+      <a href="boarding.html" data-nav-page="boarding.html" aria-label="上車地點"><img src="nav_pickup.webp" alt="上車地點"></a>
+      <a href="faq.html" data-nav-page="faq.html" aria-label="常見問題"><img src="nav_faq.webp" alt="常見問題"></a>
+      <a href="about.html" data-nav-page="about.html" aria-label="關於我們"><img src="nav_about.webp" alt="關於我們"></a>
     </div>
   </nav>
 
@@ -104,5 +104,17 @@
     <p>跟著囍莉・開心出遊　｜　台南出發・溫暖同行</p>
     <p>© 2026 囍莉旅遊 All Rights Reserved.</p>
   </footer>
+  <script>
+    // Automatically hide the navigation button for the page currently open.
+    (() => {
+      const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      const nav = document.querySelector('.xili-image-nav-grid');
+      if (!nav) return;
+      nav.querySelectorAll('[data-nav-page]').forEach(link => {
+        if (link.dataset.navPage.toLowerCase() === page) link.remove();
+      });
+    })();
+  </script>
+
 </body>
 </html>

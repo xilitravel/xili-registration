@@ -184,59 +184,38 @@ footer h2 { margin-bottom: 10px; }
 }
 
 
-/* 囍莉旅遊｜獨立櫻花粉金圖片導覽按鈕（原圖等比例、不裁切） */
+/* 囍莉旅遊｜櫻花粉金圖片導覽：固定單排、當前頁按鍵由頁面腳本隱藏 */
 .xili-image-navbar {
   background: linear-gradient(180deg, #fff9f7 0%, #f8e7e8 100%);
-  padding: 12px 18px 16px;
+  padding: 10px clamp(10px, 2vw, 28px) 13px;
   box-shadow: 0 5px 18px rgba(125, 55, 63, .10);
   border-top: 1px solid rgba(201, 151, 86, .30);
   border-bottom: 1px solid rgba(201, 151, 86, .30);
 }
 .xili-image-nav-grid {
-  max-width: 1420px;
-  margin: 0 auto;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-  gap: 8px 14px !important;
+  width: 100%; max-width: 1580px; margin: 0 auto;
+  display: flex !important; flex-flow: row nowrap !important;
+  align-items: center; justify-content: center;
+  gap: clamp(5px, 1.05vw, 16px) !important;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding: 1px 0 3px;
 }
 .xili-image-nav-grid a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 340px;
-  padding: 0 !important;
-  margin: 0;
-  background: transparent !important;
-  border: 0;
-  border-radius: 0 !important;
-  box-shadow: none;
-  line-height: 0;
-  transform: none !important;
+  display: flex; flex: 1 1 0; align-items: center; justify-content: center;
+  min-width: 0; max-width: 245px; padding: 0 !important; margin: 0;
+  background: transparent !important; border: 0; border-radius: 0 !important;
+  box-shadow: none; line-height: 0; transform: none !important;
   transition: filter .18s ease, opacity .18s ease;
 }
-.xili-image-nav-grid a img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
+.xili-image-nav-grid a img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.xili-image-nav-grid a:hover, .xili-image-nav-grid a:focus-visible {
+  filter: drop-shadow(0 4px 5px rgba(119, 48, 58, .22)); opacity: .96;
 }
-.xili-image-nav-grid a:hover,
-.xili-image-nav-grid a:focus-visible {
-  filter: drop-shadow(0 4px 5px rgba(119, 48, 58, .22));
-  opacity: .96;
-}
-.xili-image-nav-grid a.active { background: transparent !important; }
-.xili-image-nav-grid a.active img { filter: drop-shadow(0 2px 3px rgba(151, 68, 77, .18)); }
 @media (max-width: 900px) {
-  .xili-image-nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 10px !important; }
-  .xili-image-nav-grid a { max-width: 320px; }
+  .xili-image-nav-grid { justify-content: flex-start; gap: 8px !important; }
+  .xili-image-nav-grid a { flex: 0 0 clamp(145px, 25vw, 205px); max-width: none; }
 }
 @media (max-width: 600px) {
-  .xili-image-navbar { padding: 8px 8px 10px; }
-  .xili-image-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 5px !important; }
-  .xili-image-nav-grid a { max-width: none; }
+  .xili-image-navbar { padding: 7px 8px 9px; }
+  .xili-image-nav-grid { gap: 6px !important; }
+  .xili-image-nav-grid a { flex-basis: 155px; }
 }
