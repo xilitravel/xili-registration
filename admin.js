@@ -785,9 +785,19 @@ document.addEventListener("click", async event => {
       try {
         await apiPost({ action: "adminDeleteTripReminder", token: adminToken, tripId, reminderId });
       } catch (err) {
-        dashboardReminderCache[key] = previous;
-        if (trip) renderDashboardDetailStats(trip);
-        alert("刪除失敗，提醒清單已還原：" + (err.message || err));
+        const message = String(err && err.message || err || "");
+        // 已不存在／已刪除的提醒視為刪除完成，不跳出干擾視窗，也不把項目加回列表。
+        if (/提醒不存在|已被刪除|not found|does not exist/i.test(message)) {
+          dashboardReminderCache[key] = (dashboardReminderCache[key] || []).filter(row => String(row.id) !== reminderId);
+          if (trip) renderDashboardDetailStats(trip);
+        } else {
+          // 其他真正的連線或伺服器錯誤，回復清單但不使用瀏覽器 alert。
+          dashboardReminderCache[key] = previous;
+          if (trip) renderDashboardDetailStats(trip);
+          const feedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+          if (feedback) feedback.textContent = "刪除未完成，請稍後再試";
+          console.warn("管理員提醒刪除未完成", err);
+        }
       } finally { del.disabled = false; }
     }
   } catch (error) {
