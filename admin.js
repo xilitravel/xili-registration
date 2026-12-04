@@ -671,6 +671,14 @@ ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="d
         <button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button>
       </div>
       <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${(dashboardReminderCache[String(tripId)]||[]).length?(dashboardReminderCache[String(tripId)]||[]).map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>
+      <div class="dashboard-reminder-editor" data-reminder-editor="${escapeHTML(tripId)}" hidden style="margin-top:10px;padding:10px;background:#fff8fb;border:1px solid #efd3df;border-radius:12px">
+        <textarea data-reminder-input="${escapeHTML(tripId)}" maxlength="1000" rows="3" placeholder="輸入提醒內容（僅後台可見）" style="display:block;width:100%;box-sizing:border-box;border:1px solid #dfb9ca;border-radius:10px;padding:10px;font:inherit;resize:vertical"></textarea>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
+          <button type="button" data-reminder-save="${escapeHTML(tripId)}" style="border:0;background:#d96d8d;color:#fff;border-radius:16px;padding:7px 14px;font-weight:700;cursor:pointer">儲存</button>
+          <button type="button" data-reminder-cancel="${escapeHTML(tripId)}" style="border:1px solid #dfb9ca;background:#fff;color:#8c5268;border-radius:16px;padding:7px 14px;cursor:pointer">取消</button>
+          <span data-reminder-feedback="${escapeHTML(tripId)}" style="font-size:13px;color:#8c5268"></span>
+        </div>
+      </div>
     </article>`;
 }
 
@@ -694,44 +702,70 @@ async function loadDashboardTripReminders(tripId) {
 
 async function saveDashboardTripReminder(tripId, reminderId, content) {
   if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入");
-  await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
-  await loadDashboardTripReminders(tripId);
+  const key = String(tripId);
+  const rows = dashboardReminderCache[key] || [];
+  const previous = rows.slice();
+  const localId = reminderId || ("local-" + Date.now());
+  const localItem = { id: localId, tripId: key, content };
+  dashboardReminderCache[key] = reminderId
+    ? rows.map(item => String(item.id) === String(reminderId) ? {...item, content} : item)
+    : [...rows, localItem];
+  const trip = tripsData.find(item => String(item.tripId || item.id || "") === key);
+  if (trip) renderDashboardDetailStats(trip);
+  try {
+    const saved = await apiPost({ action: "adminSaveTripReminder", token: adminToken, tripId, reminderId: reminderId || "", content });
+    if (saved && saved.id) {
+      dashboardReminderCache[key] = (dashboardReminderCache[key] || []).map(item => String(item.id) === String(localId) ? {...item, id:saved.id} : item);
+    }
+    return true;
+  } catch (error) {
+    dashboardReminderCache[key] = previous;
+    if (trip) renderDashboardDetailStats(trip);
+    throw error;
+  }
 }
 
-// 管理員提醒操作：僅寫入獨立的管理員提醒表，不修改 trip.notes（客人注意事項）。
+// 管理員提醒操作：改為卡片內輸入，畫面先即時更新再背景儲存。
 document.addEventListener("click", async event => {
-  const add = event.target.closest("[data-reminder-add]");
-  const edit = event.target.closest("[data-reminder-edit]");
-  const del = event.target.closest("[data-reminder-delete]");
+  const add=event.target.closest("[data-reminder-add]"), edit=event.target.closest("[data-reminder-edit]");
+  const del=event.target.closest("[data-reminder-delete]"), cancel=event.target.closest("[data-reminder-cancel]");
+  const save=event.target.closest("[data-reminder-save]");
   try {
-    if (add) {
-      const tripId = add.dataset.reminderAdd;
-      const content = prompt("新增管理員提醒（僅後台可見）：");
-      if (content === null || !content.trim()) return;
-      await saveDashboardTripReminder(tripId, "", content.trim());
-      return;
+    if(add||edit){
+      const tripId=add?add.dataset.reminderAdd:edit.dataset.tripId, key=String(tripId);
+      const editor=document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
+      const input=document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`);
+      const feedback=document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+      if(!editor||!input)return;
+      const item=edit?(dashboardReminderCache[key]||[]).find(x=>String(x.id)===String(edit.dataset.reminderEdit)):null;
+      editor.hidden=false; editor.dataset.editId=item?item.id:""; input.value=item?(item.content||""):"";
+      if(feedback)feedback.textContent=""; input.focus(); return;
     }
-    if (edit) {
-      const tripId = edit.dataset.tripId;
-      const existing = (dashboardReminderCache[String(tripId)] || []).find(item => String(item.id) === String(edit.dataset.reminderEdit));
-      if (!existing) return alert("找不到這筆提醒，請重新整理後再試。");
-      const content = prompt("修改管理員提醒：", existing.content || "");
-      if (content === null || !content.trim()) return;
-      await saveDashboardTripReminder(tripId, existing.id, content.trim());
-      return;
+    if(cancel){
+      const key=String(cancel.dataset.reminderCancel), editor=document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
+      if(editor){editor.hidden=true;editor.dataset.editId="";} return;
     }
-    if (del) {
-      if (!confirm("確定刪除這則管理員提醒？")) return;
-      const tripId = del.dataset.tripId;
-      await apiPost({ action: "adminDeleteTripReminder", token: adminToken, tripId, reminderId: del.dataset.reminderDelete });
-      await loadDashboardTripReminders(tripId);
+    if(save){
+      const key=String(save.dataset.reminderSave), editor=document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
+      const input=document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`), feedback=document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+      const content=(input?.value||"").trim();
+      if(!content){if(feedback)feedback.textContent="請輸入提醒內容";input?.focus();return;}
+      const reminderId=editor?.dataset.editId||"";
+      save.disabled=true;save.textContent="同步中…";if(feedback)feedback.textContent="已即時顯示，正在背景儲存";
+      await saveDashboardTripReminder(key,reminderId,content);
+      if(editor){editor.hidden=true;editor.dataset.editId="";}return;
     }
-  } catch (error) {
-    alert("提醒儲存失敗：" + (error.message || error));
-  }
+    if(del){
+      const key=String(del.dataset.tripId), id=String(del.dataset.reminderDelete), old=(dashboardReminderCache[key]||[]).slice();
+      dashboardReminderCache[key]=old.filter(item=>String(item.id)!==id);
+      const trip=tripsData.find(item=>String(item.tripId||item.id||"")===key);if(trip)renderDashboardDetailStats(trip);
+      del.disabled=true;
+      try{await apiPost({action:"adminDeleteTripReminder",token:adminToken,tripId:key,reminderId:id});}
+      catch(err){dashboardReminderCache[key]=old;if(trip)renderDashboardDetailStats(trip);throw err;}
+    }
+  }catch(error){alert("提醒儲存失敗："+(error.message||error));}
+  finally{document.querySelectorAll("[data-reminder-save]").forEach(b=>{b.disabled=false;if(b.textContent==="同步中…")b.textContent="儲存";});}
 });
-
-
 
 function renderSelectedDashboardTripStats(tripId) {
   const trip = (Array.isArray(tripsData) ? tripsData : []).find(item =>
