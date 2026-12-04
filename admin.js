@@ -197,6 +197,41 @@ document.querySelectorAll("[data-jump-section]").forEach(button => {
 // 載入全部資料
 // =====================================================
 
+// 共用後台資料更新時間：六個頁面的標題欄都同步顯示實際載入狀態。
+const ADMIN_REFRESH_TIMESTAMP_IDS = [
+  "refreshTimestamp-dashboard",
+  "refreshTimestamp-trips",
+  "refreshTimestamp-registrations",
+  "refreshTimestamp-payments",
+  "refreshTimestamp-boarding",
+  "refreshTimestamp-settings"
+];
+
+function updateAllAdminRefreshTimestamps(status = "success", error = null) {
+  const stamp = new Date().toLocaleString("zh-TW", {
+    timeZone: "Asia/Taipei",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: false
+  });
+  ADMIN_REFRESH_TIMESTAMP_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("is-error");
+    if (status === "loading") {
+      el.textContent = "更新中…";
+      el.removeAttribute("title");
+    } else if (status === "error") {
+      el.textContent = "更新失敗，請重新整理";
+      el.classList.add("is-error");
+      el.title = error && error.message ? error.message : "後台資料載入失敗";
+    } else {
+      el.textContent = "更新於 " + stamp;
+      el.title = "後台資料已成功載入";
+    }
+  });
+}
+
+
 let dashboardLoadInProgress = false;
 
 async function loadAllData() {
@@ -207,11 +242,7 @@ async function loadAllData() {
   const refreshBtn = document.getElementById("dashboardRefreshBtn");
   const originalButtonText = refreshBtn ? refreshBtn.innerHTML : "";
 
-  if (updatedEl) {
-    updatedEl.textContent = "更新中…";
-    updatedEl.classList.remove("is-error");
-    updatedEl.removeAttribute("title");
-  }
+  updateAllAdminRefreshTimestamps("loading");
   if (refreshBtn) {
     refreshBtn.disabled = true;
     refreshBtn.classList.add("is-loading");
@@ -242,26 +273,10 @@ async function loadAllData() {
       })
     ]);
 
-    if (updatedEl) {
-      updatedEl.textContent = "更新於 " + new Date().toLocaleString("zh-TW", {
-        timeZone: "Asia/Taipei",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      });
-      updatedEl.classList.remove("is-error");
-      updatedEl.title = "資料已成功載入";
-    }
+    updateAllAdminRefreshTimestamps("success");
   } catch (error) {
     console.error("管理總覽資料載入失敗：", error);
-    if (updatedEl) {
-      updatedEl.textContent = "更新失敗，請重新整理";
-      updatedEl.classList.add("is-error");
-      updatedEl.title = error && error.message ? error.message : "未知錯誤";
-    }
+    updateAllAdminRefreshTimestamps("error", error);
     const tripList = document.getElementById("dashboardTripList");
     if (tripList && (!Array.isArray(tripsData) || !tripsData.length)) {
       tripList.innerHTML = '<div class="dashboard-trip-empty">行程資料載入失敗，請按右上角「重新整理」再試一次</div>';
