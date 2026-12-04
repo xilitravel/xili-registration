@@ -68,10 +68,30 @@ function renderSeatMap(occupied) {
       return;
     }
 
-    // 前端選位即時更新；目前 Apps Script 沒有 selectSeat/releaseSeatSelection action。
-    // 實際座位占用由 submitRegistration 後端鎖定檢查，避免重複分配。
+    // 先更新畫面及草稿，不等待伺服器；本機選取一律先顯示橘色。
     refreshSeatSelection();
     saveRegistrationDraft();
+    seatActionsInFlight.add(id);
+
+    try {
+      const action = wasSelected ? "releaseSeatSelection" : "selectSeat";
+      await postSeatAction(action, id);
+      await loadSeatStatus();
+    } catch (error) {
+      // 只回復這一個座位，避免覆蓋使用者在等待期間選取的其他座位。
+      if (wasSelected) {
+        if (!selectedSeatIds.includes(id)) selectedSeatIds.push(id);
+      } else {
+        selectedSeatIds = selectedSeatIds.filter(x => x !== id);
+      }
+      refreshSeatSelection();
+      saveRegistrationDraft();
+      await loadSeatStatus();
+      alert(error.message || "座位同步失敗，請重新選擇");
+    } finally {
+      seatActionsInFlight.delete(id);
+      refreshSeatSelection();
+    }
   }));
   refreshSeatSelection();
 }
@@ -97,11 +117,18 @@ async function loadSeatStatus(){
   if(!selectedTrip?.id || seatStatusLoading) return;
   seatStatusLoading = true;
   try {
-    // Apps Script 的 seatStatus 實際由 doGet 提供；使用 GET 才會進入正確分支。
-    const statusUrl = SUBMIT_API_URL
-      + "?action=seatStatus&tripId=" + encodeURIComponent(selectedTrip.id)
-      + "&_ts=" + Date.now();
-    const response = await fetch(statusUrl, { method: "GET", cache: "no-store" });
+    const response = await fetch(SUBMIT_API_URL, {
+      method: "POST",
+      cache: "no-store",
+      headers: {"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action: "seatStatus",
+        tripId: selectedTrip.id,
+        sessionId: seatSessionId,
+        orderId: currentOrderId || "",
+        requestId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random())
+      })
+    });
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
     const status = result.data || [];
@@ -115,6 +142,7 @@ async function loadSeatStatus(){
 }
 
 const TRIPS_JSON_URL = "https://xilitravel.github.io/xili-registration/trips.json";
+const LIVE_TRIPS_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
 
 const BOARDING_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=boardingPoints";
 
@@ -286,8 +314,6 @@ function showSelectedTrip(apiTrip) {
     selectedTrip = normalizeSelectedTrip(apiTrip);
     registrationForm.style.display = "";
     renderSelectedTrip();
-    // 行程資料已載入，重繪座位元件，解除初始 selectedTrip=null 造成的 disabled。
-    renderSeatMap([]);
     return true;
 }
 
@@ -388,34 +414,6 @@ async function loadSelectedTrip() {
     }
 }
 
-
-/* 出團日期顯示星期：以行程日期的年月日建立本地日期，避免時區造成日期偏移 */
-function formatTripDateWithWeekday(value) {
-    if (!value) return "待設定";
-
-    const raw = String(value).trim();
-    const match = raw.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-
-    if (!match) return raw;
-
-    const year = Number(match[1]);
-    const month = Number(match[2]);
-    const day = Number(match[3]);
-    const date = new Date(year, month - 1, day);
-
-    if (
-        date.getFullYear() !== year ||
-        date.getMonth() !== month - 1 ||
-        date.getDate() !== day
-    ) {
-        return raw;
-    }
-
-    const weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}（${weekdays[date.getDay()]}）`;
-}
-
-
 /* =====================================================
    2. 顯示選擇的行程
 ===================================================== */
@@ -431,7 +429,7 @@ function renderSelectedTrip() {
 
             <p>
                 📅 <strong>出團日期：</strong>
-                ${formatTripDateWithWeekday(selectedTrip.date || selectedTrip.dateText)}
+                ${selectedTrip.dateText || "待設定"}
             </p>
 
             <p>
@@ -1419,6 +1417,12 @@ registrationForm.addEventListener(
         }
 
         const peopleCount = Number(peopleCountSelect.value);
+        const currentMax = Number(selectedTrip.maxPeople || 0);
+        const currentRegistered = Number(selectedTrip.registeredPeople || 0);
+        if (currentMax > 0 && currentRegistered + peopleCount > currentMax) {
+            alert(`此行程名額已更新，目前有效報名約 ${currentRegistered} 人，上限 ${currentMax} 人。請調整人數或聯絡阿冷確認。`);
+            return;
+        }
         const travelers = collectTravelerData();
         const privacyConsent = document.getElementById("privacyConsent").checked;
         const photoConsentElement = document.querySelector('input[name="photoConsent"]:checked');
@@ -1908,6 +1912,84 @@ function showRegistrationConfirmation(data) {
 
 
 /* =====================================================
+   行程名額即時同步
+   後台儲存後 Apps Script 會更新版本戳；報名頁每 2 秒檢查版本，
+   只有版本改變時才下載完整行程資料，避免每次都抓整份 trips.json。
+===================================================== */
+let liveTripRevision = null;
+let liveTripSyncBusy = false;
+let liveTripSyncTimer = null;
+
+async function fetchLiveTripsFromApi_() {
+    const url = LIVE_TRIPS_API_URL + "?action=trips&ts=" + Date.now();
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) throw new Error("即時行程讀取失敗（HTTP " + response.status + "）");
+    const result = await response.json();
+    if (!result || result.success !== true || !Array.isArray(result.data)) {
+        throw new Error(result?.message || "即時行程資料格式錯誤");
+    }
+    return result.data;
+}
+
+async function checkLiveTripRevision_() {
+    if (liveTripSyncBusy || document.visibilityState !== "visible") return;
+    liveTripSyncBusy = true;
+    try {
+        const versionUrl = LIVE_TRIPS_API_URL + "?action=tripVersion&ts=" + Date.now();
+        const response = await fetch(versionUrl, { cache: "no-store" });
+        if (!response.ok) throw new Error("行程版本檢查失敗");
+        const result = await response.json();
+        if (!result || result.success !== true) throw new Error(result?.message || "行程版本讀取失敗");
+        const revision = String(result.data?.version || "0");
+
+        // 首次啟動也向 API 確認一次，避免客人剛開頁時遇到 GitHub Pages 尚未更新的舊資料。
+        if (liveTripRevision === null || revision !== liveTripRevision) {
+            const trips = await fetchLiveTripsFromApi_();
+            liveTripRevision = revision;
+            try { localStorage.setItem(TRIPS_CACHE_KEY, JSON.stringify(trips)); } catch (_) {}
+            const latestTrip = trips.find(item => String(item.id || item.tripId) === String(selectedTripId));
+            if (latestTrip) {
+                const nextTrip = normalizeSelectedTrip(latestTrip);
+                const changed = !selectedTrip
+                    || Number(selectedTrip.maxPeople || 0) !== Number(nextTrip.maxPeople || 0)
+                    || Number(selectedTrip.registeredPeople || 0) !== Number(nextTrip.registeredPeople || 0)
+                    || String(selectedTrip.status || "") !== String(nextTrip.status || "");
+                if (changed) {
+                    selectedTrip = nextTrip;
+                    renderSelectedTrip();
+                    // 若客人已選的人數超過新上限，保留資料但立即提示；送出時後端仍會再核對。
+                    const count = Number(peopleCountSelect?.value || 0);
+                    const max = Number(selectedTrip.maxPeople || 0);
+                    const registered = Number(selectedTrip.registeredPeople || 0);
+                    const remaining = max > 0 ? Math.max(0, max - registered) : Infinity;
+                    if (max > 0 && count > remaining) {
+                        const note = document.createElement("p");
+                        note.id = "liveCapacityWarning";
+                        note.style.cssText = "color:#b33b5d;font-weight:700;";
+                        note.textContent = `名額已更新，目前剩餘 ${remaining} 人；請調整報名人數後再送出。`;
+                        selectedTripContainer.querySelector(".selected-trip-card")?.appendChild(note);
+                    }
+                }
+            }
+        }
+    } catch (error) {
+        // 即時同步失敗不阻斷已載入的表單；下次檢查會自動重試。
+        console.warn("行程名額即時同步暫時失敗：", error);
+    } finally {
+        liveTripSyncBusy = false;
+    }
+}
+
+function startLiveTripRevisionSync_() {
+    if (liveTripSyncTimer) clearInterval(liveTripSyncTimer);
+    checkLiveTripRevision_();
+    liveTripSyncTimer = setInterval(checkLiveTripRevision_, 2000);
+}
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkLiveTripRevision_();
+});
+
+/* =====================================================
    11. 初始化
 ===================================================== */
 
@@ -1916,6 +1998,7 @@ function showRegistrationConfirmation(data) {
 renderSeatMap([]);
 
 loadSelectedTrip();
+startLiveTripRevisionSync_();
 
 
 /* =====================================================
