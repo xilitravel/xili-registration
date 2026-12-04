@@ -78,7 +78,7 @@ footer h2 { margin-bottom: 10px; }
   padding: 42px 20px 55px;
   background:
     linear-gradient(90deg, rgba(255,239,242,.08), rgba(255,239,242,.42), rgba(255,239,242,.05)),
-    url("flower.png") left bottom / 190px auto no-repeat,
+    
     linear-gradient(135deg, #f5d6df, #e8a7bd 50%, #f8e5e9);
   border-bottom: 8px solid #f5d9dc;
 }
@@ -106,7 +106,7 @@ footer h2 { margin-bottom: 10px; }
 .trip-row { display: grid; grid-template-columns: 155px minmax(180px,1.3fr) minmax(145px,.9fr) minmax(150px,.9fr) 95px 145px; align-items: center; gap: 15px; min-height: 90px; padding: 8px 4px; color: #65283d; text-decoration: none; border-bottom: 1px solid #ecd5d9; }
 .trip-row:last-child { border-bottom: 0; }
 .trip-photo { height: 68px; border-radius: 12px; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px #ffffff70; }
-.photo-garden { background-image: linear-gradient(20deg,#345e3b55,#ffffff00),url("flower.png"),linear-gradient(135deg,#b3d6a1,#f5d5e2); }
+.photo-garden { background-image: linear-gradient(20deg,#345e3b55,#ffffff00),linear-gradient(135deg,#b3d6a1,#f5d5e2); }
 .photo-oldstreet { background: linear-gradient(135deg,#c97d56,#f3d1a5 45%,#7d6b4d); }
 .photo-coast { background: linear-gradient(135deg,#8bc5d4,#f3d4bd 52%,#4d8799); }
 .trip-name { font-weight: 900; font-size: 18px; line-height: 1.45; }
@@ -183,140 +183,26 @@ footer h2 { margin-bottom: 10px; }
   .home-booking .booking-button { align-self: stretch; }
 }
 
-
-/* 囍莉旅遊｜獨立櫻花粉金圖片導覽按鈕（原圖等比例、不裁切） */
-.xili-image-navbar {
-  background: linear-gradient(180deg, #fff9f7 0%, #f8e7e8 100%);
-  padding: 12px 18px 16px;
-  box-shadow: 0 5px 18px rgba(125, 55, 63, .10);
-  border-top: 1px solid rgba(201, 151, 86, .30);
-  border-bottom: 1px solid rgba(201, 151, 86, .30);
-}
-.xili-image-nav-grid {
-  max-width: 1420px;
-  margin: 0 auto;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-  gap: 8px 14px !important;
-}
-.xili-image-nav-grid a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 340px;
-  padding: 0 !important;
-  margin: 0;
-  background: transparent !important;
-  border: 0;
-  border-radius: 0 !important;
-  box-shadow: none;
-  line-height: 0;
-  transform: none !important;
-  transition: filter .18s ease, opacity .18s ease;
-}
-.xili-image-nav-grid a img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: none;
-  object-fit: contain;
-}
-.xili-image-nav-grid a:hover,
-.xili-image-nav-grid a:focus-visible {
-  filter: drop-shadow(0 4px 5px rgba(119, 48, 58, .22));
-  opacity: .96;
-}
-.xili-image-nav-grid a.active { background: transparent !important; }
-.xili-image-nav-grid a.active img { filter: drop-shadow(0 2px 3px rgba(151, 68, 77, .18)); }
-@media (max-width: 900px) {
-  .xili-image-nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px 10px !important; }
-  .xili-image-nav-grid a { max-width: 320px; }
-}
-@media (max-width: 600px) {
-  .xili-image-navbar { padding: 8px 8px 10px; }
-  .xili-image-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 5px !important; }
-  .xili-image-nav-grid a { max-width: none; }
-}
-
-/* Header brand image from user-provided logo */
-.brand-header { gap: 22px; }
-.brand-logo { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
-.brand-logo img { display: block; width: clamp(260px, 36vw, 560px); max-height: 118px; height: auto; object-fit: contain; }
-@media (max-width: 760px) {
-  .brand-header { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
-  .brand-logo img { width: min(76vw, 430px); max-height: 105px; }
-  .header-actions { margin-left: auto; }
-}
-/* Image navigation: one horizontal row, no duplicate current-page item */
-.xili-image-navbar {
-  background: linear-gradient(180deg, #fff9f7 0%, #f8e7e8 100%);
-  padding: 10px clamp(10px, 2vw, 28px) 13px;
-  box-shadow: 0 5px 18px rgba(125, 55, 63, .10);
-  border-top: 1px solid rgba(201, 151, 86, .30);
-  border-bottom: 1px solid rgba(201, 151, 86, .30);
-}
-.xili-image-nav-grid {
-  width: 100%; max-width: 1580px; margin: 0 auto;
-  display: flex !important; flex-flow: row nowrap !important;
-  align-items: center; justify-content: center;
-  gap: clamp(5px, 1.05vw, 16px) !important;
-  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
-  padding: 1px 0 3px;
-}
-.xili-image-nav-grid a {
-  display: flex; flex: 1 1 0; align-items: center; justify-content: center;
-  min-width: 0; max-width: 245px; padding: 0 !important; margin: 0;
-  background: transparent !important; border: 0; border-radius: 0 !important;
-  box-shadow: none; line-height: 0; transform: none !important;
-  transition: filter .18s ease, opacity .18s ease;
-}
-.xili-image-nav-grid a img { display: block; width: 100%; height: auto; object-fit: contain; }
-.xili-image-nav-grid a:hover, .xili-image-nav-grid a:focus-visible {
-  filter: drop-shadow(0 4px 5px rgba(119, 48, 58, .22)); opacity: .96;
-}
-@media (max-width: 900px) {
-  .xili-image-nav-grid { justify-content: flex-start; gap: 8px !important; }
-  .xili-image-nav-grid a { flex: 0 0 clamp(145px, 25vw, 205px); max-width: none; }
-}
-@media (max-width: 600px) {
-  .xili-image-navbar { padding: 7px 8px 9px; }
-  .xili-image-nav-grid { gap: 6px !important; }
-  .xili-image-nav-grid a { flex-basis: 155px; }
-}
-
-
-/* FIX 2026-12-04：品牌 Logo 回到左上角品牌欄，禁止變成大橫幅 */
-.brand-header {
-  min-height: 82px !important;
-  height: auto !important;
-  padding: 8px clamp(16px, 3vw, 42px) !important;
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  justify-content: flex-start !important;
-  align-items: center !important;
-  gap: 18px !important;
-}
-.brand-logo {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  max-width: 300px !important;
-  margin: 0 !important;
-}
-.brand-logo img {
-  width: clamp(190px, 18vw, 285px) !important;
-  max-width: 100% !important;
-  max-height: 72px !important;
-  height: auto !important;
-  object-fit: contain !important;
-}
-.header-actions { margin-left: auto !important; flex: 0 0 auto !important; }
-@media (max-width: 760px) {
-  .brand-header { flex-wrap: wrap !important; justify-content: space-between !important; padding: 8px 12px !important; min-height: 0 !important; }
-  .brand-logo { max-width: 220px !important; }
-  .brand-logo img { width: min(58vw, 220px) !important; max-height: 60px !important; }
-  .header-actions { margin-left: auto !important; width: auto !important; }
+/* 已核對的首頁粉金導覽素材：八張圖片依序排列 */
+.site-header { background:#fffaf6; border-bottom:1px solid #ead9d1; }
+.header-top { min-height:88px; max-width:1600px; margin:auto; padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.brand { display:block; width:245px; max-width:42vw; height:auto; object-fit:contain; }
+.actions { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.action { text-decoration:none; color:white; font-weight:700; font-size:14px;
+  padding:13px 22px; border-radius:28px; box-shadow:0 4px 12px #6c25301c; }
+.action.line { background:#169b62; }
+.action.signup { background:#ad345c; }
+.nav-wrap { max-width:1600px; margin:auto; padding:10px 20px 17px; }
+.nav { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-items:center; gap:8px; }
+.nav a { display:flex; min-width:0; align-items:center; justify-content:center; }
+.nav img { display:block; width:100%; height:auto; object-fit:contain; }
+@media(max-width:1100px){ .nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 12px;} .nav-wrap{padding-inline:16px;} }
+@media(max-width:620px){
+ .header-top{min-height:70px;padding:10px 12px;gap:10px;}
+ .brand{width:145px;}
+ .actions{gap:6px;}
+ .action{font-size:11px;padding:10px 12px;}
+ .nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;}
+ .nav-wrap{padding:8px 10px 12px;}
 }
