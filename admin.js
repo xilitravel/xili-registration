@@ -298,6 +298,53 @@ document.getElementById("dashboardRefreshBtn")?.addEventListener("click", () => 
 });
 
 
+
+
+// V54：各管理頁的即時更新按鈕。V53 只統一時間顯示，這四顆按鈕原本缺少 click 綁定。
+async function runSectionRefresh(button, loader, label) {
+  if (!button || button.disabled) return;
+  const originalHTML = button.innerHTML;
+  button.disabled = true;
+  button.classList.add("is-loading");
+  button.innerHTML = '<span aria-hidden="true">↻</span> 更新中…';
+  updateAllAdminRefreshTimestamps("loading");
+  try {
+    await loader();
+    updateDashboard();
+    updateAllAdminRefreshTimestamps("success");
+  } catch (error) {
+    console.error(label + "即時更新失敗：", error);
+    updateAllAdminRefreshTimestamps("error", error);
+    alert(label + "更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
+  } finally {
+    button.disabled = false;
+    button.classList.remove("is-loading");
+    button.innerHTML = originalHTML;
+  }
+}
+
+document.getElementById("refreshDataBtn-registrations")?.addEventListener("click", event => {
+  runSectionRefresh(event.currentTarget, async () => {
+    await loadRegistrations();
+    await loadTrips();
+  }, "報名資料");
+});
+
+document.getElementById("refreshDataBtn-payments")?.addEventListener("click", event => {
+  runSectionRefresh(event.currentTarget, async () => {
+    await loadPayments();
+    await loadTrips();
+  }, "繳費資料");
+});
+
+document.getElementById("refreshDataBtn-boarding")?.addEventListener("click", event => {
+  runSectionRefresh(event.currentTarget, loadBoardingLocations, "上車地點資料");
+});
+
+document.getElementById("refreshDataBtn-settings")?.addEventListener("click", event => {
+  runSectionRefresh(event.currentTarget, loadAllData, "後台資料");
+});
+
 // =====================================================
 // 行程管理
 // =====================================================
