@@ -725,8 +725,13 @@ function renderDashboardDetailStats(trip) {
   const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
   // 依行程已儲存的房型清單判斷；舊行程 lodging 欄位缺漏／格式不同時，
   // 只要有房型設定就必須顯示，不可因 lodging 布林值誤判而把卡片藏掉。
-  const showRoomStatsCard = configuredRoomTypes.length > 0;
-  const configuredRoomNames = [...new Set(configuredRoomTypes)];
+  // 房型設定清單可能尚未同步進 trips.json；若行程有住宿且報名資料已有房型，
+  // 以報名資料中的房型補顯示。無住宿、也無房型設定的行程仍隱藏卡片。
+  const showRoomStatsCard = configuredRoomTypes.length > 0 || (lodgingEnabled && rooms.length > 0);
+  const configuredRoomNames = [...new Set([
+    ...configuredRoomTypes,
+    ...(lodgingEnabled && configuredRoomTypes.length === 0 ? rooms.map(([name]) => name) : [])
+  ])];
   const roomsForDisplay = configuredRoomNames.map(name => [
     name,
     rooms.find(([registeredName]) => registeredName === name)?.[1] || 0
