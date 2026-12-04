@@ -10,10 +10,8 @@
 <body class="home-page">
   <header class="brand-header">
     <a class="brand-logo" href="index.html" aria-label="囍莉旅遊首頁">
-      <span class="brand-flower" aria-hidden="true">✿</span>
-      <span class="brand-name">囍莉旅遊<small>XILI TRAVEL</small></span>
+      <img src="xili-header-logo.webp" alt="囍莉旅遊 XILI TRAVEL 品牌標誌">
     </a>
-    <p class="brand-slogan">跟著囍莉・開心出遊 <span>♡</span> <span class="slogan-plane">✈</span></p>
     <div class="header-actions">
       <a class="line-button" href="https://line.me/" target="_blank" rel="noopener">LINE 諮詢</a>
       <a class="booking-button" href="registration.html">✎ 立即報名</a>
@@ -22,7 +20,7 @@
 
   <nav class="navbar home-navbar xili-image-navbar" aria-label="主要導覽">
     <div class="nav-container xili-image-nav-grid">
-      <a href="index.html" data-nav-page="index.html" aria-label="首頁"><img src="nav_home.webp" alt="首頁"></a>
+      <a href="index.html" data-nav-page="index.html" class="active" aria-label="首頁"><img src="nav_home.webp" alt="首頁"></a>
       <a href="trips.html" data-nav-page="trips.html" aria-label="旅遊行程"><img src="nav_trips.webp" alt="旅遊行程"></a>
       <a href="notice.html" data-nav-page="notice.html" aria-label="報名須知"><img src="nav_notice.webp" alt="報名須知"></a>
       <a href="process.html" data-nav-page="process.html" aria-label="報名流程"><img src="nav_process.webp" alt="報名流程"></a>
@@ -104,17 +102,16 @@
     <p>跟著囍莉・開心出遊　｜　台南出發・溫暖同行</p>
     <p>© 2026 囍莉旅遊 All Rights Reserved.</p>
   </footer>
-  <script>
-    // Automatically hide the navigation button for the page currently open.
-    (() => {
-      const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-      const nav = document.querySelector('.xili-image-nav-grid');
-      if (!nav) return;
-      nav.querySelectorAll('[data-nav-page]').forEach(link => {
-        if (link.dataset.navPage.toLowerCase() === page) link.remove();
-      });
-    })();
-  </script>
 
-</body>
+<script>
+(() => {
+  const current = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const nav = document.querySelector('.xili-image-nav-grid');
+  if (!nav) return;
+  nav.querySelectorAll('[data-nav-page]').forEach(item => {
+    if (item.dataset.navPage.toLowerCase() === current) item.remove();
+  });
+})();
+</script>
+\n</body>
 </html>
