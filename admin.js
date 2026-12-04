@@ -723,7 +723,13 @@ function renderDashboardDetailStats(trip) {
     .filter(value => value && !["自理", "無", "無住宿", "不需要"].includes(value));
   // 房型統計依行程「是否住宿」設定顯示；兼容布林值與字串 true。
   const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
-  const showRoomStatsCard = lodgingEnabled;
+  const showRoomStatsCard = lodgingEnabled && configuredRoomTypes.length > 0;
+
+  // 餐食統計只在行程至少有一餐設定為提供時顯示；自理／未設定則整張卡隱藏。
+  const configuredMeals = Array.isArray(trip.meals) ? trip.meals : [];
+  const showMealStatsCard = configuredMeals.some(meal =>
+    meal && (meal.provided === true || String(meal.provided).toLowerCase() === "true")
+  );
 
 
   const barRows = (items,total) => items.length ? items.map(([name,count]) =>
@@ -739,12 +745,12 @@ function renderDashboardDetailStats(trip) {
 ${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="02_room-type.png" alt="房型" draggable="false"></h4>
         ${rooms.length?`<div class="dashboard-room-head"><span>房型</span><span>房間數*</span><span>入住人數</span></div>${rooms.map(([name,count])=>{const m=name.match(/(\d+)\s*人/);const cap=m?Number(m[1]):(name.includes("雙")?2:name.includes("三")?3:name.includes("四")?4:1);return `<div class="dashboard-room-row"><span>${escapeHTML(name)}</span><b>${Math.ceil(count/Math.max(1,cap))} 間</b><b>${count} 人</b></div>`}).join("")}<div class="dashboard-detail-total"><b>合計</b><strong>${roomCount} 間　${roomTotalPeople} 人</strong></div><small class="dashboard-stat-footnote">* 房間數依房型人數估算</small>`:'<div class="dashboard-stat-empty">此行程尚無房型／住宿資料</div>'}
       </article>` : ""}
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.png" alt="餐食" draggable="false"></h4>
+${showMealStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.png" alt="餐食" draggable="false"></h4>
         <div class="dashboard-meal-row"><span>葷食</span><strong>${meat} 人</strong></div>
         <div class="dashboard-meal-row"><span>素食</span><strong>${vegetarian} 人</strong></div>
         ${mealOther?`<div class="dashboard-meal-row muted"><span>未填／其他</span><strong>${mealOther} 人</strong></div>`:""}
         <div class="dashboard-detail-total"><b>合計</b><strong>${meat+vegetarian+mealOther} 人</strong></div>
-      </article>
+      </article>` : ""}
       <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_payment-method.png" alt="付款方式" draggable="false"></h4>
         ${payGroups.size?[...payGroups.entries()].map(([name,count])=>`<div class="dashboard-meal-row"><span>${escapeHTML(name)}</span><strong>${count} 人</strong></div>`).join(""):'<div class="dashboard-stat-empty">目前沒有付款資料</div>'}
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong>${payTotal} 人</strong></div>`:""}
