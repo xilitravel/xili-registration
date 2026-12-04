@@ -1056,7 +1056,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-refresh-timestamp-font-v31"></script>
+  <script src="admin.js?v=20261204-refresh-timestamp-font-v32"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -1087,16 +1087,25 @@
   </style>
 \n
 
-<style id="refresh-timestamp-font-match-dashboard-v31">
-/* Dashboard and Trip Management remain the reference and are not changed.
-   Apply the same 13px base text size to the four secondary-page timestamps,
-   targeting their actual data-refresh-section wrappers. */
-[data-refresh-section="registrations"] .section-refresh-updated,
-[data-refresh-section="payments"] .section-refresh-updated,
-[data-refresh-section="boarding"] .section-refresh-updated,
-[data-refresh-section="settings"] .section-refresh-updated {
-  font-size:13px !important;
-  line-height:1.35 !important;
+<style id="refresh-timestamp-font-match-dashboard-v32">
+/* Match dashboard's actual timestamp text rules (dashboard-updated-text/time).
+   Explicitly set the nested label and <time>; parent-only font-size was overridden. */
+#registrations [data-refresh-section="registrations"] .section-refresh-updated,
+#registrations [data-refresh-section="registrations"] .section-refresh-updated > span,
+#registrations [data-refresh-section="registrations"] .section-refresh-updated time,
+#payments [data-refresh-section="payments"] .section-refresh-updated,
+#payments [data-refresh-section="payments"] .section-refresh-updated > span,
+#payments [data-refresh-section="payments"] .section-refresh-updated time,
+#boarding [data-refresh-section="boarding"] .section-refresh-updated,
+#boarding [data-refresh-section="boarding"] .section-refresh-updated > span,
+#boarding [data-refresh-section="boarding"] .section-refresh-updated time,
+#settings [data-refresh-section="settings"] .section-refresh-updated,
+#settings [data-refresh-section="settings"] .section-refresh-updated > span,
+#settings [data-refresh-section="settings"] .section-refresh-updated time {
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
 }
 </style>
 </body>
