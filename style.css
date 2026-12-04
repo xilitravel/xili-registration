@@ -1,162 +1,184 @@
 /* =========================
    囍莉旅遊｜共用網站樣式
+   共用頁面基礎 + 首頁櫻花形象版
 ========================= */
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    margin: 0;
-    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background: #fff5fa;
-    color: #70445c;
+  margin: 0;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: #fff5fa;
+  color: #70445c;
 }
-
-/* ===== 網站標題 ===== */
-
 .site-header {
-    background: linear-gradient(135deg, #f7b8d5, #e77eae);
-    text-align: center;
-    padding: 35px 20px;
-    color: white;
+  background: linear-gradient(135deg, #f7b8d5, #e77eae);
+  text-align: center; padding: 35px 20px; color: white;
 }
-
-.site-header h1 {
-    font-size: 36px;
-    margin: 0;
-    letter-spacing: 8px;
-}
-
-.site-header p {
-    font-size: 18px;
-    margin-top: 12px;
-}
-
-/* ===== 導覽列 ===== */
-
+.site-header h1 { font-size: 36px; margin: 0; letter-spacing: 8px; }
+.site-header p { font-size: 18px; margin-top: 12px; }
 .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: white;
-    box-shadow: 0 3px 10px rgba(220, 120, 160, 0.12);
+  position: sticky; top: 0; z-index: 1000; background: white;
+  box-shadow: 0 3px 10px rgba(220, 120, 160, 0.12);
 }
-
 .nav-container {
-    max-width: 1200px;
-    margin: auto;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
+  max-width: 1200px; margin: auto; display: flex; justify-content: center;
+  flex-wrap: wrap; gap: 8px; padding: 12px;
 }
-
 .navbar a {
-    text-decoration: none;
-    color: #d94f8c;
-    font-size: 16px;
-    font-weight: bold;
-    padding: 12px 18px;
-    border-radius: 25px;
-    transition: 0.3s;
+  text-decoration: none; color: #d94f8c; font-size: 16px; font-weight: bold;
+  padding: 12px 18px; border-radius: 25px; transition: .3s;
 }
-
-.navbar a:hover {
-    background: #ffe4ef;
-    transform: translateY(-2px);
-}
-
-/* ===== 主要內容 ===== */
-
-.container {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
-}
-
+.navbar a:hover { background: #ffe4ef; transform: translateY(-2px); }
+.container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
 .card {
-    background: white;
-    border-radius: 25px;
-    padding: 35px;
-    margin-bottom: 30px;
-    box-shadow: 0 8px 25px rgba(220, 120, 160, 0.12);
+  background: white; border-radius: 25px; padding: 35px; margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(220, 120, 160, .12);
 }
-
-.section-title {
-    color: #d94f8c;
-    font-size: 28px;
-    margin-bottom: 25px;
-}
-
-/* ===== 按鈕 ===== */
-
+.section-title { color: #d94f8c; font-size: 28px; margin-bottom: 25px; }
 .btn {
-    display: inline-block;
-    background: linear-gradient(135deg, #f28bb8, #d94f8c);
-    color: white;
-    text-decoration: none;
-    padding: 15px 35px;
-    border-radius: 50px;
-    font-size: 18px;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-    transition: 0.3s;
+  display: inline-block; background: linear-gradient(135deg, #f28bb8, #d94f8c);
+  color: white; text-decoration: none; padding: 15px 35px; border-radius: 50px;
+  font-size: 18px; font-weight: bold; border: none; cursor: pointer; transition: .3s;
 }
-
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(217, 79, 140, 0.3);
-}
-
-/* ===== Footer ===== */
-
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(217,79,140,.3); }
 footer {
-    background: linear-gradient(135deg, #f8bfd8, #e889b5);
-    color: white;
-    text-align: center;
-    padding: 35px 20px;
-    margin-top: 50px;
+  background: linear-gradient(135deg, #f8bfd8, #e889b5); color: white;
+  text-align: center; padding: 35px 20px; margin-top: 50px;
 }
+footer h2 { margin-bottom: 10px; }
 
-footer h2 {
-    margin-bottom: 10px;
+/* 首頁版型：避免影響其他內頁 */
+.home-page { background: #fff7f9; color: #64253c; overflow-x: hidden; }
+.brand-header {
+  min-height: 96px; padding: 12px clamp(18px, 4vw, 62px);
+  display: flex; align-items: center; gap: 28px; background: #fff9f7;
 }
+.brand-logo { display: flex; align-items: center; gap: 12px; color: #7d1737; text-decoration: none; flex-shrink: 0; }
+.brand-flower { color: #e88eae; font-size: 56px; line-height: 1; text-shadow: 1px 2px 0 #f8d4df; }
+.brand-name { font-family: "Noto Serif TC", serif; font-size: clamp(26px, 2.5vw, 39px); font-weight: 900; letter-spacing: 3px; line-height: 1; }
+.brand-name small, .home-footer small { display: block; font: 600 11px/1.8 Arial, sans-serif; letter-spacing: 4px; text-align: center; }
+.brand-slogan { border-left: 1px solid #b96a7e; padding-left: 28px; margin: 0; color: #7d1737; font: 700 clamp(17px, 1.8vw, 26px) "Noto Serif TC", serif; white-space: nowrap; }
+.brand-slogan span:first-child { color: #bd5277; font-size: 28px; }
+.slogan-plane { color: #bd5277; font-size: 29px; }
+.header-actions { display: flex; gap: 12px; margin-left: auto; align-items: center; }
+.line-button, .booking-button {
+  display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+  padding: 13px 24px; border-radius: 40px; color: white; text-decoration: none;
+  font-weight: 800; font-size: 17px; box-shadow: 0 4px 10px #7e31452a; white-space: nowrap;
+}
+.line-button { background: #159b54; }
+.booking-button { background: linear-gradient(120deg, #d65e7e, #9f294c); }
+.home-navbar { position: sticky; background: #a44762; box-shadow: 0 4px 12px #7a23382b; }
+.home-navbar .nav-container { max-width: 1500px; padding: 8px 14px; gap: 5px; justify-content: space-around; }
+.home-navbar a { color: #fff9f6; padding: 11px 18px; font-size: 16px; border-radius: 28px; }
+.home-navbar a:hover, .home-navbar a.active { background: #fff1ef; color: #8b2948; transform: none; }
+.home-hero {
+  min-height: 350px; position: relative; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center; overflow: hidden;
+  padding: 42px 20px 55px;
+  background:
+    linear-gradient(90deg, rgba(255,239,242,.08), rgba(255,239,242,.42), rgba(255,239,242,.05)),
+    url("flower.png") left bottom / 190px auto no-repeat,
+    linear-gradient(135deg, #f5d6df, #e8a7bd 50%, #f8e5e9);
+  border-bottom: 8px solid #f5d9dc;
+}
+.home-hero:before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, #fff8f5c9 0%, #fff5f2a8 42%, transparent 78%);
+  pointer-events: none;
+}
+.hero-copy, .hero-bottom-note { position: relative; z-index: 1; }
+.hero-eyebrow { margin: 0 0 8px; color: #983c58; font: 700 12px Arial,sans-serif; letter-spacing: 5px; }
+.home-hero h1 { margin: 0; color: #8a2344; font: 900 clamp(42px, 6vw, 82px)/1.15 "Noto Serif TC", serif; letter-spacing: 5px; text-shadow: 0 2px #fff8f5; }
+.hero-plane { font-size: .48em; white-space: nowrap; }
+.hero-description { margin: 14px 0 26px; color: #76233e; font: 700 clamp(19px, 2.3vw, 30px) "Noto Serif TC", serif; letter-spacing: 2px; }
+.hero-cta { display: inline-flex; gap: 15px; align-items: center; background: linear-gradient(120deg, #d75b7b, #a72c50); color: white; padding: 13px 29px; border-radius: 32px; text-decoration: none; font-weight: 800; box-shadow: 0 5px 14px #9c36523b; }
+.hero-bottom-note { margin-top: 34px; color: #7d344b; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+.recent-trips-section { max-width: 1450px; margin: -5px auto 0; padding: 28px clamp(16px, 4vw, 58px) 22px; position: relative; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 14px; border-bottom: 1px solid #dca1b3; padding-bottom: 10px; }
+.heading-title { display: flex; align-items: center; gap: 12px; }
+.heading-title h2 { margin: 0; font: 900 clamp(24px, 3vw, 38px) "Noto Serif TC", serif; color: #84233f; letter-spacing: 2px; }
+.heading-icon { color: #cf5578; font-size: 35px; }
+.heading-flower { color: #e7a2b8; font-size: 35px; }
+.more-trips { color: #8b2948; text-decoration: none; font-weight: 800; white-space: nowrap; }
+.more-trips span { display: inline-flex; width: 29px; height: 29px; border: 1px solid #d35b7e; border-radius: 50%; align-items: center; justify-content: center; margin-left: 7px; font-size: 24px; }
+.trip-list { background: #fffaf8e8; border: 1px solid #edd1d7; border-radius: 25px; padding: 8px 18px; box-shadow: 0 8px 22px #8e3b5112; }
+.trip-row { display: grid; grid-template-columns: 155px minmax(180px,1.3fr) minmax(145px,.9fr) minmax(150px,.9fr) 95px 145px; align-items: center; gap: 15px; min-height: 90px; padding: 8px 4px; color: #65283d; text-decoration: none; border-bottom: 1px solid #ecd5d9; }
+.trip-row:last-child { border-bottom: 0; }
+.trip-photo { height: 68px; border-radius: 12px; background-size: cover; background-position: center; box-shadow: inset 0 0 0 1px #ffffff70; }
+.photo-garden { background-image: linear-gradient(20deg,#345e3b55,#ffffff00),url("flower.png"),linear-gradient(135deg,#b3d6a1,#f5d5e2); }
+.photo-oldstreet { background: linear-gradient(135deg,#c97d56,#f3d1a5 45%,#7d6b4d); }
+.photo-coast { background: linear-gradient(135deg,#8bc5d4,#f3d4bd 52%,#4d8799); }
+.trip-name { font-weight: 900; font-size: 18px; line-height: 1.45; }
+.trip-name small { display: block; font-size: 12px; color: #9c6c7c; font-weight: 500; }
+.trip-detail { font-size: 14px; white-space: nowrap; color: #5f3c49; }
+.trip-detail b { color: #c64f73; font-size: 18px; margin-right: 5px; }
+.trip-status { background: #f8dce4; color: #a33c5b; padding: 7px 10px; border-radius: 20px; font-size: 13px; font-weight: 800; text-align: center; white-space: nowrap; }
+.status-soft { background: #f9e8d8; color: #9d6645; }
+.trip-row-button { background: linear-gradient(120deg,#d65b7d,#a52c50); color: white; text-align: center; border-radius: 30px; padding: 12px 10px; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 3px 8px #a3385425; }
+.trip-data-note { margin: 10px 5px 0; color: #9c7180; font-size: 12px; text-align: right; }
+.service-strip { max-width: 1250px; margin: 18px auto 36px; padding: 20px 25px; display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; background: #fffaf8; border: 1px solid #f0d9df; border-radius: 22px; }
+.service-strip div { display: grid; grid-template-columns: 42px 1fr; align-items: center; column-gap: 10px; }
+.service-strip span { grid-row: span 2; color: #c85276; font-size: 30px; text-align: center; }
+.service-strip strong { color: #842b47; font-size: 16px; }
+.service-strip small { color: #a17c89; font-size: 12px; }
+.home-about { max-width: 1250px; margin: 0 auto 30px; padding: 30px 40px; display: flex; align-items: center; justify-content: space-between; gap: 25px; background: #f8e7eb; border-radius: 22px; }
+.small-kicker { color: #b25a74; font: 700 11px Arial,sans-serif; letter-spacing: 3px; }
+.home-about h2 { margin: 5px 0 10px; color: #7d2944; font: 800 25px "Noto Serif TC",serif; }
+.home-about p:not(.small-kicker) { margin: 0; max-width: 760px; line-height: 1.8; color: #805264; }
+.about-link { flex-shrink: 0; color: #9e3656; text-decoration: none; font-weight: 800; }
+.home-booking { max-width: 1250px; margin: 0 auto 45px; padding: 25px 35px; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(110deg,#f8dfe7,#f2c5d2); border-radius: 22px; }
+.home-booking h2 { margin: 0 0 7px; color: #852c48; font: 800 25px "Noto Serif TC",serif; }
+.home-booking p { margin: 0; color: #86566a; }
+.home-footer { margin-top: 0; background: #9e4963; color: #fff6f5; text-align: center; padding: 28px 15px; }
+.home-footer strong { font: 900 25px "Noto Serif TC",serif; letter-spacing: 2px; }
+.home-footer small { font-size: 9px; }
+.home-footer p { margin: 8px 0; font-size: 13px; }
 
-/* ===== 手機版 ===== */
-
-@media (max-width: 768px) {
-
-    .site-header h1 {
-        font-size: 28px;
-        letter-spacing: 4px;
-    }
-
-    .nav-container {
-        gap: 3px;
-    }
-
-    .navbar a {
-        font-size: 14px;
-        padding: 8px 10px;
-    }
-
-    .container {
-        margin: 20px auto;
-    }
-
-    .card {
-        padding: 25px 20px;
-    }
-
-    .section-title {
-        font-size: 23px;
-    }
-
+/* 手機和平板：行程清單改成易讀的兩行卡，不橫向溢出 */
+@media (max-width: 1050px) {
+  .brand-header { flex-wrap: wrap; justify-content: center; gap: 12px 20px; }
+  .brand-slogan { border-left: 0; padding-left: 0; }
+  .header-actions { margin-left: 0; }
+  .trip-row { grid-template-columns: 115px minmax(150px,1fr) 120px 130px; }
+  .trip-detail:nth-of-type(2), .trip-status { display: none; }
+  .service-strip { margin-left: 18px; margin-right: 18px; }
+  .home-about, .home-booking { margin-left: 18px; margin-right: 18px; }
+}
+@media (max-width: 680px) {
+  .brand-header { padding: 13px 12px; }
+  .brand-flower { font-size: 40px; }
+  .brand-name { font-size: 26px; letter-spacing: 1px; }
+  .brand-slogan { font-size: 14px; white-space: normal; text-align: center; }
+  .header-actions { width: 100%; justify-content: center; }
+  .line-button, .booking-button { padding: 10px 17px; font-size: 14px; }
+  .home-navbar .nav-container { justify-content: center; gap: 3px; padding: 7px 4px; }
+  .home-navbar a { font-size: 12px; padding: 9px 10px; }
+  .home-hero { min-height: 300px; padding: 45px 14px 35px; }
+  .home-hero h1 { letter-spacing: 1px; }
+  .hero-description { letter-spacing: 0; }
+  .hero-bottom-note { margin-top: 25px; font-size: 11px; line-height: 1.8; }
+  .recent-trips-section { padding: 22px 12px; }
+  .section-heading { align-items: flex-end; }
+  .heading-title { gap: 6px; }
+  .heading-title h2 { font-size: 22px; letter-spacing: 0; }
+  .heading-icon, .heading-flower { font-size: 24px; }
+  .more-trips { font-size: 12px; }
+  .trip-list { padding: 6px 10px; border-radius: 17px; }
+  .trip-row { grid-template-columns: 86px minmax(0,1fr) auto; gap: 9px; padding: 10px 0; min-height: 0; }
+  .trip-photo { height: 64px; }
+  .trip-name { font-size: 14px; }
+  .trip-name small { font-size: 10px; }
+  .trip-detail, .trip-status { display: none !important; }
+  .trip-row-button { grid-column: 2 / 4; justify-self: end; padding: 7px 13px; font-size: 12px; margin-top: -2px; }
+  .trip-data-note { font-size: 10px; text-align: left; line-height: 1.6; }
+  .service-strip { grid-template-columns: repeat(2,1fr); gap: 15px 8px; padding: 16px 12px; }
+  .service-strip div { grid-template-columns: 32px 1fr; }
+  .service-strip span { font-size: 24px; }
+  .service-strip strong { font-size: 13px; }
+  .service-strip small { font-size: 10px; }
+  .home-about, .home-booking { padding: 22px 18px; flex-direction: column; align-items: flex-start; }
+  .home-about h2, .home-booking h2 { font-size: 21px; }
+  .about-link { align-self: flex-end; }
+  .home-booking .booking-button { align-self: stretch; }
 }
