@@ -467,6 +467,69 @@
       #dashboard .dashboard-panel { max-height: 350px !important; }
     }
   </style>
+
+  <style id="reminder-editor-parent-overflow-fix-v62">
+    /* V62: reminder editor expands its stats panel instead of being clipped by V61's compact panel scrolling. */
+    #dashboard .dashboard-trip-stats-card:has(.dashboard-manual-reminder-editor:not([hidden])) {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #dashboard .dashboard-trip-stats-card:has(.dashboard-manual-reminder-editor:not([hidden])) #dashboardTripStatsContent {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #dashboard .dashboard-reminder-card:has(.dashboard-manual-reminder-editor:not([hidden])) {
+      position: relative !important;
+      overflow: visible !important;
+      z-index: 5 !important;
+    }
+    #dashboard .dashboard-manual-reminder-editor:not([hidden]) {
+      position: relative !important;
+      margin-top: 10px !important;
+      transform: translateY(-8px) !important;
+    }
+  </style>
+
+
+  <style id="dashboard-panels-balanced-layout-v63">
+    /* V63: dashboard list/stats panels were compressed and clipped by the compact scroll container. */
+    #dashboard .dashboard-panels {
+      grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.8fr) !important;
+      align-items: stretch !important;
+      grid-auto-rows: auto !important;
+      gap: 16px !important;
+    }
+    #dashboard .dashboard-panels > .dashboard-panel {
+      align-self: stretch !important;
+      height: auto !important;
+      min-height: 270px !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    #dashboard .dashboard-trip-list-wrap,
+    #dashboard .dashboard-trip-list,
+    #dashboard .dashboard-trip-stats-content {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      min-height: 0 !important;
+    }
+    #dashboard .dashboard-trip-list-card,
+    #dashboard .dashboard-trip-stats-card {
+      min-width: 0 !important;
+    }
+    @media (max-width: 900px) {
+      #dashboard .dashboard-panels {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #dashboard .dashboard-panels > .dashboard-panel {
+        min-height: 180px !important;
+      }
+    }
+  </style>
+
 </head>
 
 <body class="admin-body">
