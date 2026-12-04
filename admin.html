@@ -137,7 +137,7 @@
     }
     .dashboard-reminder-delete-one:disabled { opacity: .6; cursor: wait; }
   </style>
-\n<style id="unified-live-refresh-v19">
+<style id="unified-live-refresh-v19">
 /* Keep page title intact; refresh controls live on a dedicated aligned row. */
 .dashboard-heading,.trip-management-header,.section-refresh-head{
   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
@@ -442,6 +442,31 @@
 }
 </style>
 
+
+  <style id="dashboard-two-column-height-compact-v61">
+    /* 管理總覽左右欄：避免 grid stretch 拉成過高，內容超出時各欄內部捲動 */
+    #dashboard .dashboard-panels {
+      align-items: start !important;
+      grid-auto-rows: max-content !important;
+    }
+    #dashboard .dashboard-panel {
+      align-self: start !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: 390px !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    #dashboard .dashboard-trip-list-wrap,
+    #dashboard .dashboard-trip-list,
+    #dashboard .dashboard-trip-stats-content {
+      min-height: 0 !important;
+      height: auto !important;
+    }
+    @media (max-width: 900px) {
+      #dashboard .dashboard-panel { max-height: 350px !important; }
+    }
+  </style>
 </head>
 
 <body class="admin-body">
