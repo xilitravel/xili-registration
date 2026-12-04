@@ -730,7 +730,11 @@ document.addEventListener("click", async event => {
       }
       input.value = current ? String(current.content || "") : "";
       if (feedback) feedback.textContent = "";
-      input.focus();
+      // 展開編輯區時不自動聚焦 textarea，避免瀏覽器第一次點擊就把畫面捲走。
+      // 使用者可直接點輸入框；編輯既有內容時聚焦但禁止捲動。
+      if (edit) {
+        try { input.focus({ preventScroll: true }); } catch (_) {}
+      }
       return;
     }
     if (cancel) {
