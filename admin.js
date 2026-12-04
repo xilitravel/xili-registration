@@ -857,38 +857,63 @@ document.addEventListener("click", async event => {
       const key = tripId;
       const editor = document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
       const input = document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`);
-      const feedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
       const content = String(input?.value || "").trim();
-      if (!content) { if (feedback) feedback.textContent = "請輸入提醒內容"; input?.focus(); return; }
-      if (content.length > 1000) { if (feedback) feedback.textContent = "提醒最多 1000 字"; return; }
+      const feedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+      if (!content) {
+        const msg = document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+        if (msg) msg.textContent = "請輸入提醒內容";
+        input?.focus();
+        return;
+      }
+      if (content.length > 1000) {
+        if (feedback) feedback.textContent = "提醒最多 1000 字";
+        return;
+      }
+
       const reminderId = String(editor?.dataset.editId || "");
       const previous = (dashboardReminderCache[key] || []).slice();
       const tempId = reminderId || ("pending-" + Date.now());
       dashboardReminderCache[key] = reminderId
-        ? previous.map(row => String(row.id) === reminderId ? {...row,content} : row)
-        : [...previous,{id:tempId,tripId:key,content}];
+        ? previous.map(row => String(row.id) === reminderId ? {...row, content} : row)
+        : [...previous, {id: tempId, tripId: key, content}];
+
+      // 先關閉編輯器並重繪本機資料，儲存請求在背景執行，避免等待 GAS 回應才收起輸入框。
+      if (String(dashboardReminderEditorState.tripId) === key) {
+        dashboardReminderEditorState = { tripId: "", editId: "", content: "" };
+      }
       const trip = tripsData.find(row => String(row.tripId || row.id || "") === key);
       if (trip) renderDashboardDetailStats(trip);
       save.disabled = true;
-      if (feedback) feedback.textContent = "已即時更新畫面，正在儲存…";
-      try {
-        const result = await saveDashboardTripReminder(tripId, reminderId, content);
-        const savedId = result && result.id ? String(result.id) : reminderId;
-        if (!reminderId && savedId) {
-          dashboardReminderCache[key] = (dashboardReminderCache[key] || []).map(row => String(row.id) === tempId ? {...row,id:savedId} : row);
-        }
-        if (String(dashboardReminderEditorState.tripId) === key) {
-          dashboardReminderEditorState = { tripId: "", editId: "", content: "" };
-        }
-        if (trip) renderDashboardDetailStats(trip);
-        if (editor) { editor.hidden = true; editor.style.display = "none"; editor.dataset.editId = ""; }
-      } catch (err) {
-        dashboardReminderCache[key] = previous;
-        if (trip) renderDashboardDetailStats(trip);
-        if (feedback) feedback.textContent = "儲存失敗：" + (err.message || err);
-      } finally {
-        save.disabled = false;
-      }
+      save.setAttribute("aria-busy", "true");
+
+      saveDashboardTripReminder(tripId, reminderId, content)
+        .then(result => {
+          const savedId = result && result.id ? String(result.id) : reminderId;
+          if (!reminderId && savedId) {
+            dashboardReminderCache[key] = (dashboardReminderCache[key] || []).map(row =>
+              String(row.id) === tempId ? {...row, id: savedId} : row
+            );
+          }
+          // 更新伺服器回傳的正式 ID，重繪提醒項目；編輯器保持關閉。
+          if (trip) renderDashboardDetailStats(trip);
+        })
+        .catch(err => {
+          // 失敗時保留文字並重新打開編輯器，讓管理員可直接重試，不會遺失輸入。
+          dashboardReminderCache[key] = previous;
+          dashboardReminderEditorState = {tripId: key, editId: reminderId, content};
+          if (trip) renderDashboardDetailStats(trip);
+          const restoredInput = document.querySelector(`[data-reminder-input="${CSS.escape(key)}"]`);
+          const restoredEditor = document.querySelector(`[data-reminder-editor="${CSS.escape(key)}"]`);
+          const restoredFeedback = document.querySelector(`[data-reminder-feedback="${CSS.escape(key)}"]`);
+          if (restoredEditor) { restoredEditor.hidden = false; restoredEditor.style.display = "block"; }
+          if (restoredInput) restoredInput.value = content;
+          if (restoredFeedback) restoredFeedback.textContent = "儲存失敗，內容已保留：" + (err.message || err);
+        })
+        .finally(() => {
+          // 按鈕在重繪後可能已替換；無論如何解除原按鈕狀態。
+          save.disabled = false;
+          save.removeAttribute("aria-busy");
+        });
       return;
     }
     if (del) {
