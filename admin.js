@@ -1493,9 +1493,11 @@ function renderTrips() {
     if (sortMode === "formationAsc" || sortMode === "formationDesc") {
       // 依「成團確認日」日期排序；未設定日期的行程固定排在最後。
       // 這個日期與報名截止日不同，不會因排序而改變報名規則。
+      // Reuse the same validated date normalizer used by the table display.
+      // The previous patch double-escaped the regex, so valid dates did not match.
       const getFormationDate = trip => {
-        const value = String(trip.formationConfirmDate || trip.confirmationDate || trip.deadline || trip.registrationDeadline || "").trim().slice(0, 10);
-        return /^\\d{4}-\\d{2}-\\d{2}$/.test(value) ? value : "";
+        const value = String(getTripFormationConfirmDate(trip) || "").trim().slice(0, 10);
+        return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";
       };
       const ca = getFormationDate(a);
       const cb = getFormationDate(b);
