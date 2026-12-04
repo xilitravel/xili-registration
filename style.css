@@ -73,18 +73,18 @@ footer h2 { margin-bottom: 10px; }
 .home-navbar a { color: #fff9f6; padding: 11px 18px; font-size: 16px; border-radius: 28px; }
 .home-navbar a:hover, .home-navbar a.active { background: #fff1ef; color: #8b2948; transform: none; }
 .home-hero {
-  min-height: 350px; position: relative; display: flex; flex-direction: column;
+  min-height: 420px; position: relative; display: flex; flex-direction: column;
   justify-content: center; align-items: center; text-align: center; overflow: hidden;
   padding: 42px 20px 55px;
   background:
-    linear-gradient(90deg, rgba(255,239,242,.08), rgba(255,239,242,.42), rgba(255,239,242,.05)),
-    url("flower.png") left bottom / 190px auto no-repeat,
-    linear-gradient(135deg, #f5d6df, #e8a7bd 50%, #f8e5e9);
-  border-bottom: 8px solid #f5d9dc;
+    linear-gradient(90deg, rgba(255,241,244,.18) 0%, rgba(255,241,244,.38) 38%, rgba(255,241,244,.12) 100%),
+    url("hero-sakura-travel.png") center 54% / cover no-repeat;
+  border-bottom: 6px solid #efd0d9;
 }
 .home-hero:before {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, #fff8f5c9 0%, #fff5f2a8 42%, transparent 78%);
+  background: linear-gradient(180deg, rgba(255,247,246,.18), transparent 32%, rgba(117,38,62,.08)),
+             radial-gradient(ellipse at 50% 42%, rgba(255,250,248,.56) 0%, rgba(255,247,246,.24) 38%, transparent 70%);
   pointer-events: none;
 }
 .hero-copy, .hero-bottom-note { position: relative; z-index: 1; }
@@ -154,7 +154,7 @@ footer h2 { margin-bottom: 10px; }
   .line-button, .booking-button { padding: 10px 17px; font-size: 14px; }
   .home-navbar .nav-container { justify-content: center; gap: 3px; padding: 7px 4px; }
   .home-navbar a { font-size: 12px; padding: 9px 10px; }
-  .home-hero { min-height: 300px; padding: 45px 14px 35px; }
+  .home-hero { min-height: 340px; padding: 45px 14px 35px; }
   .home-hero h1 { letter-spacing: 1px; }
   .hero-description { letter-spacing: 0; }
   .hero-bottom-note { margin-top: 25px; font-size: 11px; line-height: 1.8; }
