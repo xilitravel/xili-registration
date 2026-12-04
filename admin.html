@@ -1056,7 +1056,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261204-refresh-timestamp-font-v32"></script>
+  <script src="admin.js?v=20261204-refresh-timestamp-font-v33"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -1087,25 +1087,45 @@
   </style>
 \n
 
-<style id="refresh-timestamp-font-match-dashboard-v32">
-/* Match dashboard's actual timestamp text rules (dashboard-updated-text/time).
-   Explicitly set the nested label and <time>; parent-only font-size was overridden. */
-#registrations [data-refresh-section="registrations"] .section-refresh-updated,
-#registrations [data-refresh-section="registrations"] .section-refresh-updated > span,
-#registrations [data-refresh-section="registrations"] .section-refresh-updated time,
-#payments [data-refresh-section="payments"] .section-refresh-updated,
-#payments [data-refresh-section="payments"] .section-refresh-updated > span,
-#payments [data-refresh-section="payments"] .section-refresh-updated time,
-#boarding [data-refresh-section="boarding"] .section-refresh-updated,
-#boarding [data-refresh-section="boarding"] .section-refresh-updated > span,
-#boarding [data-refresh-section="boarding"] .section-refresh-updated time,
-#settings [data-refresh-section="settings"] .section-refresh-updated,
-#settings [data-refresh-section="settings"] .section-refresh-updated > span,
-#settings [data-refresh-section="settings"] .section-refresh-updated time {
-  font-family: inherit !important;
+<style id="refresh-timestamp-font-match-dashboard-v33">
+/* Match all five non-dashboard page timestamps to Dashboard's .section-refresh-updated:
+   13px desktop; 12px at the same 700px breakpoint. */
+#trips .section-refresh-updated,
+#trips .section-refresh-updated > span,
+#trips .section-refresh-updated time,
+#registrations .section-refresh-updated,
+#registrations .section-refresh-updated > span,
+#registrations .section-refresh-updated time,
+#payments .section-refresh-updated,
+#payments .section-refresh-updated > span,
+#payments .section-refresh-updated time,
+#boarding .section-refresh-updated,
+#boarding .section-refresh-updated > span,
+#boarding .section-refresh-updated time,
+#settings .section-refresh-updated,
+#settings .section-refresh-updated > span,
+#settings .section-refresh-updated time {
   font-size: 13px !important;
-  font-weight: 500 !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
+}
+@media (max-width: 700px) {
+  #trips .section-refresh-updated,
+  #trips .section-refresh-updated > span,
+  #trips .section-refresh-updated time,
+  #registrations .section-refresh-updated,
+  #registrations .section-refresh-updated > span,
+  #registrations .section-refresh-updated time,
+  #payments .section-refresh-updated,
+  #payments .section-refresh-updated > span,
+  #payments .section-refresh-updated time,
+  #boarding .section-refresh-updated,
+  #boarding .section-refresh-updated > span,
+  #boarding .section-refresh-updated time,
+  #settings .section-refresh-updated,
+  #settings .section-refresh-updated > span,
+  #settings .section-refresh-updated time {
+    font-size: 12px !important;
+  }
 }
 </style>
 </body>
