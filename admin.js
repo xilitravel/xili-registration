@@ -1713,11 +1713,18 @@ async function deleteTrip(id) {
   });
 
   try {
-    await apiPost({
+    const deleteResult = await apiPost({
       action: "deleteTrip",
       token: adminToken,
       tripId: id
     });
+
+    // 後端已清除該團訂單後，立即重載繳費列表，避免已刪行程的待付款紀錄殘留在畫面。
+    if (typeof loadPayments === "function") {
+      try { await loadPayments(); } catch (paymentRefreshError) {
+        console.warn("行程已刪除，繳費列表稍後再同步", paymentRefreshError);
+      }
+    }
 
     // Refresh in the background after backend confirmation; if public
     // JSON is momentarily stale, don't restore the deleted row locally.
@@ -2120,13 +2127,13 @@ function renderPayments() {
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
   const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter))
-    .sort((a,b) => (Number(a.registrationNumber)||999999) - (Number(b.registrationNumber)||999999) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
-  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="8" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
+    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER)-(Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
+  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
   tbody.innerHTML = rows.map(x => `
     <tr>
-      <td><strong class="registration-order-number">第 ${Number(x.registrationNumber)||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+      <td>${escapeHTML(x.orderId)}</td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>報名序：${Number(x.registrationNo)||"舊資料"}｜${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
-      <td>${escapeHTML(x.paymentStatus)}<br><small>保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
+      <td>${escapeHTML(x.paymentStatus)}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
       <td>
         ${x.paymentStatus!=="已結清" && x.paymentStatus!=="已取消" ? `<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>` : ""}
