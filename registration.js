@@ -5,8 +5,143 @@
 const registrationParams = new URLSearchParams(window.location.search);
 const selectedTripId = registrationParams.get("trip");
 let selectedTrip = null;
+let selectedSeatIds = [];
+const seatActionsInFlight = new Set();
+const SEAT_IDS = [
+  "1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"
+];
+function renderSeatMap(occupied) {
+  const root = document.getElementById("seatMap");
+  if (!root) return;
+  const isPendingStatus = x => x.status === "pending" || x.status === "held";
+  const unavailable = new Set((occupied || []).filter(x => (isPendingStatus(x) || x.status === "confirmed") && !x.mine).map(x => String(x.seatId)));
+  const pendingSeats = new Set((occupied || []).filter(isPendingStatus).map(x => String(x.seatId)));
+  const confirmedSeats = new Set((occupied || []).filter(x => x.status === "confirmed").map(x => String(x.seatId)));
+  const apiStaffSeats = (occupied || []).filter(x => x.status === "staff").map(x => String(x.seatId));
+  const staffSeats = new Set([...(selectedTrip?.staffSeatIds || []).map(String), ...apiStaffSeats]);
+  const cells = [];
+  const add = (id, col, row) => {
+    const staff = staffSeats.has(id);
+    const taken = unavailable.has(id);
+    const pending = pendingSeats.has(id);
+    const confirmed = confirmedSeats.has(id);
+    const ownPending = pending && (occupied || []).some(x => String(x.seatId) === id && x.mine);
+    const chosen = selectedSeatIds.includes(id) && !(hasSubmittedOrder && ownPending);
+    // 座位表先立即顯示；行程設定尚未載入前暫時不能點選，
+    // 避免 2-1／2-2 等工作人員座位在設定讀取前被誤選。
+    const tripReady = !!selectedTrip;
+    const disabled = !tripReady || staff || (taken && !ownPending);
+    const cls = [staff ? 'staff-only' : '', confirmed ? 'taken' : '', pending && !chosen ? 'pending' : '', chosen ? 'selected' : '', !tripReady ? 'seat-loading' : ''].filter(Boolean).join(' ');
+    const title = !tripReady ? '行程資料載入中' : staff ? '工作人員專用' : confirmed ? '已結清' : pending ? '已送出報名／待付款' : id;
+    cells.push(`<button type="button" data-seat="${id}" class="${cls}" ${disabled ? 'disabled' : ''} title="${title}" style="grid-column:${col};grid-row:${row}">${id}</button>`);
+  };
+  const door = (label, cls, col, row, rowSpan = 1) =>
+    `<div class="door ${cls}" style="grid-column:${col};grid-row:${row} / span ${rowSpan}">${label}</div>`;
 
-const TRIPS_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=trips";
+  // 依原始座位表：左側 1–7 排、雙格安全門、8–12 排；右側前門、1–5 排、雙格中門、9–12 排；走道底端為 12-5。
+  let html = door('前門', 'front', '4 / span 2', 1, 2)
+    + door('安全門', 'safety', '1 / span 2', 8, 2)
+    + door('中門', 'middle', '4 / span 2', 8, 3)
+    + '<div class="aisle" style="grid-column:3;grid-row:1 / span 13">走道</div>';
+
+  for (let r = 1; r <= 7; r++) { add(`${r}-1`, 1, r); add(`${r}-2`, 2, r); }
+  for (let r = 8; r <= 12; r++) { add(`${r}-1`, 1, r + 2); add(`${r}-2`, 2, r + 2); }
+  for (let r = 1; r <= 5; r++) { add(`${r}-3`, 4, r + 2); add(`${r}-4`, 5, r + 2); }
+  for (let r = 9; r <= 12; r++) { add(`${r}-3`, 4, r + 2); add(`${r}-4`, 5, r + 2); }
+  add('12-5', 3, 14);
+
+  root.innerHTML = html + cells.join('');
+  root.querySelectorAll('button[data-seat]').forEach(btn => btn.addEventListener('click', async () => {
+    const id = btn.dataset.seat;
+
+    // 同一個座位的同步請求尚未完成時，避免重複送出；
+    // 不停用按鈕，讓取消／換位的畫面反應保持即時。
+    if (seatActionsInFlight.has(id)) return;
+
+    const wasSelected = selectedSeatIds.includes(id);
+    if (wasSelected) {
+      selectedSeatIds = selectedSeatIds.filter(x => x !== id);
+    } else if (selectedSeatIds.length < Number(peopleCountSelect.value || 1)) {
+      selectedSeatIds.push(id);
+    } else {
+      alert('選擇座位數不可超過報名人數');
+      return;
+    }
+
+    // 先更新畫面及草稿，不等待伺服器；本機選取一律先顯示橘色。
+    refreshSeatSelection();
+    saveRegistrationDraft();
+    seatActionsInFlight.add(id);
+
+    try {
+      const action = wasSelected ? "releaseSeatSelection" : "selectSeat";
+      await postSeatAction(action, id);
+      await loadSeatStatus();
+    } catch (error) {
+      // 只回復這一個座位，避免覆蓋使用者在等待期間選取的其他座位。
+      if (wasSelected) {
+        if (!selectedSeatIds.includes(id)) selectedSeatIds.push(id);
+      } else {
+        selectedSeatIds = selectedSeatIds.filter(x => x !== id);
+      }
+      refreshSeatSelection();
+      saveRegistrationDraft();
+      await loadSeatStatus();
+      alert(error.message || "座位同步失敗，請重新選擇");
+    } finally {
+      seatActionsInFlight.delete(id);
+      refreshSeatSelection();
+    }
+  }));
+  refreshSeatSelection();
+}
+
+function refreshSeatSelection(){
+  document.querySelectorAll('#seatMap button[data-seat]').forEach(b=>b.classList.toggle('selected',selectedSeatIds.includes(b.dataset.seat)));
+  const el=document.getElementById('seatSelectionText');if(el)el.textContent=selectedSeatIds.length?`已選座位：${selectedSeatIds.join('、')}`:'尚未選擇座位';
+}
+
+async function postSeatAction(action, seatId) {
+    const response = await fetch(SUBMIT_API_URL, {
+        method: "POST",
+        headers: {"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({action, tripId:selectedTrip.id, seatId, sessionId:seatSessionId, orderId:currentOrderId || ""})
+    });
+    const result = await response.json();
+    if (!result || result.success !== true) throw new Error(result?.message || "座位同步失敗");
+    return result.data;
+}
+
+let seatStatusLoading = false;
+async function loadSeatStatus(){
+  if(!selectedTrip?.id || seatStatusLoading) return;
+  seatStatusLoading = true;
+  try {
+    const response = await fetch(SUBMIT_API_URL, {
+      method: "POST",
+      cache: "no-store",
+      headers: {"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        action: "seatStatus",
+        tripId: selectedTrip.id,
+        sessionId: seatSessionId,
+        orderId: currentOrderId || "",
+        requestId: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random())
+      })
+    });
+    const result = await response.json();
+    if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
+    const status = result.data || [];
+    selectedTrip.staffSeatIds = status.filter(x => x.status === "staff").map(x => String(x.seatId));
+    renderSeatMap(status);
+  } catch (error) {
+    console.warn("座位狀態同步失敗：", error);
+  } finally {
+    seatStatusLoading = false;
+  }
+}
+
+const TRIPS_JSON_URL = "https://xilitravel.github.io/xili-registration/trips.json";
 
 const BOARDING_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=boardingPoints";
 
@@ -21,118 +156,323 @@ const travelerContainer = document.getElementById("travelerContainer");
 const boardingContainer = document.getElementById("boardingContainer");
 const submitButton = document.getElementById("submitButton");
 
+const REG_DRAFT_KEY = "xili_registration_draft_v2";
+const SEAT_SESSION_KEY = "xili_seat_session_v1";
+let currentOrderId = "";
+let hasSubmittedOrder = false;
+let registrationFinalized = false;
+let seatSessionId = sessionStorage.getItem(SEAT_SESSION_KEY);
+if (!seatSessionId) {
+    seatSessionId = (crypto.randomUUID ? crypto.randomUUID() : "s" + Date.now() + Math.random().toString(16).slice(2));
+    sessionStorage.setItem(SEAT_SESSION_KEY, seatSessionId);
+}
+let seatHeldByThisTab = new Set();
+let registrationDraft = null;
+let draftRestored = false;
+let boardingPointsReady = false;
+
+try { registrationDraft = JSON.parse(sessionStorage.getItem(REG_DRAFT_KEY) || "null"); } catch (_) { registrationDraft = null; }
+
+function saveRegistrationDraft() {
+    if (registrationFinalized) {
+        sessionStorage.removeItem(REG_DRAFT_KEY);
+        return;
+    }
+    if (!selectedTrip) return;
+    const fields = {};
+    registrationForm.querySelectorAll("input[id],select[id],textarea[id]").forEach(el => {
+        if (el.type === "checkbox" || el.type === "radio") fields[el.id] = {checked:el.checked, value:el.value};
+        else fields[el.id] = {value:el.value};
+    });
+    const draft = {
+        tripId: selectedTrip.id,
+        fields,
+        selectedSeatIds: [...selectedSeatIds],
+        currentOrderId: hasSubmittedOrder ? currentOrderId : "",
+        orderSubmitted: hasSubmittedOrder
+    };
+    try { sessionStorage.setItem(REG_DRAFT_KEY, JSON.stringify(draft)); } catch (e) { console.warn("報名草稿暫存失敗",e); }
+}
+
+function restoreRegistrationDraft() {
+    if (draftRestored || !registrationDraft || !selectedTrip || !boardingPointsReady) return;
+    if (String(registrationDraft.tripId) !== String(selectedTrip.id)) return;
+    const fields = registrationDraft.fields || {};
+    const count = fields.peopleCount?.value;
+    if (count) {
+        peopleCountSelect.value = count;
+        renderTravelers();
+    }
+    Object.entries(fields).forEach(([id, saved]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === "checkbox" || el.type === "radio") el.checked = !!saved.checked;
+        else el.value = saved.value ?? "";
+    });
+    selectedSeatIds = Array.isArray(registrationDraft.selectedSeatIds) ? registrationDraft.selectedSeatIds.map(String) : [];
+    // 只有曾經成功建立報名單的草稿才可進入「修改報名」流程。
+    // 舊版草稿可能殘留未成功送出的 orderId，不能拿它當作正式報名單。
+    hasSubmittedOrder = registrationDraft.orderSubmitted === true && !!registrationDraft.currentOrderId;
+    currentOrderId = hasSubmittedOrder ? String(registrationDraft.currentOrderId) : "";
+    refreshSeatSelection();
+    draftRestored = true;
+    saveRegistrationDraft();
+    loadSeatStatus();
+
+}
+
+registrationForm.addEventListener("input", saveRegistrationDraft);
+registrationForm.addEventListener("change", saveRegistrationDraft);
+window.addEventListener("pagehide", saveRegistrationDraft);
+
+
+/* =====================================================
+   個資告知書視窗：明確綁定事件，避免按鈕點擊無反應
+===================================================== */
+function openPrivacyModal() {
+    const modal = document.getElementById("privacyModal");
+    if (!modal) {
+        console.error("找不到個資視窗：#privacyModal");
+        return;
+    }
+    modal.classList.add("open");
+    modal.style.display = "block";
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+
+function closePrivacyModal() {
+    const modal = document.getElementById("privacyModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
+
+// 同時提供全域函式，讓舊版 HTML inline onclick 也能正常使用。
+window.openPrivacyModal = openPrivacyModal;
+window.closePrivacyModal = closePrivacyModal;
+
+function bindPrivacyModalEvents() {
+    const openButton = document.getElementById("openPrivacyModal");
+    const closeButton = document.getElementById("closePrivacyModal");
+    const closeBottomButton = document.getElementById("closePrivacyModalBottom");
+    const backdrop = document.getElementById("privacyModalBackdrop");
+
+    if (openButton) openButton.addEventListener("click", openPrivacyModal);
+    if (closeButton) closeButton.addEventListener("click", closePrivacyModal);
+    if (closeBottomButton) closeBottomButton.addEventListener("click", closePrivacyModal);
+    if (backdrop) backdrop.addEventListener("click", closePrivacyModal);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindPrivacyModalEvents, { once: true });
+} else {
+    bindPrivacyModalEvents();
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closePrivacyModal();
+});
+
 
 /* =====================================================
    1. 載入行程資料
 ===================================================== */
 
-async function loadSelectedTrip() {
+const TRIPS_CACHE_KEY = "xili_trips_cache_v1";
+const SELECTED_TRIP_CACHE_KEY = "xili_selected_trip_v1";
 
+function normalizeSelectedTrip(apiTrip) {
+    return {
+        id: apiTrip.id || apiTrip.tripId,
+        sheetName: apiTrip.sheetName || apiTrip.worksheetName || apiTrip.title || apiTrip.name || "",
+        title: apiTrip.title || apiTrip.name || "未命名行程",
+        date: apiTrip.date || "",
+        dateText: apiTrip.dateText || apiTrip.date || "待設定",
+        price: apiTrip.price || 0,
+        priceText: apiTrip.priceText || (apiTrip.price != null ? "$" + Number(apiTrip.price).toLocaleString() : "待設定"),
+        status: apiTrip.status || "",
+        maxPeople: apiTrip.maxPeople || 0,
+        registeredPeople: apiTrip.registeredPeople || 0,
+        deadline: apiTrip.deadline || "",
+        departure: apiTrip.departure || "台南",
+        boardingPoints: apiTrip.boardingPoints || [],
+        description: apiTrip.description || "",
+        tripDays: Number(apiTrip.tripDays || apiTrip.days || 1),
+        lodging: apiTrip.lodging === true || apiTrip.tripLodging === "true" || apiTrip.hasLodging === true,
+        roomTypes: apiTrip.roomTypes || apiTrip.rooms || [],
+        meals: apiTrip.meals || apiTrip.mealSettings || [],
+        staffSeatIds: Array.isArray(apiTrip.staffSeatIds) ? apiTrip.staffSeatIds.map(String) : []
+    };
+}
+
+function showSelectedTrip(apiTrip) {
+    if (!apiTrip) return false;
+    selectedTrip = normalizeSelectedTrip(apiTrip);
+    registrationForm.style.display = "";
+    renderSelectedTrip();
+    return true;
+}
+
+async function loadBoardingPointsInBackground() {
     try {
-
-        // 行程與上車地點同時請求，避免串接等待；行程資料直接讀後台 GAS API，
-        // 不再依賴 GitHub Pages trips.json 的發布／CDN 快取時間。
-        const [tripResponse, boardingResponse] = await Promise.all([
-            fetch(TRIPS_API_URL, { cache: "no-store" }),
-            fetch(BOARDING_API_URL, { cache: "no-store" })
-        ]);
-
-        if (!tripResponse.ok) {
-            throw new Error("讀取行程資料失敗（HTTP " + tripResponse.status + "）");
-        }
-        if (!boardingResponse.ok) {
-            throw new Error("讀取上車地點失敗（HTTP " + boardingResponse.status + "）");
-        }
-
-        const tripResult = await tripResponse.json();
-        const boardingResult = await boardingResponse.json();
-
-        if (!tripResult.success || !Array.isArray(tripResult.data)) {
-            throw new Error("行程 API 回傳格式錯誤");
-        }
-
-        if (boardingResult.success && Array.isArray(boardingResult.data)) {
-            boardingPointsList = boardingResult.data;
-        } else if (Array.isArray(boardingResult.boardingPoints)) {
-            boardingPointsList = boardingResult.boardingPoints;
+        const response = await fetch(BOARDING_API_URL);
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const result = await response.json();
+        if (result?.success && Array.isArray(result.data)) {
+            boardingPointsList = result.data;
+        } else if (Array.isArray(result?.boardingPoints)) {
+            boardingPointsList = result.boardingPoints;
         } else {
             boardingPointsList = [];
         }
-
-        const trips = tripResult.data;
-
-        /* 整理行程資料 */
-
-        selectedTrip = {
-
-            id: apiTrip.id || apiTrip.tripId,
-
-            sheetName: apiTrip.sheetName || apiTrip.worksheetName || apiTrip.title || apiTrip.name || "",
-
-            title: apiTrip.title || apiTrip.name || "未命名行程",
-
-            date: apiTrip.date || "",
-
-            dateText: apiTrip.dateText || apiTrip.date || "待設定",
-
-            price: apiTrip.price || 0,
-
-            priceText: apiTrip.priceText || (
-                apiTrip.price != null
-                    ? "$" + apiTrip.price
-                    : "待設定"
-            ),
-
-            status: apiTrip.status || "",
-
-            maxPeople: apiTrip.maxPeople || 0,
-
-            registeredPeople: apiTrip.registeredPeople || 0,
-
-            deadline: apiTrip.deadline || "",
-
-            departure: apiTrip.departure || "台南",
-
-            boardingPoints: apiTrip.boardingPoints || [],
-
-            description: apiTrip.description || "",
-
-            tripDays: Number(apiTrip.tripDays || apiTrip.days || 1),
-
-            lodging:
-                apiTrip.lodging === true ||
-                apiTrip.tripLodging === "true" ||
-                apiTrip.hasLodging === true,
-
-            roomTypes: apiTrip.roomTypes || apiTrip.rooms || [],
-
-            meals: apiTrip.meals || apiTrip.mealSettings || []
-
-        };
-
-
-        registrationForm.style.display = "";
-
-        renderSelectedTrip();
-
-
     } catch (error) {
-
-        console.error("載入報名行程失敗：", error);
-
-        selectedTripContainer.innerHTML = `
-            <div class="empty-trip">
-                <h3>⚠️ 行程資料載入失敗</h3>
-                <p>請重新整理頁面，或稍後再試。</p>
-            </div>
-        `;
-
-        registrationForm.style.display = "none";
-
+        console.warn("載入上車地點失敗：", error);
+        boardingPointsList = [];
+    } finally {
+        boardingPointsReady = true;
+        restoreRegistrationDraft();
     }
-
 }
 
+function loadRegistrationTripsJsonp() {
+    return new Promise((resolve, reject) => {
+        const callbackName = "__xiliRegistrationTrips_" +
+            Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+        const script = document.createElement("script");
+        const url = new URL(SUBMIT_API_URL);
+        let finished = false;
+        let timeoutId;
+
+        const cleanup = () => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(timeoutId);
+            script.remove();
+            try { delete window[callbackName]; }
+            catch (_) { window[callbackName] = undefined; }
+        };
+
+        timeoutId = setTimeout(() => {
+            cleanup();
+            reject(new Error("即時行程資料載入逾時"));
+        }, 18000);
+
+        window[callbackName] = payload => {
+            cleanup();
+            resolve(payload);
+        };
+
+        url.searchParams.set("action", "trips");
+        url.searchParams.set("callback", callbackName);
+        url.searchParams.set("_refresh", String(Date.now()));
+
+        script.async = true;
+        script.src = url.toString();
+        script.onerror = () => {
+            cleanup();
+            reject(new Error("即時行程資料載入失敗"));
+        };
+        document.head.appendChild(script);
+    });
+}
+
+async function loadSelectedTrip() {
+    let renderedFromCache = false;
+
+    // 先顯示由上一頁交接的行程，避免客人進頁後看到空白。
+    try {
+        const handedOffTrip = JSON.parse(localStorage.getItem(SELECTED_TRIP_CACHE_KEY) || "null");
+        if (handedOffTrip && String(handedOffTrip.id || handedOffTrip.tripId) === String(selectedTripId)) {
+            renderedFromCache = showSelectedTrip(handedOffTrip);
+            if (renderedFromCache) loadSeatStatus();
+        }
+    } catch (error) {
+        console.warn("讀取選取行程快取失敗：", error);
+    }
+
+    // 若沒有單筆交接資料，再讀取已快取的行程清單。
+    try {
+        const cached = JSON.parse(localStorage.getItem(TRIPS_CACHE_KEY) || "null");
+        if (Array.isArray(cached)) {
+            const cachedTrip = cached.find(trip => String(trip.id || trip.tripId) === String(selectedTripId));
+            if (cachedTrip && !renderedFromCache) {
+                renderedFromCache = showSelectedTrip(cachedTrip);
+                if (renderedFromCache) loadSeatStatus();
+            }
+        }
+    } catch (error) {
+        console.warn("行程快取讀取失敗：", error);
+    }
+
+    // 上車地點與座位狀態在背景載入，不阻擋行程先顯示。
+    loadBoardingPointsInBackground();
+
+    try {
+        // 報名頁與行程列表頁統一使用 Apps Script 即時 API，
+        // 不再讀取可能尚未更新的 GitHub trips.json。
+        const payload = await loadRegistrationTripsJsonp();
+        if (!payload || payload.success !== true || !Array.isArray(payload.data)) {
+            throw new Error(payload && payload.message ? payload.message : "即時行程 API 格式錯誤");
+        }
+
+        const trips = payload.data;
+        try {
+            localStorage.setItem(TRIPS_CACHE_KEY, JSON.stringify(trips));
+        } catch (error) {
+            console.warn("無法保存行程快取：", error);
+        }
+
+        const apiTrip = trips.find(trip => String(trip.id || trip.tripId) === String(selectedTripId));
+        if (!apiTrip) {
+            // API 暫時沒有回傳該筆時，不可把已顯示的有效快取清掉。
+            if (renderedFromCache) {
+                const note = document.createElement("small");
+                note.textContent = "行程資料正在同步，暫時保留已載入的內容。";
+                note.style.color = "#9b456f";
+                selectedTripContainer.appendChild(note);
+                return;
+            }
+
+            selectedTripContainer.innerHTML = `
+                <div class="empty-trip">
+                    <h3>⚠️ 找不到旅遊行程</h3>
+                    <p>此行程可能已取消或尚未發布，請返回行程列表重新選擇。</p>
+                    <a href="trips.html">返回旅遊行程</a>
+                </div>`;
+            registrationForm.style.display = "none";
+            return;
+        }
+
+        // 最新 API 資料覆蓋快取；同時更新單筆交接資料。
+        showSelectedTrip(apiTrip);
+        try {
+            localStorage.setItem(SELECTED_TRIP_CACHE_KEY, JSON.stringify(apiTrip));
+        } catch (error) {
+            console.warn("無法更新單筆行程快取：", error);
+        }
+        restoreRegistrationDraft();
+        loadSeatStatus();
+    } catch (error) {
+        console.error("載入報名行程即時資料失敗：", error);
+        // 即時 API 失敗時保持已顯示快取，不再用舊的 trips.json 把畫面覆蓋。
+        if (!renderedFromCache) {
+            selectedTripContainer.innerHTML = `
+                <div class="empty-trip">
+                    <h3>⚠️ 行程資料載入中</h3>
+                    <p>目前正在同步最新行程，請稍候或重新整理。</p>
+                </div>`;
+            registrationForm.style.display = "none";
+        } else {
+            const note = document.createElement("small");
+            note.textContent = "目前先顯示快取行程，最新資料正在同步。";
+            note.style.color = "#9b456f";
+            selectedTripContainer.appendChild(note);
+        }
+    }
+}
 
 /* =====================================================
    2. 顯示選擇的行程
@@ -372,15 +712,37 @@ function renderTravelers() {
 
                 </label>
 
-                <input
-                    type="text"
-                    id="travelerBirth${i}"
-                    name="travelerBirth${i}"
-                    required
-                    maxlength="9"
-                    placeholder="民國 XX/XX/XX"
-                    inputmode="numeric"
-                >
+                <div class="birth-date-input-wrap" style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+
+                    <input
+                        type="text"
+                        id="travelerBirth${i}"
+                        name="travelerBirth${i}"
+                        required
+                        maxlength="9"
+                        placeholder="民國 84/06/24"
+                        inputmode="numeric"
+                        autocomplete="bday"
+                        onblur="normalizeRocBirthDate(${i})"
+                        style="width:100%; max-width:310px;"
+                    >
+
+                    <button
+                        type="button"
+                        onclick="toggleBirthCalendar(${i})"
+                        style="display:inline-flex; align-items:center; gap:8px; padding:9px 13px; border:1px solid #e7a1bd; border-radius:9px; background:#fff0f6; color:#b51d63; font-weight:600; cursor:pointer;"
+                    >📅 選擇日期</button>
+
+                    <div
+                        id="travelerBirthCalendar${i}"
+                        style="display:none; width:100%; max-width:320px; box-sizing:border-box; padding:12px; border:1px solid #efb5cc; border-radius:12px; background:#fff; box-shadow:0 4px 14px rgba(181,29,99,.10);"
+                    ></div>
+
+                </div>
+
+                <small style="display:block; margin-top:6px; color:#8a7180;">
+                    可直接輸入民國年（例如 84/06/24），或使用日曆選擇；年份可直接輸入，不必逐年滑動。
+                </small>
 
             </div>
 
@@ -795,6 +1157,155 @@ peopleCountSelect.addEventListener(
    8. 收集旅客資料
 ===================================================== */
 
+/* =========================
+   出生年月日：手動輸入 / 快速日曆
+   西元年份可直接輸入；轉存格式為民國年，不補前導 0
+   例如 1995/06/24 -> 84/06/24
+========================= */
+
+window.birthCalendarState = window.birthCalendarState || {};
+
+function normalizeRocBirthDate(index) {
+    const input = document.getElementById("travelerBirth" + index);
+    if (!input) return;
+
+    const match = input.value.trim().match(/^0*(\d{1,3})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (!match) return;
+
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+
+    if (year <= 0 || month < 1 || month > 12 || day < 1 || day > 31) return;
+
+    input.value =
+        String(year) + "/" +
+        String(month).padStart(2, "0") + "/" +
+        String(day).padStart(2, "0");
+}
+
+function toggleBirthCalendar(index) {
+    const panel = document.getElementById("travelerBirthCalendar" + index);
+    if (!panel) return;
+
+    const isOpen = panel.style.display !== "none";
+    if (isOpen) {
+        panel.style.display = "none";
+        return;
+    }
+
+    const textInput = document.getElementById("travelerBirth" + index);
+    const match = textInput && textInput.value.match(/^(\d{1,3})\/(\d{1,2})\/(\d{1,2})$/);
+    let year, month;
+
+    if (match) {
+        year = Number(match[1]) + 1911;
+        month = Number(match[2]);
+    } else {
+        const now = new Date();
+        year = now.getFullYear() - 30;
+        month = now.getMonth() + 1;
+    }
+
+    window.birthCalendarState[index] = { year, month };
+    panel.style.display = "block";
+    renderBirthCalendar(index);
+}
+
+function renderBirthCalendar(index) {
+    const panel = document.getElementById("travelerBirthCalendar" + index);
+    const state = window.birthCalendarState[index];
+    if (!panel || !state) return;
+
+    const year = Number(state.year);
+    const month = Number(state.month);
+    const firstDay = new Date(year, month - 1, 1).getDay();
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const today = new Date();
+    const maxDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
+
+    let dayCells = weekdays.map(d =>
+        `<div style="text-align:center;padding:6px 0;color:#98627b;font-size:13px;">${d}</div>`
+    ).join("");
+
+    for (let blank = 0; blank < firstDay; blank++) {
+        dayCells += `<div></div>`;
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const candidate = new Date(year, month - 1, day);
+        const disabled = candidate > maxDate;
+        dayCells += `
+            <button type="button"
+                ${disabled ? "disabled" : ""}
+                onclick="selectBirthCalendarDate(${index},${year},${month},${day})"
+                style="min-height:34px;border:0;border-radius:7px;background:${disabled ? "#f4f0f2" : "#fff"};color:${disabled ? "#c9c0c5" : "#71334f"};cursor:${disabled ? "not-allowed" : "pointer"};font:inherit;">
+                ${day}
+            </button>`;
+    }
+
+    panel.innerHTML = `
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">
+            <label style="font-size:13px;color:#71334f;white-space:nowrap;">西元年</label>
+            <input type="number" min="1912" max="${today.getFullYear()}" step="1"
+                value="${year}" aria-label="輸入西元年份"
+                onchange="changeBirthCalendarYear(${index},this.value)"
+                onkeydown="if(event.key==='Enter'){changeBirthCalendarYear(${index},this.value)}"
+                style="width:105px;min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;">
+            <label style="font-size:13px;color:#71334f;">月份</label>
+            <select aria-label="選擇月份"
+                onchange="changeBirthCalendarMonth(${index},this.value)"
+                style="flex:1;min-height:36px;padding:5px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;">
+                ${Array.from({length:12},(_,n)=>`<option value="${n+1}" ${month===n+1?"selected":""}>${n+1} 月</option>`).join("")}
+            </select>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;">
+            ${dayCells}
+        </div>
+        <div style="margin-top:9px;text-align:right;">
+            <button type="button" onclick="document.getElementById('travelerBirthCalendar${index}').style.display='none'"
+                style="padding:6px 12px;border:1px solid #e7a1bd;border-radius:7px;background:#fff0f6;color:#b51d63;cursor:pointer;">關閉</button>
+        </div>`;
+}
+
+function changeBirthCalendarYear(index, value) {
+    const year = Number(value);
+    const currentYear = new Date().getFullYear();
+    if (!Number.isInteger(year) || year < 1912 || year > currentYear) {
+        alert("請輸入 1912 到 " + currentYear + " 之間的西元年份。");
+        renderBirthCalendar(index);
+        return;
+    }
+    window.birthCalendarState[index].year = year;
+    renderBirthCalendar(index);
+}
+
+function changeBirthCalendarMonth(index, value) {
+    const month = Number(value);
+    if (month < 1 || month > 12) return;
+    window.birthCalendarState[index].month = month;
+    renderBirthCalendar(index);
+}
+
+function selectBirthCalendarDate(index, year, month, day) {
+    const textInput = document.getElementById("travelerBirth" + index);
+    const panel = document.getElementById("travelerBirthCalendar" + index);
+    const rocYear = year - 1911;
+
+    if (!textInput || rocYear <= 0) return;
+
+    textInput.value =
+        String(rocYear) + "/" +
+        String(month).padStart(2, "0") + "/" +
+        String(day).padStart(2, "0");
+
+    textInput.dispatchEvent(new Event("input", { bubbles: true }));
+    textInput.dispatchEvent(new Event("change", { bubbles: true }));
+
+    if (panel) panel.style.display = "none";
+}
+
 function collectTravelerData() {
 
     const peopleCount = Number(
@@ -975,8 +1486,13 @@ registrationForm.addEventListener(
 
         // 將目前表單資料轉成 Code.gs submitRegistration 所需格式
         const payload = {
-            action: "submitRegistration",
+            action: hasSubmittedOrder && currentOrderId ? "updateRegistration" : "submitRegistration",
+            orderId: hasSubmittedOrder ? currentOrderId : "",
+            seatSessionId: seatSessionId,
+            tripId: selectedTrip.id,
             tripName: selectedTrip.sheetName || selectedTrip.title,
+            seatIds: selectedSeatIds,
+            paymentMethod: document.getElementById("paymentMethod").value,
             peopleCount: peopleCount,
             travelers: travelers.map(function(traveler) {
                 return {
@@ -992,6 +1508,7 @@ registrationForm.addEventListener(
                 };
             }),
             privacyConsent: privacyConsent,
+            privacyUseConsent: document.getElementById("privacyUseConsent").checked,
             photoConsent: photoConsent,
             proxyConsent: proxyConsent,
             confirmData: confirmData,
@@ -1019,6 +1536,15 @@ registrationForm.addEventListener(
                 throw new Error(result && result.message ? result.message : "報名資料送出失敗");
             }
 
+            currentOrderId = (result.data && result.data.orderId) || currentOrderId;
+            hasSubmittedOrder = !!currentOrderId;
+            seatHeldByThisTab.clear();
+            saveRegistrationDraft();
+            // 報名成功後，座位狀態由後端訂單保留紀錄決定；此時已不是橘色暫選。
+            await loadSeatStatus();
+            await new Promise(resolve => setTimeout(resolve, 350));
+            await loadSeatStatus();
+
             const registrationData = {
                 trip: {
                     id: selectedTrip.id,
@@ -1029,12 +1555,16 @@ registrationForm.addEventListener(
                 mainRegistrant: travelers[0] || {},
                 peopleCount: peopleCount,
                 travelers: travelers,
+                seatIds: [...selectedSeatIds],
                 privacyConsent: privacyConsent,
                 photoConsent: photoConsent,
                 proxyConsent: proxyConsent,
                 confirmData: confirmData,
                 submittedAt: new Date().toISOString(),
                 saved: true,
+                orderId: result.data && result.data.orderId,
+                amountDue: result.data && result.data.amountDue,
+                holdUntil: result.data && result.data.holdUntil,
                 serverMessage: result.message || (result.data && result.data.message) || "報名資料已成功送出"
             };
 
@@ -1248,6 +1778,20 @@ function showRegistrationConfirmation(data) {
 
         <div class="confirmation-section">
 
+            <h3>
+                🚌 遊覽車座位
+            </h3>
+
+            <p>
+                <strong>已選座位：</strong>
+                ${(Array.isArray(data.seatIds) && data.seatIds.length) ? data.seatIds.join("、") : "未選擇座位"}
+            </p>
+
+        </div>
+
+
+        <div class="confirmation-section">
+
 
             <h3>
                 📋 同意事項
@@ -1341,10 +1885,20 @@ function showRegistrationConfirmation(data) {
 
         <button
             type="button"
-            onclick="location.reload()"
+            id="returnToEditRegistration"
         >
 
             ↩️ 返回修改資料
+
+        </button>
+
+        <button
+            type="button"
+            id="finalConfirmRegistration"
+            class="primary-button"
+        >
+
+            ✓ 確認無誤，完成報名
 
         </button>
 
@@ -1367,6 +1921,33 @@ function showRegistrationConfirmation(data) {
         confirmation
     );
 
+    const returnButton = confirmation.querySelector("#returnToEditRegistration");
+    if (returnButton) returnButton.addEventListener("click", function() {
+        confirmation.remove();
+        registrationForm.style.display = "";
+        registrationForm.scrollIntoView({behavior:"smooth",block:"start"});
+        saveRegistrationDraft();
+    });
+
+    // 最終確認：保留後端已建立的正式報名單與座位，不再把它當成可編輯草稿。
+    // 清除本瀏覽器的訂單關聯，下一次重新整理／重新填寫會建立全新報名單。
+    const finalConfirmButton = confirmation.querySelector("#finalConfirmRegistration");
+    if (finalConfirmButton) finalConfirmButton.addEventListener("click", function() {
+        if (!window.confirm("確認資料無誤並完成本次報名嗎？完成後若要更改，請聯絡阿冷。")) return;
+        registrationFinalized = true;
+        sessionStorage.removeItem(REG_DRAFT_KEY);
+        currentOrderId = "";
+        hasSubmittedOrder = false;
+        selectedSeatIds = [];
+        seatHeldByThisTab.clear();
+        confirmation.innerHTML = `
+            <h2>🎉 本次報名已完成最終確認</h2>
+            <p>報名資料已保留，座位仍依付款狀態顯示。若需要修改，請聯絡阿冷。</p>
+            <p>下一次重新整理此頁或重新開啟報名頁，將會開始一筆全新的報名。</p>
+        `;
+        confirmation.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+
 
     /* =========================
        捲動到確認畫面
@@ -1388,9 +1969,30 @@ function showRegistrationConfirmation(data) {
    11. 初始化
 ===================================================== */
 
+// 不等待 trips.json 或 Apps Script：先把固定座位表畫面立即顯示。
+// 此時座位按鈕暫時 disabled；取得行程設定與座位狀態後再開放可選座位。
+renderSeatMap([]);
+
 loadSelectedTrip();
 
 
 /* =====================================================
    12. 預設顯示提示
 ===================================================== */
+// 人數變更時同步限制選位數量
+peopleCountSelect?.addEventListener("change", function(){
+  if(selectedSeatIds.length>Number(this.value||1)){selectedSeatIds=selectedSeatIds.slice(0,Number(this.value||1));refreshSeatSelection();}
+});
+
+// 座位狀態近即時同步：頁面開啟時每 3 秒更新；切到背景分頁時降低頻率。
+let seatSyncTimer = null;
+function startSeatStatusSync(){
+  if(seatSyncTimer) clearInterval(seatSyncTimer);
+  seatSyncTimer = setInterval(() => {
+    if(document.visibilityState === "visible") loadSeatStatus();
+  }, 2000);
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible") loadSeatStatus();
+});
+startSeatStatusSync();
