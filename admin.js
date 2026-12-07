@@ -1693,14 +1693,6 @@ async function deleteTrip(id) {
   const targetId = String(id);
   const previousTrips = tripsData.slice();
   const previousCount = tripsData.length;
-  const previousOptimisticSavedTrips = optimisticSavedTrips.slice();
-
-  // 若行程曾在編輯／新增時暫存於 optimisticSavedTrips，
-  // loadTrips() 會在 GitHub JSON 尚未同步時把它補回列表。
-  // 刪除時必須一併移除這筆暫存，否則刪除成功後重新載入仍會「復活」。
-  optimisticSavedTrips = optimisticSavedTrips.filter(item =>
-    String(item.trip?.tripId || item.trip?.id || "") !== targetId
-  );
 
   // Optimistic UI: remove the trip from the local list immediately,
   // before waiting for Apps Script / GitHub publishing.
@@ -1747,7 +1739,6 @@ async function deleteTrip(id) {
   } catch (error) {
     // Revert only on a definite backend failure.
     tripsData = previousTrips;
-    optimisticSavedTrips = previousOptimisticSavedTrips;
     renderTrips();
     updateDashboard();
     populateTripFilters();
@@ -2128,12 +2119,29 @@ function renderPayments() {
   if (!tbody) return;
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
+  // 以同一行程的報名建立時間排序計算順位；不依目前繳費篩選結果計算，
+  // 因此切換「待付款／已結清」時順位不會跳動。若 API 已提供順位欄位則優先沿用。
+  const rankByOrderId = new Map();
+  const tripGroups = new Map();
+  paymentData.forEach(item => {
+    const tripKey = String(item.tripId || "");
+    if (!tripGroups.has(tripKey)) tripGroups.set(tripKey, []);
+    tripGroups.get(tripKey).push(item);
+  });
+  tripGroups.forEach(group => {
+    group.sort((a,b) => new Date(a.createdAt||0)-new Date(b.createdAt||0) || String(a.orderId||"").localeCompare(String(b.orderId||"")));
+    group.forEach((item,index) => {
+      const explicit = Number(item.registrationNumber || item.registrationNo);
+      rankByOrderId.set(String(item.orderId), Number.isFinite(explicit) && explicit > 0 ? explicit : index + 1);
+    });
+  });
+
   const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter))
-    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER)-(Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
+    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (rankByOrderId.get(String(a.orderId))||999999)-(rankByOrderId.get(String(b.orderId))||999999));
   if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
   tbody.innerHTML = rows.map(x => `
     <tr>
-      <td>${escapeHTML(x.orderId)}</td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>報名序：${Number(x.registrationNo)||"舊資料"}｜${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+      <td><strong class="registration-order-number">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
       <td>${escapeHTML(x.paymentStatus)}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
