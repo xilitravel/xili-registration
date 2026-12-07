@@ -1336,7 +1336,10 @@ function initializeAdminLock() {
 
   // 若登入背景圖遺失，切換成可操作的標準登入卡片，避免透明熱區變成整片空白。
   const loginArtwork = loginOverlay.querySelector(".login-artwork");
-  loginArtwork.addEventListener("error", () => {
+  const showLoginFallback = () => {
+    if (loginOverlay.dataset.loginFallbackShown === "1") return;
+    loginOverlay.dataset.loginFallbackShown = "1";
+
     const stage = loginOverlay.querySelector(".login-stage");
     const desktopForm = loginOverlay.querySelector("#adminLoginForm");
     const mobileForm = loginOverlay.querySelector("#adminLoginFormMobile");
@@ -1416,7 +1419,8 @@ function initializeAdminLock() {
     errorBox.style.setProperty("color", "#b34463", "important");
     errorBox.style.setProperty("text-align", "center", "important");
     console.warn("登入背景圖 assets/login-cover.png 載入失敗，已切換標準登入介面。");
-  }, { once: true });
+  };
+  loginArtwork.addEventListener("error", showLoginFallback);
 
   // 設計稿本身已包含 PIN 外框；輸入欄只負責接收文字，不再繪製第二層框線。
   const desktopPinInput = document.getElementById("adminLoginPassword");
@@ -1462,6 +1466,16 @@ function initializeAdminLock() {
   const desktopInput = document.getElementById("adminLoginPassword");
   if (window.matchMedia("(min-width: 701px)").matches) desktopInput.focus();
   else document.getElementById("adminLoginPasswordMobile").focus();
+
+  // error 事件可能在監聽器掛上前就已發生（快取／快速失敗），因此再檢查圖片狀態。
+  const checkLoginArtwork = () => {
+    if (loginArtwork.complete && loginArtwork.naturalWidth === 0) {
+      showLoginFallback();
+    }
+  };
+  checkLoginArtwork();
+  window.setTimeout(checkLoginArtwork, 250);
+  window.setTimeout(checkLoginArtwork, 1200);
 }
 
 // =====================================================
