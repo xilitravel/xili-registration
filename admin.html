@@ -1349,7 +1349,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261207-dashboard-nullfix-v1"></script>
+  <script src="admin.js?v=20261207-dashboard-polish-v2"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -1421,5 +1421,157 @@
   }
 }
 </style>
+
+<style id="dashboard-trip-stats-polished-layout-v2">
+/* 管理總覽：行程統計恢復卡片式排版，不讓 JS 動態內容變成裸文字 */
+#dashboard .dashboard-trip-stats-card {
+  padding: 22px 24px !important;
+  border: 1px solid #ead2dc !important;
+  border-radius: 24px !important;
+  background: rgba(255,253,253,.97) !important;
+  box-shadow: 0 8px 22px rgba(170,105,132,.09) !important;
+}
+#dashboard .dashboard-stats-trip-heading {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 46px !important;
+  margin: 0 0 16px !important;
+  padding: 0 0 12px !important;
+  border-bottom: 1px solid #ead7df !important;
+}
+#dashboard #dashboardStatsTripName {
+  color: #315f96 !important;
+  font-size: 27px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+}
+#dashboard #dashboardTripStatsContent {
+  display: block !important;
+  color: #674654 !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+  overflow: visible !important;
+}
+#dashboard .dashboard-trip-stat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+#dashboard .dashboard-trip-stat {
+  min-width: 0 !important;
+  padding: 14px 16px !important;
+  border: 1px solid #f0dce4 !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,#fffafc,#fff2f6) !important;
+  color: #805266 !important;
+  overflow-wrap: anywhere !important;
+}
+#dashboard .dashboard-trip-stat > span {
+  display: block !important;
+  margin-bottom: 5px !important;
+  color: #98677d !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+#dashboard .dashboard-trip-stat > strong {
+  display: block !important;
+  color: #694052 !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+}
+#dashboard .dashboard-trip-stat small {
+  display: block !important;
+  margin-top: 4px !important;
+  color: #96798a !important;
+  font-size: 12px !important;
+}
+#dashboard .dashboard-trip-stat ul {
+  margin: 5px 0 0 !important;
+  padding-left: 18px !important;
+  color: #755064 !important;
+}
+#dashboard .dashboard-trip-stat li {
+  margin: 2px 0 !important;
+}
+#dashboard .dashboard-stats-placeholder,
+#dashboard .dashboard-trip-empty {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 160px !important;
+  padding: 20px !important;
+  border: 1px dashed #e8cbd8 !important;
+  border-radius: 18px !important;
+  background: #fff9fb !important;
+  color: #a17d8f !important;
+  text-align: center !important;
+  font-weight: 600 !important;
+}
+#dashboard .dashboard-trip-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#dashboard .dashboard-trip-item {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 5px !important;
+  width: 100% !important;
+  padding: 15px 17px !important;
+  border: 1px solid #ead4df !important;
+  border-radius: 16px !important;
+  background: #fffdfd !important;
+  color: #70465a !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+#dashboard .dashboard-trip-item:hover,
+#dashboard .dashboard-trip-item.active,
+#dashboard .dashboard-trip-item.selected {
+  border-color: #d987a6 !important;
+  background: #fff0f6 !important;
+  box-shadow: 0 4px 12px rgba(194,112,148,.12) !important;
+}
+#dashboard .dashboard-trip-item-date {
+  color: #a4778c !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+#dashboard .dashboard-trip-item-name {
+  color: #714255 !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+}
+#dashboard .dashboard-trip-item-count {
+  color: #986b80 !important;
+  font-size: 13px !important;
+}
+/* 取消舊版固定高度造成的內部捲軸／內容截斷，左右卡片依內容自然伸展 */
+#dashboard .dashboard-panels {
+  align-items: stretch !important;
+  grid-auto-rows: auto !important;
+}
+#dashboard .dashboard-panels > .dashboard-panel {
+  height: auto !important;
+  min-height: 320px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#dashboard .dashboard-trip-list-wrap,
+#dashboard .dashboard-trip-list,
+#dashboard .dashboard-trip-stats-content {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+@media (max-width: 900px) {
+  #dashboard .dashboard-trip-stat-grid { grid-template-columns: minmax(0,1fr) !important; }
+  #dashboard .dashboard-trip-stats-card { padding: 16px !important; }
+  #dashboard #dashboardStatsTripName { font-size: 23px !important; }
+}
+</style>
+
 </body>
 </html>
