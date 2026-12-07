@@ -21,6 +21,29 @@ let tripsData = [];
 // 儲存成功後先立即更新列表；GitHub Pages JSON 部署期間保留本次資料，避免列表空等。
 let optimisticSavedTrips = [];
 
+// 刪除成功後暫存 ID，避免 GitHub Pages/CDN 尚未更新 trips.json 時，舊行程又跳回列表。
+const DELETED_TRIP_CACHE_KEY = "xili_admin_deleted_trip_ids_v1";
+function readDeletedTripIds_() {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(DELETED_TRIP_CACHE_KEY) || "[]");
+    const now = Date.now();
+    return Array.isArray(raw) ? raw.filter(item => item && item.id && Number(item.expiresAt) > now) : [];
+  } catch (_) {
+    return [];
+  }
+}
+function writeDeletedTripIds_(items) {
+  try { sessionStorage.setItem(DELETED_TRIP_CACHE_KEY, JSON.stringify(items)); } catch (_) {}
+}
+function rememberDeletedTripId_(id) {
+  const items = readDeletedTripIds_().filter(item => String(item.id) !== String(id));
+  items.push({ id: String(id), expiresAt: Date.now() + 30 * 60 * 1000 });
+  writeDeletedTripIds_(items);
+}
+function forgetDeletedTripId_(id) {
+  writeDeletedTripIds_(readDeletedTripIds_().filter(item => String(item.id) !== String(id)));
+}
+
 let boardingData = [];
 
 let registrationData = [];
@@ -386,6 +409,15 @@ async function loadTrips() {
   const now = Date.now();
   optimisticSavedTrips = optimisticSavedTrips.filter(item => item.expiresAt > now);
   tripsData = data.slice();
+  // 若公開 JSON 還在 CDN 快取舊版本，暫時隱藏剛刪除的 ID，防止列表「刪了又出現」。
+  const deletedTripIds = readDeletedTripIds_();
+  const deletedIdSet = new Set(deletedTripIds.map(item => String(item.id)));
+  tripsData = tripsData.filter(item =>
+    !deletedIdSet.has(String(item.tripId || item.id || ""))
+  );
+  // 公開 JSON 已確認不再含該行程時，清除對應暫存；仍有舊資料則保留到下次讀取。
+  const idsInServerJson = new Set(data.map(item => String(item.tripId || item.id || "")));
+  writeDeletedTripIds_(deletedTripIds.filter(item => idsInServerJson.has(String(item.id))));
   // Pages JSON 可能仍是上一版：同 ID 不代表已同步，必須比對實際欄位。
   // 若伺服器回傳舊內容，保留本次最新編輯覆蓋它，直到公開 JSON 確實一致。
   const tripSyncKeys = [
@@ -401,6 +433,7 @@ async function loadTrips() {
   optimisticSavedTrips = optimisticSavedTrips.filter(item => {
     const pending = item.trip;
     const pendingId = String(pending.tripId || pending.id || "");
+    if (deletedIdSet.has(pendingId)) return false;
     const serverIndex = tripsData.findIndex(serverTrip =>
       pendingId && String(serverTrip.tripId || serverTrip.id || "") === pendingId
     );
@@ -1688,56 +1721,39 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
-  if (!confirm("確定要刪除此行程嗎？")) return;
+  if (!confirm("確定刪除此行程？\n\n此操作會一併刪除該團的報名訂單、座位預約、後台提醒及專屬旅客工作頁。取消紀錄與黑名單會保留。")) return;
 
   const targetId = String(id);
   const previousTrips = tripsData.slice();
-  const previousCount = tripsData.length;
 
-  // Optimistic UI: remove the trip from the local list immediately,
-  // before waiting for Apps Script / GitHub publishing.
+  // 先記住刪除 ID，公開 trips.json 若短暫讀到 CDN 舊快取也不會把行程加回列表。
+  rememberDeletedTripId_(targetId);
   tripsData = tripsData.filter(item =>
     String(item.tripId || item.id || "") !== targetId
   );
-
   renderTrips();
   updateDashboard();
   populateTripFilters();
-
-  const deleteButtons = document.querySelectorAll(
-    `.trip-actions-cell button[onclick*="${CSS.escape(targetId)}"]`
-  );
-  deleteButtons.forEach(button => {
-    button.disabled = true;
-    button.setAttribute("aria-busy", "true");
-  });
 
   try {
     await apiPost({
       action: "deleteTrip",
       token: adminToken,
-      tripId: id
+      tripId: targetId
     });
 
-    // Refresh in the background after backend confirmation; if public
-    // JSON is momentarily stale, don't restore the deleted row locally.
+    // 後端已確認刪除。刷新即使遇到 CDN 舊內容，也會由 tombstone 過濾。
     try {
-      const refreshed = await loadTrips();
-      if (Array.isArray(refreshed) && refreshed.length === 0 && previousCount > 0) {
-        // loadTrips commonly updates tripsData itself; keep optimistic result
-        // if it returned an empty/stale response during publication.
-        tripsData = tripsData.filter(item =>
-          String(item.tripId || item.id || "") !== targetId
-        );
-        renderTrips();
-        updateDashboard();
-        populateTripFilters();
-      }
+      await loadTrips();
+      renderTrips();
+      updateDashboard();
+      populateTripFilters();
     } catch (refreshError) {
-      console.warn("行程已刪除，列表背景刷新稍後重試", refreshError);
+      console.warn("行程已刪除；公開行程 JSON 尚未更新，列表暫以刪除狀態顯示。", refreshError);
     }
   } catch (error) {
-    // Revert only on a definite backend failure.
+    // 只有後端明確失敗才復原；同步清除暫存刪除狀態。
+    forgetDeletedTripId_(targetId);
     tripsData = previousTrips;
     renderTrips();
     updateDashboard();
@@ -2119,14 +2135,13 @@ function renderPayments() {
   if (!tbody) return;
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
-  const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter))
-    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER)-(Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
+  const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter));
   if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
   tbody.innerHTML = rows.map(x => `
     <tr>
-      <td>${escapeHTML(x.orderId)}</td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>報名序：${Number(x.registrationNo)||"舊資料"}｜${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+      <td>${escapeHTML(x.orderId)}</td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
-      <td>${escapeHTML(x.paymentStatus)}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
+      <td>${escapeHTML(x.paymentStatus)}<br><small>保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
       <td>
         ${x.paymentStatus!=="已結清" && x.paymentStatus!=="已取消" ? `<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>` : ""}
