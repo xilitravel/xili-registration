@@ -1127,6 +1127,39 @@
         // 避免 GitHub Pages/CDN 靜態檔快取造成新行程延遲上架。
         const TRIPS_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=trips";
 
+        function loadTripsJsonp() {
+            return new Promise((resolve, reject) => {
+                const callbackName = '__xiliTripsCallback_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+                const script = document.createElement('script');
+                const url = new URL(TRIPS_API_URL);
+                let finished = false;
+                const cleanup = () => {
+                    if (finished) return;
+                    finished = true;
+                    clearTimeout(timeoutId);
+                    script.remove();
+                    try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+                };
+                const timeoutId = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('即時行程 API 等待逾時'));
+                }, 15000);
+                window[callbackName] = payload => {
+                    cleanup();
+                    resolve(payload);
+                };
+                url.searchParams.set('callback', callbackName);
+                url.searchParams.set('_refresh', String(Date.now()));
+                script.src = url.toString();
+                script.async = true;
+                script.onerror = () => {
+                    cleanup();
+                    reject(new Error('即時行程 API 載入失敗'));
+                };
+                document.head.appendChild(script);
+            });
+        }
+
         async function loadTrips() {
             // 快取先顯示，API 更新到達後再換成最新清單，避免客人等待白畫面。
             try {
@@ -1146,27 +1179,14 @@
             tripsFetchInProgress = true;
 
             try {
-                const url = new URL(TRIPS_API_URL);
-                url.searchParams.set('_refresh', String(Date.now()));
-
-                const response = await fetch(url.toString(), {
-                    cache: 'no-store',
-                    headers: { 'Cache-Control': 'no-cache' }
-                });
-                if (!response.ok) throw new Error('即時行程 API 讀取失敗（HTTP ' + response.status + '）');
-
-                const payload = await response.json();
+                const payload = await loadTripsJsonp();
                 if (!payload || payload.success !== true || !Array.isArray(payload.data)) {
                     throw new Error(payload && payload.message ? payload.message : '即時行程 API 回傳格式錯誤');
                 }
-
                 tripsData = payload.data;
                 lastTripsFetchAt = Date.now();
-                try {
-                    localStorage.setItem('xili_trips_cache_v1', JSON.stringify(tripsData));
-                } catch (error) {
-                    console.warn('無法保存行程清單快取：', error);
-                }
+                try { localStorage.setItem('xili_trips_cache_v1', JSON.stringify(tripsData)); }
+                catch (error) { console.warn('無法保存行程清單快取：', error); }
                 renderTrips();
             } catch (error) {
                 console.error('即時更新行程失敗：', error);
