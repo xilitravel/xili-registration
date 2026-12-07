@@ -1210,7 +1210,7 @@
 
           <h3>新增上車地點</h3>
 
-          <form id="boardingForm">
+          <form id="boardingForm" autocomplete="off">
 
             <div class="admin-form-grid">
 
@@ -1287,7 +1287,7 @@
 
           <h3>網站基本資料</h3>
 
-          <form id="settingsForm">
+          <form id="settingsForm" autocomplete="off">
 
             <div class="admin-form-grid">
 
@@ -1421,5 +1421,44 @@
   }
 }
 </style>
+
+  <!-- 囍莉旅遊｜避免 Chrome 顯示先前輸入的表單歷史建議 -->
+  <script id="xili-disable-form-history-v1">
+  (() => {
+    const prefix = "xili_fresh_field_" + Math.random().toString(36).slice(2, 11) + "_";
+    const selector = "input, textarea, select";
+
+    function disableHistory(root) {
+      const nodes = [];
+      if (root && root.matches && root.matches(selector)) nodes.push(root);
+      if (root && root.querySelectorAll) nodes.push(...root.querySelectorAll(selector));
+
+      nodes.forEach((field, index) => {
+        field.setAttribute("autocomplete", "off");
+        field.setAttribute("data-form-history", "disabled");
+
+        // Chrome 的表單歷史建議會依欄位 name 配對；每次載入使用新名稱，
+        // 不更動 id（後台 JS 仍透過 id 讀取），避免舊的 123／222／333 被帶出。
+        if (field.matches('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]), textarea') {
+          field.setAttribute("name", prefix + (field.id || field.tagName.toLowerCase()) + "_" + index);
+          field.setAttribute("autocorrect", "off");
+          field.setAttribute("spellcheck", "false");
+        }
+      });
+    }
+
+    document.querySelectorAll("form").forEach(form => form.setAttribute("autocomplete", "off"));
+    disableHistory(document);
+
+    // 後台部分欄位由 JavaScript 動態產生；新增後同樣關閉歷史建議。
+    const observer = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) disableHistory(node);
+      }));
+    });
+    observer.observe(document.documentElement, {childList: true, subtree: true});
+  })();
+  </script>
+
 </body>
 </html>
