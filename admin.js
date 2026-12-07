@@ -1693,6 +1693,14 @@ async function deleteTrip(id) {
   const targetId = String(id);
   const previousTrips = tripsData.slice();
   const previousCount = tripsData.length;
+  const previousOptimisticSavedTrips = optimisticSavedTrips.slice();
+
+  // 若行程曾在編輯／新增時暫存於 optimisticSavedTrips，
+  // loadTrips() 會在 GitHub JSON 尚未同步時把它補回列表。
+  // 刪除時必須一併移除這筆暫存，否則刪除成功後重新載入仍會「復活」。
+  optimisticSavedTrips = optimisticSavedTrips.filter(item =>
+    String(item.trip?.tripId || item.trip?.id || "") !== targetId
+  );
 
   // Optimistic UI: remove the trip from the local list immediately,
   // before waiting for Apps Script / GitHub publishing.
@@ -1739,6 +1747,7 @@ async function deleteTrip(id) {
   } catch (error) {
     // Revert only on a definite backend failure.
     tripsData = previousTrips;
+    optimisticSavedTrips = previousOptimisticSavedTrips;
     renderTrips();
     updateDashboard();
     populateTripFilters();
@@ -2119,22 +2128,14 @@ function renderPayments() {
   if (!tbody) return;
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
-  const rankByOrder = new Map();
-  const byTrip = new Map();
-  paymentData.forEach(item => { const k=String(item.tripId||""); if(!byTrip.has(k))byTrip.set(k,[]); byTrip.get(k).push(item); });
-  byTrip.forEach(items => {
-    items.sort((a,b) => new Date(a.createdAt||0)-new Date(b.createdAt||0) || String(a.orderId).localeCompare(String(b.orderId)));
-    items.forEach((item,i)=>rankByOrder.set(String(item.orderId),i+1));
-  });
   const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter))
-    .map(x=>Object.assign({},x,{displayRegistrationNumber:rankByOrder.get(String(x.orderId))||Number(x.registrationNumber)||"—"}))
-    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || Number(a.displayRegistrationNumber)-Number(b.displayRegistrationNumber) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
-  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="8" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
+    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER)-(Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
+  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
   tbody.innerHTML = rows.map(x => `
     <tr>
-      <td><strong class="registration-order-number">第 ${Number(x.displayRegistrationNumber)||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+      <td>${escapeHTML(x.orderId)}</td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>報名序：${Number(x.registrationNo)||"舊資料"}｜${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
-      <td>${escapeHTML(x.paymentStatus)}<br><small>保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
+      <td>${escapeHTML(x.paymentStatus)}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
       <td>
         ${x.paymentStatus!=="已結清" && x.paymentStatus!=="已取消" ? `<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>` : ""}
