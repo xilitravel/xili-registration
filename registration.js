@@ -13,11 +13,16 @@ const SEAT_IDS = [
 function renderSeatMap(occupied) {
   const root = document.getElementById("seatMap");
   if (!root) return;
-  const isPendingStatus = x => x.status === "pending" || x.status === "held";
-  const unavailable = new Set((occupied || []).filter(x => (isPendingStatus(x) || x.status === "confirmed") && !x.mine).map(x => String(x.seatId)));
+  // 後端 SeatReservations 的 held（24 小時保留、尚未付款）會回傳 pending；
+  // 同時容許不同 API 版本的大小寫／文字狀態，避免座位被當成可選空位。
+  const seatStatus = x => String(x.status || "").trim().toLowerCase();
+  const isPendingStatus = x => ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(seatStatus(x));
+  const isConfirmedStatus = x => ["confirmed", "paid", "已付款", "已結清"].includes(seatStatus(x));
+  const isStaffStatus = x => ["staff", "staff-only", "工作人員"].includes(seatStatus(x));
+  const unavailable = new Set((occupied || []).filter(x => (isPendingStatus(x) || isConfirmedStatus(x)) && !x.mine).map(x => String(x.seatId)));
   const pendingSeats = new Set((occupied || []).filter(isPendingStatus).map(x => String(x.seatId)));
-  const confirmedSeats = new Set((occupied || []).filter(x => x.status === "confirmed").map(x => String(x.seatId)));
-  const apiStaffSeats = (occupied || []).filter(x => x.status === "staff").map(x => String(x.seatId));
+  const confirmedSeats = new Set((occupied || []).filter(isConfirmedStatus).map(x => String(x.seatId)));
+  const apiStaffSeats = (occupied || []).filter(isStaffStatus).map(x => String(x.seatId));
   const staffSeats = new Set([...(selectedTrip?.staffSeatIds || []).map(String), ...apiStaffSeats]);
   const cells = [];
   const add = (id, col, row) => {
@@ -337,52 +342,10 @@ async function loadBoardingPointsInBackground() {
     }
 }
 
-function loadRegistrationTripsJsonp() {
-    return new Promise((resolve, reject) => {
-        const callbackName = "__xiliRegistrationTrips_" +
-            Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-        const script = document.createElement("script");
-        const url = new URL(SUBMIT_API_URL);
-        let finished = false;
-        let timeoutId;
-
-        const cleanup = () => {
-            if (finished) return;
-            finished = true;
-            clearTimeout(timeoutId);
-            script.remove();
-            try { delete window[callbackName]; }
-            catch (_) { window[callbackName] = undefined; }
-        };
-
-        timeoutId = setTimeout(() => {
-            cleanup();
-            reject(new Error("即時行程資料載入逾時"));
-        }, 18000);
-
-        window[callbackName] = payload => {
-            cleanup();
-            resolve(payload);
-        };
-
-        url.searchParams.set("action", "trips");
-        url.searchParams.set("callback", callbackName);
-        url.searchParams.set("_refresh", String(Date.now()));
-
-        script.async = true;
-        script.src = url.toString();
-        script.onerror = () => {
-            cleanup();
-            reject(new Error("即時行程資料載入失敗"));
-        };
-        document.head.appendChild(script);
-    });
-}
-
 async function loadSelectedTrip() {
     let renderedFromCache = false;
 
-    // 先顯示由上一頁交接的行程，避免客人進頁後看到空白。
+    // 由行程列表頁點選時，先讀取該行程完整資料，第一時間直接顯示，不必等待 trips.json 網路請求。
     try {
         const handedOffTrip = JSON.parse(localStorage.getItem(SELECTED_TRIP_CACHE_KEY) || "null");
         if (handedOffTrip && String(handedOffTrip.id || handedOffTrip.tripId) === String(selectedTripId)) {
@@ -393,7 +356,7 @@ async function loadSelectedTrip() {
         console.warn("讀取選取行程快取失敗：", error);
     }
 
-    // 若沒有單筆交接資料，再讀取已快取的行程清單。
+    // 若沒有單筆行程快取，再使用完整行程清單快取。
     try {
         const cached = JSON.parse(localStorage.getItem(TRIPS_CACHE_KEY) || "null");
         if (Array.isArray(cached)) {
@@ -407,67 +370,48 @@ async function loadSelectedTrip() {
         console.warn("行程快取讀取失敗：", error);
     }
 
-    // 上車地點與座位狀態在背景載入，不阻擋行程先顯示。
+    // 上車地點與座位狀態都在背景載入，不阻擋行程卡片顯示。
     loadBoardingPointsInBackground();
 
     try {
-        // 報名頁與行程列表頁統一使用 Apps Script 即時 API，
-        // 不再讀取可能尚未更新的 GitHub trips.json。
-        const payload = await loadRegistrationTripsJsonp();
-        if (!payload || payload.success !== true || !Array.isArray(payload.data)) {
-            throw new Error(payload && payload.message ? payload.message : "即時行程 API 格式錯誤");
-        }
+        const response = await fetch(TRIPS_JSON_URL, { cache: "default" });
+        if (!response.ok) throw new Error("讀取行程資料失敗（HTTP " + response.status + "）");
+        const trips = await response.json();
+        if (!Array.isArray(trips)) throw new Error("trips.json 格式錯誤");
 
-        const trips = payload.data;
-        try {
-            localStorage.setItem(TRIPS_CACHE_KEY, JSON.stringify(trips));
-        } catch (error) {
-            console.warn("無法保存行程快取：", error);
-        }
+        // 保存最新行程快取，下一次進入報名頁即可先顯示。
+        try { localStorage.setItem(TRIPS_CACHE_KEY, JSON.stringify(trips)); }
+        catch (error) { console.warn("無法保存行程快取：", error); }
 
         const apiTrip = trips.find(trip => String(trip.id || trip.tripId) === String(selectedTripId));
         if (!apiTrip) {
-            // API 暫時沒有回傳該筆時，不可把已顯示的有效快取清掉。
-            if (renderedFromCache) {
-                const note = document.createElement("small");
-                note.textContent = "行程資料正在同步，暫時保留已載入的內容。";
-                note.style.color = "#9b456f";
-                selectedTripContainer.appendChild(note);
-                return;
-            }
-
             selectedTripContainer.innerHTML = `
                 <div class="empty-trip">
                     <h3>⚠️ 找不到旅遊行程</h3>
-                    <p>此行程可能已取消或尚未發布，請返回行程列表重新選擇。</p>
+                    <p>請回到旅遊行程頁面，重新選擇想報名的行程。</p>
                     <a href="trips.html">返回旅遊行程</a>
                 </div>`;
             registrationForm.style.display = "none";
             return;
         }
 
-        // 最新 API 資料覆蓋快取；同時更新單筆交接資料。
+        // 若已有快取先顯示，收到最新資料後再靜默更新畫面。
         showSelectedTrip(apiTrip);
-        try {
-            localStorage.setItem(SELECTED_TRIP_CACHE_KEY, JSON.stringify(apiTrip));
-        } catch (error) {
-            console.warn("無法更新單筆行程快取：", error);
-        }
         restoreRegistrationDraft();
         loadSeatStatus();
     } catch (error) {
-        console.error("載入報名行程即時資料失敗：", error);
-        // 即時 API 失敗時保持已顯示快取，不再用舊的 trips.json 把畫面覆蓋。
+        console.error("載入報名行程失敗：", error);
         if (!renderedFromCache) {
             selectedTripContainer.innerHTML = `
                 <div class="empty-trip">
-                    <h3>⚠️ 行程資料載入中</h3>
-                    <p>目前正在同步最新行程，請稍候或重新整理。</p>
+                    <h3>⚠️ 行程資料載入失敗</h3>
+                    <p>請確認網路連線後重新整理頁面。</p>
                 </div>`;
             registrationForm.style.display = "none";
         } else {
+            // 快取資料仍可供查看，提醒使用者資料可能不是最新版本。
             const note = document.createElement("small");
-            note.textContent = "目前先顯示快取行程，最新資料正在同步。";
+            note.textContent = "目前顯示上次載入的行程資料，最新資料暫時無法更新。";
             note.style.color = "#9b456f";
             selectedTripContainer.appendChild(note);
         }
