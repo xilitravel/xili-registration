@@ -1227,6 +1227,11 @@
         document.addEventListener('visibilitychange', refreshTripsWhenStale);
         window.addEventListener('pageshow', refreshTripsWhenStale);
 
+        // 可見時每 20 秒同步最新報名人數與名額；loadTrips 內建請求防重。
+        const tripsLiveRefreshTimer = setInterval(() => {
+            if (document.visibilityState === 'visible') loadTrips();
+        }, 20000);
+
         loadTrips();
 
 
