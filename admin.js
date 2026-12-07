@@ -287,32 +287,88 @@ function renderDashboardTripStats() {
     String(order.tripId || "") === String(trip.tripId || trip.id || "") ||
     String(order.tripName || "") === String(tripName)
   );
-  const paid = orders.filter(order => ["已結清", "已付款", "已核帳"].includes(String(order.paymentStatus || order.status || "")))
-    .reduce((sum, order) => sum + (Number(order.travelerCount) || 1), 0);
+
   const boarding = {};
   registrations.forEach(item => {
     [item.boarding1, item.boarding2].filter(Boolean).forEach(name => {
       boarding[name] = (boarding[name] || 0) + 1;
     });
   });
+
   const rooms = {};
   registrations.forEach(item => {
-    const room = String(item.room || "").trim();
+    const room = String(item.room || item.roomType || "").trim();
     if (room) rooms[room] = (rooms[room] || 0) + 1;
   });
+
   const countList = obj => Object.keys(obj).length
-    ? Object.entries(obj).map(([name, count]) => `<li>${escapeHTML(name)}：${count}</li>`).join("")
+    ? Object.entries(obj).map(([name, count]) => `<li>${escapeHTML(name)}：${count} 人</li>`).join("")
     : "<li>目前沒有資料</li>";
 
+  const headerImage = (file, alt, title) =>
+    `<img class="dashboard-info-title-image" src="${file}" alt="${alt}" title="${title}" loading="eager" draggable="false">`;
+
+  const boardingSection = `
+    <section class="dashboard-info-section">
+      ${headerImage("dashboard-boarding-point.webp", "上車地點", "上車地點")}
+      <ul>${countList(boarding)}</ul>
+    </section>`;
+
+  const lodgingEnabled = trip.lodging === true || String(trip.lodging).toLowerCase() === "true";
+  const roomOptions = Array.isArray(trip.roomTypes) ? trip.roomTypes.filter(Boolean) : [];
+  const hasRoomSetting = lodgingEnabled && roomOptions.length > 0;
+  const roomSection = hasRoomSetting ? `
+    <section class="dashboard-info-section">
+      ${headerImage("dashboard-room-type.webp", "房型", "房型")}
+      <ul>${countList(rooms)}</ul>
+    </section>` : "";
+
+  const meals = Array.isArray(trip.meals) ? trip.meals.filter(item => item && item.provided === true) : [];
+  const mealSection = meals.length ? `
+    <section class="dashboard-info-section">
+      ${headerImage("dashboard-meal.webp", "餐食", "餐食")}
+      <ul>${meals.map(item => `<li>${escapeHTML(String(item.key || "").replace(/^day(\d+)_/, "第 $1 天 "))}：有提供</li>`).join("")}</ul>
+    </section>` : "";
+
+  const methodCounts = {};
+  orders.forEach(order => {
+    const method = String(order.paymentMethod || "").trim();
+    if (method) methodCounts[method] = (methodCounts[method] || 0) + 1;
+  });
+  const paymentSection = `
+    <section class="dashboard-info-section">
+      ${headerImage("dashboard-payment-method.webp", "付款方式", "付款方式")}
+      <ul>${countList(methodCounts)}</ul>
+    </section>`;
+
+  const reminderValues = []
+    .concat(Array.isArray(trip.notes) ? trip.notes : [])
+    .concat(Array.isArray(trip.reminders) ? trip.reminders : [])
+    .concat(trip.importantReminder ? [trip.importantReminder] : []);
+  const reminderText = [...new Set(reminderValues.map(x => String(x || "").trim()).filter(Boolean))];
+  const reminderSection = `
+    <section class="dashboard-info-section dashboard-info-reminder">
+      ${headerImage("dashboard-important-reminder.webp", "重點提醒", "重點提醒")}
+      <ul>${reminderText.length ? reminderText.map(note => `<li>${escapeHTML(note)}</li>`).join("") : "<li>目前沒有提醒</li>"}</ul>
+    </section>`;
+
+  const paid = orders.filter(order => ["已結清", "已付款", "已核帳"].includes(String(order.paymentStatus || order.status || "")))
+    .reduce((sum, order) => sum + (Number(order.travelerCount) || 1), 0);
+
   content.innerHTML = `
-    <div class="dashboard-trip-stat-grid">
-      <div class="dashboard-trip-stat"><span>出發日期</span><strong>${escapeHTML(trip.date || trip.dateText || "—")}</strong></div>
-      <div class="dashboard-trip-stat"><span>成團確定日</span><strong>${escapeHTML(trip.deadline || "—")}</strong></div>
-      <div class="dashboard-trip-stat"><span>報名人數</span><strong>${registrations.length}／${Number(trip.maxPeople || 0) || "不限"}</strong></div>
-      <div class="dashboard-trip-stat"><span>行程狀態</span><strong>${escapeHTML(trip.status || "—")}</strong></div>
-      <div class="dashboard-trip-stat"><span>上車地點統計</span><ul>${countList(boarding)}</ul></div>
-      <div class="dashboard-trip-stat"><span>房型統計</span><ul>${countList(rooms)}</ul></div>
-      <div class="dashboard-trip-stat"><span>繳費訂單</span><strong>${orders.length} 筆</strong><small>已結清旅客數：${paid}</small></div>
+    <div class="dashboard-trip-overview">
+      <div class="dashboard-trip-overview-item"><span>出發日期</span><strong>${escapeHTML(trip.date || trip.dateText || "—")}</strong></div>
+      <div class="dashboard-trip-overview-item"><span>成團確定日</span><strong>${escapeHTML(trip.deadline || "—")}</strong></div>
+      <div class="dashboard-trip-overview-item"><span>報名人數</span><strong>${registrations.length}／${Number(trip.maxPeople || 0) || "不限"}</strong></div>
+      <div class="dashboard-trip-overview-item"><span>行程狀態</span><strong>${escapeHTML(trip.status || "—")}</strong></div>
+      <div class="dashboard-trip-overview-item"><span>繳費訂單</span><strong>${orders.length} 筆</strong><small>已結清旅客數：${paid}</small></div>
+    </div>
+    <div class="dashboard-info-sections">
+      ${boardingSection}
+      ${roomSection}
+      ${mealSection}
+      ${paymentSection}
+      ${reminderSection}
     </div>`;
 }
 

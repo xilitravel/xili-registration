@@ -694,6 +694,43 @@
 }
 </style>
 
+
+<style id="dashboard-original-info-image-headers-v68">
+/* Restore the approved dashboard information areas and the user's five supplied image headers. */
+#dashboard #dashboardTripStatsContent { display:block !important; overflow:visible !important; }
+#dashboard .dashboard-trip-overview {
+  display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:10px !important; margin:0 0 16px !important;
+}
+#dashboard .dashboard-trip-overview-item {
+  min-width:0; padding:10px 14px; border:1px solid #ead7df; border-radius:14px;
+  background:#fff8fb; color:#684252; overflow-wrap:anywhere;
+}
+#dashboard .dashboard-trip-overview-item span {
+  display:block; color:#95677c; font-size:13px; font-weight:700; margin-bottom:3px;
+}
+#dashboard .dashboard-trip-overview-item strong { font-size:18px; font-weight:800; }
+#dashboard .dashboard-trip-overview-item small { display:block; margin-top:3px; color:#96798a; }
+#dashboard .dashboard-info-sections {
+  display:flex; flex-direction:column; gap:14px; width:100%;
+}
+#dashboard .dashboard-info-section {
+  min-width:0; padding:12px 14px; border:1px solid #ecd5df; border-radius:16px;
+  background:rgba(255,252,253,.96); color:#71495c;
+}
+#dashboard .dashboard-info-title-image {
+  display:block; width:min(100%,520px); max-height:94px; object-fit:contain;
+  object-position:left center; margin:0 0 8px; user-select:none;
+}
+#dashboard .dashboard-info-section ul { margin:4px 0 0; padding-left:22px; }
+#dashboard .dashboard-info-section li { margin:3px 0; overflow-wrap:anywhere; }
+#dashboard .dashboard-info-reminder { background:linear-gradient(135deg,#fffafc,#fff2f6); }
+@media(max-width:650px) {
+  #dashboard .dashboard-trip-overview { grid-template-columns:minmax(0,1fr) !important; }
+  #dashboard .dashboard-info-title-image { max-height:72px; }
+}
+</style>
+
 </head>
 
 <body class="admin-body">
