@@ -4,91 +4,695 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <title>管理後台｜囍莉旅遊</title>
+  
+<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v43">
+<meta name="xili-admin-build" content="v14-separated-hitboxes">
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="admin.css">
 
-  <style id="admin-seat-map-styles">
-    #tripStaffSeats.admin-seat-map {
-      display: grid !important;
-      grid-template-columns: minmax(76px, 1fr) minmax(76px, 1fr) 68px minmax(76px, 1fr) minmax(76px, 1fr);
-      grid-template-rows: repeat(13, 42px);
-      gap: 5px;
-      align-items: stretch;
-      width: 100%;
-      max-width: 900px;
-      padding: 12px;
-      box-sizing: border-box;
-      overflow-x: auto;
-      background: #fff9fc;
-      border: 1px solid #f1d5e1;
-      border-radius: 12px;
+  <!-- V14：以整組按鈕總寬度定位，兩個透明點擊區分開且對齊底圖 -->
+  <style id="header-hitbox-separated-v14">
+    .admin-header-inner {
+      position: relative !important;
     }
-    #tripStaffSeats .admin-seat-option {
+    .admin-header-actions {
+      position: absolute !important;
+      top: 22% !important;
+      right: 1% !important;
+      left: auto !important;
+      width: 20.3vw !important;
+      height: 53% !important;
       display: flex !important;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-width: 0;
+      flex-direction: row !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      gap: 0.8vw !important;
       margin: 0 !important;
-      padding: 6px 4px;
-      box-sizing: border-box;
-      border-radius: 7px;
-      background: #980d20;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 0 !important;
+      z-index: 100 !important;
+      pointer-events: none !important;
+      overflow: visible !important;
     }
-    #tripStaffSeats .admin-seat-option[title="12-5"] { z-index: 2; min-width: 0; }
-    #tripStaffSeats .admin-seat-option input {
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      flex: 0 0 auto;
-      accent-color: #f4b942;
+    .admin-header-actions a.admin-btn-light {
+      position: relative !important;
+      flex: 0 0 10.6vw !important;
+      width: 10.6vw !important;
+      min-width: 0 !important;
+      max-width: 10.6vw !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+      opacity: 0 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
     }
-    #tripStaffSeats .admin-seat-option:has(input:checked) {
-      background: #777;
-      outline: 2px solid #555;
+    .admin-header-actions #logoutBtn {
+      position: relative !important;
+      flex: 0 0 8.9vw !important;
+      width: 8.9vw !important;
+      min-width: 0 !important;
+      max-width: 8.9vw !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      transform: none !important;
+      opacity: 0 !important;
+      pointer-events: auto !important;
+      cursor: pointer !important;
     }
-    #tripStaffSeats .admin-seat-aisle {
-      grid-column: 3;
-      grid-row: 1 / 13;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      writing-mode: vertical-rl;
-      letter-spacing: 5px;
-      background: #e7efff;
-      border: 1px solid #a9bee9;
-      color: #6f5570;
-      font-weight: 800;
-      border-radius: 4px;
+    .admin-header-actions .admin-btn > * {
+      pointer-events: none !important;
     }
-    #tripStaffSeats .admin-seat-door {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #e7efff;
-      border: 1px solid #a9bee9;
-      color: #17345c;
-      font-size: 18px;
-      font-weight: 800;
-      border-radius: 4px;
-    }
-    #tripStaffSeats .admin-seat-door.front { grid-column: 4 / 6; grid-row: 1 / span 2; }
-    #tripStaffSeats .admin-seat-door.safety { grid-column: 1 / 3; grid-row: 8; }
-    #tripStaffSeats .admin-seat-door.middle { grid-column: 4 / 6; grid-row: 8 / span 2; }
-    @media (max-width: 600px) {
-      #tripStaffSeats.admin-seat-map {
-        grid-template-columns: 68px 68px 68px 68px 68px;
-        width: max-content;
-        max-width: 100%;
+    @media (max-width: 900px) {
+      .admin-header-actions {
+        width: 20.3vw !important;
+        right: 1% !important;
+        gap: 0.8vw !important;
+      }
+      .admin-header-actions a.admin-btn-light {
+        flex-basis: 10.6vw !important;
+        width: 10.6vw !important;
+        max-width: 10.6vw !important;
+      }
+      .admin-header-actions #logoutBtn {
+        flex-basis: 8.9vw !important;
+        width: 8.9vw !important;
+        max-width: 8.9vw !important;
       }
     }
   </style>
+
+  <style id="manual-reminder-editor-v15">
+    .dashboard-reminder-card { position: relative; }
+    .dashboard-reminder-heading-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; width: 100%;
+    }
+    .dashboard-reminder-heading-row img { flex: 0 0 auto; max-width: 45%; }
+    .dashboard-manual-reminder-open {
+      float: none; margin: 0 10px 0 auto; position: relative; z-index: 3;
+      border: 1px solid #dca2b6; border-radius: 18px; background: #fff7fa;
+      color: #8b4265; padding: 7px 14px; font: inherit; font-size: 13px;
+      font-weight: 600; cursor: pointer;
+    }
+    .dashboard-manual-reminder-editor {
+      clear: both; margin: 12px 0; padding: 12px; border: 1px solid #e6bdcc;
+      border-radius: 12px; background: #fff9fb;
+    }
+    .dashboard-manual-reminder-editor[hidden] { display: none !important; }
+    .dashboard-manual-reminder-label { display: block; margin-bottom: 7px; color: #8b4265; font-size: 13px; }
+    .dashboard-manual-reminder-input {
+      display: block; width: 100%; min-height: 90px; box-sizing: border-box;
+      border: 1px solid #dfb7c6; border-radius: 9px; padding: 9px 11px;
+      background: #fff; color: #553b46; font: inherit; resize: vertical;
+    }
+    .dashboard-manual-reminder-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 9px; }
+    .dashboard-manual-reminder-actions button {
+      border: 1px solid #dca2b6; border-radius: 16px; padding: 6px 13px;
+      background: #fff; color: #8b4265; font: inherit; font-size: 13px; cursor: pointer;
+    }
+    .dashboard-manual-reminder-actions button[data-manual-reminder="save"] {
+      background: #c86f91; color: #fff; border-color: #c86f91;
+    }
+  </style>
+
+  <style id="manual-reminder-delete-v16">
+    .dashboard-manual-reminder-list { list-style: none; padding-left: 0; }
+    .dashboard-manual-reminder-list li {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 7px 10px; border-bottom: 1px solid #f0dce3;
+    }
+    .dashboard-manual-reminder-list li > span { min-width: 0; overflow-wrap: anywhere; }
+    .dashboard-reminder-delete-one {
+      flex: 0 0 auto; border: 1px solid #dba0b4; border-radius: 14px;
+      background: #fff5f8; color: #a34e6d; padding: 4px 11px;
+      font: inherit; font-size: 12px; cursor: pointer;
+    }
+    .dashboard-reminder-delete-one:disabled { opacity: .6; cursor: wait; }
+  </style>
+<style id="unified-live-refresh-v19">
+/* Keep page title intact; refresh controls live on a dedicated aligned row. */
+.dashboard-heading,.trip-management-header,.section-refresh-head{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  gap:10px;width:100%;min-width:0;margin:0 0 18px;
+}
+.dashboard-heading>div:first-child,.trip-heading-copy,.section-refresh-head>.admin-page-title{
+  display:block;flex:0 0 auto;width:100%;min-width:0;margin:0;
+}
+.dashboard-heading>.section-refresh-toolbar,
+.trip-heading-actions,.section-refresh-head>.section-refresh-toolbar{
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  flex:0 0 auto;width:100%;max-width:100%;min-width:0;margin:0;
+}
+.section-refresh-toolbar{box-sizing:border-box;flex-wrap:wrap;white-space:normal}
+.section-refresh-updated{display:inline-flex;align-items:center;gap:8px;color:#76535f;font-size:13px;line-height:1.35;white-space:normal}
+.section-refresh-calendar{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.section-refresh-button{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:auto;min-width:0;max-width:100%;min-height:40px;padding:8px 16px;
+  border:1px solid #d8a0b3;border-radius:24px;background:#fff8fb;color:#914c67;
+  box-shadow:0 2px 5px rgba(145,76,103,.12);font:inherit;font-size:13px;
+  line-height:1.25;white-space:nowrap;cursor:pointer;flex:0 0 auto;
+}
+.section-refresh-button:hover{background:#fceaf1}
+.section-refresh-button:disabled{opacity:.7;cursor:wait}
+.section-refresh-icon{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.section-refresh-button.is-loading .section-refresh-icon{animation:sectionRefreshSpin .8s linear infinite}
+@keyframes sectionRefreshSpin{to{transform:rotate(360deg)}}
+.trip-heading-actions{flex-wrap:wrap}
+.trip-heading-actions #addTripBtn{flex:0 0 auto}
+@media(max-width:700px){
+ .dashboard-heading,.trip-management-header,.section-refresh-head{gap:8px}
+ .dashboard-heading>.section-refresh-toolbar,.trip-heading-actions,.section-refresh-head>.section-refresh-toolbar{justify-content:flex-start}
+ .section-refresh-updated{font-size:12px}
+ .section-refresh-button{min-height:36px;padding:7px 12px;font-size:12px}
+}
+</style>
+<style id="header-alignment-restore-v20">
+/* V20: restore each page's original left-title / right-actions header alignment. */
+.dashboard-heading,
+.admin-section-header.trip-management-header,
+.section-refresh-head{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin:0 0 18px !important;
+  text-align:left !important;
+}
+.dashboard-heading>div:first-child,
+.trip-heading-copy,
+.section-refresh-head>.admin-page-title{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+.dashboard-heading .admin-page-title,
+.trip-heading-copy .admin-page-title,
+.section-refresh-head .admin-page-title{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:auto !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+.dashboard-heading>.section-refresh-toolbar,
+.trip-heading-actions,
+.section-refresh-head>.section-refresh-toolbar{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+}
+.trip-heading-actions{flex-wrap:nowrap !important}
+.section-refresh-toolbar{flex-wrap:nowrap !important;white-space:nowrap !important}
+.section-refresh-updated{white-space:nowrap !important}
+.section-refresh-button{width:auto !important;max-width:none !important;flex:0 0 auto !important;white-space:nowrap !important}
+@media(max-width:1100px){
+ .dashboard-heading,.admin-section-header.trip-management-header,.section-refresh-head{
+   flex-wrap:wrap !important;row-gap:10px !important;
+ }
+ .dashboard-heading>div:first-child,.trip-heading-copy,.section-refresh-head>.admin-page-title{
+   flex:1 1 100% !important;
+ }
+ .dashboard-heading>.section-refresh-toolbar,.trip-heading-actions,.section-refresh-head>.section-refresh-toolbar{
+   flex:1 1 100% !important;justify-content:flex-end !important;
+ }
+ .trip-heading-actions{flex-wrap:wrap !important}
+}
+@media(max-width:650px){
+ .dashboard-heading>.section-refresh-toolbar,.trip-heading-actions,.section-refresh-head>.section-refresh-toolbar{
+   justify-content:flex-start !important;flex-wrap:wrap !important;
+ }
+ .section-refresh-updated{white-space:normal !important}
+}
+</style>
+<style id="other-four-header-spacing-v21">
+/* Only the four secondary pages: preserve dashboard and trip-management exactly. */
+#registrations .section-refresh-head,
+#payments .section-refresh-head,
+#boarding .section-refresh-head,
+#settings .section-refresh-head{
+  padding-top:9px !important;
+  padding-bottom:9px !important;
+  margin-top:0 !important;
+  border-bottom:0 !important;
+  box-shadow:none !important;
+}
+#registrations .section-refresh-head::before,
+#registrations .section-refresh-head::after,
+#payments .section-refresh-head::before,
+#payments .section-refresh-head::after,
+#boarding .section-refresh-head::before,
+#boarding .section-refresh-head::after,
+#settings .section-refresh-head::before,
+#settings .section-refresh-head::after{
+  border:0 !important;
+  box-shadow:none !important;
+  background:none !important;
+}
+</style>
+
+<style id="six-page-title-rule-alignment-v23">
+/* V23: align the four secondary-page refresh controls with the established
+   Dashboard/Trip Management header row; one consistent full-width underline. */
+#registrations .section-refresh-head,
+#payments .section-refresh-head,
+#boarding .section-refresh-head,
+#settings .section-refresh-head{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+  padding:14px 0 12px !important;
+  margin:0 0 18px !important;
+  border-bottom:1px solid #ead4cf !important;
+  box-shadow:none !important;
+}
+#registrations .section-refresh-head > .admin-page-title,
+#payments .section-refresh-head > .admin-page-title,
+#boarding .section-refresh-head > .admin-page-title,
+#settings .section-refresh-head > .admin-page-title{
+  display:flex !important;
+  align-items:center !important;
+  flex:1 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+#registrations .section-refresh-head > .section-refresh-toolbar,
+#payments .section-refresh-head > .section-refresh-toolbar,
+#boarding .section-refresh-head > .section-refresh-toolbar,
+#settings .section-refresh-head > .section-refresh-toolbar{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  box-shadow:none !important;
+  white-space:nowrap !important;
+}
+#registrations .section-refresh-head::before,
+#registrations .section-refresh-head::after,
+#payments .section-refresh-head::before,
+#payments .section-refresh-head::after,
+#boarding .section-refresh-head::before,
+#boarding .section-refresh-head::after,
+#settings .section-refresh-head::before,
+#settings .section-refresh-head::after{
+  content:none !important;
+  display:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+@media(max-width:1100px){
+  #registrations .section-refresh-head,
+  #payments .section-refresh-head,
+  #boarding .section-refresh-head,
+  #settings .section-refresh-head{
+    flex-wrap:wrap !important;
+    row-gap:10px !important;
+  }
+  #registrations .section-refresh-head > .admin-page-title,
+  #payments .section-refresh-head > .admin-page-title,
+  #boarding .section-refresh-head > .admin-page-title,
+  #settings .section-refresh-head > .admin-page-title{
+    flex:1 1 100% !important;
+  }
+  #registrations .section-refresh-head > .section-refresh-toolbar,
+  #payments .section-refresh-head > .section-refresh-toolbar,
+  #boarding .section-refresh-head > .section-refresh-toolbar,
+  #settings .section-refresh-head > .section-refresh-toolbar{
+    flex:1 1 100% !important;
+    justify-content:flex-end !important;
+  }
+}
+@media(max-width:650px){
+  #registrations .section-refresh-head > .section-refresh-toolbar,
+  #payments .section-refresh-head > .section-refresh-toolbar,
+  #boarding .section-refresh-head > .section-refresh-toolbar,
+  #settings .section-refresh-head > .section-refresh-toolbar{
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+}
+</style>
+<style id="secondary-four-header-final-alignment-v26">
+/* Align only registrations/payments/boarding/settings with the established top title row.
+   Dashboard and Trip Management are intentionally untouched. */
+#registrations .section-refresh-head,
+#payments .section-refresh-head,
+#boarding .section-refresh-head,
+#settings .section-refresh-head{
+  margin-top:-20px !important;
+  padding-top:14px !important;
+  padding-bottom:12px !important;
+  border-bottom:1px solid #ead4cf !important;
+  box-shadow:none !important;
+}
+</style>
+
+
+<style id="four-pages-match-dashboard-header-v28">
+/* Final alignment: match the dashboard header row; do not shift the four pages upward. */
+#registrations .section-refresh-head,
+#payments .section-refresh-head,
+#boarding .section-refresh-head,
+#settings .section-refresh-head{
+  margin-top:0 !important;
+  padding-top:0 !important;
+  padding-bottom:12px !important;
+  border-bottom:1px solid #ead4cf !important;
+  box-shadow:none !important;
+}
+</style>
+
+
+<style id="trip-list-edge-and-confirm-date-v43">
+/* V43：表格本體右側比卡片短約 20px，向右延伸至卡片內緣 */
+.trip-list-card {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow: hidden !important;
+  background-color: #FFFFFF !important;
+}
+.trip-list-card .trip-table-wrapper {
+  box-sizing: border-box !important;
+  width: calc(100% + 20px) !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 -20px 0 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background-color: #FFFFFF !important;
+}
+.trip-list-card .trip-admin-table {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-spacing: 0 !important;
+}
+.trip-list-card .trip-admin-table thead,
+.trip-list-card .trip-admin-table thead tr,
+.trip-list-card .trip-admin-table thead th {
+  background-color: #F8E1E8 !important;
+  background-image: none !important;
+}
+/* 日期保持杏色、類型保持原本霧藍色 */
+.trip-list-card .trip-admin-table tbody td:nth-child(2) > span {
+  background-color: #FFF0D8 !important;
+  color: #8B6845 !important;
+  border-color: #F1DFC2 !important;
+}
+</style>
+
+
+  <style id="dashboard-two-column-height-compact-v61">
+    /* 管理總覽左右欄：避免 grid stretch 拉成過高，內容超出時各欄內部捲動 */
+    #dashboard .dashboard-panels {
+      align-items: start !important;
+      grid-auto-rows: max-content !important;
+    }
+    #dashboard .dashboard-panel {
+      align-self: start !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: 390px !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+    #dashboard .dashboard-trip-list-wrap,
+    #dashboard .dashboard-trip-list,
+    #dashboard .dashboard-trip-stats-content {
+      min-height: 0 !important;
+      height: auto !important;
+    }
+    @media (max-width: 900px) {
+      #dashboard .dashboard-panel { max-height: 350px !important; }
+    }
+  </style>
+
+  <style id="reminder-editor-parent-overflow-fix-v62">
+    /* V62: reminder editor expands its stats panel instead of being clipped by V61's compact panel scrolling. */
+    #dashboard .dashboard-trip-stats-card:has(.dashboard-manual-reminder-editor:not([hidden])) {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #dashboard .dashboard-trip-stats-card:has(.dashboard-manual-reminder-editor:not([hidden])) #dashboardTripStatsContent {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    #dashboard .dashboard-reminder-card:has(.dashboard-manual-reminder-editor:not([hidden])) {
+      position: relative !important;
+      overflow: visible !important;
+      z-index: 5 !important;
+    }
+    #dashboard .dashboard-manual-reminder-editor:not([hidden]) {
+      position: relative !important;
+      margin-top: 10px !important;
+      transform: translateY(-8px) !important;
+    }
+  </style>
+
+
+  <style id="dashboard-panels-balanced-layout-v63">
+    /* V63: dashboard list/stats panels were compressed and clipped by the compact scroll container. */
+    #dashboard .dashboard-panels {
+      grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.8fr) !important;
+      align-items: stretch !important;
+      grid-auto-rows: auto !important;
+      gap: 16px !important;
+    }
+    #dashboard .dashboard-panels > .dashboard-panel {
+      align-self: stretch !important;
+      height: auto !important;
+      min-height: 270px !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    #dashboard .dashboard-trip-list-wrap,
+    #dashboard .dashboard-trip-list,
+    #dashboard .dashboard-trip-stats-content {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      min-height: 0 !important;
+    }
+    #dashboard .dashboard-trip-list-card,
+    #dashboard .dashboard-trip-stats-card {
+      min-width: 0 !important;
+    }
+    @media (max-width: 900px) {
+      #dashboard .dashboard-panels {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      #dashboard .dashboard-panels > .dashboard-panel {
+        min-height: 180px !important;
+      }
+    }
+  </style>
+
+
+  <style id="dashboard-reminder-position-and-panel-baseline-v64">
+    /* V64: align dashboard panel bottoms to the sidebar character's foot line and lift reminder editor. */
+    @media (min-width: 901px) {
+      #dashboard .dashboard-panels {
+        align-items: stretch !important;
+        grid-auto-rows: auto !important;
+      }
+      #dashboard .dashboard-panels > .dashboard-panel {
+        height: min(43vh, 380px) !important;
+        min-height: 320px !important;
+        max-height: 380px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+      }
+    }
+    /* When editing, remove the empty reminder placeholder/list space so the textarea sits directly below the title row. */
+    #dashboard .dashboard-reminder-card:has(.dashboard-reminder-editor:not([hidden])) .dashboard-reminder-list:has(.dashboard-stat-empty) {
+      display: none !important;
+    }
+    #dashboard .dashboard-reminder-card:has(.dashboard-reminder-editor:not([hidden])) .dashboard-reminder-editor {
+      margin-top: 4px !important;
+      position: relative !important;
+      top: -18px !important;
+    }
+    #dashboard .dashboard-reminder-card:has(.dashboard-reminder-editor:not([hidden])) .dashboard-reminder-heading-row {
+      margin-bottom: 2px !important;
+    }
+    @media (max-width: 900px) {
+      #dashboard .dashboard-panels > .dashboard-panel {
+        height: auto !important;
+        min-height: 180px !important;
+        max-height: none !important;
+      }
+    }
+  </style>
+
+
+<style id="registration-list-polish-v69">
+/* 囍莉旅遊｜報名列表精緻化：只作用於報名管理 */
+#registrations .admin-card:has(#registrationsTableBody){
+  padding:clamp(18px,2.2vw,30px);
+  border:1px solid rgba(211,160,180,.48);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,248,251,.96));
+  box-shadow:0 10px 28px rgba(143,76,101,.075),inset 0 1px 0 #fff;
+}
+#registrations .admin-section-header{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:0 0 20px;padding:0 0 15px;
+  border-bottom:1px solid #f0dce4;
+}
+#registrations .admin-section-header h3{
+  margin:0;color:#98536d;font-size:clamp(19px,1.5vw,23px);
+  font-weight:800;letter-spacing:.045em;
+}
+#registrations #exportRegistrationBtn{
+  border:1px solid #d7b2c1!important;
+  background:linear-gradient(135deg,#fff8fb,#f7e5ed)!important;
+  color:#92516b!important;border-radius:999px!important;
+  padding:11px 20px!important;box-shadow:0 4px 12px rgba(153,83,111,.10);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#registrations #exportRegistrationBtn:hover{
+  transform:translateY(-2px);box-shadow:0 7px 16px rgba(153,83,111,.16);
+}
+#registrations .admin-table-wrapper{overflow-x:auto;padding:1px 1px 6px}
+#registrations .registration-group-table{
+  border-collapse:separate!important;border-spacing:0 10px!important;
+  min-width:660px;
+}
+#registrations .registration-group-table thead th{
+  padding:15px 16px!important;
+  background:linear-gradient(100deg,#f8e8ee,#f3e1e7)!important;
+  color:#885267!important;font-size:14px;font-weight:800;
+  border-top:1px solid #efd9e2;border-bottom:1px solid #efd9e2;
+}
+#registrations .registration-group-table thead th:first-child{
+  border-radius:14px 0 0 14px;border-left:1px solid #efd9e2;
+}
+#registrations .registration-group-table thead th:last-child{
+  border-radius:0 14px 14px 0;border-right:1px solid #efd9e2;
+}
+#registrations .registration-trip-summary td{
+  padding:17px 15px!important;background:linear-gradient(120deg,#fff,#fffafd);
+  border-top:1px solid #ead6df;border-bottom:1px solid #ead6df;
+  transition:background .2s ease;
+}
+#registrations .registration-trip-summary:hover td{
+  background:linear-gradient(120deg,#fff8fb,#fff3f8);
+}
+#registrations .registration-trip-summary td:first-child{
+  border-left:1px solid #ead6df!important;border-radius:17px 0 0 17px!important;
+  box-shadow:inset 4px 0 0 #d68aa8;
+}
+#registrations .registration-trip-summary td:last-child{
+  border-right:1px solid #ead6df!important;border-radius:0 17px 17px 0!important;
+}
+#registrations .registration-trip-main{gap:7px;align-items:flex-start;flex-direction:column}
+#registrations .registration-trip-name{
+  color:#81465e;font-size:17px;font-weight:850;letter-spacing:.025em;
+}
+#registrations .registration-trip-meta{
+  color:#a68b97;font-size:12px;letter-spacing:.02em;
+}
+#registrations .registration-count-pill{
+  min-width:58px;padding:9px 15px!important;
+  background:linear-gradient(135deg,#fbeaf1,#f5dce7)!important;
+  border:1px solid #f0d3df;color:#a14e70!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+#registrations .registration-status-pill{
+  padding:9px 15px!important;background:#f8edf2!important;
+  border:1px solid #efdce5;color:#9a6078!important;
+  white-space:normal;line-height:1.45;
+}
+#registrations .registration-status-pill.paid{
+  background:#edf6ef!important;border-color:#d8eadc!important;color:#4c805d!important;
+}
+#registrations .registration-status-pill.cancelled{
+  background:#f2edf6!important;border-color:#e4d8ec!important;color:#81618f!important;
+}
+#registrations .registration-group-actions{display:flex;justify-content:flex-end}
+#registrations .registration-expand-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:10px 16px!important;border:1px solid #e8c6d5!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#fff8fb,#f7e5ed)!important;
+  color:#92516b!important;font-weight:800;
+  box-shadow:0 3px 9px rgba(156,83,114,.08);
+  transition:transform .18s ease,background .18s ease;
+}
+#registrations .registration-expand-btn:hover{
+  transform:translateY(-1px);background:#f4dce7!important;
+}
+#registrations .registration-detail-row>td{padding:0 8px 10px!important;border:0!important}
+#registrations .registration-detail-wrap{
+  border:1px solid #e8d1dc!important;border-radius:17px!important;
+  background:linear-gradient(135deg,#fffafd,#fff5f9)!important;
+  padding:15px!important;box-shadow:inset 0 2px 8px rgba(160,91,120,.04);
+}
+#registrations .registration-detail-table{min-width:850px;border-collapse:separate;border-spacing:0}
+#registrations .registration-detail-table thead th{
+  background:#f6e6ed!important;color:#8e5b70!important;
+  font-size:12px;font-weight:800;padding:12px 10px!important;
+}
+#registrations .registration-detail-table tbody td{
+  padding:12px 10px!important;border-bottom:1px solid #f0e2e9;
+  color:#6e5962;font-size:13px;
+}
+#registrations .registration-detail-table tbody tr:last-child td{border-bottom:0}
+#registrations .registration-detail-table .admin-btn{
+  border-radius:999px;padding:5px 11px;font-size:12px;
+}
+@media(max-width:760px){
+  #registrations .admin-card:has(#registrationsTableBody){padding:15px;border-radius:18px}
+  #registrations .admin-section-header{align-items:flex-start;flex-wrap:wrap}
+  #registrations .registration-group-table thead th{padding:12px 10px!important}
+  #registrations .registration-trip-summary td{padding:13px 10px!important}
+  #registrations .registration-trip-name{font-size:15px}
+  #registrations .registration-expand-btn{padding:8px 12px!important;font-size:12px}
+}
+</style>
 
 </head>
 
@@ -99,21 +703,22 @@
 
     <div class="admin-header-inner">
 
-      <div>
-        <h1>🌸 囍莉旅遊管理後台</h1>
-        <p>跟著阿冷四處玩吧！！</p>
+      <div class="admin-brand-ribbon">
+        <div class="admin-brand-title">
+          <h1>囍莉旅遊<span class="admin-brand-bangs">!!!</span></h1>
+          <span class="admin-brand-tag">管理後台</span>
+        </div>
       </div>
 
       <div class="admin-header-actions">
-
         <a href="index.html" target="_blank" class="admin-btn admin-btn-light">
-          查看網站
+          <svg class="admin-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+          <span>查看網站</span>
         </a>
-
         <button type="button" class="admin-btn admin-btn-danger" id="logoutBtn">
-          登出
+          <svg class="admin-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10"/><path d="M6.2 5.8a8 8 0 1 0 11.6 0"/></svg>
+          <span>登出</span>
         </button>
-
       </div>
 
     </div>
@@ -127,28 +732,30 @@
     <aside class="admin-sidebar">
 
       <button class="admin-nav-btn active" data-section="dashboard">
-        🏠 總覽
+        <img class="sidebar-icon-img" src="sidebar-icon-dashboard.png" alt="" aria-hidden="true" width="56" height="56"><span>管理總覽</span>
       </button>
 
       <button class="admin-nav-btn" data-section="trips">
-        🚌 行程管理
+        <img class="sidebar-icon-img" src="sidebar-icon-trips.png" alt="" aria-hidden="true" width="56" height="56"><span>行程管理</span>
       </button>
 
       <button class="admin-nav-btn" data-section="registrations">
-        📝 報名管理
+        <img class="sidebar-icon-img" src="sidebar-icon-registrations.png" alt="" aria-hidden="true" width="56" height="56"><span>報名管理</span>
       </button>
 
       <button class="admin-nav-btn" data-section="payments">
-        💰 繳費管理
+        <img class="sidebar-icon-img" src="sidebar-icon-payments.png" alt="" aria-hidden="true" width="56" height="56"><span>繳費管理</span>
       </button>
 
       <button class="admin-nav-btn" data-section="boarding">
-        📍 上車地點管理
+        <img class="sidebar-icon-img" src="sidebar-icon-boarding.png" alt="" aria-hidden="true" width="56" height="56"><span>上車地點管理</span>
       </button>
 
       <button class="admin-nav-btn" data-section="settings">
-        ⚙️ 系統設定
+        <img class="sidebar-icon-img" src="sidebar-icon-settings-v48.png?v=20261126-v48" alt="" aria-hidden="true" width="56" height="56"><span>系統設定</span>
       </button>
+
+      <img class="admin-sidebar-character" src="sidebar-character.png?v=20261126" alt="" aria-hidden="true">
 
     </aside>
 
@@ -157,62 +764,55 @@
     <div class="admin-main">
 
 
-      <!-- 總覽 -->
-      <section class="admin-section active" id="dashboard">
+      <!-- 總覽：成熟精緻版 -->
+      <section class="admin-section active dashboard-premium" id="dashboard">
 
-        <h2>🏠 管理總覽</h2>
-
-        <p class="admin-description">
-          查看目前行程、報名及繳費狀況。
-        </p>
-
-
-        <div class="admin-stats">
-
-          <div class="admin-stat-card">
-            <div class="admin-stat-title">目前行程數</div>
-            <div class="admin-stat-number" id="totalTrips">0</div>
+        <div class="dashboard-heading">
+          <div>
+            <h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-dashboard.png" alt="" aria-hidden="true"><span>管理總覽</span></h2>
           </div>
+          <div class="section-refresh-toolbar" data-refresh-section="dashboard">
+<span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-dashboard" aria-live="polite">載入中…</time></span></span>
+<button type="button" class="section-refresh-button" id="dashboardRefreshBtn" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
-          <div class="admin-stat-card">
-            <div class="admin-stat-title">報名總人數</div>
-            <div class="admin-stat-number" id="totalRegistrations">0</div>
+        <div class="admin-stats dashboard-stats">
+          <div class="admin-stat-card stat-rose">
+            <div class="stat-icon" aria-hidden="true"><img src="01_目前行程數_粉色行李箱.png" alt="粉金立體行李箱" loading="eager" draggable="false"></div>
+            <div><div class="admin-stat-title">目前行程數</div><div class="admin-stat-number" id="totalTrips">0</div></div>
           </div>
-
-          <div class="admin-stat-card">
-            <div class="admin-stat-title">待確認報名</div>
-            <div class="admin-stat-number" id="pendingRegistrations">0</div>
+          <div class="admin-stat-card stat-gold">
+            <div class="stat-icon" aria-hidden="true"><img src="02_報名總人數_香檳金人物.png" alt="金粉立體人物" loading="eager" draggable="false"></div>
+            <div><div class="admin-stat-title">報名總人數</div><div class="admin-stat-number" id="totalRegistrations">0</div></div>
           </div>
-
-          <div class="admin-stat-card">
-            <div class="admin-stat-title">待繳費人數</div>
-            <div class="admin-stat-number" id="pendingPayments">0</div>
+          <div class="admin-stat-card stat-green">
+            <div class="stat-icon" aria-hidden="true"><img src="04_待繳費人數_鼠尾草綠卡片_v48.png?v=20261126-v48" alt="原本綠色立體圖示" loading="eager" draggable="false"></div>
+            <div><div class="admin-stat-title">待付款／待核帳</div><div class="admin-stat-number" id="pendingPayments">0</div></div>
           </div>
-
+          <div class="admin-stat-card stat-blue">
+            <div class="stat-icon" aria-hidden="true"><img src="03_待確認報名_霧藍核取板.png" alt="霧藍核取板" loading="eager" draggable="false"></div>
+            <div><div class="admin-stat-title">距離成團確定日</div><div class="admin-stat-number" id="deadlineDays">—</div></div>
+          </div>
         </div>
 
+        <div class="dashboard-panels">
+          <section class="admin-card dashboard-panel dashboard-trip-list-card">
+            <div class="dashboard-trip-list-wrap">
+              <div class="dashboard-trip-list" id="dashboardTripList" aria-live="polite">
+                <div class="dashboard-trip-empty">行程資料載入中…</div>
+              </div>
+            </div>
+          </section>
 
-        <div class="admin-card">
-
-          <h3>📌 系統功能</h3>
-
-          <ul>
-            <li>新增、修改及刪除旅遊行程</li>
-            <li>查看旅客報名資料</li>
-            <li>管理報名及繳費狀態</li>
-            <li>管理上車地點</li>
-            <li>匯出報名資料</li>
-            <li>設定網站及系統資料</li>
-          </ul>
-
+          <section class="admin-card dashboard-panel dashboard-trip-stats-card" aria-live="polite">
+            <div class="dashboard-panel-heading dashboard-stats-trip-heading"><small id="dashboardStatsTripName">請選擇左側行程</small></div>
+            <div id="dashboardTripStatsContent" class="dashboard-trip-stats-content">
+              <div class="dashboard-stats-placeholder">請選擇左側行程</div>
+            </div>
+          </section>
         </div>
 
-
-        <div class="admin-warning">
-
-          ⚠️ 目前後台尚未連接 Google Sheets。
-          此頁面為功能介面，尚未儲存實際資料。
-
+        <div class="admin-warning dashboard-warning">
+          ⚠️ 行程資料由網站行程 JSON 載入；報名與繳費統計依目前後台 API 回傳資料計算。
         </div>
 
       </section>
@@ -221,16 +821,18 @@
       <!-- 行程管理 -->
       <section class="admin-section" id="trips">
 
-        <div class="admin-section-header">
+        <div class="admin-section-header trip-management-header">
 
-          <div>
-            <h2>🚌 行程管理</h2>
-            <p>新增、修改及管理旅遊行程。</p>
+          <div class="trip-heading-copy">
+            <h2 class="trip-page-title admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-trips.png" alt="" aria-hidden="true"><span>行程管理</span></h2>
           </div>
 
-          <button class="admin-btn admin-btn-primary" id="addTripBtn">
-            ＋ 新增行程
-          </button>
+          <div class="trip-heading-actions">
+            <div class="section-refresh-toolbar" data-refresh-section="trips">
+<span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-trips" aria-live="polite">載入中…</time></span></span>
+<button type="button" class="section-refresh-button" id="tripsRefreshBtn" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div>
+            <button type="button" class="admin-btn admin-btn-primary" id="addTripBtn">＋ 新增行程</button>
+          </div>
 
         </div>
 
@@ -248,7 +850,7 @@
 
               <div class="admin-form-group">
                 <label for="tripTitle">行程名稱 *</label>
-                <input type="text" id="tripTitle" name="tripTitle" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                <input type="text" id="tripTitle" name="tripTitle_fresh_entry" autocomplete="new-password" autocorrect="off" spellcheck="false" required>
               </div>
 
               <div class="admin-form-group">
@@ -284,7 +886,7 @@
               </div>
 
               <div class="admin-form-group">
-                <label for="tripDeadline">報名截止日期</label>
+                <label for="tripDeadline">成團確定日</label>
                 <input type="date" id="tripDeadline">
               </div>
 
@@ -390,40 +992,48 @@
         </div>
 
 
-        <!-- 行程列表 -->
-        <div class="admin-card">
+        <!-- 行程列表：搜尋、篩選與報名人數色彩提示 -->
+        <div class="trip-filter-bar admin-card">
+          <label class="trip-search-field" aria-label="搜尋行程">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="tripSearch" placeholder="輸入行程名稱或編號…">
+          </label>
+          <label class="trip-filter-control">行程類型
+            <select id="tripTypeFilter"><option value="">全部類型</option><option value="一日遊">一日遊</option><option value="多日遊">多日遊</option></select>
+          </label>
+          <label class="trip-filter-control">行程狀態
+            <select id="tripStatusFilter"><option value="">全部狀態</option><option>報名中</option><option>即將成團</option><option>已成團</option><option>已額滿</option><option>已截止</option><option>已取消</option><option>籌備中</option></select>
+          </label>
+          <label class="trip-filter-control">出發月份
+            <select id="tripMonthFilter"><option value="">全部月份</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
+          </label>
+          <label class="trip-filter-control trip-sort-control">排序
+            <select id="tripSort"><option value="asc">出發日期（近 → 遠）</option><option value="desc">出發日期（遠 → 近）</option><option value="name">行程名稱</option><option value="formationAsc">成團確定日（近 → 遠）</option><option value="formationDesc">成團確定日（遠 → 近）</option></select>
+          </label>
+        </div>
 
-          <h3>📋 行程列表</h3>
+        <div class="trip-count-legend" aria-label="報名人數顏色說明">
+          <strong>報名人數顏色說明：</strong>
+          <span class="trip-count-key count-red">0～19 人</span>
+          <span class="trip-count-key count-green">20～29 人</span>
+          <span class="trip-count-key count-blue">30～39 人</span>
+          <span class="trip-count-key count-purple">40 人</span>
+        </div>
 
-          <div class="admin-table-wrapper">
+        <div class="trip-list-heading">
+          <h3><svg class="trip-calendar-icon trip-list-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 5.8 1.2 1.2 2-2.4M3.5 11.8 4.7 13l2-2.4M3.5 17.8 4.7 19l2-2.4"/></svg> 行程列表 <small id="tripListCount">（共 0 筆）</small></h3>
+          <span class="trip-list-note">可使用上方條件快速尋找行程</span>
+        </div>
 
-            <table class="admin-table">
-
-              <thead>
-                <tr>
-                  <th>行程名稱</th>
-                  <th>日期</th>
-                  <th>類型</th>
-                  <th>費用</th>
-                  <th>狀態</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-
+        <div class="admin-card trip-list-card">
+          <div class="admin-table-wrapper trip-table-wrapper">
+            <table class="admin-table trip-admin-table">
+              <thead><tr><th>出發日期</th><th>成團確定日</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
               <tbody id="tripsTableBody">
-
-                <tr>
-                  <td colspan="6" class="empty-data">
-                    目前尚無行程資料
-                  </td>
-                </tr>
-
+                <tr><td colspan="8" class="empty-data">目前尚無行程資料</td></tr>
               </tbody>
-
             </table>
-
           </div>
-
         </div>
 
       </section>
@@ -432,52 +1042,46 @@
       <!-- 報名管理 -->
       <section class="admin-section" id="registrations">
 
-        <h2>📝 報名管理</h2>
+        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-registrations.png" alt="" aria-hidden="true"><span>報名管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="registrations">
+<span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-registrations" aria-live="polite">載入中…</time></span></span>
+<button type="button" class="section-refresh-button" id="refreshDataBtn-registrations" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
-        <p class="admin-description">
-          查看所有報名資料及旅客資訊。
-        </p>
+        
 
 
-        <div class="admin-filter">
-
+        <div class="admin-filter registration-filter-grid">
+          <div class="admin-form-group registration-search-group">
+            <label for="registrationSearch">快速搜尋</label>
+            <input id="registrationSearch" type="search" placeholder="姓名、電話、報名編號或行程名稱…" autocomplete="off">
+          </div>
           <div class="admin-form-group">
-
             <label for="registrationTripFilter">選擇行程</label>
-
-            <select id="registrationTripFilter">
-              <option value="">所有行程</option>
-            </select>
-
+            <select id="registrationTripFilter"><option value="">所有行程</option></select>
           </div>
-
-
           <div class="admin-form-group">
-
             <label for="registrationBoardingFilter">上車地點</label>
-
-            <select id="registrationBoardingFilter">
-              <option value="">所有上車地點</option>
-            </select>
-
+            <select id="registrationBoardingFilter"><option value="">所有上車地點</option></select>
           </div>
-
-
           <div class="admin-form-group">
-
-            <label for="registrationStatusFilter">報名狀態</label>
-
+            <label for="registrationTripStateFilter">行程分類</label>
+            <select id="registrationTripStateFilter">
+              <option value="all" selected>全部行程</option>
+              <option value="active">正常行程</option>
+              <option value="cancelled">已取消行程</option>
+              <option value="archived">已刪除／歷史行程</option>
+            </select>
+          </div>
+          <div class="admin-form-group">
+            <label for="registrationStatusFilter">繳費狀態</label>
             <select id="registrationStatusFilter">
               <option value="">所有狀態</option>
-              <option value="待確認">待確認</option>
-              <option value="已確認">已確認</option>
+              <option value="待付款">待付款</option>
+              <option value="已結清">已結清</option>
               <option value="已取消">已取消</option>
+              <option value="未建立付款單">未建立付款單</option>
             </select>
-
           </div>
-
         </div>
-
 
         <div class="admin-card">
 
@@ -494,20 +1098,8 @@
 
           <div class="admin-table-wrapper">
 
-            <table class="admin-table">
-
-              <thead>
-                <tr>
-                  <th>報名編號</th>
-                  <th>行程</th>
-                  <th>報名人</th>
-                  <th>電話</th>
-                  <th>人數</th>
-                  <th>第一上車地點</th>
-                  <th>報名狀態</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
+            <table class="admin-table registration-group-table">
+              <thead><tr><th>行程／名單</th><th>報名人數</th><th>繳費概況</th><th>操作</th></tr></thead>
 
               <tbody id="registrationsTableBody">
 
@@ -531,11 +1123,11 @@
       <!-- 繳費管理 -->
       <section class="admin-section" id="payments">
 
-        <h2>💰 繳費管理</h2>
+        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-payments.png" alt="" aria-hidden="true"><span>繳費管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="payments">
+<span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-payments" aria-live="polite">載入中…</time></span></span>
+<button type="button" class="section-refresh-button" id="refreshDataBtn-payments" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
-        <p class="admin-description">
-          管理每筆報名單的付款、座位保留期限及取消紀錄。
-        </p>
+        
 
 
         <div class="admin-filter">
@@ -575,7 +1167,7 @@
 
               <thead>
                 <tr>
-                  <th>報名編號</th>
+                  <th>報名順位／單號／報名時間</th>
                   <th>行程</th>
                   <th>旅客姓名</th>
                   <th>應繳金額</th>
@@ -607,11 +1199,11 @@
       <!-- 上車地點管理 -->
       <section class="admin-section" id="boarding">
 
-        <h2>📍 上車地點管理</h2>
+        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true"><span>上車地點管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="boarding">
+<span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-boarding" aria-live="polite">載入中…</time></span></span>
+<button type="button" class="section-refresh-button" id="refreshDataBtn-boarding" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
-        <p class="admin-description">
-          管理常用上車地點及各行程的上車地點。
-        </p>
+        
 
 
         <div class="admin-card">
@@ -687,7 +1279,9 @@
       <!-- 系統設定 -->
       <section class="admin-section" id="settings">
 
-        <h2>⚙️ 系統設定</h2>
+        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-settings-v48.png?v=20261126-v48" alt="" aria-hidden="true"><span>系統設定</span></h2><div class="section-refresh-toolbar" data-refresh-section="settings">
+<span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-settings" aria-live="polite">載入中…</time></span></span>
+<button type="button" class="section-refresh-button" id="refreshDataBtn-settings" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
         <div class="admin-card">
 
@@ -755,7 +1349,77 @@
   </main>
 
 
-  <script src="admin.js?v=20261125-sakura-theme"></script>
+  <script src="admin.js?v=20261205-trip-delete-instant-v70"></script>
 
+
+  <style id="registration-grouped-layout-v1">
+    #registrations .registration-filter-grid{display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(4,minmax(150px,1fr));gap:14px;align-items:end}
+    #registrations .registration-filter-grid .admin-form-group{min-width:0}
+    #registrations #registrationSearch{width:100%;min-height:46px;border:1px solid #ead5df;border-radius:14px;padding:10px 14px;background:#fffdfd;color:#63414f;font:inherit}
+    #registrations .registration-group-table{border-collapse:separate;border-spacing:0 9px}
+    #registrations .registration-trip-summary td{background:#fffdfd;border-top:1px solid #ead5df;border-bottom:1px solid #ead5df;padding:14px 12px;vertical-align:middle}
+    #registrations .registration-trip-summary td:first-child{border-left:1px solid #ead5df;border-radius:15px 0 0 15px}
+    #registrations .registration-trip-summary td:last-child{border-right:1px solid #ead5df;border-radius:0 15px 15px 0}
+    #registrations .registration-trip-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #registrations .registration-expand-btn{border:0;background:#f9e6ee;color:#984d6a;border-radius:10px;padding:8px 11px;font-weight:700;cursor:pointer;white-space:nowrap}
+    #registrations .registration-trip-name{font-weight:800;color:#714253}
+    #registrations .registration-trip-meta{display:block;color:#947887;font-size:12px;margin-top:3px}
+    #registrations .registration-count-pill,#registrations .registration-status-pill{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;background:#fbe8ef;color:#a64b6c;font-weight:700;white-space:nowrap}
+    #registrations .registration-status-pill.paid{background:#e5f3e8;color:#39774c}
+    #registrations .registration-status-pill.cancelled{background:#f0e8f5;color:#7b5790}
+    #registrations .registration-group-actions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+    #registrations .registration-detail-row>td{padding:0 8px 12px!important;background:transparent!important;border:0!important}
+    #registrations .registration-detail-wrap{border:1px solid #ead5df;border-radius:14px;background:#fff;padding:12px;overflow-x:auto}
+    #registrations .registration-detail-table{width:100%;min-width:900px;border-collapse:collapse}
+    #registrations .registration-detail-table th{background:#f7e7ec;color:#82485e;padding:10px;text-align:left;font-size:13px}
+    #registrations .registration-detail-table td{border-bottom:1px solid #f0e5e9;padding:10px;font-size:13px;vertical-align:middle}
+    #registrations .registration-detail-table tr:last-child td{border-bottom:0}
+    #registrations .registration-empty-note{padding:18px;text-align:center;color:#a58a96}
+    @media(max-width:1100px){#registrations .registration-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#registrations .registration-search-group{grid-column:1/-1}}
+    @media(max-width:620px){#registrations .registration-filter-grid{grid-template-columns:1fr}#registrations .registration-search-group{grid-column:auto}#registrations .registration-trip-summary td{padding:10px 7px}}
+  </style>
+
+
+<style id="refresh-timestamp-font-match-dashboard-v34">
+/* Match all five non-dashboard page timestamps to Dashboard's .section-refresh-updated:
+   desktop 15px; narrow-screen 13px, matching the dashboard CSS. */
+#trips .section-refresh-updated,
+#trips .section-refresh-updated > span,
+#trips .section-refresh-updated time,
+#registrations .section-refresh-updated,
+#registrations .section-refresh-updated > span,
+#registrations .section-refresh-updated time,
+#payments .section-refresh-updated,
+#payments .section-refresh-updated > span,
+#payments .section-refresh-updated time,
+#boarding .section-refresh-updated,
+#boarding .section-refresh-updated > span,
+#boarding .section-refresh-updated time,
+#settings .section-refresh-updated,
+#settings .section-refresh-updated > span,
+#settings .section-refresh-updated time {
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+}
+@media (max-width: 700px) {
+  #trips .section-refresh-updated,
+  #trips .section-refresh-updated > span,
+  #trips .section-refresh-updated time,
+  #registrations .section-refresh-updated,
+  #registrations .section-refresh-updated > span,
+  #registrations .section-refresh-updated time,
+  #payments .section-refresh-updated,
+  #payments .section-refresh-updated > span,
+  #payments .section-refresh-updated time,
+  #boarding .section-refresh-updated,
+  #boarding .section-refresh-updated > span,
+  #boarding .section-refresh-updated time,
+  #settings .section-refresh-updated,
+  #settings .section-refresh-updated > span,
+  #settings .section-refresh-updated time {
+    font-size: 13px !important;
+  }
+}
+</style>
 </body>
 </html>
