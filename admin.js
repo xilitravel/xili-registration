@@ -29,7 +29,7 @@ function readDeletedTripIds() {
     const now = Date.now(), valid = {};
     Object.keys(parsed || {}).forEach(id => {
       const stamp = Number(parsed[id]) || 0;
-      if (stamp && now - stamp < 7 * 24 * 60 * 60 * 1000) valid[id] = stamp;
+      if (stamp && now - stamp < 365 * 24 * 60 * 60 * 1000) valid[id] = stamp;
     });
     localStorage.setItem(DELETED_TRIPS_STORAGE_KEY, JSON.stringify(valid));
     return valid;
@@ -439,12 +439,13 @@ async function loadTrips() {
     return false;
   });
 
-  // 公開 JSON 已不含刪除 ID 才解除標記；CDN 舊內容仍含 ID 時繼續隱藏。
-  const deletedMarks = readDeletedTripIds();
-  const currentIds = new Set(tripsData.map(item => String(item.tripId || item.id || "")));
-  Object.keys(deletedMarks).forEach(id => { if (!currentIds.has(id)) clearTripDeletedMark(id); });
+  // 刪除標記不能因某一次回應「暫時沒有該 ID」就解除：
+  // GitHub/CDN/部署快取可能先回短清單，下一次又回到舊 JSON，造成已刪行程復活。
+  // 標記保留一年；若管理員真的重新建立同一 ID，儲存成功後才清除該 ID 標記。
   const activeDeletedMarks = readDeletedTripIds();
-  tripsData = tripsData.filter(item => !activeDeletedMarks[String(item.tripId || item.id || "")]);
+  tripsData = tripsData.filter(item =>
+    !activeDeletedMarks[String(item.tripId || item.id || "")]
+  );
 
   renderTrips();
   // 行程資料先到就先顯示左側清單，不必等報名／繳費 API 全部完成。
@@ -1422,6 +1423,8 @@ tripForm.addEventListener("submit", async event => {
       ? (savedResult.trip && typeof savedResult.trip === "object" ? savedResult.trip : savedResult)
       : {};
     const returnedId = String(returnedTrip.tripId || returnedTrip.id || tripId || localTripId);
+    // 相同 ID 若被管理員正式重新建立，儲存成功後才解除舊刪除標記。
+    if (returnedId) clearTripDeletedMark(returnedId);
     const committedTrip = {
       ...optimisticTrip,
       ...returnedTrip,
