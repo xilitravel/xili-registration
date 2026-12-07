@@ -214,33 +214,134 @@ async function loadTrips() {
   if (!Array.isArray(data)) throw new Error("trips.json 格式錯誤");
   tripsData = data;
   renderTrips();
+  renderDashboardTripList();
 }
 
+
+let dashboardSelectedTripId = "";
+
+function setDashboardText(id, value) {
+  const element = document.getElementById(id);
+  if (element) element.textContent = value;
+}
+
+function getTripRegistrations(trip) {
+  const tripId = String(trip.tripId || trip.id || "");
+  const tripName = String(trip.name || trip.title || "");
+  return (Array.isArray(registrationData) ? registrationData : []).filter(item =>
+    (tripId && String(item.tripId || "") === tripId) ||
+    (!item.tripId && String(item.tripName || "") === tripName) ||
+    String(item.tripName || "") === tripName
+  );
+}
+
+function renderDashboardTripList() {
+  const list = document.getElementById("dashboardTripList");
+  if (!list) return;
+
+  if (!Array.isArray(tripsData) || tripsData.length === 0) {
+    list.innerHTML = '<div class="dashboard-trip-empty">目前尚無行程資料</div>';
+    const statsName = document.getElementById("dashboardStatsTripName");
+    if (statsName) statsName.textContent = "目前尚無行程";
+    const statsContent = document.getElementById("dashboardTripStatsContent");
+    if (statsContent) statsContent.innerHTML = '<div class="dashboard-stats-placeholder">新增行程後，這裡會顯示報名與行程統計</div>';
+    return;
+  }
+
+  if (!tripsData.some(t => String(t.tripId || t.id || "") === String(dashboardSelectedTripId))) {
+    dashboardSelectedTripId = String(tripsData[0].tripId || tripsData[0].id || "");
+  }
+
+  list.innerHTML = tripsData.map(trip => {
+    const id = String(trip.tripId || trip.id || "");
+    const title = trip.name || trip.title || "未命名行程";
+    const date = trip.date || trip.dateText || "日期未設定";
+    const count = getTripRegistrations(trip).length;
+    const selected = id === dashboardSelectedTripId;
+    return `<button type="button" class="dashboard-trip-item${selected ? " active selected" : ""}" data-dashboard-trip="${escapeHTML(id)}" aria-pressed="${selected}">
+      <span class="dashboard-trip-item-date">${escapeHTML(date)}</span>
+      <strong class="dashboard-trip-item-name">${escapeHTML(title)}</strong>
+      <span class="dashboard-trip-item-count">報名 ${count} 人／${Number(trip.maxPeople || 0) || "不限"} 人</span>
+    </button>`;
+  }).join("");
+
+  renderDashboardTripStats();
+}
+
+function renderDashboardTripStats() {
+  const heading = document.getElementById("dashboardStatsTripName");
+  const content = document.getElementById("dashboardTripStatsContent");
+  if (!content) return;
+
+  const trip = (tripsData || []).find(t => String(t.tripId || t.id || "") === String(dashboardSelectedTripId));
+  if (!trip) {
+    if (heading) heading.textContent = "請選擇左側行程";
+    content.innerHTML = '<div class="dashboard-stats-placeholder">請選擇左側行程</div>';
+    return;
+  }
+
+  const tripName = trip.name || trip.title || "未命名行程";
+  if (heading) heading.textContent = tripName;
+  const registrations = getTripRegistrations(trip);
+  const orders = (Array.isArray(paymentData) ? paymentData : []).filter(order =>
+    String(order.tripId || "") === String(trip.tripId || trip.id || "") ||
+    String(order.tripName || "") === String(tripName)
+  );
+  const paid = orders.filter(order => ["已結清", "已付款", "已核帳"].includes(String(order.paymentStatus || order.status || "")))
+    .reduce((sum, order) => sum + (Number(order.travelerCount) || 1), 0);
+  const boarding = {};
+  registrations.forEach(item => {
+    [item.boarding1, item.boarding2].filter(Boolean).forEach(name => {
+      boarding[name] = (boarding[name] || 0) + 1;
+    });
+  });
+  const rooms = {};
+  registrations.forEach(item => {
+    const room = String(item.room || "").trim();
+    if (room) rooms[room] = (rooms[room] || 0) + 1;
+  });
+  const countList = obj => Object.keys(obj).length
+    ? Object.entries(obj).map(([name, count]) => `<li>${escapeHTML(name)}：${count}</li>`).join("")
+    : "<li>目前沒有資料</li>";
+
+  content.innerHTML = `
+    <div class="dashboard-trip-stat-grid">
+      <div class="dashboard-trip-stat"><span>出發日期</span><strong>${escapeHTML(trip.date || trip.dateText || "—")}</strong></div>
+      <div class="dashboard-trip-stat"><span>成團確定日</span><strong>${escapeHTML(trip.deadline || "—")}</strong></div>
+      <div class="dashboard-trip-stat"><span>報名人數</span><strong>${registrations.length}／${Number(trip.maxPeople || 0) || "不限"}</strong></div>
+      <div class="dashboard-trip-stat"><span>行程狀態</span><strong>${escapeHTML(trip.status || "—")}</strong></div>
+      <div class="dashboard-trip-stat"><span>上車地點統計</span><ul>${countList(boarding)}</ul></div>
+      <div class="dashboard-trip-stat"><span>房型統計</span><ul>${countList(rooms)}</ul></div>
+      <div class="dashboard-trip-stat"><span>繳費訂單</span><strong>${orders.length} 筆</strong><small>已結清旅客數：${paid}</small></div>
+    </div>`;
+}
+
+document.getElementById("dashboardTripList")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-dashboard-trip]");
+  if (!button) return;
+  dashboardSelectedTripId = button.dataset.dashboardTrip || "";
+  renderDashboardTripList();
+});
 
 function updateDashboard() {
+  const registrations = Array.isArray(registrationData) ? registrationData : [];
+  const payments = Array.isArray(paymentData) ? paymentData : [];
+  setDashboardText("totalTrips", Array.isArray(tripsData) ? tripsData.length : 0);
+  setDashboardText("totalRegistrations", registrations.length);
+  // 舊版曾有 pendingRegistrations 卡片；目前 HTML 已移除，安全更新避免 null.textContent 中斷。
+  setDashboardText("pendingRegistrations", registrations.filter(item => item.status === "待確認").length);
+  setDashboardText("pendingPayments", payments.filter(item => !["已結清", "已付款", "已核帳", "已取消"].includes(String(item.paymentStatus || item.status || ""))).length);
 
-  document.getElementById("totalTrips")
-    .textContent = tripsData.length;
-
-  document.getElementById("totalRegistrations")
-    .textContent = registrationData.length;
-
-  document.getElementById("pendingRegistrations")
-    .textContent = registrationData.filter(item => {
-
-      return item.status === "待確認";
-
-    }).length;
-
-  document.getElementById("pendingPayments")
-    .textContent = paymentData.filter(item => {
-
-      return item.status === "未繳費";
-
-    }).length;
-
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const deadlineList = (tripsData || []).map(t => t.deadline).filter(Boolean)
+    .map(value => {
+      const d = new Date(value + "T00:00:00");
+      return Number.isNaN(d.getTime()) ? null : Math.ceil((d - today) / 86400000);
+    }).filter(days => days !== null && days >= 0);
+  setDashboardText("deadlineDays", deadlineList.length ? Math.min(...deadlineList) + " 天" : "—");
+  renderDashboardTripList();
 }
-
 
 // =====================================================
 // 彈性行程服務設定：天數、住宿、房型、餐食
@@ -1045,6 +1146,7 @@ async function deleteBoardingLocation(id) {
 async function loadRegistrations() {
   registrationData = await adminGetRegistrations();
   renderRegistrations();
+  renderDashboardTripList();
 }
 
 function maskIdNumber(value) {
@@ -1111,6 +1213,7 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
 async function loadPayments() {
   paymentData = await apiPost({ action: "adminGetOrders", token: adminToken });
   renderPayments();
+  renderDashboardTripStats();
 }
 
 function renderPayments() {
