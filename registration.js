@@ -6,6 +6,7 @@ const registrationParams = new URLSearchParams(window.location.search);
 const selectedTripId = registrationParams.get("trip");
 let selectedTrip = null;
 let selectedSeatIds = [];
+let lastSeatStatus = [];
 const seatActionsInFlight = new Set();
 const SEAT_IDS = [
   "1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"
@@ -13,13 +14,14 @@ const SEAT_IDS = [
 function renderSeatMap(occupied) {
   const root = document.getElementById("seatMap");
   if (!root) return;
-  const normalizeSeatStatus = x => String(x?.status || "").trim().toLowerCase();
-  const isPendingStatus = x => ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(normalizeSeatStatus(x));
-  const isConfirmedStatus = x => ["confirmed", "paid", "已付款", "已結清"].includes(normalizeSeatStatus(x));
+  const normalizedStatus = x => String(x?.status || "").trim().toLowerCase();
+  const isPendingStatus = x => ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(normalizedStatus(x));
+  const isConfirmedStatus = x => ["confirmed", "paid", "已付款", "已結清"].includes(normalizedStatus(x));
+  const isStaffStatus = x => ["staff", "staff-only", "工作人員專用"].includes(normalizedStatus(x));
   const unavailable = new Set((occupied || []).filter(x => (isPendingStatus(x) || isConfirmedStatus(x)) && !x.mine).map(x => String(x.seatId)));
   const pendingSeats = new Set((occupied || []).filter(isPendingStatus).map(x => String(x.seatId)));
   const confirmedSeats = new Set((occupied || []).filter(isConfirmedStatus).map(x => String(x.seatId)));
-  const apiStaffSeats = (occupied || []).filter(x => normalizeSeatStatus(x) === "staff").map(x => String(x.seatId));
+  const apiStaffSeats = (occupied || []).filter(isStaffStatus).map(x => String(x.seatId));
   const staffSeats = new Set([...(selectedTrip?.staffSeatIds || []).map(String), ...apiStaffSeats]);
   const cells = [];
   const add = (id, col, row) => {
@@ -133,11 +135,15 @@ async function loadSeatStatus(){
     });
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
-    const status = result.data || [];
-    selectedTrip.staffSeatIds = status.filter(x => x.status === "staff").map(x => String(x.seatId));
+    const status = Array.isArray(result.data) ? result.data : [];
+    lastSeatStatus = status;
+    selectedTrip.staffSeatIds = status.filter(x => ["staff", "staff-only", "工作人員專用"].includes(String(x.status || "").trim().toLowerCase())).map(x => String(x.seatId));
     renderSeatMap(status);
   } catch (error) {
     console.warn("座位狀態同步失敗：", error);
+    // 狀態 API 短暫失敗時保留最後成功的占位資料；若從未成功取得，
+    // 顯示可點選的座位（後端 selectSeat 仍會再次檢查是否被占用）。
+    if (selectedTrip) renderSeatMap(lastSeatStatus);
   } finally {
     seatStatusLoading = false;
   }
@@ -315,6 +321,9 @@ function showSelectedTrip(apiTrip) {
     selectedTrip = normalizeSelectedTrip(apiTrip);
     registrationForm.style.display = "";
     renderSelectedTrip();
+    // 行程已載入即先開放可選座位；座位狀態 API 若暫時失敗，
+    // 不可讓初始 renderSeatMap([]) 留下整張 disabled 的座位表。
+    renderSeatMap(lastSeatStatus);
     return true;
 }
 
@@ -444,7 +453,7 @@ async function loadSelectedTrip() {
                     <p>此行程可能已取消或尚未發布，請返回行程列表重新選擇。</p>
                     <a href="trips.html">返回旅遊行程</a>
                 </div>`;
-            registrationForm.style.display = "";
+            registrationForm.style.display = "none";
             return;
         }
 
@@ -466,7 +475,7 @@ async function loadSelectedTrip() {
                     <h3>⚠️ 行程資料載入中</h3>
                     <p>目前正在同步最新行程，請稍候或重新整理。</p>
                 </div>`;
-            registrationForm.style.display = "";
+            registrationForm.style.display = "none";
         } else {
             const note = document.createElement("small");
             note.textContent = "目前先顯示快取行程，最新資料正在同步。";
