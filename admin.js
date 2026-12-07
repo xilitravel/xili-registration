@@ -21,6 +21,26 @@ let tripsData = [];
 // 儲存成功後先立即更新列表；GitHub Pages JSON 部署期間保留本次資料，避免列表空等。
 let optimisticSavedTrips = [];
 
+// GitHub Pages / CDN 的 trips.json 可能在刪除後短時間仍回傳舊快取。
+// 用瀏覽器持久化刪除標記，在公開 JSON 確認不再含該 ID 前，禁止列表把它補回。
+const DELETED_TRIPS_STORAGE_KEY = "xili_deleted_trip_ids_v1";
+function readDeletedTripIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DELETED_TRIPS_STORAGE_KEY) || "[]");
+    return new Set(Array.isArray(raw) ? raw.map(String) : []);
+  } catch (_) {
+    return new Set();
+  }
+}
+let deletedTripIds = readDeletedTripIds();
+function saveDeletedTripIds() {
+  try {
+    localStorage.setItem(DELETED_TRIPS_STORAGE_KEY, JSON.stringify([...deletedTripIds]));
+  } catch (error) {
+    console.warn("無法保存已刪除行程快取標記", error);
+  }
+}
+
 let boardingData = [];
 
 let registrationData = [];
@@ -385,7 +405,27 @@ async function loadTrips() {
   if (!Array.isArray(data)) throw new Error("trips.json 格式錯誤");
   const now = Date.now();
   optimisticSavedTrips = optimisticSavedTrips.filter(item => item.expiresAt > now);
-  tripsData = data.slice();
+
+  const serverTripIds = new Set(data.map(item => String(item.tripId || item.id || "")));
+  // 若公開 JSON 已確認 ID 消失，移除持久刪除標記；若 CDN 還回傳舊行程，繼續遮蔽。
+  let tombstonesChanged = false;
+  deletedTripIds.forEach(id => {
+    if (!serverTripIds.has(id)) {
+      deletedTripIds.delete(id);
+      tombstonesChanged = true;
+    }
+  });
+  if (tombstonesChanged) saveDeletedTripIds();
+
+  // 先過濾 GitHub Pages / CDN 尚未更新的舊行程。
+  tripsData = data.filter(item =>
+    !deletedTripIds.has(String(item.tripId || item.id || ""))
+  ).slice();
+
+  // 同一個已刪 ID 的待同步新增／編輯暫存也不能重新補回列表。
+  optimisticSavedTrips = optimisticSavedTrips.filter(item =>
+    !deletedTripIds.has(String(item.trip?.tripId || item.trip?.id || ""))
+  );
   // Pages JSON 可能仍是上一版：同 ID 不代表已同步，必須比對實際欄位。
   // 若伺服器回傳舊內容，保留本次最新編輯覆蓋它，直到公開 JSON 確實一致。
   const tripSyncKeys = [
@@ -1719,20 +1759,24 @@ async function deleteTrip(id) {
       tripId: id
     });
 
-    // Refresh in the background after backend confirmation; if public
-    // JSON is momentarily stale, don't restore the deleted row locally.
+    // 後端回報刪除成功後，立刻持久標記此 ID；避免公開 trips.json/CDN 暫時舊版
+    // 或 optimisticSavedTrips 把已刪行程再推回列表。
+    deletedTripIds.add(targetId);
+    saveDeletedTripIds();
+    optimisticSavedTrips = optimisticSavedTrips.filter(item =>
+      String(item.trip?.tripId || item.trip?.id || "") !== targetId
+    );
+
+    // Refresh in the background after backend confirmation; stale JSON is filtered by tombstone.
     try {
-      const refreshed = await loadTrips();
-      if (Array.isArray(refreshed) && refreshed.length === 0 && previousCount > 0) {
-        // loadTrips commonly updates tripsData itself; keep optimistic result
-        // if it returned an empty/stale response during publication.
-        tripsData = tripsData.filter(item =>
-          String(item.tripId || item.id || "") !== targetId
-        );
-        renderTrips();
-        updateDashboard();
-        populateTripFilters();
-      }
+      await loadTrips();
+      // 再保險一次：即使刷新期間有其他同步流程，也不能把刪除 ID 留在目前清單。
+      tripsData = tripsData.filter(item =>
+        String(item.tripId || item.id || "") !== targetId
+      );
+      renderTrips();
+      updateDashboard();
+      populateTripFilters();
     } catch (refreshError) {
       console.warn("行程已刪除，列表背景刷新稍後重試", refreshError);
     }
@@ -2119,29 +2163,12 @@ function renderPayments() {
   if (!tbody) return;
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
-  // 以同一行程的報名建立時間排序計算順位；不依目前繳費篩選結果計算，
-  // 因此切換「待付款／已結清」時順位不會跳動。若 API 已提供順位欄位則優先沿用。
-  const rankByOrderId = new Map();
-  const tripGroups = new Map();
-  paymentData.forEach(item => {
-    const tripKey = String(item.tripId || "");
-    if (!tripGroups.has(tripKey)) tripGroups.set(tripKey, []);
-    tripGroups.get(tripKey).push(item);
-  });
-  tripGroups.forEach(group => {
-    group.sort((a,b) => new Date(a.createdAt||0)-new Date(b.createdAt||0) || String(a.orderId||"").localeCompare(String(b.orderId||"")));
-    group.forEach((item,index) => {
-      const explicit = Number(item.registrationNumber || item.registrationNo);
-      rankByOrderId.set(String(item.orderId), Number.isFinite(explicit) && explicit > 0 ? explicit : index + 1);
-    });
-  });
-
   const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter))
-    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (rankByOrderId.get(String(a.orderId))||999999)-(rankByOrderId.get(String(b.orderId))||999999));
+    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER)-(Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0));
   if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
   tbody.innerHTML = rows.map(x => `
     <tr>
-      <td><strong class="registration-order-number">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+      <td>${escapeHTML(x.orderId)}</td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>報名序：${Number(x.registrationNo)||"舊資料"}｜${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
       <td>${escapeHTML(x.paymentStatus)}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
