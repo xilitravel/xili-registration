@@ -21,6 +21,30 @@ let tripsData = [];
 // 儲存成功後先立即更新列表；GitHub Pages JSON 部署期間保留本次資料，避免列表空等。
 let optimisticSavedTrips = [];
 
+// GitHub Pages/CDN 可能短暫回傳刪除前的 trips.json；本機暫存刪除 ID 防止行程復活。
+const DELETED_TRIPS_STORAGE_KEY = "xili_deleted_trip_ids_v2";
+function readDeletedTripIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DELETED_TRIPS_STORAGE_KEY) || "{}");
+    const now = Date.now(), valid = {};
+    Object.keys(parsed || {}).forEach(id => {
+      const stamp = Number(parsed[id]) || 0;
+      if (stamp && now - stamp < 7 * 24 * 60 * 60 * 1000) valid[id] = stamp;
+    });
+    localStorage.setItem(DELETED_TRIPS_STORAGE_KEY, JSON.stringify(valid));
+    return valid;
+  } catch (_) { return {}; }
+}
+function markTripDeleted(id) {
+  const deleted = readDeletedTripIds(); deleted[String(id)] = Date.now();
+  try { localStorage.setItem(DELETED_TRIPS_STORAGE_KEY, JSON.stringify(deleted)); } catch (_) {}
+}
+function clearTripDeletedMark(id) {
+  const deleted = readDeletedTripIds(); delete deleted[String(id)];
+  try { localStorage.setItem(DELETED_TRIPS_STORAGE_KEY, JSON.stringify(deleted)); } catch (_) {}
+}
+
+
 let boardingData = [];
 
 let registrationData = [];
@@ -414,6 +438,14 @@ async function loadTrips() {
     }
     return false;
   });
+
+  // 公開 JSON 已不含刪除 ID 才解除標記；CDN 舊內容仍含 ID 時繼續隱藏。
+  const deletedMarks = readDeletedTripIds();
+  const currentIds = new Set(tripsData.map(item => String(item.tripId || item.id || "")));
+  Object.keys(deletedMarks).forEach(id => { if (!currentIds.has(id)) clearTripDeletedMark(id); });
+  const activeDeletedMarks = readDeletedTripIds();
+  tripsData = tripsData.filter(item => !activeDeletedMarks[String(item.tripId || item.id || "")]);
+
   renderTrips();
   // 行程資料先到就先顯示左側清單，不必等報名／繳費 API 全部完成。
   renderDashboardTripList();
@@ -1688,18 +1720,16 @@ function editTrip(id) {
 // =====================================================
 
 async function deleteTrip(id) {
-  if (!confirm("確定要刪除此行程嗎？")) return;
+  if (!confirm("確定要刪除此行程嗎？\n\n系統也會清除該團的報名／繳費訂單、座位保留及旅客工作頁。")) return;
 
-  const targetId = String(id);
+  const targetId = String(id || "");
+  if (!targetId) { alert("缺少行程編號，無法刪除。"); return; }
+
   const previousTrips = tripsData.slice();
-  const previousCount = tripsData.length;
-
-  // Optimistic UI: remove the trip from the local list immediately,
-  // before waiting for Apps Script / GitHub publishing.
+  // UI 先移除；API 成功後記錄 tombstone，防止 CDN 舊 JSON 把行程加回來。
   tripsData = tripsData.filter(item =>
     String(item.tripId || item.id || "") !== targetId
   );
-
   renderTrips();
   updateDashboard();
   populateTripFilters();
@@ -1707,43 +1737,45 @@ async function deleteTrip(id) {
   const deleteButtons = document.querySelectorAll(
     `.trip-actions-cell button[onclick*="${CSS.escape(targetId)}"]`
   );
-  deleteButtons.forEach(button => {
-    button.disabled = true;
-    button.setAttribute("aria-busy", "true");
-  });
+  deleteButtons.forEach(button => { button.disabled = true; button.setAttribute("aria-busy", "true"); });
 
   try {
-    await apiPost({
-      action: "deleteTrip",
-      token: adminToken,
-      tripId: id
-    });
+    await apiPost({ action: "deleteTrip", token: adminToken, tripId: targetId });
 
-    // Refresh in the background after backend confirmation; if public
-    // JSON is momentarily stale, don't restore the deleted row locally.
-    try {
-      const refreshed = await loadTrips();
-      if (Array.isArray(refreshed) && refreshed.length === 0 && previousCount > 0) {
-        // loadTrips commonly updates tripsData itself; keep optimistic result
-        // if it returned an empty/stale response during publication.
-        tripsData = tripsData.filter(item =>
-          String(item.tripId || item.id || "") !== targetId
-        );
-        renderTrips();
-        updateDashboard();
-        populateTripFilters();
-      }
-    } catch (refreshError) {
-      console.warn("行程已刪除，列表背景刷新稍後重試", refreshError);
-    }
-  } catch (error) {
-    // Revert only on a definite backend failure.
-    tripsData = previousTrips;
+    markTripDeleted(targetId);
+    registrationData = (Array.isArray(registrationData) ? registrationData : [])
+      .filter(item => String(item.tripId || "") !== targetId);
+    paymentData = (Array.isArray(paymentData) ? paymentData : [])
+      .filter(item => String(item.tripId || "") !== targetId);
+
+    renderRegistrations();
+    renderPayments();
     renderTrips();
+    renderDashboardTripList();
+    renderDashboardRecentTrips();
     updateDashboard();
     populateTripFilters();
+
+    // 立即更新列表，不等待 GitHub Pages CDN；背景讀取只負責確認公開資料已同步。
+    loadTrips().catch(error => console.warn("行程已刪除，公開行程資料同步中：", error));
+    loadRegistrations().catch(error => console.warn("已刪除行程，報名名單同步中：", error));
+    loadPayments().catch(error => console.warn("已刪除行程，繳費資料同步中：", error));
+  } catch (error) {
+    // 某些版本可能先成功刪除 trips.json、再因清理中斷而回錯；重試同一刪除 API 可完成補清。
+    const message = String(error && error.message || error || "");
+    if (/找不到指定行程|not found|already deleted/i.test(message)) {
+      // 前端不再將已確認刪除的行程復原；後端修正版會提供可重試的清理。
+      markTripDeleted(targetId);
+      paymentData = (Array.isArray(paymentData) ? paymentData : []).filter(item => String(item.tripId || "") !== targetId);
+      registrationData = (Array.isArray(registrationData) ? registrationData : []).filter(item => String(item.tripId || "") !== targetId);
+      renderPayments(); renderRegistrations(); renderTrips(); updateDashboard(); populateTripFilters();
+      alert("行程已從公開列表移除。若該團舊資料仍在試算表，請使用更新後的 Apps Script 再執行一次刪除以完成清理。");
+      return;
+    }
+    tripsData = previousTrips;
+    renderTrips(); updateDashboard(); populateTripFilters();
     console.error(error);
-    alert("刪除行程失敗：\n\n" + (error.message || error));
+    alert("刪除行程失敗：\n\n" + message);
   }
 }
 
