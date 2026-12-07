@@ -1210,7 +1210,7 @@
 
           <h3>新增上車地點</h3>
 
-          <form id="boardingForm" autocomplete="off">
+          <form id="boardingForm">
 
             <div class="admin-form-grid">
 
@@ -1287,7 +1287,7 @@
 
           <h3>網站基本資料</h3>
 
-          <form id="settingsForm" autocomplete="off">
+          <form id="settingsForm">
 
             <div class="admin-form-grid">
 
@@ -1422,43 +1422,99 @@
 }
 </style>
 
-  <!-- 囍莉旅遊｜避免 Chrome 顯示先前輸入的表單歷史建議 -->
-  <script id="xili-disable-form-history-v1">
-  (() => {
-    const prefix = "xili_fresh_field_" + Math.random().toString(36).slice(2, 11) + "_";
-    const selector = "input, textarea, select";
-
-    function disableHistory(root) {
-      const nodes = [];
-      if (root && root.matches && root.matches(selector)) nodes.push(root);
-      if (root && root.querySelectorAll) nodes.push(...root.querySelectorAll(selector));
-
-      nodes.forEach((field, index) => {
-        field.setAttribute("autocomplete", "off");
-        field.setAttribute("data-form-history", "disabled");
-
-        // Chrome 的表單歷史建議會依欄位 name 配對；每次載入使用新名稱，
-        // 不更動 id（後台 JS 仍透過 id 讀取），避免舊的 123／222／333 被帶出。
-        if (field.matches('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]), textarea') {
-          field.setAttribute("name", prefix + (field.id || field.tagName.toLowerCase()) + "_" + index);
-          field.setAttribute("autocorrect", "off");
-          field.setAttribute("spellcheck", "false");
-        }
-      });
+  <style id="registration-list-unified-sakura-v2">
+    /* 報名資料列表：統一櫻花粉色系，不再每欄各自不同底色 */
+    #registrations .admin-card:has(#registrationsTableBody){
+      background:#fffdfd!important;
+      border:1px solid #ecd9e1!important;
+      border-radius:22px!important;
+      box-shadow:0 8px 24px rgba(142,83,108,.07)!important;
+      padding:26px 28px!important;
     }
-
-    document.querySelectorAll("form").forEach(form => form.setAttribute("autocomplete", "off"));
-    disableHistory(document);
-
-    // 後台部分欄位由 JavaScript 動態產生；新增後同樣關閉歷史建議。
-    const observer = new MutationObserver(records => {
-      records.forEach(record => record.addedNodes.forEach(node => {
-        if (node.nodeType === 1) disableHistory(node);
-      }));
-    });
-    observer.observe(document.documentElement, {childList: true, subtree: true});
-  })();
-  </script>
+    #registrations .registration-group-table{
+      border-spacing:0 8px!important;
+      border-collapse:separate!important;
+      width:100%;
+    }
+    #registrations .registration-group-table thead th{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      color:#89556a!important;
+      border-color:#ead3dd!important;
+      font-size:14px!important;
+      font-weight:800!important;
+      padding:16px 18px!important;
+    }
+    #registrations .registration-trip-summary td,
+    #registrations .registration-trip-summary td:nth-child(n),
+    #registrations .registration-trip-summary td:first-child,
+    #registrations .registration-trip-summary td:last-child{
+      background:#fff9fc!important;
+      background-image:none!important;
+      color:#765464!important;
+      border-top:1px solid #ecdce4!important;
+      border-bottom:1px solid #ecdce4!important;
+      box-shadow:none!important;
+    }
+    #registrations .registration-trip-summary:hover td{
+      background:#fff3f8!important;
+      background-image:none!important;
+    }
+    #registrations .registration-trip-summary td:first-child{
+      border-left:1px solid #ecdce4!important;
+      border-radius:14px 0 0 14px!important;
+    }
+    #registrations .registration-trip-summary td:last-child{
+      border-right:1px solid #ecdce4!important;
+      border-radius:0 14px 14px 0!important;
+    }
+    #registrations .registration-trip-name{color:#87536a!important}
+    #registrations .registration-trip-meta{color:#a17f90!important}
+    #registrations .registration-count-pill{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      border-color:#e8cbd8!important;
+      color:#925c73!important;
+      box-shadow:none!important;
+    }
+    #registrations .registration-status-pill,
+    #registrations .registration-status-pill.paid,
+    #registrations .registration-status-pill.cancelled{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      border-color:#e8cbd8!important;
+      color:#925c73!important;
+    }
+    #registrations .registration-expand-btn,
+    #registrations #exportRegistrationBtn{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      border:1px solid #e3c3d1!important;
+      color:#89556a!important;
+      box-shadow:0 3px 10px rgba(142,83,108,.08)!important;
+    }
+    #registrations .registration-expand-btn:hover,
+    #registrations #exportRegistrationBtn:hover{
+      background:#efd8e2!important;
+    }
+    #registrations .registration-detail-wrap{
+      background:#fff9fc!important;
+      background-image:none!important;
+      border-color:#ead3dd!important;
+    }
+    #registrations .registration-detail-table thead th{
+      background:#f5e5eb!important;
+      color:#89556a!important;
+    }
+    #registrations .registration-detail-table tbody td{
+      background:#fffdfd!important;
+      color:#765464!important;
+      border-color:#f0e1e8!important;
+    }
+    @media(max-width:760px){
+      #registrations .admin-card:has(#registrationsTableBody){padding:15px!important}
+    }
+  </style>
 
 </body>
 </html>
