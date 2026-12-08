@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261209-four-list-header-gradient-final-v2">
+<link rel="stylesheet" href="admin.css?v=20261209-current-admin-patch-v1">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -836,55 +836,7 @@
   font-weight:700!important;
 }
 </style>
-<style id="trip-type-purple-and-registration-status-caramel-20261209">
-/* 行程列表：類型紫色與報名狀態焦糖色；只作用於各自徽章 */
-#trips .trip-admin-table tbody#tripsTableBody .trip-type-chip{
-  color:#68439A!important;
-  -webkit-text-fill-color:#68439A!important;
-  background:#EEE5FA!important;
-  border-color:#D8C4EF!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important;
-}
-#trips .trip-admin-table tbody#tripsTableBody .trip-status-chip{
-  color:#8B4E24!important;
-  -webkit-text-fill-color:#8B4E24!important;
-  background:#FBE0C2!important;
-  border-color:#EBC69D!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.78)!important;
-}
-</style>
-<style id="xili-header-gradient-payments-boarding-final-v2">
-/* 最終固定：四個列表共用同一條左淺右深的連續漸層，禁止回到舊單色表頭 */
-:root{
- --xili-list-header-pink-left:#F7C6D7;
- --xili-list-header-pink-mid:#EFB9CB;
- --xili-list-header-pink-right:#E9ACC1;
-}
-.trip-list-card .trip-admin-table thead,
-#registrations .registration-group-table thead,
-#registrations .registration-detail-table thead,
-#payments table.admin-table thead,
-#boarding table.admin-table thead{
- background-image:linear-gradient(90deg,#F7C6D7 0%,#EFB9CB 50%,#E9ACC1 100%)!important;
- background-color:#F7C6D7!important;
-}
-.trip-list-card .trip-admin-table thead tr,
-#registrations .registration-group-table thead tr,
-#registrations .registration-detail-table thead tr,
-#payments table.admin-table thead tr,
-#boarding table.admin-table thead tr{
- background:transparent!important;
-}
-.trip-list-card .trip-admin-table thead th,
-#registrations .registration-group-table thead th,
-#registrations .registration-detail-table thead th,
-#payments table.admin-table thead th,
-#boarding table.admin-table thead th{
- background:transparent!important;
- background-color:transparent!important;
- background-image:none!important;
-}
-</style>\n</head>
+</head>
 
 <body class="admin-body">
 
@@ -1277,7 +1229,7 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="2.5" cy="5.5" r="1" fill="currentColor"/><circle cx="2.5" cy="12" r="1" fill="currentColor"/><circle cx="2.5" cy="18.5" r="1" fill="currentColor"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l3 3V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15 3.8V7h3M9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4" cy="13" r="1.2" fill="currentColor"/><circle cx="4" cy="17" r="1.2" fill="currentColor"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
@@ -1539,7 +1491,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261209-four-list-header-gradient-final-v2"></script>
+  <script src="admin.js?v=20261209-registration-reminder-row-icon-align-v1"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -2506,8 +2458,141 @@
 }
 </style>
 
+
+<style id="xili-final-list-polish-20261209">
+/* 四個管理列表：一條連續的左淺右深粉色漸層，不逐欄重複 */
+#trips .admin-table thead,
+#registrations .registration-group-table thead,
+#registrations .registration-detail-table thead,
+#payments .admin-table thead,
+#boarding .admin-table thead {
+  background: linear-gradient(90deg,#F7C6D7 0%,#EFB9CB 52%,#E9ACC1 100%) !important;
+  background-color:#EFB9CB !important;
+}
+#trips .admin-table thead th,
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th,
+#payments .admin-table thead th,
+#boarding .admin-table thead th {
+  background:transparent !important;
+  background-image:none !important;
+  color:#805064 !important;
+  text-align:center !important;
+  vertical-align:middle !important;
+}
+/* 報名摘要的標題欄置中，對應資料欄也置中 */
+#registrations .registration-group-table th,
+#registrations .registration-group-table td { text-align:center !important; }
+#registrations .registration-group-table td:first-child .registration-trip-main {
+  align-items:center !important;
+  text-align:center !important;
+}
+#registrations .registration-group-table td:first-child .registration-trip-name,
+#registrations .registration-group-table td:first-child .registration-trip-meta {
+  text-align:center !important;
+}
+/* 固定使用新的名單圖示（清單勾選），不讓舊 hamburger 樣式覆蓋 */
+#registrations .registration-list-title-icon {
+  width:25px!important;height:25px!important;min-width:25px!important;
+  flex:0 0 25px!important;color:#2457A6!important;
+}
+#registrations .registration-list-heading-icon { display:none!important; }
+#registrations .registration-list-heading .registration-list-title-icon path {
+  stroke:#2457A6!important;
+}
+</style>
+<style id="xili-current-version-final-fixes-20261209">
+
+/* 囍莉旅遊｜接續最新管理後台版本的最終修正（不重建舊版） */
+:root{
+  --xili-list-header-left:#F7C6D7;
+  --xili-list-header-mid:#EFB9CB;
+  --xili-list-header-right:#E9ACC1;
+}
+/* 四個列表表頭：一整條左淺右深漸層，不做逐欄色塊 */
+#trips .trip-admin-table thead,
+#trips .trip-admin-table thead tr,
+#registrations .registration-group-table thead,
+#registrations .registration-group-table thead tr,
+#registrations .registration-detail-table thead,
+#registrations .registration-detail-table thead tr,
+#payments table.admin-table thead,
+#payments table.admin-table thead tr,
+#boarding table.admin-table thead,
+#boarding table.admin-table thead tr{
+  background:linear-gradient(90deg,var(--xili-list-header-left) 0%,var(--xili-list-header-mid) 50%,var(--xili-list-header-right) 100%) !important;
+  background-color:var(--xili-list-header-left) !important;
+  background-image:linear-gradient(90deg,var(--xili-list-header-left) 0%,var(--xili-list-header-mid) 50%,var(--xili-list-header-right) 100%) !important;
+}
+#trips .trip-admin-table thead th,
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th,
+#payments table.admin-table thead th,
+#boarding table.admin-table thead th{
+  background:transparent !important;background-color:transparent !important;background-image:none !important;
+  text-align:center !important;vertical-align:middle !important;
+}
+/* 行程管理欄位順序：名稱、成團確定日、出發日期、類型、出發地。
+   色彩只包在徽章/日期 chip，不染整個 td。 */
+#trips #tripsTableBody td:nth-child(1) > *,
+#trips #tripsTableBody td:nth-child(1) > * > *{
+  color:#C96E96 !important;-webkit-text-fill-color:#C96E96 !important;
+  background:#FCE5EF !important;background-color:#FCE5EF !important;border-color:#F2C9DA !important;
+}
+#trips #tripsTableBody td:nth-child(2){background:transparent !important;}
+#trips #tripsTableBody td:nth-child(2) .formation-date-chip,
+#trips #tripsTableBody td:nth-child(2) .trip-formation-date,
+#trips #tripsTableBody td:nth-child(2) [class*="formation"],
+#trips #tripsTableBody td:nth-child(2) [class*="confirm"],
+#trips #tripsTableBody td:nth-child(2) > *{
+  color:#267A45 !important;-webkit-text-fill-color:#267A45 !important;
+  background:#D9F7E3 !important;background-color:#D9F7E3 !important;border-color:#BCE9CB !important;
+}
+#trips #tripsTableBody td:nth-child(3){color:#4F82B8 !important;-webkit-text-fill-color:#4F82B8 !important;background:transparent !important;}
+#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
+#trips #tripsTableBody td:nth-child(3) [class*="date"],
+#trips #tripsTableBody td:nth-child(3) [class*="Date"]{
+  background:linear-gradient(135deg,#F8FBFE 0%,#EDF5FB 100%) !important;
+  background-color:#F8FBFE !important;border-color:#D8E7F3 !important;
+}
+#trips #tripsTableBody td:nth-child(4) > *,
+#trips #tripsTableBody td:nth-child(4) > * > *{
+  color:#7842B8 !important;-webkit-text-fill-color:#7842B8 !important;
+  background:#F3E9FF !important;background-color:#F3E9FF !important;border-color:#DCC8F4 !important;
+}
+#trips #tripsTableBody td:nth-child(5) > *,
+#trips #tripsTableBody td:nth-child(5) > * > *{
+  color:#9A6B00 !important;-webkit-text-fill-color:#9A6B00 !important;
+  background:#FFF3B8 !important;background-color:#FFF3B8 !important;border-color:#F0D982 !important;
+}
+/* 名單圖示固定為目前的清單勾選圖示，舊版 heading icon 不再顯示 */
+#registrations .registration-list-title-icon{
+  display:inline-block !important;visibility:visible !important;opacity:1 !important;
+  width:25px !important;height:25px !important;min-width:25px !important;flex:0 0 25px !important;
+  color:#2457A6 !important;
+}
+#registrations .registration-list-title-icon path{stroke:#2457A6 !important;}
+#registrations .registration-list-heading-icon{display:none !important;}
+/* 摘要標題與對應欄置中 */
+#registrations .registration-group-table th,
+#registrations .registration-group-table td{text-align:center !important;vertical-align:middle !important;}
+#registrations .registration-group-table td:first-child .registration-trip-main{
+  align-items:center !important;text-align:center !important;
+}
+#registrations .registration-group-table td:first-child .registration-trip-name,
+#registrations .registration-group-table td:first-child .registration-trip-meta{text-align:center !important;}
+/* 重點提醒只在提醒卡片區，不允許被錯誤插入報名名單表格 */
+#registrations .registration-group-table .dashboard-reminder-card,
+#registrations .registration-detail-table .dashboard-reminder-card{display:none !important;}
+
+</style>
+<style id="registration-list-final-corrections-20261209">
+#registrations .registration-list-title-icon{display:block!important;width:27px!important;height:27px!important;min-width:27px!important;flex:0 0 27px!important;color:#2457A6!important;stroke:currentColor!important}
+#registrations .registration-list-title-icon path,#registrations .registration-list-title-icon circle{stroke:currentColor!important}
+#registrations .registration-group-table thead th:last-child,#registrations .registration-group-table tbody tr.registration-trip-summary td:last-child{text-align:center!important}
+#registrations .registration-group-actions{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0 auto!important}
+#registrations .registration-expand-btn{margin-left:auto!important;margin-right:auto!important}
+#registrations .registration-trip-meta{display:none!important}
+</style>
 </body>
 </html>
-
-
-
