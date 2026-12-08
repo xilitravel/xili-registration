@@ -1553,9 +1553,9 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
-        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
         <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
+        <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
         <td><span class="trip-people-chip ${countClass}"><span class="trip-people-icon" aria-hidden="true">♟</span>${escapeHTML(countText)}</span></td>
@@ -2047,9 +2047,23 @@ function renderRegistrations() {
   tbody.innerHTML = Array.from(groups.values()).map((group, index) => {
     const id = `reg-group-${index}`;
     const people = group.items.length;
-    const paid = group.items.filter(item => ["已結清","已付款","付款完成"].includes(String(item.paymentStatus ?? item.paymentState ?? ""))).length;
-    const pending = group.items.filter(item => ["待付款","部分付款","待核帳","未付款"].includes(String(item.paymentStatus ?? item.paymentState ?? ""))).length;
-    const paySummary = paid || pending
+    const paymentOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order =>
+      String(order.tripId ?? "") === String(group.key) ||
+      (String(order.tripName ?? "").trim() && String(order.tripName).trim() === String(group.name).trim())
+    );
+    const paidStatuses = new Set(["已結清","已付款","付款完成","paid","completed"]);
+    const pendingStatuses = new Set(["待付款","部分付款","待核帳","未付款","pending","unpaid"]);
+    const normalizePaymentStatus = value => String(value ?? "").trim().toLowerCase();
+    const paidPeople = paymentOrders.filter(order => paidStatuses.has(normalizePaymentStatus(order.paymentStatus ?? order.paymentState ?? order.status)))
+      .reduce((sum,order)=>sum+(Number(order.travelerCount)||1),0);
+    const pendingPeople = paymentOrders.filter(order => pendingStatuses.has(normalizePaymentStatus(order.paymentStatus ?? order.paymentState ?? order.status)))
+      .reduce((sum,order)=>sum+(Number(order.travelerCount)||1),0);
+    const hasOrderStatus = paymentOrders.length > 0;
+    const fallbackPaid = group.items.filter(item => paidStatuses.has(normalizePaymentStatus(item.paymentStatus ?? item.paymentState))).length;
+    const fallbackPending = group.items.filter(item => pendingStatuses.has(normalizePaymentStatus(item.paymentStatus ?? item.paymentState))).length;
+    const paid = hasOrderStatus ? paidPeople : fallbackPaid;
+    const pending = hasOrderStatus ? pendingPeople : fallbackPending;
+    const paySummary = paid || pending || hasOrderStatus
       ? `已付款 ${paid} 人${pending ? `／待處理 ${pending} 人` : ""}`
       : "尚無繳費狀態";
     const details = group.items.map(item => `
@@ -2110,6 +2124,7 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
 async function loadPayments() {
   paymentData = await apiPost({ action: "adminGetOrders", token: adminToken });
   renderPayments();
+  if (Array.isArray(registrationData) && registrationData.length) renderRegistrations();
   renderDashboardTripList();
   renderDashboardRecentTrips();
 }
