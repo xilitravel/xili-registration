@@ -1770,5 +1770,67 @@
 }
 </style>
 
+<style id="registration-list-effective-contrast-fix">
+/* 修正：以實際 renderRegistrations() 使用的 class/ID 強制套用，避免只新增無效選擇器 */
+#registrations .registration-list-heading{
+  font-size:20px!important; color:#2457A6!important;
+}
+#registrations .registration-list-heading-icon{
+  color:#2457A6!important; background:#EAF1FC!important;
+  border:1px solid #B9CFEF!important; border-radius:9px!important;
+}
+/* 名單摘要：相鄰欄位採明確色系 */
+#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(1){
+  background:#F2F6FD!important;
+}
+#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(2){
+  background:#E7F3F4!important;
+}
+#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(3){
+  background:#FFF1D9!important;
+}
+#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(4){
+  background:#F2EAF9!important;
+}
+#registrations .registration-trip-name{color:#2457A6!important;font-weight:800!important}
+#registrations .registration-count-pill{
+  color:#236B78!important;background:#E0F0F2!important;border-color:#A9D4D9!important;
+}
+#registrations .registration-status-pill{
+  color:#946014!important;background:#FFF0D4!important;border-color:#E8C98D!important;
+}
+#registrations .registration-expand-btn{
+  color:#4D5794!important;background:#E9EDFC!important;border-color:#C2CBEF!important;
+}
+/* 明細表格：每個相鄰欄位使用不同底色與深色文字，直接套在實際 td/th */
+#registrations .registration-detail-table thead th:nth-child(1),
+#registrations .registration-detail-table tbody td:nth-child(1){background:#EAF1FC!important;color:#2457A6!important}
+#registrations .registration-detail-table thead th:nth-child(2),
+#registrations .registration-detail-table tbody td:nth-child(2){background:#F0EAF9!important;color:#67459A!important}
+#registrations .registration-detail-table thead th:nth-child(3),
+#registrations .registration-detail-table tbody td:nth-child(3){background:#FFF1D9!important;color:#936014!important}
+#registrations .registration-detail-table thead th:nth-child(4),
+#registrations .registration-detail-table tbody td:nth-child(4){background:#E2F2F2!important;color:#087783!important}
+#registrations .registration-detail-table thead th:nth-child(5),
+#registrations .registration-detail-table tbody td:nth-child(5){background:#FCE8E2!important;color:#A74735!important}
+#registrations .registration-detail-table thead th:nth-child(6),
+#registrations .registration-detail-table tbody td:nth-child(6){background:#E7F2E5!important;color:#397343!important}
+#registrations .registration-detail-table thead th:nth-child(7),
+#registrations .registration-detail-table tbody td:nth-child(7){background:#EDE9F8!important;color:#60458E!important}
+#registrations .registration-detail-table thead th:nth-child(8),
+#registrations .registration-detail-table tbody td:nth-child(8){background:#F8E4ED!important;color:#9C3E64!important}
+#registrations .registration-detail-table tbody td{
+  font-size:15px!important;line-height:1.6!important;font-weight:600!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+#registrations .registration-detail-table tbody tr:hover td{filter:brightness(.97)}
+/* Excel 匯出按鈕 */
+#registrations button[onclick*="export"],#registrations button[id*="Export"],
+#registrations .export-excel-btn{
+  color:#2457A6!important;background:linear-gradient(135deg,#EAF1FC,#DCE9FB)!important;
+  border:1px solid #B9CFEF!important;
+}
+</style>
+
 </body>
 </html>
