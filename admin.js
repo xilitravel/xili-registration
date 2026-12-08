@@ -2030,6 +2030,17 @@ function renderRegistrations() {
       && stateMatches
       && (!paymentFilter || status === paymentFilter)
       && (!search || searchText.includes(search));
+  }).filter(item => {
+    // 管理總覽「管理員重點提醒」屬於提醒設定，不是旅遊行程／報名資料。
+    // 舊版 API 若將提醒列混入 registrationData，於此分組前排除。
+    const tripLabel = String(item.tripName ?? item.tripTitle ?? item.journeyName ?? item.trip_name ?? "").trim();
+    const recordType = String(item.recordType ?? item.dataType ?? item.category ?? item.sourceType ?? "").trim();
+    const reminderText = String(item.reminderContent ?? item.reminderText ?? item.content ?? "").trim();
+    const isReminderRecord =
+      /^(管理員重點提醒|重點提醒|管理員提醒)$/i.test(tripLabel) ||
+      /^(dashboard.?reminder|admin.?reminder|reminder)$/i.test(recordType) ||
+      (Boolean(item.isReminder ?? item.isAdminReminder) && reminderText.length > 0);
+    return !isReminderRecord;
   });
 
   if (!filtered.length) {
