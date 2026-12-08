@@ -695,122 +695,67 @@
 </style>
 
 
-<style id="registration-list-column-contrast-v3">
-/* 囍莉旅遊｜報名管理：相鄰資訊欄位採明確、易辨識的文字色 */
-#registrations .registration-list-heading{font-size:21px!important;letter-spacing:.3px!important}
-#registrations .registration-list-heading-icon{width:24px!important;height:24px!important;min-width:24px!important;flex-basis:24px!important;color:#2457A6!important}
-
-/* 名單摘要：人數用藍綠，繳費狀況用暖金，避免相鄰同色 */
-#registrations .registration-group-table tbody tr td:nth-child(2) .badge,
-#registrations .registration-group-table tbody tr td:nth-child(2) span{
-  color:#286B78!important;
+<style id="registration-pink-unified-final-20261208">
+/* 囍莉旅遊｜報名管理：統一櫻花粉，不再出現金黃膠囊或彩色表頭 */
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th {
+  background:#F7E4E9!important;
+  background-image:none!important;
+  color:#854052!important;
+  -webkit-text-fill-color:#854052!important;
+  border-color:#EBCBD5!important;
 }
-#registrations .registration-group-table tbody tr td:nth-child(3) .badge,
-#registrations .registration-group-table tbody tr td:nth-child(3) span{
-  color:#A66A18!important;
+/* 摘要區各欄保持白底；膠囊統一粉色 */
+#registrations .registration-trip-summary td,
+#registrations .registration-trip-summary:hover td {
+  background:#FFFFFF!important;
+  background-image:none!important;
 }
-#registrations .registration-group-table tbody tr td:nth-child(2) .badge{
-  background:#E5F2F3!important;border-color:#B9DDE0!important;
+#registrations .registration-count-pill,
+#registrations .registration-status-pill,
+#registrations .registration-status-pill.paid,
+#registrations .registration-status-pill.cancelled {
+  background:#FBEAF1!important;
+  background-image:none!important;
+  border:1px solid #EBCBD5!important;
+  color:#984D6B!important;
+  -webkit-text-fill-color:#984D6B!important;
+  box-shadow:0 2px 6px rgba(160,85,117,.08)!important;
 }
-#registrations .registration-group-table tbody tr td:nth-child(3) .badge{
-  background:#FFF0D8!important;border-color:#EAD1A6!important;
-}
-
-/* 明細各欄使用分明色彩：姓名藍、生日紫、證件金、電話青綠、上車點珊瑚/綠、同意紫、房型莓紅 */
-#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;font-weight:700!important}
-#registrations .registration-detail-table tbody td:nth-child(2){color:#7652A1!important;font-weight:600!important}
-#registrations .registration-detail-table tbody td:nth-child(3){color:#A66A18!important;font-weight:600!important}
-#registrations .registration-detail-table tbody td:nth-child(4){color:#087F8C!important;font-weight:700!important}
-#registrations .registration-detail-table tbody td:nth-child(5){color:#B64F45!important;font-weight:700!important}
-#registrations .registration-detail-table tbody td:nth-child(6){color:#397B52!important;font-weight:700!important}
-#registrations .registration-detail-table tbody td:nth-child(7){color:#7652A1!important;font-weight:700!important}
-#registrations .registration-detail-table tbody td:nth-child(8){color:#A13E66!important;font-weight:700!important}
-
-/* 欄位文字略放大，方便辨識 */
-#registrations .registration-detail-table tbody td{font-size:15px!important;line-height:1.55!important}
-
-/* 匯出按鈕：藍色主動作、淡藍底與清楚外框 */
+/* 收合／查看與 Excel 按鈕也統一粉色 */
+#registrations .registration-expand-btn,
+#registrations #exportRegistrationBtn,
 #registrations button[onclick*="export"],
 #registrations button[id*="Export"],
-#registrations .export-excel-btn{
-  color:#2457A6!important;background:linear-gradient(135deg,#EDF4FF,#E0ECFF)!important;
-  border:1px solid #B9CFEF!important;box-shadow:0 3px 10px rgba(36,87,166,.12)!important;
-  font-weight:800!important;
+#registrations .export-excel-btn {
+  background:#FBEAF1!important;
+  background-image:none!important;
+  border:1px solid #E4BFCF!important;
+  color:#914A67!important;
+  -webkit-text-fill-color:#914A67!important;
+  box-shadow:0 3px 9px rgba(153,78,108,.12)!important;
 }
+#registrations .registration-expand-btn:hover,
+#registrations #exportRegistrationBtn:hover,
 #registrations button[onclick*="export"]:hover,
 #registrations button[id*="Export"]:hover,
-#registrations .export-excel-btn:hover{
-  background:#D7E7FF!important;transform:translateY(-1px);
+#registrations .export-excel-btn:hover {
+  background:#F3DCE6!important;
 }
-</style>
-
-
-<style id="registration-list-sakura-pink-final-20261208">
-/* 報名管理：以櫻花粉統一表頭，資料格純白，絕不使用整欄彩色底 */
-#registrations .registration-group-table thead th,
-#registrations .registration-detail-table thead th{
-  background:#F7E3E9!important;
-  background-color:#F7E3E9!important;
-  background-image:none!important;
-  color:#8B405C!important;
-  -webkit-text-fill-color:#8B405C!important;
-  border-color:#EBCBD7!important;
-}
-/* 全部行程摘要、旅客資料儲存格一律白底（包含 hover 與 nth-child 舊樣式） */
-#registrations .registration-group-table tbody td,
-#registrations .registration-group-table tbody td:nth-child(n),
-#registrations .registration-group-table tbody tr:hover td,
-#registrations .registration-group-table tbody tr:hover td:nth-child(n),
+/* 明細資料格一律純白，保留辨識度但取消金黃色文字 */
 #registrations .registration-detail-table tbody td,
-#registrations .registration-detail-table tbody td:nth-child(n),
-#registrations .registration-detail-table tbody tr:hover td,
-#registrations .registration-detail-table tbody tr:hover td:nth-child(n){
+#registrations .registration-detail-table tbody tr:hover td {
   background:#FFFFFF!important;
-  background-color:#FFFFFF!important;
   background-image:none!important;
-  box-shadow:none!important;
 }
-/* 名稱／序號用藍，出生日期用紫，身分欄用茶金文字，電話用青綠，
-   上車點用珊瑚紅／森林綠，意願用紫，房型用莓紅；只染字，不染底 */
-#registrations .registration-group-table tbody td:nth-child(1),
-#registrations .registration-trip-name,
-#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:750!important}
-#registrations .registration-detail-table tbody td:nth-child(2){color:#7052A0!important;-webkit-text-fill-color:#7052A0!important}
-#registrations .registration-detail-table tbody td:nth-child(3){color:#9A6A24!important;-webkit-text-fill-color:#9A6A24!important}
-#registrations .registration-detail-table tbody td:nth-child(4){color:#247783!important;-webkit-text-fill-color:#247783!important}
-#registrations .registration-detail-table tbody td:nth-child(5){color:#B65B50!important;-webkit-text-fill-color:#B65B50!important}
-#registrations .registration-detail-table tbody td:nth-child(6){color:#347A59!important;-webkit-text-fill-color:#347A59!important}
+#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important}
+#registrations .registration-detail-table tbody td:nth-child(2){color:#7652A1!important;-webkit-text-fill-color:#7652A1!important}
+#registrations .registration-detail-table tbody td:nth-child(3){color:#A14F72!important;-webkit-text-fill-color:#A14F72!important}
+#registrations .registration-detail-table tbody td:nth-child(4){color:#087F8C!important;-webkit-text-fill-color:#087F8C!important}
+#registrations .registration-detail-table tbody td:nth-child(5){color:#B64F45!important;-webkit-text-fill-color:#B64F45!important}
+#registrations .registration-detail-table tbody td:nth-child(6){color:#397B52!important;-webkit-text-fill-color:#397B52!important}
 #registrations .registration-detail-table tbody td:nth-child(7){color:#7652A1!important;-webkit-text-fill-color:#7652A1!important}
 #registrations .registration-detail-table tbody td:nth-child(8){color:#A13E66!important;-webkit-text-fill-color:#A13E66!important}
-/* 人數／繳費狀態：取消黃色，改為柔和粉紫膠囊 */
-#registrations .registration-count-pill{
-  background:#FBEAF0!important;border-color:#E8C5D4!important;
-  color:#8B405C!important;-webkit-text-fill-color:#8B405C!important;
-}
-#registrations .registration-status-pill{
-  background:#F2EAF8!important;border-color:#DCCBEA!important;
-  color:#7652A1!important;-webkit-text-fill-color:#7652A1!important;
-}
-/* Excel 匯出按鈕：櫻花粉亮面，不再使用香檳黃 */
-#registrations #exportRegistrationBtn,
-#registrations button#exportRegistrationBtn,
-#registrations .export-excel-btn{
-  background:linear-gradient(135deg,#FBE8EF 0%,#F3C9D9 52%,#EBAFC7 100%)!important;
-  background-color:#F3C9D9!important;
-  color:#873F5B!important;-webkit-text-fill-color:#873F5B!important;
-  border:1px solid #DFA1BA!important;
-  box-shadow:0 4px 12px rgba(174,91,125,.18),inset 0 1px 0 rgba(255,255,255,.85)!important;
-}
-#registrations #exportRegistrationBtn:hover,
-#registrations button#exportRegistrationBtn:hover,
-#registrations .export-excel-btn:hover{
-  background:linear-gradient(135deg,#F7D7E3,#EBAFC7)!important;
-  transform:translateY(-1px)!important;
-}
-#registrations #exportRegistrationBtn .excel-export-mark{
-  background:#FFFFFF!important;color:#2E8B57!important;
-  border:1px solid #D7E8DC!important;border-radius:5px!important;
-}
 </style>
 
 </head>
@@ -1206,10 +1151,10 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8.5A2.5 2.5 0 0 1 19 6v14H5V6a2.5 2.5 0 0 1 2.5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 2.5h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.2" cy="16.8" r="2.7" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M16.2 16.8l.7.7 1.3-1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12"/><path d="m3.5 4.8 1.3 1.3 2.1-2.5M3.5 11.8l1.3 1.3 2.1-2.5M3.5 18.8l1.3 1.3 2.1-2.5"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
-              <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
+              📥 匯出 Excel
             </button>
 
           </div>
@@ -1468,7 +1413,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261208-registration-list-white-cells-v5"></script>
+  <script src="admin.js?v=20261205-trip-delete-instant-v70"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -1700,324 +1645,6 @@
   #registrations .registration-group-table thead th {padding:11px 8px !important;}
   #registrations .registration-trip-summary td {padding:12px 8px !important;}
 }
-</style>
-
-
-<style id="registration-list-final-readable-colors-20261208">
-/* 最後覆蓋層：縮小標題、換成文件清單圖示、欄位語意色 */
-#registrations .registration-list-heading{font-size:22px!important;line-height:1.25!important;letter-spacing:.3px!important;gap:9px!important}
-#registrations .registration-list-heading-icon{width:23px!important;height:23px!important;min-width:23px!important;flex-basis:23px!important;stroke-width:1.9!important}
-#registrations .registration-group-table thead th,#registrations .registration-detail-table thead th{background:#f7e4e6!important;color:#854052!important;-webkit-text-fill-color:#854052!important;border-color:#f0d2d9!important}
-#registrations .registration-trip-summary td{color:#586579!important;-webkit-text-fill-color:#586579!important}
-#registrations .registration-trip-summary td:first-child,#registrations .registration-trip-name{color:#2457A6!important;-webkit-text-fill-color:#2457A6!important}
-#registrations .registration-trip-name{font-size:18px!important;font-weight:850!important}
-#registrations .registration-trip-meta{color:#7B8798!important;-webkit-text-fill-color:#7B8798!important}
-#registrations .registration-count-pill{color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;background:#eaf1fb!important;border-color:#cbdcf4!important}
-#registrations .registration-status-pill{color:#9A5B24!important;-webkit-text-fill-color:#9A5B24!important;background:#fff2df!important;border-color:#f0d8b5!important}
-#registrations .registration-status-pill.paid{color:#28734D!important;-webkit-text-fill-color:#28734D!important;background:#e8f5ec!important;border-color:#c6e4d0!important}
-#registrations .registration-status-pill.cancelled{color:#7A5A92!important;-webkit-text-fill-color:#7A5A92!important;background:#f1eafa!important;border-color:#dfd0f1!important}
-#registrations .registration-detail-table tbody td{color:#586579!important;-webkit-text-fill-color:#586579!important}
-#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:700!important}
-#registrations .registration-detail-table tbody td:nth-child(2){color:#7C5AA6!important;-webkit-text-fill-color:#7C5AA6!important}
-#registrations .registration-detail-table tbody td:nth-child(3){color:#B7791F!important;-webkit-text-fill-color:#B7791F!important}
-#registrations .registration-detail-table tbody td:nth-child(4){color:#28739B!important;-webkit-text-fill-color:#28739B!important}
-#registrations .registration-detail-table tbody td:nth-child(5),#registrations .registration-detail-table tbody td:nth-child(6){color:#28745B!important;-webkit-text-fill-color:#28745B!important;font-weight:650!important}
-#registrations .registration-detail-table tbody td:nth-child(7){color:#6D5A9A!important;-webkit-text-fill-color:#6D5A9A!important;font-weight:650!important}
-#registrations .registration-detail-table tbody td:nth-child(8){color:#A04E72!important;-webkit-text-fill-color:#A04E72!important;font-weight:650!important}
-#registrations .registration-detail-table tbody tr:hover td{background:#f5f9ff!important}
-@media(max-width:760px){#registrations .registration-list-heading{font-size:20px!important}#registrations .registration-list-heading-icon{width:21px!important;height:21px!important;min-width:21px!important;flex-basis:21px!important}}
-</style>
-\n
-<style id="registration-list-readable-actions-excel-v2">
-/* 囍莉旅遊｜報名列表清晰閱讀版 */
-#registrations .registration-list-heading{
-  font-size:22px!important;line-height:1.25!important;letter-spacing:.025em!important;
-  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
-  font-weight:850!important;gap:9px!important;
-}
-#registrations .registration-list-heading-icon{
-  width:22px!important;height:22px!important;min-width:22px!important;
-  flex:0 0 22px!important;stroke:currentColor!important;stroke-width:2.4!important;
-  fill:none!important;
-}
-#registrations .registration-count-pill{
-  background:#f8eddc!important;border:1px solid #e9d3ad!important;
-  color:#72501f!important;-webkit-text-fill-color:#72501f!important;
-  box-shadow:inset 0 1px 0 #fff!important;
-}
-#registrations .registration-group-table thead th{
-  background:linear-gradient(100deg,#f6e4ea,#f1dfe6)!important;
-  color:#81465d!important;-webkit-text-fill-color:#81465d!important;
-  font-size:14px!important;font-weight:800!important;
-}
-#registrations .registration-group-table tbody td{
-  color:#5d4b59!important;-webkit-text-fill-color:#5d4b59!important;
-  font-size:15px!important;
-}
-#registrations .registration-trip-name{
-  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
-  font-size:17px!important;font-weight:850!important;
-}
-#registrations .registration-trip-meta{
-  color:#7d8795!important;-webkit-text-fill-color:#7d8795!important;
-  font-size:13px!important;
-}
-#registrations .registration-status-pill{
-  background:#fff1dc!important;border-color:#ebd2a8!important;
-  color:#85551e!important;-webkit-text-fill-color:#85551e!important;
-  font-weight:750!important;
-}
-#registrations .registration-status-pill.paid{
-  background:#e8f3e9!important;border-color:#c7dfca!important;
-  color:#276746!important;-webkit-text-fill-color:#276746!important;
-}
-#registrations .registration-status-pill.cancelled{
-  background:#eee7f7!important;border-color:#d7c7ea!important;
-  color:#67468a!important;-webkit-text-fill-color:#67468a!important;
-}
-/* 操作欄不再空白感：右側固定、按鈕藍色辨識 */
-#registrations .registration-group-table th:last-child,
-#registrations .registration-group-table td:last-child{
-  min-width:170px!important;width:19%!important;text-align:right!important;
-}
-#registrations .registration-group-actions{
-  display:flex!important;justify-content:flex-end!important;align-items:center!important;
-  min-height:44px!important;padding-right:2px!important;
-}
-#registrations .registration-expand-btn{
-  min-width:142px!important;padding:11px 17px!important;
-  border:1px solid #b9cce8!important;border-radius:999px!important;
-  background:linear-gradient(135deg,#f0f5fd,#dfeafb)!important;
-  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
-  font-size:14px!important;font-weight:850!important;
-  box-shadow:0 3px 10px rgba(36,87,166,.10)!important;
-}
-#registrations .registration-expand-btn:hover{
-  background:#d7e6fa!important;transform:translateY(-1px)!important;
-}
-/* 名單明細：各欄用清楚且彼此拉開的深色，不把近似色排在一起 */
-#registrations .registration-detail-table thead th{
-  background:#f5e5eb!important;color:#81465d!important;
-  -webkit-text-fill-color:#81465d!important;font-size:14px!important;
-  font-weight:850!important;
-}
-#registrations .registration-detail-table tbody td{
-  font-size:15px!important;font-weight:600!important;
-  background:#fffdfd!important;border-color:#eadde5!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(1){
-  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(2){
-  color:#76529A!important;-webkit-text-fill-color:#76529A!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(3){
-  color:#9A6418!important;-webkit-text-fill-color:#9A6418!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(4){
-  color:#176D83!important;-webkit-text-fill-color:#176D83!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(5),
-#registrations .registration-detail-table tbody td:nth-child(6){
-  color:#28734D!important;-webkit-text-fill-color:#28734D!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(7){
-  color:#65458A!important;-webkit-text-fill-color:#65458A!important;
-}
-#registrations .registration-detail-table tbody td:nth-child(8){
-  color:#A04463!important;-webkit-text-fill-color:#A04463!important;
-}
-#registrations .registration-detail-table tbody tr:hover td{
-  background:#f2f7fd!important;
-}
-@media(max-width:760px){
-  #registrations .registration-list-heading{font-size:19px!important}
-  #registrations .registration-group-table th:last-child,
-  #registrations .registration-group-table td:last-child{min-width:145px!important}
-  #registrations .registration-expand-btn{min-width:122px!important;font-size:12px!important}
-  #registrations .registration-detail-table tbody td{font-size:13px!important}
-}
-</style>
-
-<style id="registration-list-effective-contrast-fix">
-/* 修正：以實際 renderRegistrations() 使用的 class/ID 強制套用，避免只新增無效選擇器 */
-#registrations .registration-list-heading{
-  font-size:20px!important; color:#2457A6!important;
-}
-#registrations .registration-list-heading-icon{
-  color:#2457A6!important; background:#EAF1FC!important;
-  border:1px solid #B9CFEF!important; border-radius:9px!important;
-}
-/* 名單摘要：相鄰欄位採明確色系 */
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(1){
-  background:#F2F6FD!important;
-}
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(2){
-  background:#E7F3F4!important;
-}
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(3){
-  background:#FFF1D9!important;
-}
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(4){
-  background:#F2EAF9!important;
-}
-#registrations .registration-trip-name{color:#2457A6!important;font-weight:800!important}
-#registrations .registration-count-pill{
-  color:#236B78!important;background:#E0F0F2!important;border-color:#A9D4D9!important;
-}
-#registrations .registration-status-pill{
-  color:#946014!important;background:#FFF0D4!important;border-color:#E8C98D!important;
-}
-#registrations .registration-expand-btn{
-  color:#4D5794!important;background:#E9EDFC!important;border-color:#C2CBEF!important;
-}
-/* 明細表格：每個相鄰欄位使用不同底色與深色文字，直接套在實際 td/th */
-#registrations .registration-detail-table thead th:nth-child(1),
-#registrations .registration-detail-table tbody td:nth-child(1){background:#EAF1FC!important;color:#2457A6!important}
-#registrations .registration-detail-table thead th:nth-child(2),
-#registrations .registration-detail-table tbody td:nth-child(2){background:#F0EAF9!important;color:#67459A!important}
-#registrations .registration-detail-table thead th:nth-child(3),
-#registrations .registration-detail-table tbody td:nth-child(3){background:#FFF1D9!important;color:#936014!important}
-#registrations .registration-detail-table thead th:nth-child(4),
-#registrations .registration-detail-table tbody td:nth-child(4){background:#E2F2F2!important;color:#087783!important}
-#registrations .registration-detail-table thead th:nth-child(5),
-#registrations .registration-detail-table tbody td:nth-child(5){background:#FCE8E2!important;color:#A74735!important}
-#registrations .registration-detail-table thead th:nth-child(6),
-#registrations .registration-detail-table tbody td:nth-child(6){background:#E7F2E5!important;color:#397343!important}
-#registrations .registration-detail-table thead th:nth-child(7),
-#registrations .registration-detail-table tbody td:nth-child(7){background:#EDE9F8!important;color:#60458E!important}
-#registrations .registration-detail-table thead th:nth-child(8),
-#registrations .registration-detail-table tbody td:nth-child(8){background:#F8E4ED!important;color:#9C3E64!important}
-#registrations .registration-detail-table tbody td{
-  font-size:15px!important;line-height:1.6!important;font-weight:600!important;
-  -webkit-text-fill-color:currentColor!important;
-}
-#registrations .registration-detail-table tbody tr:hover td{filter:brightness(.97)}
-/* Excel 匯出按鈕 */
-#registrations button[onclick*="export"],#registrations button[id*="Export"],
-#registrations .export-excel-btn{
-  color:#2457A6!important;background:linear-gradient(135deg,#EAF1FC,#DCE9FB)!important;
-  border:1px solid #B9CFEF!important;
-}
-</style>
-
-
-<style id="registration-list-final-white-cells-v5">
-/* 最終版：只調整報名管理名單；所有資料格保持白底，欄位以文字色辨識 */
-#registrations .registration-list-heading{
-  font-size:20px!important;line-height:1.25!important;letter-spacing:.02em!important;
-  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
-  font-weight:800!important;gap:10px!important;
-}
-#registrations .registration-list-heading-icon{
-  width:23px!important;height:23px!important;min-width:23px!important;
-  flex:0 0 23px!important;color:#2457A6!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-}
-/* 摘要行：純白底，不再以欄位色塊分隔 */
-#registrations .registration-group-table tbody tr.registration-trip-summary td{
-  background:#FFFFFF!important;background-image:none!important;
-}
-#registrations .registration-group-table tbody tr.registration-trip-summary:hover td{
-  background:#FFFFFF!important;background-image:none!important;
-}
-/* 摘要資訊以不同文字色／膠囊辨識，不染整個儲存格 */
-#registrations .registration-trip-name{
-  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
-}
-#registrations .registration-count-pill{
-  background:#F8EDD9!important;border:1px solid #E8D0A5!important;
-  color:#76531F!important;-webkit-text-fill-color:#76531F!important;
-}
-#registrations .registration-status-pill{
-  background:#FFFFFF!important;border:1px solid #D9C6A3!important;
-  color:#96651D!important;-webkit-text-fill-color:#96651D!important;
-}
-#registrations .registration-expand-btn{
-  background:linear-gradient(135deg,#FFF9EE,#F4E4C9)!important;
-  border:1px solid #DCC18D!important;color:#78551F!important;
-  -webkit-text-fill-color:#78551F!important;
-}
-/* 明細表：表頭保留一致的淡粉底；每一格資料底色固定白色 */
-#registrations .registration-detail-table thead th{
-  background:#F5E5EB!important;background-image:none!important;
-  color:#81465D!important;-webkit-text-fill-color:#81465D!important;
-}
-#registrations .registration-detail-table tbody td,
-#registrations .registration-detail-table tbody tr:hover td{
-  background:#FFFFFF!important;background-image:none!important;filter:none!important;
-  font-size:15px!important;line-height:1.6!important;font-weight:650!important;
-}
-/* 相鄰欄位用明確、拉開色相的文字顏色 */
-#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:800!important}
-#registrations .registration-detail-table tbody td:nth-child(2){color:#76529A!important;-webkit-text-fill-color:#76529A!important}
-#registrations .registration-detail-table tbody td:nth-child(3){color:#9A6418!important;-webkit-text-fill-color:#9A6418!important}
-#registrations .registration-detail-table tbody td:nth-child(4){color:#176D83!important;-webkit-text-fill-color:#176D83!important}
-#registrations .registration-detail-table tbody td:nth-child(5){color:#B64F45!important;-webkit-text-fill-color:#B64F45!important}
-#registrations .registration-detail-table tbody td:nth-child(6){color:#28734D!important;-webkit-text-fill-color:#28734D!important}
-#registrations .registration-detail-table tbody td:nth-child(7){color:#65458A!important;-webkit-text-fill-color:#65458A!important}
-#registrations .registration-detail-table tbody td:nth-child(8){color:#A04463!important;-webkit-text-fill-color:#A04463!important}
-/* Excel 按鈕：香檳金色、乾淨立體，不使用藍色 */
-#registrations #exportRegistrationBtn{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
-  padding:11px 22px!important;border:1px solid #D7B879!important;border-radius:999px!important;
-  background:linear-gradient(135deg,#FFF9EC 0%,#F2DFB7 52%,#E9D09A 100%)!important;
-  color:#76531F!important;-webkit-text-fill-color:#76531F!important;
-  font-size:14px!important;font-weight:850!important;letter-spacing:.025em!important;
-  box-shadow:0 4px 12px rgba(164,125,54,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
-  transition:transform .18s ease,box-shadow .18s ease!important;
-}
-#registrations #exportRegistrationBtn:hover{
-  background:linear-gradient(135deg,#FFFDF5,#EAD19B)!important;
-  transform:translateY(-2px)!important;box-shadow:0 7px 16px rgba(164,125,54,.22)!important;
-}
-@media(max-width:760px){
-  #registrations .registration-list-heading{font-size:19px!important}
-  #registrations .registration-detail-table tbody td{font-size:14px!important}
-}
-</style>
-
-
-<style id="registration-list-final-white-background-text-only-20261208">
-/* 報名名單最後覆蓋：白底資料格，欄位靠文字色辨識；避免舊版各欄彩色底重新套回 */
-#registrations .registration-group-table tbody tr.registration-trip-summary td,
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(n),
-#registrations .registration-group-table tbody tr.registration-trip-summary:hover td,
-#registrations .registration-detail-table tbody td,
-#registrations .registration-detail-table tbody td:nth-child(n),
-#registrations .registration-detail-table tbody tr:hover td,
-#registrations .registration-detail-table tbody tr:hover td:nth-child(n) {
-  background:#fff!important;background-color:#fff!important;background-image:none!important;filter:none!important;
-}
-#registrations .registration-group-table thead th,
-#registrations .registration-detail-table thead th {
-  background:#f7e4e6!important;background-color:#f7e4e6!important;background-image:none!important;
-  color:#854052!important;-webkit-text-fill-color:#854052!important;border-color:#f0d2d9!important;
-}
-/* summary row text colors: contrast and separation */
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(1),
-#registrations .registration-trip-name {color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important}
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(2) {color:#176D83!important;-webkit-text-fill-color:#176D83!important;font-weight:750!important}
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(3) {color:#98651D!important;-webkit-text-fill-color:#98651D!important;font-weight:750!important}
-#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(4) {color:#60458E!important;-webkit-text-fill-color:#60458E!important;font-weight:750!important}
-/* detailed rows: all white; distinct, readable colors */
-#registrations .registration-detail-table tbody td {font-size:15px!important;line-height:1.65!important;font-weight:650!important}
-#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important}
-#registrations .registration-detail-table tbody td:nth-child(2){color:#76529A!important;-webkit-text-fill-color:#76529A!important}
-#registrations .registration-detail-table tbody td:nth-child(3){color:#9A6418!important;-webkit-text-fill-color:#9A6418!important}
-#registrations .registration-detail-table tbody td:nth-child(4){color:#176D83!important;-webkit-text-fill-color:#176D83!important}
-#registrations .registration-detail-table tbody td:nth-child(5){color:#B64F45!important;-webkit-text-fill-color:#B64F45!important}
-#registrations .registration-detail-table tbody td:nth-child(6){color:#28734D!important;-webkit-text-fill-color:#28734D!important}
-#registrations .registration-detail-table tbody td:nth-child(7){color:#65458A!important;-webkit-text-fill-color:#65458A!important}
-#registrations .registration-detail-table tbody td:nth-child(8){color:#A04463!important;-webkit-text-fill-color:#A04463!important}
-/* heading icon: new clipboard-check motif */
-#registrations .registration-list-heading{font-size:20px!important;line-height:1.25!important;color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important;gap:10px!important}
-#registrations .registration-list-heading-icon{width:23px!important;height:23px!important;min-width:23px!important;flex:0 0 23px!important;display:block!important;color:#2457A6!important;stroke:currentColor!important;background:transparent!important;border:0!important}
-/* Excel export: refined rose-gold / sakura finish */
-#registrations #exportRegistrationBtn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;padding:11px 23px!important;border:1px solid #D4AD78!important;border-radius:999px!important;background:linear-gradient(135deg,#FFF9F2 0%,#F6E5D9 46%,#E9D0A5 100%)!important;color:#754B39!important;-webkit-text-fill-color:#754B39!important;font-size:14px!important;font-weight:850!important;letter-spacing:.035em!important;box-shadow:0 5px 14px rgba(158,104,83,.17),inset 0 1px 0 rgba(255,255,255,.95)!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important}
-#registrations #exportRegistrationBtn .excel-export-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:23px!important;height:23px!important;border-radius:7px!important;background:linear-gradient(145deg,#438B68,#21684C)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:12px!important;font-weight:900!important;box-shadow:0 2px 4px rgba(32,91,62,.2)!important}
-#registrations #exportRegistrationBtn:hover{background:linear-gradient(135deg,#FFFDF8,#F1DCC2)!important;transform:translateY(-2px)!important;box-shadow:0 8px 18px rgba(158,104,83,.23)!important;filter:saturate(1.04)!important}
-@media(max-width:760px){#registrations .registration-list-heading{font-size:19px!important}#registrations .registration-detail-table tbody td{font-size:14px!important}}
 </style>
 
 </body>
