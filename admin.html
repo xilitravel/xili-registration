@@ -744,6 +744,75 @@
 }
 </style>
 
+
+<style id="registration-list-sakura-pink-final-20261208">
+/* 報名管理：以櫻花粉統一表頭，資料格純白，絕不使用整欄彩色底 */
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th{
+  background:#F7E3E9!important;
+  background-color:#F7E3E9!important;
+  background-image:none!important;
+  color:#8B405C!important;
+  -webkit-text-fill-color:#8B405C!important;
+  border-color:#EBCBD7!important;
+}
+/* 全部行程摘要、旅客資料儲存格一律白底（包含 hover 與 nth-child 舊樣式） */
+#registrations .registration-group-table tbody td,
+#registrations .registration-group-table tbody td:nth-child(n),
+#registrations .registration-group-table tbody tr:hover td,
+#registrations .registration-group-table tbody tr:hover td:nth-child(n),
+#registrations .registration-detail-table tbody td,
+#registrations .registration-detail-table tbody td:nth-child(n),
+#registrations .registration-detail-table tbody tr:hover td,
+#registrations .registration-detail-table tbody tr:hover td:nth-child(n){
+  background:#FFFFFF!important;
+  background-color:#FFFFFF!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* 名稱／序號用藍，出生日期用紫，身分欄用茶金文字，電話用青綠，
+   上車點用珊瑚紅／森林綠，意願用紫，房型用莓紅；只染字，不染底 */
+#registrations .registration-group-table tbody td:nth-child(1),
+#registrations .registration-trip-name,
+#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:750!important}
+#registrations .registration-detail-table tbody td:nth-child(2){color:#7052A0!important;-webkit-text-fill-color:#7052A0!important}
+#registrations .registration-detail-table tbody td:nth-child(3){color:#9A6A24!important;-webkit-text-fill-color:#9A6A24!important}
+#registrations .registration-detail-table tbody td:nth-child(4){color:#247783!important;-webkit-text-fill-color:#247783!important}
+#registrations .registration-detail-table tbody td:nth-child(5){color:#B65B50!important;-webkit-text-fill-color:#B65B50!important}
+#registrations .registration-detail-table tbody td:nth-child(6){color:#347A59!important;-webkit-text-fill-color:#347A59!important}
+#registrations .registration-detail-table tbody td:nth-child(7){color:#7652A1!important;-webkit-text-fill-color:#7652A1!important}
+#registrations .registration-detail-table tbody td:nth-child(8){color:#A13E66!important;-webkit-text-fill-color:#A13E66!important}
+/* 人數／繳費狀態：取消黃色，改為柔和粉紫膠囊 */
+#registrations .registration-count-pill{
+  background:#FBEAF0!important;border-color:#E8C5D4!important;
+  color:#8B405C!important;-webkit-text-fill-color:#8B405C!important;
+}
+#registrations .registration-status-pill{
+  background:#F2EAF8!important;border-color:#DCCBEA!important;
+  color:#7652A1!important;-webkit-text-fill-color:#7652A1!important;
+}
+/* Excel 匯出按鈕：櫻花粉亮面，不再使用香檳黃 */
+#registrations #exportRegistrationBtn,
+#registrations button#exportRegistrationBtn,
+#registrations .export-excel-btn{
+  background:linear-gradient(135deg,#FBE8EF 0%,#F3C9D9 52%,#EBAFC7 100%)!important;
+  background-color:#F3C9D9!important;
+  color:#873F5B!important;-webkit-text-fill-color:#873F5B!important;
+  border:1px solid #DFA1BA!important;
+  box-shadow:0 4px 12px rgba(174,91,125,.18),inset 0 1px 0 rgba(255,255,255,.85)!important;
+}
+#registrations #exportRegistrationBtn:hover,
+#registrations button#exportRegistrationBtn:hover,
+#registrations .export-excel-btn:hover{
+  background:linear-gradient(135deg,#F7D7E3,#EBAFC7)!important;
+  transform:translateY(-1px)!important;
+}
+#registrations #exportRegistrationBtn .excel-export-mark{
+  background:#FFFFFF!important;color:#2E8B57!important;
+  border:1px solid #D7E8DC!important;border-radius:5px!important;
+}
+</style>
+
 </head>
 
 <body class="admin-body">
