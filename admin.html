@@ -836,12 +836,22 @@
   font-weight:700!important;
 }
 </style>
-
-<style id="registration-list-operation-center-and-icon-v1">
-#registrations .registration-list-heading .registration-list-title-icon{width:25px!important;height:25px!important;flex:0 0 25px!important;display:inline-block!important;color:#2457A6!important}
-#registrations .registration-group-table thead th:last-child,#registrations .registration-group-table tbody tr.registration-trip-summary>td:last-child{text-align:center!important}
-#registrations .registration-group-table tbody tr.registration-trip-summary>td:last-child .registration-group-actions{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important}
-#registrations .registration-group-table tbody tr.registration-trip-summary>td:last-child .registration-expand-btn{margin-inline:auto!important}
+<style id="trip-type-purple-and-registration-status-caramel-20261209">
+/* 行程列表：類型紫色與報名狀態焦糖色；只作用於各自徽章 */
+#trips .trip-admin-table tbody#tripsTableBody .trip-type-chip{
+  color:#68439A!important;
+  -webkit-text-fill-color:#68439A!important;
+  background:#EEE5FA!important;
+  border-color:#D8C4EF!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75)!important;
+}
+#trips .trip-admin-table tbody#tripsTableBody .trip-status-chip{
+  color:#8B4E24!important;
+  -webkit-text-fill-color:#8B4E24!important;
+  background:#FBE0C2!important;
+  border-color:#EBC69D!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
 </style>
 </head>
 
@@ -1236,12 +1246,7 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M8 3.5h8a2 2 0 0 1 2 2v15H6v-15a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M9 3.5v-1h6v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-<circle cx="9.2" cy="9" r="1.15" fill="currentColor"/>
-<path d="M12 9h3.2M8.2 13h7M8.2 16.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-</svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="2.5" cy="5.5" r="1" fill="currentColor"/><circle cx="2.5" cy="12" r="1" fill="currentColor"/><circle cx="2.5" cy="18.5" r="1" fill="currentColor"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
@@ -1503,7 +1508,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261209-reg-list-icon-remove-subtitle-center-action-v1"></script>
+  <script src="admin.js?v=20261209-type-purple-status-caramel-v1"></script>
 
 
   <style id="registration-grouped-layout-v1">
