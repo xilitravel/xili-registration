@@ -9602,12 +9602,3 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   border-color: #D8E7F3 !important;
   box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
 }
-
-/* 行程管理列表六欄內文配色覆蓋 */
-#trips .trip-name-text{color:#C2185B!important;-webkit-text-fill-color:#C2185B!important;background:#FFE0ED!important;border:1px solid #F5BFD6!important;border-radius:999px!important;padding:6px 13px!important;display:inline-block!important}
-#trips .trip-deadline-text{color:#267A45!important;-webkit-text-fill-color:#267A45!important;background:#D9F7E3!important;border:1px solid #B9E9CA!important;border-radius:999px!important;padding:6px 13px!important}
-#trips .trip-date-chip{background:#D8F0FF!important;background-image:none!important;background-color:#D8F0FF!important;border-color:#B8DDF5!important;box-shadow:0 1px 4px rgba(23,105,170,.08)!important;color:#1769AA!important;-webkit-text-fill-color:#1769AA!important}
-#trips .trip-date-chip small,#trips .trip-date-chip strong{color:#1769AA!important;-webkit-text-fill-color:#1769AA!important}
-#trips .trip-type-chip{color:#7B3FA1!important;-webkit-text-fill-color:#7B3FA1!important;background:#E9D7FF!important;border:1px solid #D7BDF4!important}
-#trips .trip-departure-text{color:#8A6500!important;-webkit-text-fill-color:#8A6500!important;background:#FFF0A8!important;border:1px solid #F2DE82!important;border-radius:999px!important;padding:6px 13px!important;display:inline-block!important}
-#trips .trip-status-chip{color:#8B4E24!important;-webkit-text-fill-color:#8B4E24!important;background:#FBE0C2!important;border:1px solid #EFC99F!important}

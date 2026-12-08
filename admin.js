@@ -2047,25 +2047,53 @@ function renderRegistrations() {
   tbody.innerHTML = Array.from(groups.values()).map((group, index) => {
     const id = `reg-group-${index}`;
     const people = group.items.length;
-    const paymentOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order =>
-      String(order.tripId ?? "") === String(group.key) ||
-      (String(order.tripName ?? "").trim() && String(order.tripName).trim() === String(group.name).trim())
+    const normalizePaymentStatus = value => String(value ?? "")
+      .trim().toLowerCase().replace(/[\\s　]/g, "");
+    const paidStatuses = new Set([
+      "已結清","已付款","已繳費","付款完成","繳費完成","已核帳","settled","paid","completed"
+    ]);
+    const pendingStatuses = new Set([
+      "待付款","部分付款","待核帳","未付款","待確認","pending","unpaid","partiallypaid"
+    ]);
+    const tripIdentity = value => String(value ?? "").trim().toLowerCase();
+    const orderTripId = order => order.tripId ?? order.tripID ?? order.trip_id ??
+      order.trip ?? order.tripNo ?? order.tripNumber ?? "";
+    const orderTripName = order => order.tripName ?? order.tripTitle ?? order.journeyName ??
+      order.trip_name ?? order.trip ?? "";
+    const paymentOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order => {
+      const orderId = tripIdentity(orderTripId(order));
+      const orderName = tripIdentity(orderTripName(order));
+      const groupId = tripIdentity(group.key);
+      const groupName = tripIdentity(group.name);
+      return (orderId && groupId && orderId === groupId) ||
+        (orderName && groupName && orderName === groupName);
+    });
+    const getOrderStatus = order => normalizePaymentStatus(
+      order.paymentStatus ?? order.paymentState ?? order.payment_status ??
+      order.payStatus ?? order.status ?? order.statusText
     );
-    const paidStatuses = new Set(["已結清","已付款","付款完成","paid","completed"]);
-    const pendingStatuses = new Set(["待付款","部分付款","待核帳","未付款","pending","unpaid"]);
-    const normalizePaymentStatus = value => String(value ?? "").trim().toLowerCase();
-    const paidPeople = paymentOrders.filter(order => paidStatuses.has(normalizePaymentStatus(order.paymentStatus ?? order.paymentState ?? order.status)))
-      .reduce((sum,order)=>sum+(Number(order.travelerCount)||1),0);
-    const pendingPeople = paymentOrders.filter(order => pendingStatuses.has(normalizePaymentStatus(order.paymentStatus ?? order.paymentState ?? order.status)))
-      .reduce((sum,order)=>sum+(Number(order.travelerCount)||1),0);
-    const hasOrderStatus = paymentOrders.length > 0;
-    const fallbackPaid = group.items.filter(item => paidStatuses.has(normalizePaymentStatus(item.paymentStatus ?? item.paymentState))).length;
-    const fallbackPending = group.items.filter(item => pendingStatuses.has(normalizePaymentStatus(item.paymentStatus ?? item.paymentState))).length;
-    const paid = hasOrderStatus ? paidPeople : fallbackPaid;
-    const pending = hasOrderStatus ? pendingPeople : fallbackPending;
-    const paySummary = paid || pending || hasOrderStatus
+    const getOrderPeople = order => Number(
+      order.travelerCount ?? order.peopleCount ?? order.passengerCount ??
+      order.quantity ?? order.people ?? order.count
+    ) || 1;
+    const paidPeople = paymentOrders.filter(order => paidStatuses.has(getOrderStatus(order)))
+      .reduce((sum,order)=>sum+getOrderPeople(order),0);
+    const pendingPeople = paymentOrders.filter(order => pendingStatuses.has(getOrderStatus(order)))
+      .reduce((sum,order)=>sum+getOrderPeople(order),0);
+    const fallbackPaid = group.items.filter(item => paidStatuses.has(normalizePaymentStatus(
+      item.paymentStatus ?? item.paymentState ?? item.payment_status ?? item.payStatus
+    ))).length;
+    const fallbackPending = group.items.filter(item => pendingStatuses.has(normalizePaymentStatus(
+      item.paymentStatus ?? item.paymentState ?? item.payment_status ?? item.payStatus
+    ))).length;
+    const paid = paidPeople || fallbackPaid;
+    const pending = pendingPeople || fallbackPending;
+    const hasKnownPayment = paid > 0 || pending > 0;
+    const paySummary = hasKnownPayment
       ? `已付款 ${paid} 人${pending ? `／待處理 ${pending} 人` : ""}`
-      : "尚無繳費狀態";
+      : paymentOrders.length
+        ? "付款資料已建立（狀態待確認）"
+        : "尚無繳費狀態";
     const details = group.items.map(item => `
       <tr>
         <td>${escapeHTML(item.name)}</td>
