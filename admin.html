@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261204-trip-header-v43">
+<link rel="stylesheet" href="admin.css?v=20261208-registration-list-blue-tripstyle-v1">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1087,7 +1087,7 @@
 
           <div class="admin-section-header">
 
-            <h3>報名資料列表</h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12"/><path d="m3.5 4.8 1.3 1.3 2.1-2.5M3.5 11.8l1.3 1.3 2.1-2.5M3.5 18.8l1.3 1.3 2.1-2.5"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               📥 匯出 Excel
@@ -1422,148 +1422,164 @@
 }
 </style>
 
-  
-<style id="registration-list-redesign-v3">
-/* Actual redesign targeting the live #registrations markup and JS-generated classes */
-#registrations .admin-card:has(#registrationsTableBody){
-  padding:clamp(20px,2.5vw,34px)!important;
-  border:1px solid #e8cbd8!important;border-radius:26px!important;
-  background:linear-gradient(160deg,#fff 0%,#fffafd 55%,#fff5f9 100%)!important;
-  box-shadow:0 16px 42px rgba(128,64,91,.11),0 2px 8px rgba(128,64,91,.04)!important;
+  <style id="registration-list-unified-sakura-v2">
+    /* 報名資料列表：統一櫻花粉色系，不再每欄各自不同底色 */
+    #registrations .admin-card:has(#registrationsTableBody){
+      background:#fffdfd!important;
+      border:1px solid #ecd9e1!important;
+      border-radius:22px!important;
+      box-shadow:0 8px 24px rgba(142,83,108,.07)!important;
+      padding:26px 28px!important;
+    }
+    #registrations .registration-group-table{
+      border-spacing:0 8px!important;
+      border-collapse:separate!important;
+      width:100%;
+    }
+    #registrations .registration-group-table thead th{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      color:#89556a!important;
+      border-color:#ead3dd!important;
+      font-size:14px!important;
+      font-weight:800!important;
+      padding:16px 18px!important;
+    }
+    #registrations .registration-trip-summary td,
+    #registrations .registration-trip-summary td:nth-child(n),
+    #registrations .registration-trip-summary td:first-child,
+    #registrations .registration-trip-summary td:last-child{
+      background:#fff9fc!important;
+      background-image:none!important;
+      color:#765464!important;
+      border-top:1px solid #ecdce4!important;
+      border-bottom:1px solid #ecdce4!important;
+      box-shadow:none!important;
+    }
+    #registrations .registration-trip-summary:hover td{
+      background:#fff3f8!important;
+      background-image:none!important;
+    }
+    #registrations .registration-trip-summary td:first-child{
+      border-left:1px solid #ecdce4!important;
+      border-radius:14px 0 0 14px!important;
+    }
+    #registrations .registration-trip-summary td:last-child{
+      border-right:1px solid #ecdce4!important;
+      border-radius:0 14px 14px 0!important;
+    }
+    #registrations .registration-trip-name{color:#87536a!important}
+    #registrations .registration-trip-meta{color:#a17f90!important}
+    #registrations .registration-count-pill{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      border-color:#e8cbd8!important;
+      color:#925c73!important;
+      box-shadow:none!important;
+    }
+    #registrations .registration-status-pill,
+    #registrations .registration-status-pill.paid,
+    #registrations .registration-status-pill.cancelled{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      border-color:#e8cbd8!important;
+      color:#925c73!important;
+    }
+    #registrations .registration-expand-btn,
+    #registrations #exportRegistrationBtn{
+      background:#f5e5eb!important;
+      background-image:none!important;
+      border:1px solid #e3c3d1!important;
+      color:#89556a!important;
+      box-shadow:0 3px 10px rgba(142,83,108,.08)!important;
+    }
+    #registrations .registration-expand-btn:hover,
+    #registrations #exportRegistrationBtn:hover{
+      background:#efd8e2!important;
+    }
+    #registrations .registration-detail-wrap{
+      background:#fff9fc!important;
+      background-image:none!important;
+      border-color:#ead3dd!important;
+    }
+    #registrations .registration-detail-table thead th{
+      background:#f5e5eb!important;
+      color:#89556a!important;
+    }
+    #registrations .registration-detail-table tbody td{
+      background:#fffdfd!important;
+      color:#765464!important;
+      border-color:#f0e1e8!important;
+    }
+    @media(max-width:760px){
+      #registrations .admin-card:has(#registrationsTableBody){padding:15px!important}
+    }
+  </style>
+
+
+<style id="registration-list-trip-management-style-20261208">
+/* 報名資料列表：對齊行程管理的藍色列表標題、表頭與文字層級 */
+#registrations .admin-card:has(#registrationsTableBody) {
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  align-self:start !important; padding:20px 24px 22px !important;
 }
-#registrations .admin-section-header{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;
-  gap:18px!important;padding:0 0 22px!important;margin:0 0 26px!important;
-  border-bottom:1px solid #f0dce5!important;
+#registrations .admin-card:has(#registrationsTableBody) > .admin-table-wrapper {
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  overflow:visible !important; margin:0 !important; padding:0 !important;
 }
-#registrations .admin-section-header h3{
-  margin:0!important;display:flex!important;align-items:center!important;gap:12px!important;
-  font-size:clamp(21px,1.8vw,27px)!important;font-weight:850!important;
-  color:#88465f!important;letter-spacing:.045em!important;
+#registrations .registration-list-heading {
+  display:inline-flex !important; align-items:center !important; justify-content:flex-start !important;
+  gap:10px !important; margin:0 !important; padding:0 !important;
+  color:#2457A6 !important; -webkit-text-fill-color:#2457A6 !important;
+  font-size:27px !important; font-weight:900 !important; line-height:1.2 !important;
 }
-#registrations .admin-section-header h3:before{
-  content:"名單";display:inline-flex;align-items:center;justify-content:center;
-  width:42px;height:42px;border-radius:14px;
-  background:linear-gradient(145deg,#f8e4ed,#eecbdc);
-  color:#a45b79;font-size:12px;font-weight:900;letter-spacing:0;
-  box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(160,85,119,.12);
+#registrations .registration-list-heading-icon {
+  display:block !important; width:27px !important; height:27px !important;
+  min-width:27px !important; flex:0 0 27px !important;
+  color:#2457A6 !important; stroke:currentColor !important; stroke-width:2.4 !important;
 }
-#registrations #exportRegistrationBtn{
-  min-height:44px!important;padding:11px 20px!important;border-radius:999px!important;
-  background:linear-gradient(135deg,#f9e8ef,#f0d5e1)!important;
-  border:1px solid #e5c4d3!important;color:#874a63!important;
-  font-weight:800!important;box-shadow:0 5px 15px rgba(151,76,107,.12)!important;
+#registrations .registration-group-table {
+  border-collapse:separate !important; border-spacing:0 !important;
+  width:100% !important; margin-top:10px !important;
 }
-#registrations #exportRegistrationBtn:hover{transform:translateY(-1px);filter:saturate(1.05)}
-#registrations .registration-group-table{
-  width:100%!important;border-collapse:separate!important;border-spacing:0 13px!important;
-  min-width:680px!important;
+/* 與行程管理 trip-admin-table 相同的表頭色與深色文字 */
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th {
+  background:#f7e4e6 !important; background-image:none !important;
+  color:#854052 !important; -webkit-text-fill-color:#854052 !important;
+  border-color:#f0d2d9 !important; font-weight:800 !important;
 }
-#registrations .registration-group-table thead th{
-  background:#f3e2e9!important;background-image:none!important;
-  color:#875269!important;border:0!important;
-  padding:17px 22px!important;font-size:13px!important;font-weight:850!important;
-  letter-spacing:.055em!important;text-transform:none!important;
+#registrations .registration-group-table thead th {
+  padding:13px 16px !important; font-size:15px !important;
 }
-#registrations .registration-group-table thead th:first-child{border-radius:16px 0 0 16px!important}
-#registrations .registration-group-table thead th:last-child{text-align:right!important;border-radius:0 16px 16px 0!important;padding-right:28px!important}
-#registrations .registration-trip-summary td{
-  background:linear-gradient(120deg,#fff 0%,#fffafd 65%,#fff7fb 100%)!important;
-  border-top:1px solid #ecd9e3!important;border-bottom:1px solid #ecd9e3!important;
-  padding:23px 22px!important;vertical-align:middle!important;
-  transition:background .18s ease,box-shadow .18s ease!important;
+#registrations .registration-trip-summary td {
+  color:#59434a !important; -webkit-text-fill-color:#59434a !important;
+  background:#fffdfd !important; background-image:none !important;
+  border-top:1px solid #ead6df !important; border-bottom:1px solid #ead6df !important;
+  padding:15px 16px !important;
 }
-#registrations .registration-trip-summary td:first-child{
-  border-left:1px solid #ecd9e3!important;border-radius:19px 0 0 19px!important;
-  box-shadow:inset 5px 0 0 #d68eac!important;padding-left:29px!important;
+#registrations .registration-trip-summary td:first-child {
+  border-left:1px solid #ead6df !important;
+  box-shadow:inset 4px 0 0 #d68aa8 !important;
 }
-#registrations .registration-trip-summary td:last-child{
-  border-right:1px solid #ecd9e3!important;border-radius:0 19px 19px 0!important;
-  padding-right:25px!important;
+#registrations .registration-trip-summary td:last-child {
+  border-right:1px solid #ead6df !important;
 }
-#registrations .registration-trip-summary:hover td{
-  background:linear-gradient(120deg,#fffafd,#fff0f6)!important;
-  box-shadow:0 7px 20px rgba(151,76,107,.07)!important;
+#registrations .registration-trip-name {
+  color:#2457A6 !important; -webkit-text-fill-color:#2457A6 !important;
+  font-weight:850 !important;
 }
-#registrations .registration-trip-main{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important}
-#registrations .registration-trip-name{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-width:60px!important;min-height:42px!important;padding:7px 18px!important;
-  border-radius:13px!important;background:linear-gradient(135deg,#f8e5ed,#f1d4e1)!important;
-  color:#87465f!important;font-size:21px!important;font-weight:900!important;
-  box-shadow:inset 0 1px 0 #fff,0 3px 9px rgba(155,78,109,.08)!important;
+#registrations .registration-trip-meta {color:#66758D !important; -webkit-text-fill-color:#66758D !important;}
+#registrations .registration-detail-table tbody td {
+  color:#59434a !important; -webkit-text-fill-color:#59434a !important;
+  background:#fffdfd !important; border-color:#f0e1e8 !important;
 }
-#registrations .registration-trip-meta{font-size:12px!important;color:#ad8b9b!important;letter-spacing:.025em!important}
-#registrations .registration-count-pill{
-  min-width:78px!important;min-height:48px!important;padding:11px 19px!important;
-  border:1px solid #ebcbd9!important;border-radius:16px!important;
-  background:linear-gradient(145deg,#fbeaf1,#f3dce7)!important;
-  color:#a14d70!important;font-size:19px!important;font-weight:900!important;
-  box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(163,76,112,.08)!important;
-}
-#registrations .registration-status-pill{
-  max-width:190px!important;min-height:42px!important;padding:11px 17px!important;
-  border:1px solid #e9d4df!important;border-radius:14px!important;
-  background:#f8edf2!important;color:#93647a!important;
-  font-size:13px!important;font-weight:800!important;line-height:1.45!important;
-  white-space:normal!important;text-align:center!important;
-}
-#registrations .registration-group-actions{display:flex!important;justify-content:flex-end!important}
-#registrations .registration-expand-btn{
-  min-width:142px!important;min-height:46px!important;padding:12px 18px!important;
-  border:1px solid #e3c0d0!important;border-radius:999px!important;
-  background:linear-gradient(135deg,#f8e5ed,#efd2df)!important;
-  color:#874a63!important;font-size:14px!important;font-weight:850!important;
-  box-shadow:0 5px 14px rgba(151,76,107,.11),inset 0 1px 0 #fff!important;
-  transition:transform .16s ease,box-shadow .16s ease,background .16s ease!important;
-}
-#registrations .registration-expand-btn:hover{
-  transform:translateY(-2px)!important;background:linear-gradient(135deg,#f2d6e3,#e9bfd2)!important;
-  box-shadow:0 8px 18px rgba(151,76,107,.16)!important;
-}
-#registrations .registration-detail-row>td{padding:0 10px 15px!important;background:transparent!important;border:0!important}
-#registrations .registration-detail-wrap{
-  padding:19px!important;border:1px solid #e9d2de!important;border-radius:21px!important;
-  background:linear-gradient(145deg,#fff9fc,#fff1f7)!important;
-  box-shadow:inset 0 1px 0 #fff,0 7px 20px rgba(143,76,105,.06)!important;
-}
-#registrations .registration-detail-table{
-  width:100%!important;min-width:920px!important;border-collapse:separate!important;
-  border-spacing:0!important;border:1px solid #ead6e0!important;border-radius:14px!important;
-  overflow:hidden!important;background:#fff!important;
-}
-#registrations .registration-detail-table thead th{
-  padding:15px 14px!important;background:#f2e1e9!important;color:#86516a!important;
-  border:0!important;border-bottom:1px solid #e8d0dc!important;
-  font-size:12px!important;font-weight:850!important;letter-spacing:.035em!important;
-}
-#registrations .registration-detail-table tbody td{
-  padding:16px 14px!important;background:#fff!important;color:#725666!important;
-  border:0!important;border-bottom:1px solid #f0e2e9!important;
-  font-size:13px!important;line-height:1.6!important;
-}
-#registrations .registration-detail-table tbody tr:nth-child(even) td{background:#fff8fb!important}
-#registrations .registration-detail-table tbody tr:hover td{background:#fff0f6!important}
-#registrations .registration-detail-table tbody tr:last-child td{border-bottom:0!important}
-#registrations .registration-detail-table .admin-btn{
-  min-height:34px!important;padding:7px 13px!important;border-radius:999px!important;
-  border:1px solid #e5c6d4!important;background:#fff!important;color:#92536e!important;
-  font-size:12px!important;font-weight:800!important;
-}
-#registrations .registration-empty-note,#registrations #registrationsTableBody .empty-data{
-  padding:36px 20px!important;border:1px dashed #e6cbd8!important;border-radius:17px!important;
-  background:#fffafd!important;color:#a48695!important;text-align:center!important;
-}
-@media(max-width:760px){
-  #registrations .admin-card:has(#registrationsTableBody){padding:14px!important;border-radius:19px!important}
-  #registrations .admin-section-header{align-items:flex-start!important;flex-wrap:wrap!important}
-  #registrations .registration-group-table{min-width:650px!important}
-  #registrations .registration-trip-summary td{padding:15px 11px!important}
-  #registrations .registration-trip-summary td:first-child{padding-left:15px!important}
-  #registrations .registration-trip-name{min-height:35px!important;font-size:17px!important}
-  #registrations .registration-count-pill{min-width:58px!important;min-height:40px!important;font-size:15px!important}
-  #registrations .registration-expand-btn{min-width:112px!important;min-height:39px!important;padding:9px 12px!important;font-size:12px!important}
-  #registrations .registration-detail-wrap{padding:10px!important}
+#registrations .registration-detail-table tbody tr:hover td {background:#fff8fb !important;}
+@media(max-width:760px) {
+  #registrations .admin-card:has(#registrationsTableBody) {padding:14px 12px 16px !important;}
+  #registrations .registration-list-heading {font-size:23px !important;}
+  #registrations .registration-group-table thead th {padding:11px 8px !important;}
+  #registrations .registration-trip-summary td {padding:12px 8px !important;}
 }
 </style>
 
