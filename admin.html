@@ -2042,40 +2042,59 @@
 </style>
 
 
-<style id="registration-badge-and-white-detail-header-fix-20261208">
-/* 行程摘要：保留白色卡片，只用徽章色彩區分，不讓所有控制項都粉色 */
+<style id="registration-distinct-text-colors-v4-20261208">
+/* 摘要區：三個相鄰資訊使用三種明確色系，保留白底 */
 #registrations .registration-count-pill{
- background:#EAF1FB!important;background-color:#EAF1FB!important;background-image:none!important;
- border:1px solid #C8D9F0!important;color:#315F98!important;-webkit-text-fill-color:#315F98!important;
- box-shadow:0 2px 7px rgba(49,95,152,.08)!important;
+ background:#EAF1FB!important;border-color:#C8D9F0!important;
+ color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
 }
-#registrations .registration-status-pill,
-#registrations .registration-status-pill.paid,
-#registrations .registration-status-pill.cancelled{
- background:#FFF0D8!important;background-color:#FFF0D8!important;background-image:none!important;
- border:1px solid #EAD1A1!important;color:#8A6427!important;-webkit-text-fill-color:#8A6427!important;
- box-shadow:0 2px 7px rgba(138,100,39,.08)!important;
+#registrations .registration-status-pill{
+ background:#FFF0D8!important;border-color:#EAD1A1!important;
+ color:#8A6427!important;-webkit-text-fill-color:#8A6427!important;
 }
 #registrations .registration-expand-btn{
- background:#E9EDFC!important;background-color:#E9EDFC!important;background-image:none!important;
- border:1px solid #C7D0F0!important;color:#4D5794!important;-webkit-text-fill-color:#4D5794!important;
- box-shadow:0 3px 9px rgba(77,87,148,.10)!important;
+ background:#EDE9FA!important;border-color:#D2C9EF!important;
+ color:#5B4C9A!important;-webkit-text-fill-color:#5B4C9A!important;
 }
-#registrations .registration-expand-btn:hover{
- background:#DDE4F8!important;background-color:#DDE4F8!important;
+/* 名單資料：每欄用不同且不相鄰近似的文字色，資料格保持白底 */
+#registrations .registration-detail-table tbody td{
+ background:#FFFFFF!important;background-color:#FFFFFF!important;
 }
-/* 名單內層欄位表頭：純白底，不使用彩虹色或粉色分欄 */
-#registrations .registration-detail-table thead th,
-#registrations .registration-detail-table thead th:nth-child(n){
- background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
- color:#89536A!important;-webkit-text-fill-color:#89536A!important;
- border-top:1px solid #EBCBD7!important;border-bottom:1px solid #EBCBD7!important;
- border-left-color:#EBCBD7!important;border-right-color:#EBCBD7!important;
+/* 名單序號：寶藍 */
+#registrations .registration-detail-table tbody td:nth-child(1){
+ color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:800!important;
 }
-/* 名單資料列一律白底，色彩只用在文字 */
-#registrations .registration-detail-table tbody td,
-#registrations .registration-detail-table tbody tr:hover td{
- background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+/* 出生年月日：葡萄紫 */
+#registrations .registration-detail-table tbody td:nth-child(2){
+ color:#7652A1!important;-webkit-text-fill-color:#7652A1!important;font-weight:700!important;
+}
+/* 身分證欄：焦糖棕（遮罩符號及查看按鈕） */
+#registrations .registration-detail-table tbody td:nth-child(3){
+ color:#9A6A25!important;-webkit-text-fill-color:#9A6A25!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(3) .admin-btn,
+#registrations .registration-detail-table tbody td:nth-child(3) button{
+ color:#9A6A25!important;-webkit-text-fill-color:#9A6A25!important;
+}
+/* 電話：藍綠 */
+#registrations .registration-detail-table tbody td:nth-child(4){
+ color:#007C91!important;-webkit-text-fill-color:#007C91!important;font-weight:800!important;
+}
+/* 上車點1：磚紅 */
+#registrations .registration-detail-table tbody td:nth-child(5){
+ color:#B65348!important;-webkit-text-fill-color:#B65348!important;font-weight:700!important;
+}
+/* 上車點2：森林綠 */
+#registrations .registration-detail-table tbody td:nth-child(6){
+ color:#27815B!important;-webkit-text-fill-color:#27815B!important;font-weight:700!important;
+}
+/* 同意人鏡：深紫 */
+#registrations .registration-detail-table tbody td:nth-child(7){
+ color:#654A91!important;-webkit-text-fill-color:#654A91!important;font-weight:700!important;
+}
+/* 房型：莓果紅 */
+#registrations .registration-detail-table tbody td:nth-child(8){
+ color:#A13E66!important;-webkit-text-fill-color:#A13E66!important;font-weight:700!important;
 }
 </style>
 
