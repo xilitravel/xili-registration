@@ -1553,9 +1553,9 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
-        <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
+        <td class="trip-name-column"><span class="trip-name-chip">${escapeHTML(name)}</span></td>
+        <td class="trip-formation-column"><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
+        <td class="trip-departure-date-column"><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
         <td><span class="trip-people-chip ${countClass}"><span class="trip-people-icon" aria-hidden="true">♟</span>${escapeHTML(countText)}</span></td>
