@@ -2200,17 +2200,24 @@
 </style>
 
 
-<style id="trip-management-header-sakura-gradient-20261208">
-/* 行程列表表頭：統一櫻花粉漸變，僅表頭套用，不改資料列及按鈕 */
-#trips .trip-list-card .trip-admin-table thead th,
-#trips .trip-list-card .trip-admin-table thead tr,
-#trips .trip-list-card .trip-admin-table thead{
-  background:linear-gradient(135deg,#FCEAF0 0%,#F7DDE7 48%,#F1C6D6 100%)!important;
-  background-color:#F7DDE7!important;
-  background-image:linear-gradient(135deg,#FCEAF0 0%,#F7DDE7 48%,#F1C6D6 100%)!important;
-  color:#85445D!important;
-  -webkit-text-fill-color:#85445D!important;
-  border-color:#E7BDCD!important;
+
+\n<style id="trip-management-header-single-strip-gradient-20261208">
+/* 行程列表：整條表頭共用一張漸層，不讓每個欄位各自重複漸層 */
+.trip-list-card .trip-admin-table thead {
+  background: linear-gradient(135deg, #F8B7D4, #F6C8DF) !important;
+  background-color: #F6C8DF !important;
+}
+.trip-list-card .trip-admin-table thead tr {
+  background: linear-gradient(135deg, #F8B7D4, #F6C8DF) !important;
+  background-color: transparent !important;
+}
+.trip-list-card .trip-admin-table thead th {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #85445D !important;
+  -webkit-text-fill-color: #85445D !important;
+  border-color: rgba(133,68,93,.16) !important;
 }
 </style>
 \n</body>
