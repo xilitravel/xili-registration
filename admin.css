@@ -9624,3 +9624,43 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   text-shadow:none!important;
 }
 
+
+/* 2026-12-09 囍莉旅遊｜六色字色加深：直接色碼，避免 CSS 變數/舊規則覆蓋 */
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-name-text {
+ color:#A96F88!important;-webkit-text-fill-color:#A96F88!important;
+ background-color:#F8EDF2!important;background-image:none!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-formation-chip {
+ color:#6F9B80!important;-webkit-text-fill-color:#6F9B80!important;
+ background-color:#EFF6F1!important;background-image:none!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip small,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip strong {
+ color:#6489AD!important;-webkit-text-fill-color:#6489AD!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip {
+ background-color:#EFF4F9!important;background-image:none!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip small,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip strong {
+ background:transparent!important;background-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-type-chip {
+ color:#8873AD!important;-webkit-text-fill-color:#8873AD!important;
+ background-color:#F3EFF8!important;background-image:none!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-departure-text {
+ color:#AA9638!important;-webkit-text-fill-color:#AA9638!important;
+ background-color:#F0EAC5!important;background-image:none!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-status-chip {
+ color:#98765D!important;-webkit-text-fill-color:#98765D!important;
+ background-color:#F7F0E9!important;background-image:none!important;
+ opacity:1!important;filter:none!important;text-shadow:none!important;
+}
