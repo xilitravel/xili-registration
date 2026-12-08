@@ -836,6 +836,27 @@
   font-weight:700!important;
 }
 </style>
+
+
+
+
+<style id="xili-trip-list-final-palette-live-selector-fix-20261209">
+/* 最終修正：直接鎖定實際行程 tbody 與徽章 class；清除舊版透明度/濾鏡造成的洗淡 */
+#trips #tripsTableBody, #trips #tripsTableBody tr, #trips #tripsTableBody td { opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(1), #trips #tripsTableBody td:nth-child(1) * { color:#D6AFC1!important; -webkit-text-fill-color:#D6AFC1!important; opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(1) :is(.trip-name-chip,.trip-name-badge,span,button,a) { background:#F8EDF2!important; background-color:#F8EDF2!important; border-color:#EAD7E0!important; }
+#trips #tripsTableBody td:nth-child(2), #trips #tripsTableBody td:nth-child(2) * { color:#AFCBB8!important; -webkit-text-fill-color:#AFCBB8!important; opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(2) :is(span,button,a,.trip-deadline-text,[class*="formation"],[class*="deadline"]) { background:#EFF6F1!important; background-color:#EFF6F1!important; border-color:#DCE9E0!important; }
+#trips #tripsTableBody td:nth-child(3), #trips #tripsTableBody td:nth-child(3) * { color:#B3C8DD!important; -webkit-text-fill-color:#B3C8DD!important; opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(3) :is(.trip-date-chip,span,button,a) { background:#EFF4F9!important; background-color:#EFF4F9!important; border-color:#DCE6F0!important; }
+#trips #tripsTableBody td:nth-child(4), #trips #tripsTableBody td:nth-child(4) * { color:#C5B6D8!important; -webkit-text-fill-color:#C5B6D8!important; opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(4) :is(.trip-type-chip,span,button,a) { background:#F3EFF8!important; background-color:#F3EFF8!important; border-color:#E4DDED!important; }
+#trips #tripsTableBody td:nth-child(5), #trips #tripsTableBody td:nth-child(5) * { color:#AA9638!important; -webkit-text-fill-color:#AA9638!important; opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(5) :is(.trip-departure-text,span,button,a) { background:#F0EAC5!important; background-color:#F0EAC5!important; border-color:#E5DCA9!important; }
+#trips #tripsTableBody td:nth-child(7), #trips #tripsTableBody td:nth-child(7) * { color:#CDB49F!important; -webkit-text-fill-color:#CDB49F!important; opacity:1!important; filter:none!important; }
+#trips #tripsTableBody td:nth-child(7) :is(.trip-status-chip,span,button,a) { background:#F7F0E9!important; background-color:#F7F0E9!important; border-color:#E9DCCF!important; }
+/* 人數第六欄及操作第八欄完全不碰 */
+</style>
 </head>
 
 <body class="admin-body">
@@ -2384,18 +2405,25 @@
   background:var(--chip-bg)!important;
   color:var(--chip-text)!important; -webkit-text-fill-color:var(--chip-text)!important;
 }
-#registrations .registration-detail-table tbody td:nth-child(1) .reg-field-chip {--chip-text:#5DA9D6;--chip-bg:#EAF5FC;--chip-border:#C7E3F3}
-#registrations .registration-detail-table tbody td:nth-child(2) .reg-field-chip {--chip-text:#E88B52;--chip-bg:#FFF1E7;--chip-border:#F6D2B9}
-#registrations .registration-detail-table tbody td:nth-child(3) .reg-field-chip {--chip-text:#69B982;--chip-bg:#EAF7EE;--chip-border:#C8E8D2}
-#registrations .registration-detail-table tbody td:nth-child(4) .reg-field-chip {--chip-text:#CC6868;--chip-bg:#FCECEC;--chip-border:#F0C6C6}
-#registrations .registration-detail-table tbody td:nth-child(5) .reg-field-chip {--chip-text:#D9AD32;--chip-bg:#FFF7DD;--chip-border:#F0E0A8}
-#registrations .registration-detail-table tbody td:nth-child(6) .reg-field-chip {--chip-text:#9B75CB;--chip-bg:#F2EAFB;--chip-border:#DCCCF1}
-#registrations .registration-detail-table tbody td:nth-child(7) .reg-field-chip {--chip-text:#637D9C;--chip-bg:#EDF2F7;--chip-border:#D0DBE7}
-#registrations .registration-detail-table tbody td:nth-child(8) .reg-field-chip {--chip-text:#A87548;--chip-bg:#F8EFE7;--chip-border:#E8D3C0}
+#registrations .registration-detail-table tbody td:nth-child(1) .reg-field-chip {--chip-text:#438FBF;--chip-bg:#EAF4FC;--chip-border:#C7E3F3}
+#registrations .registration-detail-table tbody td:nth-child(2) .reg-field-chip {--chip-text:#D8793D;--chip-bg:#FFF0E5;--chip-border:#F0CDB5}
+#registrations .registration-detail-table tbody td:nth-child(3) .reg-field-chip {--chip-text:#4F9F69;--chip-bg:#EAF6EE;--chip-border:#C4E4CF}
+#registrations .registration-detail-table tbody td:nth-child(4) .reg-field-chip {--chip-text:#B95555;--chip-bg:#FCEBED;--chip-border:#EFC5C9}
+#registrations .registration-detail-table tbody td:nth-child(5) .reg-field-chip {--chip-text:#D4B23A;--chip-bg:#FFF3D6;--chip-border:#EEDCA8}
+#registrations .registration-detail-table tbody td:nth-child(6) .reg-field-chip {--chip-text:#8058B5;--chip-bg:#F2EAFB;--chip-border:#DCCCF1}
+#registrations .registration-detail-table tbody td:nth-child(7) .reg-field-chip {--chip-text:#4E6989;--chip-bg:#EAF0F7;--chip-border:#D0DBE7}
+#registrations .registration-detail-table tbody td:nth-child(8) .reg-field-chip {--chip-text:#8E5E35;--chip-bg:#F6EDE5;--chip-border:#E8D3C0}
 /* 保留證件查看按鈕原樣，不加欄位底色 */
 #registrations .registration-detail-table tbody td .admin-btn,
 #registrations .registration-detail-table tbody td button,
 #registrations .registration-detail-table tbody td a {background:initial!important;}
+/* 身分證遮罩星號只顯示字元，不套圓角徽章／底色 */
+#registrations .registration-detail-table tbody td:nth-child(3) .identity-mask-star {
+  display:inline!important; padding:0!important; margin:0!important;
+  border:0!important; border-radius:0!important; background:transparent!important;
+  box-shadow:none!important; color:#4F9F69!important;
+  -webkit-text-fill-color:#4F9F69!important;
+}
 </style>
 <script id="registration-detail-color-chip-wrap-20261208-v2">
 (function(){
@@ -2408,8 +2436,14 @@
         Array.from(td.childNodes).forEach(node=>{
           if(node.nodeType===Node.TEXT_NODE && node.textContent.trim()){
             const span=document.createElement('span');
-            span.className='reg-field-chip';
-            span.textContent=node.textContent.trim();
+            const plain=node.textContent.trim();
+            if(td.cellIndex===2 && /^[＊*✱✳]+$/.test(plain)){
+              span.className='identity-mask-star';
+              span.textContent=plain;
+            } else {
+              span.className='reg-field-chip';
+              span.textContent=plain;
+            }
             td.replaceChild(span,node);
           }
         });
@@ -2499,6 +2533,71 @@
 #registrations .registration-list-heading-icon { display:none!important; }
 #registrations .registration-list-heading .registration-list-title-icon path {
   stroke:#2457A6!important;
+}
+</style>
+
+
+<style id="registration-detail-user-palette-20261209">
+/* 報名明細欄位：依使用者指定色票覆蓋舊版欄位顏色 */
+#registrations .registration-detail-table tbody td:nth-child(1),
+#registrations .registration-detail-table tbody td:nth-child(1) * { color:#438FBF!important; }
+#registrations .registration-detail-table tbody td:nth-child(1) .badge,
+#registrations .registration-detail-table tbody td:nth-child(1) .pill,
+#registrations .registration-detail-table tbody td:nth-child(1) .chip {
+  background:#EAF4FC!important;border-color:#C9E2F4!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(2),
+#registrations .registration-detail-table tbody td:nth-child(2) * { color:#D8793D!important; }
+#registrations .registration-detail-table tbody td:nth-child(2) .badge,
+#registrations .registration-detail-table tbody td:nth-child(2) .pill,
+#registrations .registration-detail-table tbody td:nth-child(2) .chip {
+  background:#FFF0E5!important;border-color:#F2D5BF!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(3),
+#registrations .registration-detail-table tbody td:nth-child(3) * { color:#4F9F69!important; }
+#registrations .registration-detail-table tbody td:nth-child(3) .badge,
+#registrations .registration-detail-table tbody td:nth-child(3) .pill,
+#registrations .registration-detail-table tbody td:nth-child(3) .chip {
+  background:#EAF6EE!important;border-color:#CBE6D4!important;
+}
+/* 身分證遮罩星號保持純文字，不加圓圈底 */
+#registrations .registration-detail-table tbody td:nth-child(3) .badge,
+#registrations .registration-detail-table tbody td:nth-child(3) .pill,
+#registrations .registration-detail-table tbody td:nth-child(3) .chip { box-shadow:none!important;border-radius:0!important; }
+#registrations .registration-detail-table tbody td:nth-child(4),
+#registrations .registration-detail-table tbody td:nth-child(4) * { color:#B95555!important; }
+#registrations .registration-detail-table tbody td:nth-child(4) .badge,
+#registrations .registration-detail-table tbody td:nth-child(4) .pill,
+#registrations .registration-detail-table tbody td:nth-child(4) .chip {
+  background:#FCEBED!important;border-color:#F0CDD2!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(5),
+#registrations .registration-detail-table tbody td:nth-child(5) * { color:#D4B23A!important; }
+#registrations .registration-detail-table tbody td:nth-child(5) .badge,
+#registrations .registration-detail-table tbody td:nth-child(5) .pill,
+#registrations .registration-detail-table tbody td:nth-child(5) .chip {
+  background:#FFF3D6!important;border-color:#EEDFA5!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(6),
+#registrations .registration-detail-table tbody td:nth-child(6) * { color:#8058B5!important; }
+#registrations .registration-detail-table tbody td:nth-child(6) .badge,
+#registrations .registration-detail-table tbody td:nth-child(6) .pill,
+#registrations .registration-detail-table tbody td:nth-child(6) .chip {
+  background:#F2EAFB!important;border-color:#DCCCF0!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(7),
+#registrations .registration-detail-table tbody td:nth-child(7) * { color:#4E6989!important; }
+#registrations .registration-detail-table tbody td:nth-child(7) .badge,
+#registrations .registration-detail-table tbody td:nth-child(7) .pill,
+#registrations .registration-detail-table tbody td:nth-child(7) .chip {
+  background:#EAF0F7!important;border-color:#CAD8E8!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(8),
+#registrations .registration-detail-table tbody td:nth-child(8) * { color:#8E5E35!important; }
+#registrations .registration-detail-table tbody td:nth-child(8) .badge,
+#registrations .registration-detail-table tbody td:nth-child(8) .pill,
+#registrations .registration-detail-table tbody td:nth-child(8) .chip {
+  background:#F6EDE5!important;border-color:#E6D1BE!important;
 }
 </style>
 
@@ -2592,78 +2691,6 @@
 }
 </style>
 
-<style id="xili-trip-list-six-colors-final-20261209-v2">
-/* 囍莉旅遊｜行程列表六欄最終色碼覆蓋：以使用者提供色碼為準 */
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(1) *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(1) * {
-  color:#D6AFC1 !important; -webkit-text-fill-color:#D6AFC1 !important;
-  opacity:1 !important; filter:none !important; text-shadow:none !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(1) .trip-name-chip,
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(1) > *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(1) > * {
-  background:#F8EDF2 !important; background-color:#F8EDF2 !important;
-  background-image:none !important; border-color:#EAD7E0 !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(2) *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(2) * {
-  color:#AFCBB8 !important; -webkit-text-fill-color:#AFCBB8 !important;
-  opacity:1 !important; filter:none !important; text-shadow:none !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(2) > *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(2) > * {
-  background:#EFF6F1 !important; background-color:#EFF6F1 !important;
-  background-image:none !important; border-color:#DCE9E0 !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(3) *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(3) * {
-  color:#B3C8DD !important; -webkit-text-fill-color:#B3C8DD !important;
-  opacity:1 !important; filter:none !important; text-shadow:none !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(3) > *,
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(3) .trip-date-chip,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(3) > *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(3) .trip-date-chip {
-  background:#EFF4F9 !important; background-color:#EFF4F9 !important;
-  background-image:none !important; border-color:#DCE6F0 !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(4) *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(4) * {
-  color:#C5B6D8 !important; -webkit-text-fill-color:#C5B6D8 !important;
-  opacity:1 !important; filter:none !important; text-shadow:none !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(4) > *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(4) > * {
-  background:#F3EFF8 !important; background-color:#F3EFF8 !important;
-  background-image:none !important; border-color:#E4DDED !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(5) *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(5) * {
-  color:#AA9638 !important; -webkit-text-fill-color:#AA9638 !important;
-  opacity:1 !important; filter:none !important; text-shadow:none !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(5) > *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(5) > * {
-  background:#F0EAC5 !important; background-color:#F0EAC5 !important;
-  background-image:none !important; border-color:#E5DCA9 !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(7) *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(7) * {
-  color:#CDB49F !important; -webkit-text-fill-color:#CDB49F !important;
-  opacity:1 !important; filter:none !important; text-shadow:none !important;
-}
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(7) > *,
-#trips .trip-admin-table tbody#tripsTableBody tr td:nth-child(7) > * {
-  background:#F7F0E9 !important; background-color:#F7F0E9 !important;
-  background-image:none !important; border-color:#E9DCCF !important;
-}
-/* 不把色塊擴散到整欄；維持徽章本身形狀 */
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(1),
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(2),
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(3),
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(4),
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(5),
-#trips table.trip-admin-table tbody#tripsTableBody tr td:nth-child(7) {
-  background:transparent !important; background-color:transparent !important;
-}
-</style>
+
+
+
