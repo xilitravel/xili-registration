@@ -2458,34 +2458,49 @@
 }
 </style>
 
+</body>
+</html>
 
-<style id="xili-trip-color-tone-final-20261209">
-/* 最後一層精準覆蓋：行程名稱柔粉、成團確定日薄荷綠、出發地暖金；只作用於各自徽章，不染整欄 */
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(1) { background:transparent!important; background-color:transparent!important; }
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(1) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(1) > * > * {
-  color:#D66B8C!important; -webkit-text-fill-color:#D66B8C!important;
-  background:#FFF0F5!important; background-color:#FFF0F5!important;
-  border-color:#F3D0DD!important;
+<style id="xili-all-admin-list-headers-one-continuous-three-stop-pink-20261209">
+/* 囍莉旅遊｜行程、報名、繳費、上車地點列表：整個表頭一條連續三段櫻花粉漸層
+   不讓每個 th 各自上色；中間色只作為漸層色標，不切成欄位色塊。 */
+:root {
+  --xili-list-header-pink-left: #F7C6D7;
+  --xili-list-header-pink-mid: #EFB9CB;
+  --xili-list-header-pink-right: #E9ACC1;
 }
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(2) {
-  background:transparent!important; background-color:transparent!important; background-image:none!important;
+.trip-list-card .trip-admin-table thead,
+.trip-list-card .trip-admin-table thead tr,
+#registrations .registration-group-table thead,
+#registrations .registration-group-table thead tr,
+#registrations .registration-detail-table thead,
+#registrations .registration-detail-table thead tr,
+#payments .admin-table thead,
+#payments .admin-table thead tr,
+#boarding .admin-table thead,
+#boarding .admin-table thead tr {
+  background: linear-gradient(
+    90deg,
+    var(--xili-list-header-pink-left) 0%,
+    var(--xili-list-header-pink-mid) 50%,
+    var(--xili-list-header-pink-right) 100%
+  ) !important;
+  background-color: var(--xili-list-header-pink-left) !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--xili-list-header-pink-left) 0%,
+    var(--xili-list-header-pink-mid) 50%,
+    var(--xili-list-header-pink-right) 100%
+  ) !important;
 }
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(2) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(2) > * > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(2) span,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(2) b {
-  color:#267A45!important; -webkit-text-fill-color:#267A45!important;
-  background:#D9F7E3!important; background-color:#D9F7E3!important;
-  border-color:#B7E8C8!important;
-}
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > * > * {
-  color:#A96F08!important; -webkit-text-fill-color:#A96F08!important;
-  background:#FFF1B8!important; background-color:#FFF1B8!important;
-  border-color:#F2D982!important;
+.trip-list-card .trip-admin-table thead th,
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th,
+#payments .admin-table thead th,
+#boarding .admin-table thead th {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 </style>
 
-</body>
-</html>
