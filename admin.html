@@ -1229,7 +1229,7 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8.5A2.5 2.5 0 0 1 19 6v14H5V6a2.5 2.5 0 0 1 2.5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 2.5h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.2" cy="16.8" r="2.7" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M16.2 16.8l.7.7 1.3-1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m3 5.5 1.5 1.5L7 4.5M3 11.5 4.5 13 7 10.5M3 17.5 4.5 19 7 16.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
@@ -2142,6 +2142,102 @@
 /* Excel export button: matching sakura, refined pill */
 #registrations #exportRegistrationBtn{background:linear-gradient(135deg,#FFF9FB,#F2D7E2)!important;background-color:#F2D7E2!important;border:1px solid #DDAABD!important;border-radius:999px!important;color:#87465F!important;-webkit-text-fill-color:#87465F!important;font-weight:850!important;box-shadow:0 4px 12px rgba(157,85,116,.16),inset 0 1px 0 #fff!important}
 #registrations #exportRegistrationBtn:hover{background:linear-gradient(135deg,#FFFDFE,#EFC9D9)!important;transform:translateY(-1px)!important}
+</style>
+
+
+<style id="registration-style-single-source-final">
+/* 囍莉旅遊｜報名資料列表最後統一樣式：白色表頭、白底資料、文字分色 */
+#registrations .registration-list-heading{
+  font-size:20px!important;line-height:1.25!important;font-weight:800!important;
+  color:#24578F!important;-webkit-text-fill-color:#24578F!important;gap:10px!important;
+}
+#registrations .registration-list-heading-icon{
+  width:22px!important;height:22px!important;min-width:22px!important;flex:0 0 22px!important;
+  color:#24578F!important;stroke:currentColor!important;background:transparent!important;border:0!important;
+}
+/* 所有表頭統一白底，不再是粉色或彩虹分欄 */
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th,
+#registrations .registration-detail-table thead th:nth-child(n){
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  color:#87536A!important;-webkit-text-fill-color:#87536A!important;
+  border-color:#E8CBD6!important;border-top:1px solid #E8CBD6!important;border-bottom:1px solid #E8CBD6!important;
+}
+/* 摘要區整列保持白底 */
+#registrations .registration-group-table tbody tr.registration-trip-summary td,
+#registrations .registration-group-table tbody tr.registration-trip-summary:hover td{
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border-color:#EADCE3!important;box-shadow:none!important;filter:none!important;
+}
+#registrations .registration-trip-name,
+#registrations .registration-group-table tbody tr.registration-trip-summary td:nth-child(1){
+  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important;
+}
+/* 圓角資訊徽章有底色，彼此色相明顯不同 */
+#registrations .registration-count-pill{
+  background:#E4F2EA!important;background-color:#E4F2EA!important;background-image:none!important;
+  border:1px solid #BBDCCB!important;color:#28734D!important;-webkit-text-fill-color:#28734D!important;
+  box-shadow:0 2px 7px rgba(40,115,77,.09)!important;
+}
+#registrations .registration-status-pill,
+#registrations .registration-status-pill.paid,
+#registrations .registration-status-pill.cancelled{
+  background:#FBE3EB!important;background-color:#FBE3EB!important;background-image:none!important;
+  border:1px solid #E9BDCF!important;color:#A04463!important;-webkit-text-fill-color:#A04463!important;
+  box-shadow:0 2px 7px rgba(160,68,99,.09)!important;
+}
+#registrations .registration-expand-btn{
+  background:#EDE8F7!important;background-color:#EDE8F7!important;background-image:none!important;
+  border:1px solid #D1C3E8!important;color:#65458A!important;-webkit-text-fill-color:#65458A!important;
+  box-shadow:0 3px 8px rgba(101,69,138,.10)!important;
+}
+#registrations .registration-expand-btn:hover{
+  background:#E3DAF2!important;background-color:#E3DAF2!important;
+}
+/* 名單明細：每格純白底，字色依欄位區分；相鄰欄位不使用近似色 */
+#registrations .registration-detail-wrap{
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border-color:#EADCE3!important;
+}
+#registrations .registration-detail-table tbody td,
+#registrations .registration-detail-table tbody tr:hover td,
+#registrations .registration-detail-table tbody td:nth-child(n){
+  background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+  border-color:#F0E3E9!important;box-shadow:none!important;filter:none!important;
+  font-size:15px!important;line-height:1.65!important;font-weight:650!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(1){color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important}
+#registrations .registration-detail-table tbody td:nth-child(2){color:#76529A!important;-webkit-text-fill-color:#76529A!important}
+#registrations .registration-detail-table tbody td:nth-child(3){color:#9A6418!important;-webkit-text-fill-color:#9A6418!important}
+#registrations .registration-detail-table tbody td:nth-child(4){color:#087F8C!important;-webkit-text-fill-color:#087F8C!important}
+#registrations .registration-detail-table tbody td:nth-child(5){color:#B64F45!important;-webkit-text-fill-color:#B64F45!important}
+#registrations .registration-detail-table tbody td:nth-child(6){color:#28734D!important;-webkit-text-fill-color:#28734D!important}
+#registrations .registration-detail-table tbody td:nth-child(7){color:#65458A!important;-webkit-text-fill-color:#65458A!important}
+#registrations .registration-detail-table tbody td:nth-child(8){color:#A04463!important;-webkit-text-fill-color:#A04463!important}
+/* Excel 匯出：精緻櫻花粉膠囊 */
+#registrations #exportRegistrationBtn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  padding:11px 23px!important;border:1px solid #DDAABD!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#FFF9FB 0%,#F3D6E1 58%,#E8B9CC 100%)!important;
+  color:#87465F!important;-webkit-text-fill-color:#87465F!important;font-size:14px!important;
+  font-weight:850!important;letter-spacing:.025em!important;
+  box-shadow:0 5px 14px rgba(157,85,116,.16),inset 0 1px 0 #FFFFFF!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#registrations #exportRegistrationBtn .excel-export-mark{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:23px!important;height:23px!important;border-radius:7px!important;
+  background:linear-gradient(145deg,#438B68,#21684C)!important;color:#FFFFFF!important;
+  -webkit-text-fill-color:#FFFFFF!important;font-size:12px!important;font-weight:900!important;
+}
+#registrations #exportRegistrationBtn:hover{
+  background:linear-gradient(135deg,#FFFDFE,#EFC9D9)!important;transform:translateY(-2px)!important;
+  box-shadow:0 8px 18px rgba(157,85,116,.22)!important;
+}
+@media(max-width:760px){
+  #registrations .registration-list-heading{font-size:19px!important}
+  #registrations .registration-detail-table tbody td{font-size:14px!important}
+}
 </style>
 
 </body>
