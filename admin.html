@@ -694,6 +694,113 @@
 }
 </style>
 
+
+<style id="registration-list-polish-v1">
+/* 囍莉旅遊｜報名管理名單區精緻化：純樣式覆寫，不改資料或操作邏輯 */
+#registrations .admin-card:has(#registrationsTableBody){
+  padding:clamp(18px,2.2vw,30px)!important;
+  border:1px solid #efd9e3!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,247,251,.96))!important;
+  box-shadow:0 12px 32px rgba(148,77,107,.075),inset 0 1px 0 #fff!important;
+}
+#registrations .admin-section-header{
+  padding:0 2px 17px!important;margin-bottom:22px!important;
+  border-bottom:1px solid #f0dce5!important;
+}
+#registrations .admin-section-header h3{
+  display:flex;align-items:center;gap:10px;
+  font-size:clamp(20px,1.65vw,25px)!important;
+  letter-spacing:.035em!important;color:#92516c!important;
+}
+#registrations .admin-section-header h3:before{
+  content:"";width:5px;height:25px;border-radius:8px;
+  background:linear-gradient(180deg,#d98eae,#edc2d4);display:inline-block;
+}
+#registrations #exportRegistrationBtn{
+  min-height:43px;padding:11px 22px!important;font-size:14px!important;
+}
+#registrations .registration-group-table{
+  border-spacing:0 12px!important;min-width:720px!important;
+}
+#registrations .registration-group-table thead th{
+  padding:15px 19px!important;font-size:13px!important;
+  letter-spacing:.04em;background:linear-gradient(110deg,#f7e7ee,#f2e1e8)!important;
+  border-color:#ead4de!important;
+}
+#registrations .registration-trip-summary td{
+  padding:21px 19px!important;background:#fff!important;
+  border-top:1px solid #ead9e2!important;border-bottom:1px solid #ead9e2!important;
+}
+#registrations .registration-trip-summary:hover td{
+  background:#fff9fc!important;
+}
+#registrations .registration-trip-summary td:first-child{
+  box-shadow:inset 4px 0 0 #d58baa, inset 0 1px 0 #fff!important;
+}
+#registrations .registration-trip-name{
+  font-size:19px!important;color:#7f405c!important;font-weight:900!important;
+}
+#registrations .registration-trip-meta{
+  font-size:12px!important;color:#b092a0!important;
+}
+#registrations .registration-count-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:64px;padding:10px 17px!important;border-radius:999px!important;
+  font-size:15px;font-weight:850;background:#f8e5ed!important;
+  border-color:#efd0de!important;color:#a34d71!important;
+}
+#registrations .registration-status-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:39px;padding:9px 15px!important;border-radius:999px!important;
+  font-size:13px!important;font-weight:750;white-space:normal!important;
+}
+#registrations .registration-group-actions{align-items:center}
+#registrations .registration-expand-btn{
+  min-width:126px;min-height:42px;padding:10px 17px!important;
+  font-size:14px!important;letter-spacing:.02em;
+}
+#registrations .registration-detail-row>td{padding:0 10px 14px!important}
+#registrations .registration-detail-wrap{
+  padding:17px!important;border-radius:19px!important;
+  background:linear-gradient(135deg,#fffafd,#fff4f8)!important;
+  border-color:#ead3de!important;
+}
+#registrations .registration-detail-table{
+  min-width:900px!important;border-spacing:0!important;
+  border:1px solid #efdee6;border-radius:12px;overflow:hidden;
+}
+#registrations .registration-detail-table thead th{
+  padding:14px 12px!important;font-size:12px!important;
+  background:#f4e4eb!important;color:#86536a!important;
+  border-bottom:1px solid #ead5df;
+}
+#registrations .registration-detail-table tbody td{
+  padding:14px 12px!important;font-size:13px!important;
+  line-height:1.55;border-bottom:1px solid #f0e3e9!important;
+  background:rgba(255,255,255,.72);
+}
+#registrations .registration-detail-table tbody tr:nth-child(even) td{background:#fff8fb}
+#registrations .registration-detail-table tbody tr:hover td{background:#fff0f6}
+#registrations .registration-detail-table .admin-btn{
+  padding:6px 13px!important;font-weight:750!important;
+}
+#registrations #registrationsTableBody .empty-data{
+  padding:42px 20px!important;background:#fffafd;
+  border:1px dashed #e7cbd8;border-radius:15px;
+  color:#a48694!important;font-size:14px;
+}
+@media(max-width:760px){
+  #registrations .admin-card:has(#registrationsTableBody){padding:14px!important}
+  #registrations .registration-group-table{min-width:650px!important}
+  #registrations .registration-trip-summary td{padding:15px 12px!important}
+  #registrations .registration-trip-name{font-size:16px!important}
+  #registrations .registration-count-pill{min-width:52px;padding:8px 12px!important;font-size:13px}
+  #registrations .registration-expand-btn{min-width:108px;min-height:38px;font-size:12px!important}
+  #registrations .registration-detail-wrap{padding:10px!important}
+}
+</style>
+
 </head>
 
 <body class="admin-body">
