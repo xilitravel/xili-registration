@@ -9578,11 +9578,11 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
    The older #trips .trip-date-chip !important rule in this stylesheet was
    overriding the previous admin.html-only patch. Keep date text colors clear. */
 #trips #tripsTableBody .trip-list-row > td:first-child > .trip-date-chip {
-  background: linear-gradient(135deg, #DCEBFA 0%, #C7DDF1 100%) !important;
-  background-color: #DCEBFA !important;
-  background-image: linear-gradient(135deg, #DCEBFA 0%, #C7DDF1 100%) !important;
-  border-color: #AFCDE8 !important;
-  box-shadow: 0 2px 7px rgba(79, 130, 184, .18) !important;
+  background: linear-gradient(135deg, #F1F7FC 0%, #EAF3FA 100%) !important;
+  background-color: #F1F7FC !important;
+  background-image: linear-gradient(135deg, #F1F7FC 0%, #EAF3FA 100%) !important;
+  border-color: #D3E4F2 !important;
+  box-shadow: 0 2px 7px rgba(79, 130, 184, .08) !important;
 }
 #trips #tripsTableBody .trip-list-row > td:first-child > .trip-date-chip small {
   color: #4F82B8 !important; -webkit-text-fill-color: #4F82B8 !important;
