@@ -1170,7 +1170,7 @@
         <div class="admin-card trip-list-card">
           <div class="admin-table-wrapper trip-table-wrapper">
             <table class="admin-table trip-admin-table">
-              <thead><tr><th>出發日期</th><th>成團確定日</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
+              <thead><tr><th>行程名稱</th><th>成團確定日</th><th>出發日期</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
               <tbody id="tripsTableBody">
                 <tr><td colspan="8" class="empty-data">目前尚無行程資料</td></tr>
               </tbody>
@@ -2340,5 +2340,18 @@
 }
 </style>
 
-</body>
+<style id="trip-list-header-match-body-order-20261208">
+/* 行程列表表頭名稱依照目前資料欄位順序：名稱在第1欄、出發日期在第3欄 */
+#trips .trip-admin-table thead th:nth-child(1) { text-align:center !important; }
+#trips .trip-admin-table thead th:nth-child(3) { text-align:center !important; }
+/* 出發日期內文實際位於第3欄，避免把名稱欄套成日期樣式 */
+#trips #tripsTableBody td:nth-child(3) { color:#4F82B8 !important; -webkit-text-fill-color:#4F82B8 !important; }
+#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
+#trips #tripsTableBody td:nth-child(3) [class*="date"],
+#trips #tripsTableBody td:nth-child(3) [class*="Date"] {
+ background:linear-gradient(135deg,#F8FBFE 0%,#EDF5FB 100%) !important;
+ background-color:#F8FBFE !important; border-color:#D8E7F3 !important;
+}
+</style>
+\n</body>
 </html>
