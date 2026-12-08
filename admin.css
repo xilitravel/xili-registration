@@ -9574,104 +9574,53 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
     margin-bottom: 22px !important;
   }
 }
-/* FIX 2026-12-08: trips departure-date chip — force visible blue gradient.
-   The older #trips .trip-date-chip !important rule in this stylesheet was
-   overriding the previous admin.html-only patch. Keep date text colors clear. */
-#trips #tripsTableBody .trip-list-row > td:first-child > .trip-date-chip {
-  background: linear-gradient(135deg, #DCEBFA 0%, #C7DDF1 100%) !important;
-  background-color: #DCEBFA !important;
-  background-image: linear-gradient(135deg, #DCEBFA 0%, #C7DDF1 100%) !important;
-  border-color: #AFCDE8 !important;
-  box-shadow: 0 2px 7px rgba(79, 130, 184, .18) !important;
-}
-#trips #tripsTableBody .trip-list-row > td:first-child > .trip-date-chip small {
-  color: #4F82B8 !important; -webkit-text-fill-color: #4F82B8 !important;
-}
-#trips #tripsTableBody .trip-list-row > td:first-child > .trip-date-chip strong {
-  color: #3976B5 !important; -webkit-text-fill-color: #3976B5 !important;
-}
 
 
-/* FINAL v3: very pale blue date chip only */
-#trips .trip-date-chip,
-#trips #tripsTableBody .trip-date-chip,
-#trips .trip-admin-table tbody td:first-child .trip-date-chip {
-  background: linear-gradient(135deg, #F8FBFE 0%, #EDF5FB 100%) !important;
-  background-color: #F8FBFE !important;
-  background-image: linear-gradient(135deg, #F8FBFE 0%, #EDF5FB 100%) !important;
-  border-color: #D8E7F3 !important;
-  box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
+
+/* 囍莉旅遊｜行程列表莫蘭迪六色：最終覆蓋舊版 CSS */
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-name-text {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  padding:7px 13px!important; min-height:36px!important; border-radius:999px!important;
+  color:var(--trip-name-text)!important; -webkit-text-fill-color:var(--trip-name-text)!important;
+  background:var(--trip-name-bg)!important; background-color:var(--trip-name-bg)!important;
+  border:1px solid #EAD7E0!important; opacity:1!important; filter:none!important;
+  font-weight:900!important; text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-formation-chip {
+  color:var(--trip-confirm-text)!important; -webkit-text-fill-color:var(--trip-confirm-text)!important;
+  background:var(--trip-confirm-bg)!important; background-color:var(--trip-confirm-bg)!important;
+  border:1px solid #DCE9E0!important; opacity:1!important; filter:none!important;
+  text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip {
+  color:var(--trip-date-text)!important; -webkit-text-fill-color:var(--trip-date-text)!important;
+  background:var(--trip-date-bg)!important; background-color:var(--trip-date-bg)!important;
+  border:1px solid #DCE6F0!important; opacity:1!important; filter:none!important;
+  text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip small,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip strong {
+  color:var(--trip-date-text)!important; -webkit-text-fill-color:var(--trip-date-text)!important;
+  background:transparent!important; background-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-type-chip {
+  color:var(--trip-type-text)!important; -webkit-text-fill-color:var(--trip-type-text)!important;
+  background:var(--trip-type-bg)!important; background-color:var(--trip-type-bg)!important;
+  border:1px solid #E4DDED!important; opacity:1!important; filter:none!important;
+  text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-departure-text {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  padding:6px 12px!important; border-radius:999px!important;
+  color:var(--trip-location-text)!important; -webkit-text-fill-color:var(--trip-location-text)!important;
+  background:var(--trip-location-bg)!important; background-color:var(--trip-location-bg)!important;
+  border:1px solid #E5DCA9!important; opacity:1!important; filter:none!important;
+  text-shadow:none!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-status-chip {
+  color:var(--trip-status-text)!important; -webkit-text-fill-color:var(--trip-status-text)!important;
+  background:var(--trip-status-bg)!important; background-color:var(--trip-status-bg)!important;
+  border:1px solid #E9DCCF!important; opacity:1!important; filter:none!important;
+  text-shadow:none!important;
 }
 
-
-/* v146｜依使用者最新色票：行程膠囊與人數區間色標明確分開 */
-#trips .trip-formation-chip {
-  color: #267A45 !important;
-  background: #D9F7E3 !important;
-  border: 1px solid #c3ecd2 !important;
-}
-
-/* 出發地改用暖金色，不沿用人數色標的綠／藍 */
-#trips .trip-departure-text,
-#trips .trip-departure-text::first-letter {
-  color: #9A6B16 !important;
-}
-
-/* 類型使用偏莓紫的字＋極淡薰衣草底，與「40 人」紫色標籤區隔 */
-#trips .trip-type-chip {
-  color: #68418D !important;
-  background: #F8F1FF !important;
-  border: 1px solid #E6D7F5 !important;
-}
-
-/* 報名狀態：指定焦糖棕 */
-#trips .trip-status-chip {
-  color: #8B4E24 !important;
-  background: #FBE0C2 !important;
-  border: 1px solid #EFD0AA !important;
-  font-weight: 800 !important;
-}
-
-
-/* v147｜報名管理：Excel 緊接即時更新、名單專屬文件圖示、操作欄真正置中 */
-#registrations .section-refresh-toolbar {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
-}
-#registrations #exportRegistrationBtn {
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  white-space: nowrap !important;
-}
-#registrations .registration-list-heading {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-#registrations .registration-list-title-icon {
-  width: 27px !important;
-  height: 27px !important;
-  flex: 0 0 27px !important;
-}
-#registrations .registration-trip-meta {
-  display: none !important;
-}
-#registrations .registration-group-table thead th:last-child,
-#registrations .registration-group-table tbody td:last-child {
-  text-align: center !important;
-  vertical-align: middle !important;
-}
-#registrations .registration-group-table thead th:last-child {
-  padding-left: 12px !important;
-  padding-right: 12px !important;
-}
-#registrations .registration-group-actions {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-}
