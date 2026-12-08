@@ -2415,7 +2415,10 @@
         });
         td.querySelectorAll('span, strong, em, small, b, div').forEach(el=>{
           if(el.closest('button,a') || el.classList.contains('admin-btn') || el.classList.contains('reg-field-chip')) return;
-          if(!el.children.length && el.textContent.trim()) el.classList.add('reg-field-chip');
+          if(!el.children.length && el.textContent.trim()) {
+            if(el.textContent.trim()==='*') el.classList.add('reg-id-asterisk');
+            else el.classList.add('reg-field-chip');
+          }
         });
       });
     });
@@ -2432,29 +2435,33 @@
 </script>
 
 
-<style id="trip-type-departure-warm-pastel-20261208">
-/* 行程列表：只調整「類型」與「出發地」徽章，不染整個欄位 */
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(4) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(4) > * > * {
-  color:#7842B8 !important;
-  -webkit-text-fill-color:#7842B8 !important;
-  background:#F3E9FF !important;
-  background-color:#F3E9FF !important;
-  border-color:#DCC8F4 !important;
+<style id="registration-name-id-chip-fine-tune-20261208">
+/* 姓名藍字略微加深；身分證欄改同色系淡底，星號不套圓圈 */
+#registrations .registration-detail-table tbody td:nth-child(1) .reg-field-chip {
+  --chip-text:#438FBF !important;
+  --chip-bg:#EAF5FC !important;
+  --chip-border:#C7E3F3 !important;
+  color:#438FBF !important;
+  -webkit-text-fill-color:#438FBF !important;
 }
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(4) > * {
-  box-shadow:0 1px 4px rgba(120,66,184,.08) !important;
+#registrations .registration-detail-table tbody td:nth-child(3) .reg-field-chip:not(.reg-id-asterisk) {
+  --chip-text:#69B982 !important;
+  --chip-bg:#EAF7EE !important;
+  --chip-border:#C8E8D2 !important;
+  color:#69B982 !important;
+  -webkit-text-fill-color:#69B982 !important;
 }
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > * > * {
-  color:#B88712 !important;
-  -webkit-text-fill-color:#B88712 !important;
-  background:#FFF3B8 !important;
-  background-color:#FFF3B8 !important;
-  border-color:#F0D982 !important;
-}
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > * {
-  box-shadow:0 1px 4px rgba(184,135,18,.08) !important;
+#registrations .registration-detail-table tbody td:nth-child(3) .reg-id-asterisk {
+  display:inline !important;
+  padding:0 !important;
+  margin:0 5px 0 0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  box-shadow:none !important;
+  color:#69B982 !important;
+  -webkit-text-fill-color:#69B982 !important;
 }
 </style>
 
