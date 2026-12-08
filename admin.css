@@ -9664,3 +9664,23 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
  background-color:#F7F0E9!important;background-image:none!important;
  opacity:1!important;filter:none!important;text-shadow:none!important;
 }
+
+
+
+/* 囍莉旅遊｜行程列表彩色膠囊：無邊線；出發地改淡暖黃 */
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-name-text,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-formation-chip,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-type-chip,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-departure-text,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-status-chip,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-people-chip {
+  border:0!important;
+  border-color:transparent!important;
+  outline:0!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-departure-text {
+  background:#F5F0D5!important;
+  background-color:#F5F0D5!important;
+}
+
