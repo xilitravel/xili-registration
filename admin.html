@@ -1229,7 +1229,7 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h8l3 3V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15 3.8V7h3M9 11h6M9 15h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="4" cy="13" r="1.2" fill="currentColor"/><circle cx="4" cy="17" r="1.2" fill="currentColor"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m3 5 1.5 1.5L7 3.8M3 12l1.5 1.5L7 10.8M3 19l1.5 1.5L7 17.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
@@ -1491,7 +1491,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261209-registration-reminder-row-icon-align-v1"></script>
+  <script src="admin.js?v=20261209-trip-column-order-color-v2"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -2586,13 +2586,64 @@
 #registrations .registration-detail-table .dashboard-reminder-card{display:none !important;}
 
 </style>
-<style id="registration-list-final-corrections-20261209">
-#registrations .registration-list-title-icon{display:block!important;width:27px!important;height:27px!important;min-width:27px!important;flex:0 0 27px!important;color:#2457A6!important;stroke:currentColor!important}
-#registrations .registration-list-title-icon path,#registrations .registration-list-title-icon circle{stroke:currentColor!important}
-#registrations .registration-group-table thead th:last-child,#registrations .registration-group-table tbody tr.registration-trip-summary td:last-child{text-align:center!important}
-#registrations .registration-group-actions{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0 auto!important}
-#registrations .registration-expand-btn{margin-left:auto!important;margin-right:auto!important}
-#registrations .registration-trip-meta{display:none!important}
+<style id="xili-trip-list-column-colors-and-order-20261209-v2">
+/* 行程列表欄位順序：名稱｜成團確定日｜出發日期｜類型｜出發地｜報名人數｜報名狀態｜操作 */
+#trips .trip-admin-table thead th:nth-child(1){text-align:center!important;}
+#trips .trip-admin-table tbody#tripsTableBody td.trip-name-column,
+#trips .trip-admin-table tbody#tripsTableBody td.trip-formation-column,
+#trips .trip-admin-table tbody#tripsTableBody td.trip-departure-date-column{ text-align:center!important; vertical-align:middle!important; }
+
+/* 行程名稱：柔和甜心粉，不沿用舊藍色文字 */
+#trips #tripsTableBody .trip-name-chip{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:58px!important;padding:8px 16px!important;border-radius:999px!important;
+  color:#B94F7C!important;-webkit-text-fill-color:#B94F7C!important;
+  background:#FFE0ED!important;background-color:#FFE0ED!important;
+  border:1px solid #F6C4D8!important;font-weight:700!important;
+  box-shadow:0 2px 6px rgba(185,79,124,.08)!important;
+}
+
+/* 成團確定日：薄荷綠；只包住日期徽章，不染整個 td */
+#trips #tripsTableBody .trip-formation-chip{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:42px!important;padding:8px 15px!important;border-radius:999px!important;
+  color:#267A45!important;-webkit-text-fill-color:#267A45!important;
+  background:#D9F7E3!important;background-color:#D9F7E3!important;
+  border:1px solid #C3EBD1!important;font-weight:700!important;
+}
+
+/* 出發日期：天空藍，日期卡只在該欄 */
+#trips #tripsTableBody .trip-date-chip{
+  display:inline-flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;min-width:76px!important;padding:7px 10px!important;
+  border-radius:13px!important;color:#1769AA!important;-webkit-text-fill-color:#1769AA!important;
+  background:linear-gradient(135deg,#F3FAFF 0%,#D8F0FF 100%)!important;
+  background-color:#D8F0FF!important;border:1px solid #C3E5F8!important;
+}
+#trips #tripsTableBody .trip-date-chip small,
+#trips #tripsTableBody .trip-date-chip strong{
+  color:#1769AA!important;-webkit-text-fill-color:#1769AA!important;
+}
+
+/* 類型：淡紫底、紫字；出發地：暖黃底、柔和金棕字 */
+#trips #tripsTableBody .trip-type-chip{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 15px!important;border-radius:999px!important;
+  color:#7650A8!important;-webkit-text-fill-color:#7650A8!important;
+  background:#F3E9FF!important;background-color:#F3E9FF!important;
+  border:1px solid #E0CEF5!important;
+}
+#trips #tripsTableBody .trip-departure-text{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:8px 15px!important;border-radius:999px!important;
+  color:#A87918!important;-webkit-text-fill-color:#A87918!important;
+  background:#FFF3B8!important;background-color:#FFF3B8!important;
+  border:1px solid #F2E09A!important;
+}
+/* Ensure no legacy nth-child chip styles leak onto the row cells */
+#trips #tripsTableBody td:nth-child(1) .trip-date-chip,
+#trips #tripsTableBody td:nth-child(3) .trip-name-text,
+#trips #tripsTableBody td:nth-child(5) .trip-departure-text{all:unset;}
 </style>
 </body>
 </html>

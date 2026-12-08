@@ -1553,9 +1553,9 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
-        <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
+        <td class="trip-name-column"><span class="trip-name-chip">${escapeHTML(name)}</span></td>
+        <td class="trip-formation-column"><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
+        <td class="trip-departure-date-column"><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
         <td><span class="trip-people-chip ${countClass}"><span class="trip-people-icon" aria-hidden="true">♟</span>${escapeHTML(countText)}</span></td>
@@ -2011,15 +2011,6 @@ function renderRegistrations() {
   const filtered = registrationData.filter(item => {
     const tripId = String(item.tripId ?? item.tripName ?? "");
     const tripName = String(item.tripName ?? item.tripId ?? "未命名行程");
-    // 管理員重點提醒是管理總覽的獨立資料，不是報名行程；排除舊 API 混入的提醒工作表紀錄。
-    const reservedReminderNames = new Set(["管理員重點提醒", "管理員提醒", "admin reminders", "admin reminders sheet"]);
-    const normalizedTripName = tripName.trim().toLowerCase();
-    const normalizedTripId = tripId.trim().toLowerCase();
-    const isReminderPseudoRecord = reservedReminderNames.has(normalizedTripName) ||
-      reservedReminderNames.has(normalizedTripId) ||
-      String(item.sourceSheet || item.sheetName || item.dataSource || "").trim() === "管理員重點提醒" ||
-      String(item.recordType || item.type || "").trim().toLowerCase() === "admin-reminder";
-    if (isReminderPseudoRecord) return false;
     const boarding = [item.boarding1, item.boarding2, item.boardingPoint, item.boarding].filter(Boolean).join(" ");
     const status = String(item.paymentStatus ?? item.paymentState ?? item.status ?? "");
     const linkedTrip = (Array.isArray(tripsData) ? tripsData : []).find(trip =>
@@ -2116,7 +2107,7 @@ function renderRegistrations() {
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
-        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
+        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span><span class="registration-trip-meta">此行程報名名單</span></div></td>
         <td><span class="registration-count-pill">${people} 人</span></td>
         <td><span class="registration-status-pill">${escapeHTML(paySummary)}</span></td>
         <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-expand="${id}" aria-expanded="false">＋ 查看名單</button></div></td>
