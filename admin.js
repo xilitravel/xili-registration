@@ -1553,9 +1553,9 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
         <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
+        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
+        <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
         <td><span class="trip-people-chip ${countClass}"><span class="trip-people-icon" aria-hidden="true">♟</span>${escapeHTML(countText)}</span></td>
@@ -2065,7 +2065,7 @@ function renderRegistrations() {
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
-        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
+        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span><span class="registration-trip-meta">此行程報名名單</span></div></td>
         <td><span class="registration-count-pill">${people} 人</span></td>
         <td><span class="registration-status-pill">${escapeHTML(paySummary)}</span></td>
         <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-expand="${id}" aria-expanded="false">＋ 查看名單</button></div></td>
@@ -2242,70 +2242,32 @@ document.getElementById("registrationSearch")?.addEventListener("input", renderR
 
 
 // =====================================================
+// 報名資料匯出
 // =====================================================
-// 囍莉旅遊｜報名資料匯出（Excel 格式化工作表）
-// =====================================================
+
 document.getElementById("exportRegistrationBtn")
   .addEventListener("click", () => {
     const filter = document.getElementById("registrationTripFilter");
     const selectedTrip = filter ? filter.value : "";
-    const rows = registrationData.filter(item =>
-      !selectedTrip ||
-      String(item.tripId) === String(selectedTrip) ||
-      item.tripName === selectedTrip
-    );
+    const rows = registrationData.filter(item => !selectedTrip || String(item.tripId) === String(selectedTrip) || item.tripName === selectedTrip);
     if (!rows.length) {
       alert("目前沒有可匯出的報名資料。");
       return;
     }
-
-    const safe = value => String(value ?? "")
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const headers = ["序號", "行程", "姓名", "出生年月日", "身分證字號（遮罩）", "電話", "上車點1", "上車點2", "同意人鏡", "房型"];
-    const data = rows.map((item, index) => [
-      index + 1, item.tripName, item.name, item.birthDate,
-      maskIdNumber(item.idNumber), item.phone, item.boarding1,
-      item.boarding2, item.photoConsent, item.room
-    ]);
-
-    const body = data.map((row, i) =>
-      `<tr>${row.map((value, col) =>
-        `<td class="c${col}" style="background:#FFFFFF;` +
-        `color:${["#2457A6","#5D4B59","#A04463","#76529A","#9A6418","#176D83","#28734D","#28734D","#65458A","#A04463"][col]};` +
-        `border:1px solid #EADDE5;padding:9px 11px;mso-number-format:"\\\\@";">${safe(value)}</td>`
-      ).join("")}</tr>`
-    ).join("");
-
-    const workbook = `<!DOCTYPE html><html><head><meta charset="utf-8">
-      <style>
-        body{font-family:"Microsoft JhengHei",Arial,sans-serif;color:#5D4B59}
-        table{border-collapse:collapse;width:100%}
-        .title{font-size:20pt;font-weight:bold;color:#2457A6;background:#F5E5EB;padding:16px}
-        .sub{font-size:10pt;color:#7D8795;background:#FFF8FB;padding:9px}
-        th{background:#2457A6;color:#fff;font-weight:bold;padding:11px;border:1px solid #1E4B91}
-        td{font-size:11pt;height:25px}
-        .foot{background:#F5E5EB;color:#81465D;font-weight:bold;padding:10px}
-      </style></head><body>
-      <table>
-        <tr><td class="title" colspan="10">囍莉旅遊｜報名資料名單</td></tr>
-        <tr><td class="sub" colspan="10">行程：${safe(selectedTrip ? (rows[0]?.tripName || selectedTrip) : "全部行程")}　｜　匯出日期：${safe(new Date().toLocaleString("zh-TW"))}　｜　共 ${rows.length} 位旅客</td></tr>
-        <tr>${headers.map(h => `<th>${safe(h)}</th>`).join("")}</tr>
-        ${body}
-        <tr><td class="foot" colspan="10">資料僅供囍莉旅遊行程管理使用；身分證字號已遮罩。</td></tr>
-      </table></body></html>`;
-
-    const blob = new Blob(["\uFEFF", workbook], {type:"application/vnd.ms-excel;charset=utf-8"});
+    const headers = ["行程", "姓名", "出生年月日", "身分證字號", "電話", "上車點1", "上車點2", "同意人鏡", "房型"];
+    const csvRows = [headers, ...rows.map(item => [item.tripName, item.name, item.birthDate, maskIdNumber(item.idNumber), item.phone, item.boarding1, item.boarding2, item.photoConsent, item.room])];
+    const csv = "\uFEFF" + csvRows.map(row => row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `囍莉旅遊_報名名單_${new Date().toISOString().slice(0,10)}.xls`;
-    document.body.appendChild(link);
+    link.download = "囍莉旅遊_報名資料.csv";
     link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    URL.revokeObjectURL(url);
   });
 
+
+// =====================================================
 // 系統設定
 // =====================================================
 
