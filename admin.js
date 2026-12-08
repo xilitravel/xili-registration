@@ -1553,13 +1553,13 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
-        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
-        <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
-        <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
-        <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
+        <td><strong class="trip-name-text" style="color:#D6AFC1!important;-webkit-text-fill-color:#D6AFC1!important;background-color:#F8EDF2!important;background-image:none!important;border-color:#EAD7E0!important;opacity:1!important;filter:none!important;">${escapeHTML(name)}</strong></td>
+        <td><span class="trip-formation-chip" style="color:#AFCBB8!important;-webkit-text-fill-color:#AFCBB8!important;background-color:#EFF6F1!important;background-image:none!important;border-color:#DCE9E0!important;opacity:1!important;filter:none!important;">${escapeHTML(formationDateDisplay)}</span></td>
+        <td><span class="trip-date-chip" style="color:#B3C8DD!important;-webkit-text-fill-color:#B3C8DD!important;background-color:#EFF4F9!important;background-image:none!important;border-color:#DCE6F0!important;opacity:1!important;filter:none!important;"><small style="color:#B3C8DD!important;-webkit-text-fill-color:#B3C8DD!important;background:transparent!important;">${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong style="color:#B3C8DD!important;-webkit-text-fill-color:#B3C8DD!important;background:transparent!important;">${escapeHTML(dateDisplay)}</strong></span></td>
+        <td><span class="trip-type-chip" style="color:#C5B6D8!important;-webkit-text-fill-color:#C5B6D8!important;background-color:#F3EFF8!important;background-image:none!important;border-color:#E4DDED!important;opacity:1!important;filter:none!important;">${escapeHTML(type || "未設定")}</span></td>
+        <td><span class="trip-departure-text" style="color:#AA9638!important;-webkit-text-fill-color:#AA9638!important;background-color:#F0EAC5!important;background-image:none!important;border-color:#E5DCA9!important;opacity:1!important;filter:none!important;">${escapeHTML(departure)}</span></td>
         <td><span class="trip-people-chip ${countClass}"><span class="trip-people-icon" aria-hidden="true">♟</span>${escapeHTML(countText)}</span></td>
-        <td><span class="trip-status-chip">${escapeHTML(registrationStatusText)}</span></td>
+        <td><span class="trip-status-chip" style="color:#CDB49F!important;-webkit-text-fill-color:#CDB49F!important;background-color:#F7F0E9!important;background-image:none!important;border-color:#E9DCCF!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
