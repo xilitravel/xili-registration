@@ -2318,20 +2318,25 @@
 </style>
 
 
-<style id="registration-list-header-gradient-final-20261208">
-/* 報名資料列表主表頭：整條橫向漸層，左淺右深；置於最後避免被舊 CSS 覆蓋 */
-#registrations .registration-group-table thead,
-#registrations .registration-group-table thead tr,
+<style id="registration-list-header-gradient-single-band-20261208">
+/* 報名資料列表：整個表頭共用一條連續漸層，不讓每個欄位各自重啟漸層 */
+#registrations .registration-group-table thead {
+  background: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
+  background-image: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
+}
+#registrations .registration-group-table thead tr {
+  background: transparent !important;
+  background-image: none !important;
+}
+#registrations .registration-group-table thead th,
 #registrations .registration-group-table thead tr th,
 #registrations .registration-group-table thead th:nth-child(n) {
-  background: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
-  background-color: #F2B7C9 !important;
-  background-image: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
-  border-color: #E5A1B7 !important;
-}
-#registrations .registration-group-table thead th {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
   color: #754154 !important;
   -webkit-text-fill-color: #754154 !important;
+  border-color: #E5A1B7 !important;
 }
 </style>
 
