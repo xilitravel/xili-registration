@@ -1512,7 +1512,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261209-palette-inline-priority3"></script>
+  <script src="admin.js?v=20261209-morandi-palette-clean-cascade4"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -2278,65 +2278,9 @@
   -webkit-text-fill-color: #3976B5 !important;
 }
 </style>
-<style id="trip-header-rose-gradient-date-blue-colored-bg-20261208">
-/* 行程列表表頭：整條左淺右深玫瑰粉漸層 */
-.trip-list-card .trip-admin-table thead,
-.trip-list-card .trip-admin-table thead tr {
-  background: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
-  background-color: #F2B7C9 !important;
-}
-.trip-list-card .trip-admin-table thead th {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-}
-/* 出發日期：保留清晰藍色文字，日期框改成有色淡藍漸層，避免白底 */
-.trip-list-card .trip-admin-table tbody td:first-child {
-  color: #4F82B8 !important;
-  -webkit-text-fill-color: #4F82B8 !important;
-}
-.trip-list-card .trip-admin-table tbody td:first-child *,
-.trip-list-card .trip-admin-table tbody td:first-child span,
-.trip-list-card .trip-admin-table tbody td:first-child strong,
-.trip-list-card .trip-admin-table tbody td:first-child small {
-  color: #4F82B8 !important;
-  -webkit-text-fill-color: #4F82B8 !important;
-}
-.trip-list-card .trip-admin-table tbody td:first-child > *,
-.trip-list-card .trip-admin-table tbody td:first-child [class*="date"],
-.trip-list-card .trip-admin-table tbody td:first-child [class*="Date"] {
-  background: linear-gradient(135deg, #DCEBFA 0%, #C7DDF1 100%) !important;
-  background-color: #DCEBFA !important;
-  border-color: #AFCDE8 !important;
-  box-shadow: 0 2px 7px rgba(79,130,184,.12) !important;
-}
-.trip-list-card .trip-admin-table tbody td:first-child strong,
-.trip-list-card .trip-admin-table tbody td:first-child b {
-  color: #3976B5 !important;
-  -webkit-text-fill-color: #3976B5 !important;
-}
-</style>
 
-<style id="FINAL-trip-date-chip-pale-blue-20261208">
-/* 最後覆蓋：只針對行程列表日期小卡，不碰表頭或其他欄位 */
-#trips .trip-date-chip,
-#trips #tripsTableBody .trip-date-chip,
-#trips .trip-admin-table tbody td:first-child .trip-date-chip {
-  background: linear-gradient(135deg, #F8FBFE 0%, #EDF5FB 100%) !important;
-  background-color: #F8FBFE !important;
-  background-image: linear-gradient(135deg, #F8FBFE 0%, #EDF5FB 100%) !important;
-  border-color: #D8E7F3 !important;
-  box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
-}
-#trips .trip-date-chip small {
-  color: #4F82B8 !important;
-  -webkit-text-fill-color: #4F82B8 !important;
-}
-#trips .trip-date-chip strong {
-  color: #3976B5 !important;
-  -webkit-text-fill-color: #3976B5 !important;
-}
-</style>
+
+
 
 
 <style id="registration-list-header-gradient-single-band-20261208">
@@ -2361,19 +2305,7 @@
 }
 </style>
 
-<style id="trip-list-header-match-body-order-20261208">
-/* 行程列表表頭名稱依照目前資料欄位順序：名稱在第1欄、出發日期在第3欄 */
-#trips .trip-admin-table thead th:nth-child(1) { text-align:center !important; }
-#trips .trip-admin-table thead th:nth-child(3) { text-align:center !important; }
-/* 出發日期內文實際位於第3欄，避免把名稱欄套成日期樣式 */
-#trips #tripsTableBody td:nth-child(3) { color:#4F82B8 !important; -webkit-text-fill-color:#4F82B8 !important; }
-#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
-#trips #tripsTableBody td:nth-child(3) [class*="date"],
-#trips #tripsTableBody td:nth-child(3) [class*="Date"] {
- background:linear-gradient(135deg,#F8FBFE 0%,#EDF5FB 100%) !important;
- background-color:#F8FBFE !important; border-color:#D8E7F3 !important;
-}
-</style>
+
 \n
 <style id="xili-export-excel-champagne-gold-20261208">
 /* 報名資料列表｜匯出 Excel：香檳金整顆按鈕漸層 */
@@ -2466,31 +2398,7 @@
 </script>
 
 
-<style id="trip-type-departure-warm-pastel-20261208">
-/* 行程列表：只調整「類型」與「出發地」徽章，不染整個欄位 */
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(4) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(4) > * > * {
-  color:#7842B8 !important;
-  -webkit-text-fill-color:#7842B8 !important;
-  background:#F3E9FF !important;
-  background-color:#F3E9FF !important;
-  border-color:#DCC8F4 !important;
-}
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(4) > * {
-  box-shadow:0 1px 4px rgba(120,66,184,.08) !important;
-}
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > *,
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > * > * {
-  color:#B88712 !important;
-  -webkit-text-fill-color:#B88712 !important;
-  background:#FFF3B8 !important;
-  background-color:#FFF3B8 !important;
-  border-color:#F0D982 !important;
-}
-#trips .trip-admin-table tbody#tripsTableBody td:nth-child(5) > * {
-  box-shadow:0 1px 4px rgba(184,135,18,.08) !important;
-}
-</style>
+
 
 
 <style id="xili-final-list-polish-20261209">
@@ -2645,13 +2553,44 @@
   background-image: none !important;
 }
 </style>
-<style id="xili-palette-six-exact-final-inline3">
-#tripsTableBody .trip-name-text {color:#D6AFC1!important;-webkit-text-fill-color:#D6AFC1!important;background:#F8EDF2!important;background-color:#F8EDF2!important;}
-#tripsTableBody .trip-formation-chip {color:#AFCBB8!important;-webkit-text-fill-color:#AFCBB8!important;background:#EFF6F1!important;background-color:#EFF6F1!important;}
-#tripsTableBody .trip-date-chip,#tripsTableBody .trip-date-chip small,#tripsTableBody .trip-date-chip strong {color:#B3C8DD!important;-webkit-text-fill-color:#B3C8DD!important;}
-#tripsTableBody .trip-date-chip {background:#EFF4F9!important;background-color:#EFF4F9!important;}
-#tripsTableBody .trip-type-chip {color:#C5B6D8!important;-webkit-text-fill-color:#C5B6D8!important;background:#F3EFF8!important;background-color:#F3EFF8!important;}
-#tripsTableBody .trip-departure-text {color:#AA9638!important;-webkit-text-fill-color:#AA9638!important;background:#F0EAC5!important;background-color:#F0EAC5!important;}
-#tripsTableBody .trip-status-chip {color:#CDB49F!important;-webkit-text-fill-color:#CDB49F!important;background:#F7F0E9!important;background-color:#F7F0E9!important;}
+
+\n<style id="xili-trip-list-morandi-six-authoritative-20261209">
+/* 行程列表六色：清除舊版 nth-child 與漸層覆蓋後的唯一規則 */
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > strong.trip-name-text {
+ color:#D6AFC1!important;-webkit-text-fill-color:#D6AFC1!important;
+ background:#F8EDF2!important;background-color:#F8EDF2!important;background-image:none!important;
+ border-color:#EAD7E0!important;opacity:1!important;filter:none!important;
+}
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-formation-chip {
+ color:#AFCBB8!important;-webkit-text-fill-color:#AFCBB8!important;
+ background:#EFF6F1!important;background-color:#EFF6F1!important;background-image:none!important;
+ border-color:#DCE9E0!important;opacity:1!important;filter:none!important;
+}
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-date-chip {
+ color:#B3C8DD!important;-webkit-text-fill-color:#B3C8DD!important;
+ background:#EFF4F9!important;background-color:#EFF4F9!important;background-image:none!important;
+ border-color:#DCE6F0!important;opacity:1!important;filter:none!important;
+}
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-date-chip small,
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-date-chip strong {
+ color:#B3C8DD!important;-webkit-text-fill-color:#B3C8DD!important;
+ background:transparent!important;background-color:transparent!important;
+}
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-type-chip {
+ color:#C5B6D8!important;-webkit-text-fill-color:#C5B6D8!important;
+ background:#F3EFF8!important;background-color:#F3EFF8!important;background-image:none!important;
+ border-color:#E4DDED!important;opacity:1!important;filter:none!important;
+}
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-departure-text {
+ color:#AA9638!important;-webkit-text-fill-color:#AA9638!important;
+ background:#F0EAC5!important;background-color:#F0EAC5!important;background-image:none!important;
+ border-color:#E5DCA9!important;opacity:1!important;filter:none!important;
+}
+#trips table tbody#tripsTableBody > tr.trip-list-row > td > span.trip-status-chip {
+ color:#CDB49F!important;-webkit-text-fill-color:#CDB49F!important;
+ background:#F7F0E9!important;background-color:#F7F0E9!important;background-image:none!important;
+ border-color:#E9DCCF!important;opacity:1!important;filter:none!important;
+}
 </style>
-\n</body>\n</html>\n
+</body>
+\n</html>\n
