@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261208-final-pale-blue-date-v3">
+<link rel="stylesheet" href="admin.css?v=20261208-trip-list-six-color-fields">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1170,7 +1170,7 @@
         <div class="admin-card trip-list-card">
           <div class="admin-table-wrapper trip-table-wrapper">
             <table class="admin-table trip-admin-table">
-              <thead><tr><th>行程名稱</th><th>成團確定日</th><th>出發日期</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
+              <thead><tr><th>出發日期</th><th>成團確定日</th><th>行程名稱</th><th>類型</th><th>出發地</th><th>報名人數</th><th>報名狀態</th><th>操作</th></tr></thead>
               <tbody id="tripsTableBody">
                 <tr><td colspan="8" class="empty-data">目前尚無行程資料</td></tr>
               </tbody>
@@ -2318,73 +2318,40 @@
 </style>
 
 
-<style id="registration-list-header-gradient-single-band-20261208">
-/* 報名資料列表：整個表頭共用一條連續漸層，不讓每個欄位各自重啟漸層 */
-#registrations .registration-group-table thead {
-  background: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
-  background-image: linear-gradient(90deg, #F2B7C9 0%, #E99EB5 100%) !important;
+<style id="trip-list-inner-six-color-fields-20261208">
+/* 行程管理列表內文六欄配色：僅套用膠囊／日期卡，不改表頭、報名人數、操作按鈕或其他頁面 */
+#trips .trip-name-text{
+  color:#C2185B!important;-webkit-text-fill-color:#C2185B!important;
+  background:#FFE0ED!important;border:1px solid #F5BFD6!important;
+  border-radius:999px!important;padding:6px 13px!important;display:inline-block!important;
 }
-#registrations .registration-group-table thead tr {
-  background: transparent !important;
-  background-image: none !important;
+#trips .trip-deadline-text{
+  color:#267A45!important;-webkit-text-fill-color:#267A45!important;
+  background:#D9F7E3!important;border:1px solid #B9E9CA!important;
+  border-radius:999px!important;padding:6px 13px!important;
 }
-#registrations .registration-group-table thead th,
-#registrations .registration-group-table thead tr th,
-#registrations .registration-group-table thead th:nth-child(n) {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  color: #754154 !important;
-  -webkit-text-fill-color: #754154 !important;
-  border-color: #E5A1B7 !important;
+#trips .trip-date-chip{
+  background:#D8F0FF!important;background-image:none!important;
+  background-color:#D8F0FF!important;border-color:#B8DDF5!important;
+  box-shadow:0 1px 4px rgba(23,105,170,.08)!important;
+  color:#1769AA!important;-webkit-text-fill-color:#1769AA!important;
 }
-</style>
-
-<style id="trip-list-header-match-body-order-20261208">
-/* 行程列表表頭名稱依照目前資料欄位順序：名稱在第1欄、出發日期在第3欄 */
-#trips .trip-admin-table thead th:nth-child(1) { text-align:center !important; }
-#trips .trip-admin-table thead th:nth-child(3) { text-align:center !important; }
-/* 出發日期內文實際位於第3欄，避免把名稱欄套成日期樣式 */
-#trips #tripsTableBody td:nth-child(3) { color:#4F82B8 !important; -webkit-text-fill-color:#4F82B8 !important; }
-#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
-#trips #tripsTableBody td:nth-child(3) [class*="date"],
-#trips #tripsTableBody td:nth-child(3) [class*="Date"] {
- background:linear-gradient(135deg,#F8FBFE 0%,#EDF5FB 100%) !important;
- background-color:#F8FBFE !important; border-color:#D8E7F3 !important;
+#trips .trip-date-chip small,#trips .trip-date-chip strong{
+  color:#1769AA!important;-webkit-text-fill-color:#1769AA!important;
 }
-</style>
-\n
-<style id="xili-export-excel-champagne-gold-20261208">
-/* 報名資料列表｜匯出 Excel：香檳金整顆按鈕漸層 */
-#registrations #exportRegistrationBtn,
-#registrations button#exportRegistrationBtn,
-#registrations .export-excel-btn {
-  background: linear-gradient(135deg, #F8E8C8 0%, #EAD09A 52%, #DDBB7A 100%) !important;
-  background-color: #EAD09A !important;
-  border: 1px solid #D4B477 !important;
-  color: #76572B !important;
-  -webkit-text-fill-color: #76572B !important;
-  box-shadow: 0 4px 12px rgba(174, 137, 75, .20), inset 0 1px 0 rgba(255,255,255,.72) !important;
+#trips .trip-type-chip{
+  color:#7B3FA1!important;-webkit-text-fill-color:#7B3FA1!important;
+  background:#E9D7FF!important;border:1px solid #D7BDF4!important;
 }
-#registrations #exportRegistrationBtn:hover,
-#registrations button#exportRegistrationBtn:hover,
-#registrations .export-excel-btn:hover {
-  background: linear-gradient(135deg, #F6E1B8 0%, #E4C487 52%, #D2AB65 100%) !important;
-  background-color: #E4C487 !important;
+#trips .trip-departure-text{
+  color:#8A6500!important;-webkit-text-fill-color:#8A6500!important;
+  background:#FFF0A8!important;border:1px solid #F2DE82!important;
+  border-radius:999px!important;padding:6px 13px!important;display:inline-block!important;
 }
-</style>
-
-
-<style id="registration-detail-column-pastel-text-colors-20261208">
-/* 報名名單明細八欄內文套用指定色碼；不更動表頭、列底色或操作按鈕 */
-#registrations .registration-detail-table tbody td:nth-child(1){color:#9BC9E8!important;-webkit-text-fill-color:#9BC9E8!important}
-#registrations .registration-detail-table tbody td:nth-child(2){color:#F2B18D!important;-webkit-text-fill-color:#F2B18D!important}
-#registrations .registration-detail-table tbody td:nth-child(3){color:#A9D6B5!important;-webkit-text-fill-color:#A9D6B5!important}
-#registrations .registration-detail-table tbody td:nth-child(4){color:#D99A9A!important;-webkit-text-fill-color:#D99A9A!important}
-#registrations .registration-detail-table tbody td:nth-child(5){color:#F0D17A!important;-webkit-text-fill-color:#F0D17A!important}
-#registrations .registration-detail-table tbody td:nth-child(6){color:#C3AFE0!important;-webkit-text-fill-color:#C3AFE0!important}
-#registrations .registration-detail-table tbody td:nth-child(7){color:#8D9BAF!important;-webkit-text-fill-color:#8D9BAF!important}
-#registrations .registration-detail-table tbody td:nth-child(8){color:#B9A18D!important;-webkit-text-fill-color:#B9A18D!important}
+#trips .trip-status-chip{
+  color:#8B4E24!important;-webkit-text-fill-color:#8B4E24!important;
+  background:#FBE0C2!important;border:1px solid #EFC99F!important;
+}
 </style>
 
 </body>
