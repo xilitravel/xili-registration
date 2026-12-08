@@ -2041,5 +2041,43 @@
 #registrations #exportRegistrationBtn:hover{background:linear-gradient(135deg,#FFFDFE,#EFC9D9)!important;transform:translateY(-1px)!important;box-shadow:0 7px 17px rgba(157,85,116,.22),inset 0 1px 0 #FFFFFF!important}
 </style>
 
+
+<style id="registration-badge-and-white-detail-header-fix-20261208">
+/* 行程摘要：保留白色卡片，只用徽章色彩區分，不讓所有控制項都粉色 */
+#registrations .registration-count-pill{
+ background:#EAF1FB!important;background-color:#EAF1FB!important;background-image:none!important;
+ border:1px solid #C8D9F0!important;color:#315F98!important;-webkit-text-fill-color:#315F98!important;
+ box-shadow:0 2px 7px rgba(49,95,152,.08)!important;
+}
+#registrations .registration-status-pill,
+#registrations .registration-status-pill.paid,
+#registrations .registration-status-pill.cancelled{
+ background:#FFF0D8!important;background-color:#FFF0D8!important;background-image:none!important;
+ border:1px solid #EAD1A1!important;color:#8A6427!important;-webkit-text-fill-color:#8A6427!important;
+ box-shadow:0 2px 7px rgba(138,100,39,.08)!important;
+}
+#registrations .registration-expand-btn{
+ background:#E9EDFC!important;background-color:#E9EDFC!important;background-image:none!important;
+ border:1px solid #C7D0F0!important;color:#4D5794!important;-webkit-text-fill-color:#4D5794!important;
+ box-shadow:0 3px 9px rgba(77,87,148,.10)!important;
+}
+#registrations .registration-expand-btn:hover{
+ background:#DDE4F8!important;background-color:#DDE4F8!important;
+}
+/* 名單內層欄位表頭：純白底，不使用彩虹色或粉色分欄 */
+#registrations .registration-detail-table thead th,
+#registrations .registration-detail-table thead th:nth-child(n){
+ background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+ color:#89536A!important;-webkit-text-fill-color:#89536A!important;
+ border-top:1px solid #EBCBD7!important;border-bottom:1px solid #EBCBD7!important;
+ border-left-color:#EBCBD7!important;border-right-color:#EBCBD7!important;
+}
+/* 名單資料列一律白底，色彩只用在文字 */
+#registrations .registration-detail-table tbody td,
+#registrations .registration-detail-table tbody tr:hover td{
+ background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important;
+}
+</style>
+
 </body>
 </html>
