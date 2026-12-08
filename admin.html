@@ -1229,12 +1229,7 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 3.5h8a2 2 0 0 1 2 2v15H6v-15a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M9 3.5v-1h6v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <circle cx="9.2" cy="9" r="1.15" fill="currentColor"/>
-              <path d="M12 9h3.2M8.2 13h7M8.2 16.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="2.5" cy="5.5" r="1" fill="currentColor"/><circle cx="2.5" cy="12" r="1" fill="currentColor"/><circle cx="2.5" cy="18.5" r="1" fill="currentColor"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
@@ -2358,5 +2353,39 @@
  background-color:#F8FBFE !important; border-color:#D8E7F3 !important;
 }
 </style>
-\n</body>
+\n
+<style id="xili-export-excel-champagne-gold-20261208">
+/* 報名資料列表｜匯出 Excel：香檳金整顆按鈕漸層 */
+#registrations #exportRegistrationBtn,
+#registrations button#exportRegistrationBtn,
+#registrations .export-excel-btn {
+  background: linear-gradient(135deg, #F8E8C8 0%, #EAD09A 52%, #DDBB7A 100%) !important;
+  background-color: #EAD09A !important;
+  border: 1px solid #D4B477 !important;
+  color: #76572B !important;
+  -webkit-text-fill-color: #76572B !important;
+  box-shadow: 0 4px 12px rgba(174, 137, 75, .20), inset 0 1px 0 rgba(255,255,255,.72) !important;
+}
+#registrations #exportRegistrationBtn:hover,
+#registrations button#exportRegistrationBtn:hover,
+#registrations .export-excel-btn:hover {
+  background: linear-gradient(135deg, #F6E1B8 0%, #E4C487 52%, #D2AB65 100%) !important;
+  background-color: #E4C487 !important;
+}
+</style>
+
+
+<style id="registration-detail-column-pastel-text-colors-20261208">
+/* 報名名單明細八欄內文套用指定色碼；不更動表頭、列底色或操作按鈕 */
+#registrations .registration-detail-table tbody td:nth-child(1){color:#9BC9E8!important;-webkit-text-fill-color:#9BC9E8!important}
+#registrations .registration-detail-table tbody td:nth-child(2){color:#F2B18D!important;-webkit-text-fill-color:#F2B18D!important}
+#registrations .registration-detail-table tbody td:nth-child(3){color:#A9D6B5!important;-webkit-text-fill-color:#A9D6B5!important}
+#registrations .registration-detail-table tbody td:nth-child(4){color:#D99A9A!important;-webkit-text-fill-color:#D99A9A!important}
+#registrations .registration-detail-table tbody td:nth-child(5){color:#F0D17A!important;-webkit-text-fill-color:#F0D17A!important}
+#registrations .registration-detail-table tbody td:nth-child(6){color:#C3AFE0!important;-webkit-text-fill-color:#C3AFE0!important}
+#registrations .registration-detail-table tbody td:nth-child(7){color:#8D9BAF!important;-webkit-text-fill-color:#8D9BAF!important}
+#registrations .registration-detail-table tbody td:nth-child(8){color:#B9A18D!important;-webkit-text-fill-color:#B9A18D!important}
+</style>
+
+</body>
 </html>
