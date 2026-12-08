@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261209-registration-toolbar-icon-center-v147">
+<link rel="stylesheet" href="admin.css?v=20261209-final-trip-palette-v3">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -2646,5 +2646,56 @@
 #trips #tripsTableBody td:nth-child(3) .trip-name-text,
 #trips #tripsTableBody td:nth-child(5) .trip-departure-text{all:unset;}
 </style>
+
+<style id="xili-final-trip-palette-20261209-v3">
+/* 最終覆蓋｜行程列表：固定採用使用者指定色票，避免舊版行內樣式反蓋 */
+#trips #tripsTableBody td.trip-formation-column,
+#trips #tripsTableBody td.trip-departure-date-column,
+#trips #tripsTableBody td:nth-child(4),
+#trips #tripsTableBody td:nth-child(5),
+#trips #tripsTableBody td:nth-child(7){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+/* 成團確定日：綠色系指定值 */
+#trips #tripsTableBody .trip-formation-chip,
+#trips #tripsTableBody td.trip-formation-column .trip-formation-chip,
+#trips #tripsTableBody td:nth-child(2) .trip-formation-chip{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;
+  color:#267A45!important;-webkit-text-fill-color:#267A45!important;
+  background:#D9F7E3!important;background-color:#D9F7E3!important;background-image:none!important;
+  border:1px solid #BFEBD0!important;border-radius:999px!important;
+}
+/* 出發地：暖金文字與溫暖淡金底，避免冷色及人數色 */
+#trips #tripsTableBody .trip-departure-text,
+#trips #tripsTableBody td:nth-child(5) .trip-departure-text{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;
+  color:#A66F16!important;-webkit-text-fill-color:#A66F16!important;
+  background:#FFF0C9!important;background-color:#FFF0C9!important;background-image:none!important;
+  border:1px solid #F0D99C!important;border-radius:999px!important;
+}
+/* 類型：莓紫文字＋淡薰衣草底，不使用人數 40 人的紫色 */
+#trips #tripsTableBody .trip-type-chip,
+#trips #tripsTableBody td:nth-child(4) .trip-type-chip{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;
+  color:#7A3F78!important;-webkit-text-fill-color:#7A3F78!important;
+  background:#F5EAF7!important;background-color:#F5EAF7!important;background-image:none!important;
+  border:1px solid #E3CDE8!important;border-radius:999px!important;
+}
+/* 報名狀態：焦糖棕指定值 */
+#trips #tripsTableBody .trip-status-chip,
+#trips #tripsTableBody td:nth-child(7) .trip-status-chip{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;max-width:100%!important;
+  color:#8B4E24!important;-webkit-text-fill-color:#8B4E24!important;
+  background:#FBE0C2!important;background-color:#FBE0C2!important;background-image:none!important;
+  border:1px solid #EBCBA5!important;border-radius:999px!important;
+}
+</style>
+
 </body>
 </html>
