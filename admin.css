@@ -9602,3 +9602,24 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   border-color: #D8E7F3 !important;
   box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
 }
+
+
+/* 2026-12-08｜行程列表欄位辨識：梅紫紅行程名稱＋淡綠出發地底色 */
+#trips .trip-name-text {
+  color: #A12D68 !important; /* 梅紫紅 */
+  font-weight: 900 !important;
+}
+#trips .trip-departure-text {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 34px !important;
+  padding: 6px 15px !important;
+  border-radius: 999px !important;
+  color: #367451 !important;
+  background: #E5F3E8 !important; /* 柔和綠底圈 */
+  border: 1px solid #C8E2D0 !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 5px rgba(69, 130, 91, .08) !important;
+}
