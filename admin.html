@@ -1087,7 +1087,7 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h10a2 2 0 0 1 2 2v14H6V6a2 2 0 0 1 2-2Z"/><path d="M9 2h6v4H9zM9 10h7M9 14h7M9 18h4"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-heading-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="1.4"/><circle cx="5" cy="12" r="1.4"/><circle cx="5" cy="18" r="1.4"/><path d="M9 6h11M9 12h11M9 18h11"/></svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               📥 匯出 Excel
@@ -1349,7 +1349,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261205-trip-delete-instant-v70"></script>
+  <script src="admin.js?v=20261208-registration-list-excel-style-v2"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -1608,5 +1608,117 @@
 #registrations .registration-detail-table tbody tr:hover td{background:#f5f9ff!important}
 @media(max-width:760px){#registrations .registration-list-heading{font-size:20px!important}#registrations .registration-list-heading-icon{width:21px!important;height:21px!important;min-width:21px!important;flex-basis:21px!important}}
 </style>
-\n</body>
+\n
+<style id="registration-list-readable-actions-excel-v2">
+/* 囍莉旅遊｜報名列表清晰閱讀版 */
+#registrations .registration-list-heading{
+  font-size:22px!important;line-height:1.25!important;letter-spacing:.025em!important;
+  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
+  font-weight:850!important;gap:9px!important;
+}
+#registrations .registration-list-heading-icon{
+  width:22px!important;height:22px!important;min-width:22px!important;
+  flex:0 0 22px!important;stroke:currentColor!important;stroke-width:2.4!important;
+  fill:none!important;
+}
+#registrations .registration-count-pill{
+  background:#f8eddc!important;border:1px solid #e9d3ad!important;
+  color:#72501f!important;-webkit-text-fill-color:#72501f!important;
+  box-shadow:inset 0 1px 0 #fff!important;
+}
+#registrations .registration-group-table thead th{
+  background:linear-gradient(100deg,#f6e4ea,#f1dfe6)!important;
+  color:#81465d!important;-webkit-text-fill-color:#81465d!important;
+  font-size:14px!important;font-weight:800!important;
+}
+#registrations .registration-group-table tbody td{
+  color:#5d4b59!important;-webkit-text-fill-color:#5d4b59!important;
+  font-size:15px!important;
+}
+#registrations .registration-trip-name{
+  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
+  font-size:17px!important;font-weight:850!important;
+}
+#registrations .registration-trip-meta{
+  color:#7d8795!important;-webkit-text-fill-color:#7d8795!important;
+  font-size:13px!important;
+}
+#registrations .registration-status-pill{
+  background:#fff1dc!important;border-color:#ebd2a8!important;
+  color:#85551e!important;-webkit-text-fill-color:#85551e!important;
+  font-weight:750!important;
+}
+#registrations .registration-status-pill.paid{
+  background:#e8f3e9!important;border-color:#c7dfca!important;
+  color:#276746!important;-webkit-text-fill-color:#276746!important;
+}
+#registrations .registration-status-pill.cancelled{
+  background:#eee7f7!important;border-color:#d7c7ea!important;
+  color:#67468a!important;-webkit-text-fill-color:#67468a!important;
+}
+/* 操作欄不再空白感：右側固定、按鈕藍色辨識 */
+#registrations .registration-group-table th:last-child,
+#registrations .registration-group-table td:last-child{
+  min-width:170px!important;width:19%!important;text-align:right!important;
+}
+#registrations .registration-group-actions{
+  display:flex!important;justify-content:flex-end!important;align-items:center!important;
+  min-height:44px!important;padding-right:2px!important;
+}
+#registrations .registration-expand-btn{
+  min-width:142px!important;padding:11px 17px!important;
+  border:1px solid #b9cce8!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#f0f5fd,#dfeafb)!important;
+  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;
+  font-size:14px!important;font-weight:850!important;
+  box-shadow:0 3px 10px rgba(36,87,166,.10)!important;
+}
+#registrations .registration-expand-btn:hover{
+  background:#d7e6fa!important;transform:translateY(-1px)!important;
+}
+/* 名單明細：各欄用清楚且彼此拉開的深色，不把近似色排在一起 */
+#registrations .registration-detail-table thead th{
+  background:#f5e5eb!important;color:#81465d!important;
+  -webkit-text-fill-color:#81465d!important;font-size:14px!important;
+  font-weight:850!important;
+}
+#registrations .registration-detail-table tbody td{
+  font-size:15px!important;font-weight:600!important;
+  background:#fffdfd!important;border-color:#eadde5!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(1){
+  color:#2457A6!important;-webkit-text-fill-color:#2457A6!important;font-weight:850!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(2){
+  color:#76529A!important;-webkit-text-fill-color:#76529A!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(3){
+  color:#9A6418!important;-webkit-text-fill-color:#9A6418!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(4){
+  color:#176D83!important;-webkit-text-fill-color:#176D83!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(5),
+#registrations .registration-detail-table tbody td:nth-child(6){
+  color:#28734D!important;-webkit-text-fill-color:#28734D!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(7){
+  color:#65458A!important;-webkit-text-fill-color:#65458A!important;
+}
+#registrations .registration-detail-table tbody td:nth-child(8){
+  color:#A04463!important;-webkit-text-fill-color:#A04463!important;
+}
+#registrations .registration-detail-table tbody tr:hover td{
+  background:#f2f7fd!important;
+}
+@media(max-width:760px){
+  #registrations .registration-list-heading{font-size:19px!important}
+  #registrations .registration-group-table th:last-child,
+  #registrations .registration-group-table td:last-child{min-width:145px!important}
+  #registrations .registration-expand-btn{min-width:122px!important;font-size:12px!important}
+  #registrations .registration-detail-table tbody td{font-size:13px!important}
+}
+</style>
+
+</body>
 </html>
