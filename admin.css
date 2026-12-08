@@ -9631,3 +9631,47 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   border: 1px solid #EFD0AA !important;
   font-weight: 800 !important;
 }
+
+
+/* v147｜報名管理：Excel 緊接即時更新、名單專屬文件圖示、操作欄真正置中 */
+#registrations .section-refresh-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+#registrations #exportRegistrationBtn {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+#registrations .registration-list-heading {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+#registrations .registration-list-title-icon {
+  width: 27px !important;
+  height: 27px !important;
+  flex: 0 0 27px !important;
+}
+#registrations .registration-trip-meta {
+  display: none !important;
+}
+#registrations .registration-group-table thead th:last-child,
+#registrations .registration-group-table tbody td:last-child {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+#registrations .registration-group-table thead th:last-child {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+#registrations .registration-group-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
