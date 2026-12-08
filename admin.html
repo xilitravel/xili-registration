@@ -2443,5 +2443,51 @@
   background-image: none !important;
 }
 </style>
+
+<style id="xili-trip-header-label-and-formation-green-fix-20261208">
+/* 行程列表：第一欄名稱膠囊改淡粉；成團確定日改指定薄荷綠 */
+#trips #tripsTableBody td:nth-child(1) > *,
+#trips #tripsTableBody td:nth-child(1) [class*="trip"],
+#trips #tripsTableBody td:nth-child(1) [class*="name"],
+#trips #tripsTableBody td:nth-child(1) [class*="Name"] {
+  background: #FFF0F6 !important;
+  background-color: #FFF0F6 !important;
+  background-image: none !important;
+  border-color: #F2C6D8 !important;
+  color: #C2185B !important;
+  -webkit-text-fill-color: #C2185B !important;
+}
+/* 成團確定日目前是第 2 欄：覆蓋原本的黃色日期膠囊 */
+#trips #tripsTableBody td:nth-child(2),
+#trips #tripsTableBody td:nth-child(2) > *,
+#trips #tripsTableBody td:nth-child(2) [class*="date"],
+#trips #tripsTableBody td:nth-child(2) [class*="Date"],
+#trips #tripsTableBody td:nth-child(2) [class*="deadline"],
+#trips #tripsTableBody td:nth-child(2) [class*="Deadline"] {
+  background: #D9F7E3 !important;
+  background-color: #D9F7E3 !important;
+  background-image: none !important;
+  border-color: #A9E6BD !important;
+  color: #267A45 !important;
+  -webkit-text-fill-color: #267A45 !important;
+}
+</style>
+<script id="xili-trip-header-text-order-fix-20261208">
+(() => {
+  const applyTripHeaderLabels = () => {
+    const headers = document.querySelectorAll('#trips .trip-admin-table thead th');
+    if (headers.length >= 3) {
+      headers[0].textContent = '行程名稱';
+      headers[2].textContent = '出發日期';
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTripHeaderLabels, { once: true });
+  } else {
+    applyTripHeaderLabels();
+  }
+})();
+</script>
+
 </body>
 </html>
