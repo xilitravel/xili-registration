@@ -2697,5 +2697,38 @@
 }
 </style>
 
+
+<style id="xili-trip-palette-refine-20261209-v4">
+/* v4：依最新截圖微調——粉字只加深一階；行程標籤與上方人數區間採不同色相 */
+#trips #tripsTableBody .trip-name-chip{
+  color:#B24773!important;-webkit-text-fill-color:#B24773!important;
+}
+/* 成團確定日：偏青的深翡翠綠，避開人數說明的草綠 */
+#trips #tripsTableBody .trip-formation-chip,
+#trips #tripsTableBody td.trip-formation-column .trip-formation-chip{
+  color:#176B62!important;-webkit-text-fill-color:#176B62!important;
+  background:#DDF3EF!important;background-color:#DDF3EF!important;
+  border-color:#B9E1D9!important;
+}
+/* 出發日期：霧面鋼藍，不使用人數區間的亮藍 */
+#trips #tripsTableBody .trip-date-chip,
+#trips #tripsTableBody td:first-child .trip-date-chip{
+  background:linear-gradient(135deg,#EDF3F8 0%,#E2EBF3 100%)!important;
+  border-color:#D0DFEA!important;
+  color:#496D91!important;-webkit-text-fill-color:#496D91!important;
+}
+#trips #tripsTableBody .trip-date-chip *,
+#trips #tripsTableBody td:first-child .trip-date-chip *{
+  color:#496D91!important;-webkit-text-fill-color:#496D91!important;
+}
+/* 類型：莓果梅紫，與人數 40 人的偏藍紫分開 */
+#trips #tripsTableBody .trip-type-chip,
+#trips #tripsTableBody td:nth-child(4) .trip-type-chip{
+  color:#843E63!important;-webkit-text-fill-color:#843E63!important;
+  background:#F7EAF0!important;background-color:#F7EAF0!important;
+  border-color:#E9CBD9!important;
+}
+</style>
+
 </body>
 </html>
