@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261208-trip-date-blue-gradient-fix-v2">
+<link rel="stylesheet" href="admin.css?v=20261208-final-pale-blue-date-v3">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -2248,7 +2248,7 @@
 .trip-list-card .trip-admin-table tbody td:first-child [class*="Date"] {
   background-color: #EEF5FC !important;
   background-image: none !important;
-  border-color: #EAF3FA !important;
+  border-color: #C7DDF1 !important;
   box-shadow: 0 2px 7px rgba(79,130,184,.10) !important;
 }
 .trip-list-card .trip-admin-table tbody td:first-child strong,
@@ -2284,9 +2284,9 @@
 .trip-list-card .trip-admin-table tbody td:first-child > *,
 .trip-list-card .trip-admin-table tbody td:first-child [class*="date"],
 .trip-list-card .trip-admin-table tbody td:first-child [class*="Date"] {
-  background: linear-gradient(135deg, #F1F7FC 0%, #EAF3FA 100%) !important;
-  background-color: #F1F7FC !important;
-  border-color: #D3E4F2 !important;
+  background: linear-gradient(135deg, #DCEBFA 0%, #C7DDF1 100%) !important;
+  background-color: #DCEBFA !important;
+  border-color: #AFCDE8 !important;
   box-shadow: 0 2px 7px rgba(79,130,184,.12) !important;
 }
 .trip-list-card .trip-admin-table tbody td:first-child strong,
@@ -2295,5 +2295,27 @@
   -webkit-text-fill-color: #3976B5 !important;
 }
 </style>
+
+<style id="FINAL-trip-date-chip-pale-blue-20261208">
+/* 最後覆蓋：只針對行程列表日期小卡，不碰表頭或其他欄位 */
+#trips .trip-date-chip,
+#trips #tripsTableBody .trip-date-chip,
+#trips .trip-admin-table tbody td:first-child .trip-date-chip {
+  background: linear-gradient(135deg, #F8FBFE 0%, #EDF5FB 100%) !important;
+  background-color: #F8FBFE !important;
+  background-image: linear-gradient(135deg, #F8FBFE 0%, #EDF5FB 100%) !important;
+  border-color: #D8E7F3 !important;
+  box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
+}
+#trips .trip-date-chip small {
+  color: #4F82B8 !important;
+  -webkit-text-fill-color: #4F82B8 !important;
+}
+#trips .trip-date-chip strong {
+  color: #3976B5 !important;
+  -webkit-text-fill-color: #3976B5 !important;
+}
+</style>
+
 </body>
 </html>
