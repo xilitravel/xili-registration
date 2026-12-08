@@ -1553,9 +1553,9 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td class="trip-name-column"><span class="trip-name-chip">${escapeHTML(name)}</span></td>
-        <td class="trip-formation-column"><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
-        <td class="trip-departure-date-column"><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
+        <td><span class="trip-date-chip"><small>${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong>${escapeHTML(dateDisplay)}</strong></span></td>
+        <td><span class="trip-formation-chip">${escapeHTML(formationDateDisplay)}</span></td>
+        <td><strong class="trip-name-text">${escapeHTML(name)}</strong></td>
         <td><span class="trip-type-chip">${escapeHTML(type || "未設定")}</span></td>
         <td><span class="trip-departure-text">${escapeHTML(departure)}</span></td>
         <td><span class="trip-people-chip ${countClass}"><span class="trip-people-icon" aria-hidden="true">♟</span>${escapeHTML(countText)}</span></td>
@@ -2008,22 +2008,7 @@ function renderRegistrations() {
   const paymentFilter = document.getElementById("registrationStatusFilter")?.value || "";
   const search = (document.getElementById("registrationSearch")?.value || "").trim().toLowerCase();
 
-  const registrationRows = (Array.isArray(registrationData) ? registrationData : []).filter(item => {
-    if (!item || typeof item !== "object") return false;
-    const recordKind = [item.recordType, item.type, item.category, item.source, item.dataType]
-      .map(value => String(value ?? "")).join(" ");
-    if (/(dashboard.?reminder|trip.?reminder|管理員提醒|重點提醒)/i.test(recordKind)) return false;
-    // Reminder/note records carry content but no passenger identity; do not let them become fake rows.
-    const hasPassengerIdentity = [item.name, item.mainName, item.passengerName, item.phone,
-      item.orderId, item.registrationId, item.registrationNo]
-      .some(value => String(value ?? "").trim() !== "");
-    const hasReminderContent = [item.reminderContent, item.reminder, item.content, item.message]
-      .some(value => String(value ?? "").trim() !== "");
-    if (!hasPassengerIdentity && hasReminderContent) return false;
-    return true;
-  });
-
-  const filtered = registrationRows.filter(item => {
+  const filtered = registrationData.filter(item => {
     const tripId = String(item.tripId ?? item.tripName ?? "");
     const tripName = String(item.tripName ?? item.tripId ?? "未命名行程");
     const boarding = [item.boarding1, item.boarding2, item.boardingPoint, item.boarding].filter(Boolean).join(" ");
@@ -2062,62 +2047,25 @@ function renderRegistrations() {
   tbody.innerHTML = Array.from(groups.values()).map((group, index) => {
     const id = `reg-group-${index}`;
     const people = group.items.length;
-    const normalizePaymentStatus = value => String(value ?? "")
-      .trim().toLowerCase().replace(/[\\s　]/g, "");
-    const paidStatuses = new Set([
-      "已結清","已付款","已繳費","付款完成","繳費完成","已核帳","settled","paid","completed"
-    ]);
-    const pendingStatuses = new Set([
-      "待付款","部分付款","待核帳","未付款","待確認","pending","unpaid","partiallypaid"
-    ]);
-    const statusOf = order => normalizePaymentStatus(
-      order.paymentStatus ?? order.paymentState ?? order.payment_status ??
-      order.payStatus ?? order.status ?? order.statusText
+    const paymentOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order =>
+      String(order.tripId ?? "") === String(group.key) ||
+      (String(order.tripName ?? "").trim() && String(order.tripName).trim() === String(group.name).trim())
     );
-    const orderTripId = order => order.tripId ?? order.tripID ?? order.trip_id ??
-      order.tripKey ?? order.tripNo ?? "";
-    const orderTripName = order => order.tripName ?? order.tripTitle ?? order.trip_name ??
-      order.journeyName ?? "";
-    const identity = value => String(value ?? "").trim().toLowerCase();
-    const passengerOrderIds = new Set(group.items.map(item =>
-      String(item.orderId ?? item.paymentOrderId ?? item.order_id ?? "").trim()
-    ).filter(Boolean));
-    const paymentOrders = (Array.isArray(paymentData) ? paymentData : []).filter(order => {
-      const oid = String(order.orderId ?? order.order_id ?? "").trim();
-      const idMatch = identity(orderTripId(order)) === identity(group.key) ||
-        identity(orderTripId(order)) === identity(group.items[0]?.tripId);
-      const nameMatch = identity(orderTripName(order)) === identity(group.name);
-      return (oid && passengerOrderIds.has(oid)) || idMatch || nameMatch;
-    });
-    const getOrderPeople = order => Number(
-      order.travelerCount ?? order.peopleCount ?? order.passengerCount ?? order.quantity ?? order.count
-    ) || 1;
-    const isPaid = order => paidStatuses.has(statusOf(order)) ||
-      Number(order.amountPaid ?? order.paidAmount ?? order.amount_received ?? 0) > 0 ||
-      Boolean(order.paidAt);
-    const isPending = order => pendingStatuses.has(statusOf(order)) ||
-      (statusOf(order) && !paidStatuses.has(statusOf(order)) &&
-       !/(取消|cancel|退費|退款|refunded)/i.test(statusOf(order)) &&
-       Number(order.amountPaid ?? order.paidAmount ?? 0) <= 0);
-    const paidOrders = paymentOrders.filter(isPaid);
-    const pendingOrders = paymentOrders.filter(order => !isPaid(order) && isPending(order));
-    const paidPeople = paidOrders.reduce((sum,order)=>sum+getOrderPeople(order),0);
-    const pendingPeople = pendingOrders.reduce((sum,order)=>sum+getOrderPeople(order),0);
-    const fallbackPaid = group.items.filter(item =>
-      paidStatuses.has(statusOf(item)) ||
-      Number(item.amountPaid ?? item.paidAmount ?? 0) > 0 ||
-      Boolean(item.paidAt)
-    ).length;
-    const fallbackPending = group.items.filter(item =>
-      pendingStatuses.has(statusOf(item))
-    ).length;
-    const paid = paidPeople || fallbackPaid;
-    const pending = pendingPeople || fallbackPending;
-    const paySummary = paid || pending
+    const paidStatuses = new Set(["已結清","已付款","付款完成","paid","completed"]);
+    const pendingStatuses = new Set(["待付款","部分付款","待核帳","未付款","pending","unpaid"]);
+    const normalizePaymentStatus = value => String(value ?? "").trim().toLowerCase();
+    const paidPeople = paymentOrders.filter(order => paidStatuses.has(normalizePaymentStatus(order.paymentStatus ?? order.paymentState ?? order.status)))
+      .reduce((sum,order)=>sum+(Number(order.travelerCount)||1),0);
+    const pendingPeople = paymentOrders.filter(order => pendingStatuses.has(normalizePaymentStatus(order.paymentStatus ?? order.paymentState ?? order.status)))
+      .reduce((sum,order)=>sum+(Number(order.travelerCount)||1),0);
+    const hasOrderStatus = paymentOrders.length > 0;
+    const fallbackPaid = group.items.filter(item => paidStatuses.has(normalizePaymentStatus(item.paymentStatus ?? item.paymentState))).length;
+    const fallbackPending = group.items.filter(item => pendingStatuses.has(normalizePaymentStatus(item.paymentStatus ?? item.paymentState))).length;
+    const paid = hasOrderStatus ? paidPeople : fallbackPaid;
+    const pending = hasOrderStatus ? pendingPeople : fallbackPending;
+    const paySummary = paid || pending || hasOrderStatus
       ? `已付款 ${paid} 人${pending ? `／待處理 ${pending} 人` : ""}`
-      : paymentOrders.length
-        ? `已有 ${paymentOrders.length} 筆付款資料（狀態待確認）`
-        : "尚無繳費狀態";
+      : "尚無繳費狀態";
     const details = group.items.map(item => `
       <tr>
         <td>${escapeHTML(item.name)}</td>
@@ -2131,7 +2079,7 @@ function renderRegistrations() {
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
-        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span><span class="registration-trip-meta">此行程報名名單</span></div></td>
+        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
         <td><span class="registration-count-pill">${people} 人</span></td>
         <td><span class="registration-status-pill">${escapeHTML(paySummary)}</span></td>
         <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-expand="${id}" aria-expanded="false">＋ 查看名單</button></div></td>
