@@ -9602,3 +9602,25 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   border-color: #D8E7F3 !important;
   box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
 }
+
+
+/* FINAL v4｜行程列表出發日期：極淡藍霧底，避免先前藍底過重 */
+#trips #tripsTableBody tr td:first-child .trip-date-chip,
+#trips #tripsTableBody .trip-list-row td:first-child .trip-date-chip,
+#trips .trip-admin-table tbody td:first-child .trip-date-chip,
+#trips #tripsTableBody tr td:first-child > span,
+#trips #tripsTableBody tr td:first-child > div {
+  background: linear-gradient(135deg, #FCFEFF 0%, #F6FAFD 100%) !important;
+  background-color: #FCFEFF !important;
+  background-image: linear-gradient(135deg, #FCFEFF 0%, #F6FAFD 100%) !important;
+  border-color: #E3EDF6 !important;
+  box-shadow: 0 1px 3px rgba(79,130,184,.035) !important;
+}
+#trips #tripsTableBody tr td:first-child .trip-date-chip small,
+#trips #tripsTableBody .trip-list-row td:first-child .trip-date-chip small {
+  color: #4F82B8 !important; -webkit-text-fill-color: #4F82B8 !important;
+}
+#trips #tripsTableBody tr td:first-child .trip-date-chip strong,
+#trips #tripsTableBody .trip-list-row td:first-child .trip-date-chip strong {
+  color: #3976B5 !important; -webkit-text-fill-color: #3976B5 !important;
+}
