@@ -9684,3 +9684,43 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   background-color:#F5F0D5!important;
 }
 
+
+/* 囍莉旅遊｜依使用者最新圖片取樣色票，膠囊無邊線 */
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-name-text {
+ color:#E1AABD!important;-webkit-text-fill-color:#E1AABD!important;
+ background:#FEEBF1!important;background-color:#FEEBF1!important;
+ border:0!important;border-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-formation-chip {
+ color:#B0CAB6!important;-webkit-text-fill-color:#B0CAB6!important;
+ background:#F1F7F2!important;background-color:#F1F7F2!important;
+ border:0!important;border-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip small,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip strong {
+ color:#B7CCE2!important;-webkit-text-fill-color:#B7CCE2!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip {
+ background:#F2F6FC!important;background-color:#F2F6FC!important;
+ border:0!important;border-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip small,
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-date-chip strong {
+ background:transparent!important;background-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-type-chip {
+ color:#CAB9DD!important;-webkit-text-fill-color:#CAB9DD!important;
+ background:#F8F0F9!important;background-color:#F8F0F9!important;
+ border:0!important;border-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-departure-text {
+ color:#DFC982!important;-webkit-text-fill-color:#DFC982!important;
+ background:#FEF6E1!important;background-color:#FEF6E1!important;
+ border:0!important;border-color:transparent!important;
+}
+#trips .trip-admin-table tbody tr.trip-list-row td .trip-status-chip {
+ color:#DEBBA2!important;-webkit-text-fill-color:#DEBBA2!important;
+ background:#FBF2E7!important;background-color:#FBF2E7!important;
+ border:0!important;border-color:transparent!important;
+}
