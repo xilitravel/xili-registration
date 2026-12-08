@@ -9602,3 +9602,32 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
   border-color: #D8E7F3 !important;
   box-shadow: 0 1px 4px rgba(79,130,184,.06) !important;
 }
+
+
+/* v146｜依使用者最新色票：行程膠囊與人數區間色標明確分開 */
+#trips .trip-formation-chip {
+  color: #267A45 !important;
+  background: #D9F7E3 !important;
+  border: 1px solid #c3ecd2 !important;
+}
+
+/* 出發地改用暖金色，不沿用人數色標的綠／藍 */
+#trips .trip-departure-text,
+#trips .trip-departure-text::first-letter {
+  color: #9A6B16 !important;
+}
+
+/* 類型使用偏莓紫的字＋極淡薰衣草底，與「40 人」紫色標籤區隔 */
+#trips .trip-type-chip {
+  color: #68418D !important;
+  background: #F8F1FF !important;
+  border: 1px solid #E6D7F5 !important;
+}
+
+/* 報名狀態：指定焦糖棕 */
+#trips .trip-status-chip {
+  color: #8B4E24 !important;
+  background: #FBE0C2 !important;
+  border: 1px solid #EFD0AA !important;
+  font-weight: 800 !important;
+}
