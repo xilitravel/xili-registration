@@ -1229,7 +1229,12 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16M4 12h16M4 18.5h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="2.5" cy="5.5" r="1" fill="currentColor"/><circle cx="2.5" cy="12" r="1" fill="currentColor"/><circle cx="2.5" cy="18.5" r="1" fill="currentColor"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 3.5h8a2 2 0 0 1 2 2v15H6v-15a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9 3.5v-1h6v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="9.2" cy="9" r="1.15" fill="currentColor"/>
+              <path d="M12 9h3.2M8.2 13h7M8.2 16.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg><span>報名資料列表</span></h3>
 
             <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
               <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
@@ -2201,7 +2206,7 @@
 
 
 
-<style id="trip-management-header-single-strip-gradient-20261208">
+\n<style id="trip-management-header-single-strip-gradient-20261208">
 /* 行程列表表頭：整條一體漸層，左淺右深 */
 .trip-list-card .trip-admin-table thead {
   background: linear-gradient(90deg, #FDF0F5 0%, #FCE4EC 100%) !important;
@@ -2220,7 +2225,7 @@
   border-color: rgba(133,68,93,.16) !important;
 }
 </style>
-<style id="trip-departure-date-text-light-blue-20261208">
+\n<style id="trip-departure-date-text-light-blue-20261208">
 /* 行程列表：出發日期內文改為淺藍色，僅文字，不更動日期框底色 */
 .trip-list-card .trip-admin-table tbody td:first-child,
 .trip-list-card .trip-admin-table tbody td:first-child *,
@@ -2230,7 +2235,7 @@
   -webkit-text-fill-color: #6FA8DC !important;
 }
 </style>
-<style id="trip-departure-date-blue-badge-20261208">
+\n<style id="trip-departure-date-blue-badge-20261208">
 /* 出發日期：文字加深為清晰藍色，日期小卡改成淡藍底，不再帶粉色 */
 .trip-list-card .trip-admin-table tbody td:first-child {
   color: #4F82B8 !important;
@@ -2353,45 +2358,5 @@
  background-color:#F8FBFE !important; border-color:#D8E7F3 !important;
 }
 </style>
-\n
-<style id="xili-three-list-single-continuous-gradient-20261208">
-/* 三個管理列表：每個表頭是一整條連續漸層，欄位不各自上色 */
-:root {
-  --xili-list-header-gradient: linear-gradient(
-    90deg,
-    #F7C6D7 0%,
-    #EFB9CB 50%,
-    #E9ACC1 100%
-  );
-}
-
-/* 行程管理列表 */
-#trips .trip-admin-table thead,
-#trips .trip-admin-table thead tr,
-/* 報名管理：行程／名單總表及展開後旅客資料表 */
-#registrations .registration-group-table thead,
-#registrations .registration-group-table thead tr,
-#registrations .registration-detail-table thead,
-#registrations .registration-detail-table thead tr,
-/* 繳費管理列表 */
-#payments .admin-table thead,
-#payments .admin-table thead tr {
-  background: var(--xili-list-header-gradient) !important;
-  background-color: #F7C6D7 !important;
-  background-image: var(--xili-list-header-gradient) !important;
-}
-
-/* 表頭單格透明，讓底下整條漸層完整透出，不切成多色欄 */
-#trips .trip-admin-table thead th,
-#registrations .registration-group-table thead th,
-#registrations .registration-detail-table thead th,
-#payments .admin-table thead th {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border-color: rgba(133, 68, 93, .18) !important;
-}
-</style>
-
-</body>
+\n</body>
 </html>
