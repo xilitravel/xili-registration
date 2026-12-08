@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261209-final-trip-palette-v3">
+<link rel="stylesheet" href="admin.css?v=20261208-final-pale-blue-date-v3">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1186,10 +1186,7 @@
 
         <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-registrations.png" alt="" aria-hidden="true"><span>報名管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="registrations">
 <span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-registrations" aria-live="polite">載入中…</time></span></span>
-<button type="button" class="section-refresh-button" id="refreshDataBtn-registrations" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button>
-<button type="button" class="admin-btn admin-btn-success export-excel-btn" id="exportRegistrationBtn">
-  <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
-</button></div></div>
+<button type="button" class="section-refresh-button" id="refreshDataBtn-registrations" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
         
 
@@ -1232,9 +1229,11 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1-1.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3.8V8h4M8 12h8M8 16h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m3 5 1.5 1.5L7 3.8M3 12l1.5 1.5L7 10.8M3 19l1.5 1.5L7 17.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>報名資料列表</span></h3>
 
-            
+            <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
+              <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
+            </button>
 
           </div>
 
@@ -1492,7 +1491,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261209-registration-reminder-filter-v1"></script>
+  <script src="admin.js?v=20261208-registration-list-white-cells-v5"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -2502,233 +2501,94 @@
   stroke:#2457A6!important;
 }
 </style>
-<style id="xili-current-version-final-fixes-20261209">
 
-/* 囍莉旅遊｜接續最新管理後台版本的最終修正（不重建舊版） */
-:root{
-  --xili-list-header-left:#F7C6D7;
-  --xili-list-header-mid:#EFB9CB;
-  --xili-list-header-right:#E9ACC1;
+</body>
+
+<style id="xili-trip-list-final-muted-six-colors-20261209">
+/* 行程管理｜依照使用者最新指定的六組灰柔色，僅套用在各欄徽章，不染整格欄位 */
+#trips #tripsTableBody td:nth-child(1) > *,
+#trips #tripsTableBody td:nth-child(1) > * > * {
+  color:#D6AFC1 !important; -webkit-text-fill-color:#D6AFC1 !important;
+  background:#F8EDF2 !important; background-color:#F8EDF2 !important; border-color:#EAD7E0 !important;
 }
-/* 四個列表表頭：一整條左淺右深漸層，不做逐欄色塊 */
-#trips .trip-admin-table thead,
-#trips .trip-admin-table thead tr,
+#trips #tripsTableBody td:nth-child(2) > *,
+#trips #tripsTableBody td:nth-child(2) > * > * {
+  color:#AFCBB8 !important; -webkit-text-fill-color:#AFCBB8 !important;
+  background:#EFF6F1 !important; background-color:#EFF6F1 !important; border-color:#DCE9E0 !important;
+}
+#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
+#trips #tripsTableBody td:nth-child(3) > *,
+#trips #tripsTableBody td:nth-child(3) > * > * {
+  color:#B3C8DD !important; -webkit-text-fill-color:#B3C8DD !important;
+  background:#EFF4F9 !important; background-color:#EFF4F9 !important; border-color:#DCE6F0 !important;
+}
+#trips #tripsTableBody td:nth-child(4) > *,
+#trips #tripsTableBody td:nth-child(4) > * > * {
+  color:#C5B6D8 !important; -webkit-text-fill-color:#C5B6D8 !important;
+  background:#F3EFF8 !important; background-color:#F3EFF8 !important; border-color:#E4DDED !important;
+}
+#trips #tripsTableBody td:nth-child(5) > *,
+#trips #tripsTableBody td:nth-child(5) > * > * {
+  color:#AA9638 !important; -webkit-text-fill-color:#AA9638 !important;
+  background:#F0EAC5 !important; background-color:#F0EAC5 !important; border-color:#E5DCA9 !important;
+}
+#trips #tripsTableBody td:nth-child(7) > *,
+#trips #tripsTableBody td:nth-child(7) > * > * {
+  color:#CDB49F !important; -webkit-text-fill-color:#CDB49F !important;
+  background:#F7F0E9 !important; background-color:#F7F0E9 !important; border-color:#E9DCCF !important;
+}
+/* 不將徽章背景擴大到整個 td；保留各欄目前的圓角膠囊形狀 */
+#trips #tripsTableBody td:nth-child(1),
+#trips #tripsTableBody td:nth-child(2),
+#trips #tripsTableBody td:nth-child(3),
+#trips #tripsTableBody td:nth-child(4),
+#trips #tripsTableBody td:nth-child(5),
+#trips #tripsTableBody td:nth-child(7) {
+  background:transparent !important; background-color:transparent !important;
+}
+</style>
+</html>
+
+<style id="xili-all-admin-list-headers-one-continuous-three-stop-pink-20261209">
+/* 囍莉旅遊｜行程、報名、繳費、上車地點列表：整個表頭一條連續三段櫻花粉漸層
+   不讓每個 th 各自上色；中間色只作為漸層色標，不切成欄位色塊。 */
+:root {
+  --xili-list-header-pink-left: #F7C6D7;
+  --xili-list-header-pink-mid: #EFB9CB;
+  --xili-list-header-pink-right: #E9ACC1;
+}
+.trip-list-card .trip-admin-table thead,
+.trip-list-card .trip-admin-table thead tr,
 #registrations .registration-group-table thead,
 #registrations .registration-group-table thead tr,
 #registrations .registration-detail-table thead,
 #registrations .registration-detail-table thead tr,
-#payments table.admin-table thead,
-#payments table.admin-table thead tr,
-#boarding table.admin-table thead,
-#boarding table.admin-table thead tr{
-  background:linear-gradient(90deg,var(--xili-list-header-left) 0%,var(--xili-list-header-mid) 50%,var(--xili-list-header-right) 100%) !important;
-  background-color:var(--xili-list-header-left) !important;
-  background-image:linear-gradient(90deg,var(--xili-list-header-left) 0%,var(--xili-list-header-mid) 50%,var(--xili-list-header-right) 100%) !important;
+#payments .admin-table thead,
+#payments .admin-table thead tr,
+#boarding .admin-table thead,
+#boarding .admin-table thead tr {
+  background: linear-gradient(
+    90deg,
+    var(--xili-list-header-pink-left) 0%,
+    var(--xili-list-header-pink-mid) 50%,
+    var(--xili-list-header-pink-right) 100%
+  ) !important;
+  background-color: var(--xili-list-header-pink-left) !important;
+  background-image: linear-gradient(
+    90deg,
+    var(--xili-list-header-pink-left) 0%,
+    var(--xili-list-header-pink-mid) 50%,
+    var(--xili-list-header-pink-right) 100%
+  ) !important;
 }
-#trips .trip-admin-table thead th,
+.trip-list-card .trip-admin-table thead th,
 #registrations .registration-group-table thead th,
 #registrations .registration-detail-table thead th,
-#payments table.admin-table thead th,
-#boarding table.admin-table thead th{
-  background:transparent !important;background-color:transparent !important;background-image:none !important;
-  text-align:center !important;vertical-align:middle !important;
-}
-/* 行程管理欄位順序：名稱、成團確定日、出發日期、類型、出發地。
-   色彩只包在徽章/日期 chip，不染整個 td。 */
-#trips #tripsTableBody td:nth-child(1) > *,
-#trips #tripsTableBody td:nth-child(1) > * > *{
-  color:#C96E96 !important;-webkit-text-fill-color:#C96E96 !important;
-  background:#FCE5EF !important;background-color:#FCE5EF !important;border-color:#F2C9DA !important;
-}
-#trips #tripsTableBody td:nth-child(2){background:transparent !important;}
-#trips #tripsTableBody td:nth-child(2) .formation-date-chip,
-#trips #tripsTableBody td:nth-child(2) .trip-formation-date,
-#trips #tripsTableBody td:nth-child(2) [class*="formation"],
-#trips #tripsTableBody td:nth-child(2) [class*="confirm"],
-#trips #tripsTableBody td:nth-child(2) > *{
-  color:#267A45 !important;-webkit-text-fill-color:#267A45 !important;
-  background:#D9F7E3 !important;background-color:#D9F7E3 !important;border-color:#BCE9CB !important;
-}
-#trips #tripsTableBody td:nth-child(3){color:#4F82B8 !important;-webkit-text-fill-color:#4F82B8 !important;background:transparent !important;}
-#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
-#trips #tripsTableBody td:nth-child(3) [class*="date"],
-#trips #tripsTableBody td:nth-child(3) [class*="Date"]{
-  background:linear-gradient(135deg,#F8FBFE 0%,#EDF5FB 100%) !important;
-  background-color:#F8FBFE !important;border-color:#D8E7F3 !important;
-}
-#trips #tripsTableBody td:nth-child(4) > *,
-#trips #tripsTableBody td:nth-child(4) > * > *{
-  color:#7842B8 !important;-webkit-text-fill-color:#7842B8 !important;
-  background:#F3E9FF !important;background-color:#F3E9FF !important;border-color:#DCC8F4 !important;
-}
-#trips #tripsTableBody td:nth-child(5) > *,
-#trips #tripsTableBody td:nth-child(5) > * > *{
-  color:#9A6B00 !important;-webkit-text-fill-color:#9A6B00 !important;
-  background:#FFF3B8 !important;background-color:#FFF3B8 !important;border-color:#F0D982 !important;
-}
-/* 名單圖示固定為目前的清單勾選圖示，舊版 heading icon 不再顯示 */
-#registrations .registration-list-title-icon{
-  display:inline-block !important;visibility:visible !important;opacity:1 !important;
-  width:25px !important;height:25px !important;min-width:25px !important;flex:0 0 25px !important;
-  color:#2457A6 !important;
-}
-#registrations .registration-list-title-icon path{stroke:#2457A6 !important;}
-#registrations .registration-list-heading-icon{display:none !important;}
-/* 摘要標題與對應欄置中 */
-#registrations .registration-group-table th,
-#registrations .registration-group-table td{text-align:center !important;vertical-align:middle !important;}
-#registrations .registration-group-table td:first-child .registration-trip-main{
-  align-items:center !important;text-align:center !important;
-}
-#registrations .registration-group-table td:first-child .registration-trip-name,
-#registrations .registration-group-table td:first-child .registration-trip-meta{text-align:center !important;}
-/* 重點提醒只在提醒卡片區，不允許被錯誤插入報名名單表格 */
-#registrations .registration-group-table .dashboard-reminder-card,
-#registrations .registration-detail-table .dashboard-reminder-card{display:none !important;}
-
-</style>
-<style id="xili-trip-list-column-colors-and-order-20261209-v2">
-/* 行程列表欄位順序：名稱｜成團確定日｜出發日期｜類型｜出發地｜報名人數｜報名狀態｜操作 */
-#trips .trip-admin-table thead th:nth-child(1){text-align:center!important;}
-#trips .trip-admin-table tbody#tripsTableBody td.trip-name-column,
-#trips .trip-admin-table tbody#tripsTableBody td.trip-formation-column,
-#trips .trip-admin-table tbody#tripsTableBody td.trip-departure-date-column{ text-align:center!important; vertical-align:middle!important; }
-
-/* 行程名稱：柔和甜心粉，不沿用舊藍色文字 */
-#trips #tripsTableBody .trip-name-chip{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-width:58px!important;padding:8px 16px!important;border-radius:999px!important;
-  color:#B94F7C!important;-webkit-text-fill-color:#B94F7C!important;
-  background:#FFE0ED!important;background-color:#FFE0ED!important;
-  border:1px solid #F6C4D8!important;font-weight:700!important;
-  box-shadow:0 2px 6px rgba(185,79,124,.08)!important;
-}
-
-/* 成團確定日：薄荷綠；只包住日期徽章，不染整個 td */
-#trips #tripsTableBody .trip-formation-chip{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-height:42px!important;padding:8px 15px!important;border-radius:999px!important;
-  color:#267A45!important;-webkit-text-fill-color:#267A45!important;
-  background:#D9F7E3!important;background-color:#D9F7E3!important;
-  border:1px solid #C3EBD1!important;font-weight:700!important;
-}
-
-/* 出發日期：天空藍，日期卡只在該欄 */
-#trips #tripsTableBody .trip-date-chip{
-  display:inline-flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:center!important;min-width:76px!important;padding:7px 10px!important;
-  border-radius:13px!important;color:#1769AA!important;-webkit-text-fill-color:#1769AA!important;
-  background:linear-gradient(135deg,#F3FAFF 0%,#D8F0FF 100%)!important;
-  background-color:#D8F0FF!important;border:1px solid #C3E5F8!important;
-}
-#trips #tripsTableBody .trip-date-chip small,
-#trips #tripsTableBody .trip-date-chip strong{
-  color:#1769AA!important;-webkit-text-fill-color:#1769AA!important;
-}
-
-/* 類型：淡紫底、紫字；出發地：暖黃底、柔和金棕字 */
-#trips #tripsTableBody .trip-type-chip{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  padding:8px 15px!important;border-radius:999px!important;
-  color:#7650A8!important;-webkit-text-fill-color:#7650A8!important;
-  background:#F3E9FF!important;background-color:#F3E9FF!important;
-  border:1px solid #E0CEF5!important;
-}
-#trips #tripsTableBody .trip-departure-text{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  padding:8px 15px!important;border-radius:999px!important;
-  color:#A87918!important;-webkit-text-fill-color:#A87918!important;
-  background:#FFF3B8!important;background-color:#FFF3B8!important;
-  border:1px solid #F2E09A!important;
-}
-/* Ensure no legacy nth-child chip styles leak onto the row cells */
-#trips #tripsTableBody td:nth-child(1) .trip-date-chip,
-#trips #tripsTableBody td:nth-child(3) .trip-name-text,
-#trips #tripsTableBody td:nth-child(5) .trip-departure-text{all:unset;}
-</style>
-
-<style id="xili-final-trip-palette-20261209-v3">
-/* 最終覆蓋｜行程列表：固定採用使用者指定色票，避免舊版行內樣式反蓋 */
-#trips #tripsTableBody td.trip-formation-column,
-#trips #tripsTableBody td.trip-departure-date-column,
-#trips #tripsTableBody td:nth-child(4),
-#trips #tripsTableBody td:nth-child(5),
-#trips #tripsTableBody td:nth-child(7){
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-}
-/* 成團確定日：綠色系指定值 */
-#trips #tripsTableBody .trip-formation-chip,
-#trips #tripsTableBody td.trip-formation-column .trip-formation-chip,
-#trips #tripsTableBody td:nth-child(2) .trip-formation-chip{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:max-content!important;max-width:100%!important;
-  color:#267A45!important;-webkit-text-fill-color:#267A45!important;
-  background:#D9F7E3!important;background-color:#D9F7E3!important;background-image:none!important;
-  border:1px solid #BFEBD0!important;border-radius:999px!important;
-}
-/* 出發地：暖金文字與溫暖淡金底，避免冷色及人數色 */
-#trips #tripsTableBody .trip-departure-text,
-#trips #tripsTableBody td:nth-child(5) .trip-departure-text{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:max-content!important;max-width:100%!important;
-  color:#A66F16!important;-webkit-text-fill-color:#A66F16!important;
-  background:#FFF0C9!important;background-color:#FFF0C9!important;background-image:none!important;
-  border:1px solid #F0D99C!important;border-radius:999px!important;
-}
-/* 類型：莓紫文字＋淡薰衣草底，不使用人數 40 人的紫色 */
-#trips #tripsTableBody .trip-type-chip,
-#trips #tripsTableBody td:nth-child(4) .trip-type-chip{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:max-content!important;max-width:100%!important;
-  color:#7A3F78!important;-webkit-text-fill-color:#7A3F78!important;
-  background:#F5EAF7!important;background-color:#F5EAF7!important;background-image:none!important;
-  border:1px solid #E3CDE8!important;border-radius:999px!important;
-}
-/* 報名狀態：焦糖棕指定值 */
-#trips #tripsTableBody .trip-status-chip,
-#trips #tripsTableBody td:nth-child(7) .trip-status-chip{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:max-content!important;max-width:100%!important;
-  color:#8B4E24!important;-webkit-text-fill-color:#8B4E24!important;
-  background:#FBE0C2!important;background-color:#FBE0C2!important;background-image:none!important;
-  border:1px solid #EBCBA5!important;border-radius:999px!important;
+#payments .admin-table thead th,
+#boarding .admin-table thead th {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
 }
 </style>
 
-
-<style id="xili-trip-palette-refine-20261209-v4">
-/* v4：依最新截圖微調——粉字只加深一階；行程標籤與上方人數區間採不同色相 */
-#trips #tripsTableBody .trip-name-chip{
-  color:#B24773!important;-webkit-text-fill-color:#B24773!important;
-}
-/* 成團確定日：偏青的深翡翠綠，避開人數說明的草綠 */
-#trips #tripsTableBody .trip-formation-chip,
-#trips #tripsTableBody td.trip-formation-column .trip-formation-chip{
-  color:#176B62!important;-webkit-text-fill-color:#176B62!important;
-  background:#DDF3EF!important;background-color:#DDF3EF!important;
-  border-color:#B9E1D9!important;
-}
-/* 出發日期：霧面鋼藍，不使用人數區間的亮藍 */
-#trips #tripsTableBody .trip-date-chip,
-#trips #tripsTableBody td:first-child .trip-date-chip{
-  background:linear-gradient(135deg,#EDF3F8 0%,#E2EBF3 100%)!important;
-  border-color:#D0DFEA!important;
-  color:#496D91!important;-webkit-text-fill-color:#496D91!important;
-}
-#trips #tripsTableBody .trip-date-chip *,
-#trips #tripsTableBody td:first-child .trip-date-chip *{
-  color:#496D91!important;-webkit-text-fill-color:#496D91!important;
-}
-/* 類型：莓果梅紫，與人數 40 人的偏藍紫分開 */
-#trips #tripsTableBody .trip-type-chip,
-#trips #tripsTableBody td:nth-child(4) .trip-type-chip{
-  color:#843E63!important;-webkit-text-fill-color:#843E63!important;
-  background:#F7EAF0!important;background-color:#F7EAF0!important;
-  border-color:#E9CBD9!important;
-}
-</style>
-
-</body>
-</html>
