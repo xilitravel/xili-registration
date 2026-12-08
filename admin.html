@@ -836,6 +836,34 @@
   font-weight:700!important;
 }
 </style>
+
+<style id="trip-list-six-morandi-colors-hard-override-20261209">
+/* 囍莉旅遊｜行程管理六欄指定莫蘭迪色：放在最後，覆蓋舊版及 admin.css 舊規則 */
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(1),
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(1) * { color:#D6AFC1!important; -webkit-text-fill-color:#D6AFC1!important; }
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(1) :is(span,strong,b,button,a) { background-color:#F8EDF2!important; border-color:#EAD5DE!important; }
+
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(2),
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(2) * { color:#AFCBB8!important; -webkit-text-fill-color:#AFCBB8!important; }
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(2) :is(span,strong,b,button,a) { background-color:#EFF6F1!important; border-color:#DCE9E0!important; }
+
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(3),
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(3) * { color:#B3C8DD!important; -webkit-text-fill-color:#B3C8DD!important; }
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(3) :is(span,strong,b,button,a) { background-color:#EFF4F9!important; border-color:#DCE6F0!important; }
+
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(4),
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(4) * { color:#C5B6D8!important; -webkit-text-fill-color:#C5B6D8!important; }
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(4) :is(span,strong,b,button,a) { background-color:#F3EFF8!important; border-color:#E3DAED!important; }
+
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(5),
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(5) * { color:#AA9638!important; -webkit-text-fill-color:#AA9638!important; }
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(5) :is(span,strong,b,button,a) { background-color:#F0EAC5!important; border-color:#E4DCA9!important; }
+
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(7),
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(7) * { color:#CDB49F!important; -webkit-text-fill-color:#CDB49F!important; }
+#trips .trip-list-card .trip-admin-table tbody#tripsTableBody td:nth-child(7) :is(span,strong,b,button,a) { background-color:#F7F0E9!important; border-color:#E9DED3!important; }
+</style>
+
 </head>
 
 <body class="admin-body">
@@ -1186,8 +1214,7 @@
 
         <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-registrations.png" alt="" aria-hidden="true"><span>報名管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="registrations">
 <span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-registrations" aria-live="polite">載入中…</time></span></span>
-<button type="button" class="section-refresh-button" id="refreshDataBtn-registrations" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button>
-<button class="admin-btn admin-btn-success" id="exportRegistrationBtn"><span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span></button></div></div>
+<button type="button" class="section-refresh-button" id="refreshDataBtn-registrations" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
         
 
@@ -1230,9 +1257,11 @@
 
           <div class="admin-section-header">
 
-            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3.8V8h4M8 12h8M8 15.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>報名資料列表</span></h3>
+            <h3 class="registration-list-heading"><svg class="registration-list-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m3 5 1.5 1.5L7 3.8M3 12l1.5 1.5L7 10.8M3 19l1.5 1.5L7 17.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>報名資料列表</span></h3>
 
-            
+            <button class="admin-btn admin-btn-success" id="exportRegistrationBtn">
+              <span class="excel-export-mark" aria-hidden="true">X</span><span>匯出 Excel</span>
+            </button>
 
           </div>
 
@@ -2383,14 +2412,14 @@
   background:var(--chip-bg)!important;
   color:var(--chip-text)!important; -webkit-text-fill-color:var(--chip-text)!important;
 }
-#registrations .registration-detail-table tbody td:nth-child(1) .reg-field-chip {--chip-text:#5DA9D6;--chip-bg:#EAF5FC;--chip-border:#C7E3F3}
-#registrations .registration-detail-table tbody td:nth-child(2) .reg-field-chip {--chip-text:#E88B52;--chip-bg:#FFF1E7;--chip-border:#F6D2B9}
-#registrations .registration-detail-table tbody td:nth-child(3) .reg-field-chip {--chip-text:#69B982;--chip-bg:#EAF7EE;--chip-border:#C8E8D2}
-#registrations .registration-detail-table tbody td:nth-child(4) .reg-field-chip {--chip-text:#CC6868;--chip-bg:#FCECEC;--chip-border:#F0C6C6}
-#registrations .registration-detail-table tbody td:nth-child(5) .reg-field-chip {--chip-text:#D9AD32;--chip-bg:#FFF7DD;--chip-border:#F0E0A8}
-#registrations .registration-detail-table tbody td:nth-child(6) .reg-field-chip {--chip-text:#9B75CB;--chip-bg:#F2EAFB;--chip-border:#DCCCF1}
-#registrations .registration-detail-table tbody td:nth-child(7) .reg-field-chip {--chip-text:#637D9C;--chip-bg:#EDF2F7;--chip-border:#D0DBE7}
-#registrations .registration-detail-table tbody td:nth-child(8) .reg-field-chip {--chip-text:#A87548;--chip-bg:#F8EFE7;--chip-border:#E8D3C0}
+#registrations .registration-detail-table tbody td:nth-child(1) .reg-field-chip {--chip-text:#438FBF;--chip-bg:#EAF5FC;--chip-border:#C7E3F3}
+#registrations .registration-detail-table tbody td:nth-child(2) .reg-field-chip {--chip-text:#D8793D;--chip-bg:#FFF1E7;--chip-border:#F6D2B9}
+#registrations .registration-detail-table tbody td:nth-child(3) .reg-field-chip {--chip-text:#4F9F69;--chip-bg:#EAF7EE;--chip-border:#C8E8D2}
+#registrations .registration-detail-table tbody td:nth-child(4) .reg-field-chip {--chip-text:#B95555;--chip-bg:#FCECEC;--chip-border:#F0C6C6}
+#registrations .registration-detail-table tbody td:nth-child(5) .reg-field-chip {--chip-text:#B88D1F;--chip-bg:#FFF7DD;--chip-border:#F0E0A8}
+#registrations .registration-detail-table tbody td:nth-child(6) .reg-field-chip {--chip-text:#8058B5;--chip-bg:#F2EAFB;--chip-border:#DCCCF1}
+#registrations .registration-detail-table tbody td:nth-child(7) .reg-field-chip {--chip-text:#4E6989;--chip-bg:#EDF2F7;--chip-border:#D0DBE7}
+#registrations .registration-detail-table tbody td:nth-child(8) .reg-field-chip {--chip-text:#8E5E35;--chip-bg:#F8EFE7;--chip-border:#E8D3C0}
 /* 保留證件查看按鈕原樣，不加欄位底色 */
 #registrations .registration-detail-table tbody td .admin-btn,
 #registrations .registration-detail-table tbody td button,
@@ -2593,32 +2622,48 @@
 
 
 
-<style id="registration-list-actions-align-and-toolbar-final-20261209">
-/* 報名資料列表：操作標題與每列操作按鈕同一中心線 */
-#registrations .registration-group-table thead th:last-child,
-#registrations .registration-group-table tbody td:last-child {
-  text-align:center!important;
-  vertical-align:middle!important;
+<style id="xili-final-trip-badge-palette-user-exact-20261209">
+/* 最終色彩覆蓋：只改行程列表六欄徽章；報名人數欄不套色 */
+#trips #tripsTableBody td:nth-child(1) .trip-name-chip,
+#trips #tripsTableBody td:nth-child(1) .trip-name-badge,
+#trips #tripsTableBody td:nth-child(1) > *,
+#trips #tripsTableBody td:nth-child(1) > * > * {
+  color:#D6AFC1!important; -webkit-text-fill-color:#D6AFC1!important;
+  background-color:#F8EDF2!important; background:#F8EDF2!important; border-color:#EAD7E0!important;
 }
-#registrations .registration-group-table tbody td:last-child > *,
-#registrations .registration-group-table tbody td:last-child button {
-  margin-left:auto!important;
-  margin-right:auto!important;
+#trips #tripsTableBody td:nth-child(2) > *,
+#trips #tripsTableBody td:nth-child(2) > * > * {
+  color:#AFCBB8!important; -webkit-text-fill-color:#AFCBB8!important;
+  background-color:#EFF6F1!important; background:#EFF6F1!important; border-color:#DCE9E0!important;
 }
-#registrations .section-refresh-toolbar #exportRegistrationBtn {
-  flex:0 0 auto!important;
-  margin-left:10px!important;
-  white-space:nowrap!important;
+#trips #tripsTableBody td:nth-child(3) .trip-date-chip,
+#trips #tripsTableBody td:nth-child(3) > *,
+#trips #tripsTableBody td:nth-child(3) > * > * {
+  color:#B3C8DD!important; -webkit-text-fill-color:#B3C8DD!important;
+  background-color:#EFF4F9!important; background:#EFF4F9!important; border-color:#DCE6F0!important;
 }
-#registrations .section-refresh-toolbar {
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:10px!important;
-  flex-wrap:wrap!important;
+#trips #tripsTableBody td:nth-child(4) > *,
+#trips #tripsTableBody td:nth-child(4) > * > * {
+  color:#C5B6D8!important; -webkit-text-fill-color:#C5B6D8!important;
+  background-color:#F3EFF8!important; background:#F3EFF8!important; border-color:#E4DDED!important;
 }
-@media(max-width:760px){
-  #registrations .section-refresh-toolbar {gap:6px!important}
-  #registrations .section-refresh-toolbar #exportRegistrationBtn {margin-left:0!important}
+#trips #tripsTableBody td:nth-child(5) > *,
+#trips #tripsTableBody td:nth-child(5) > * > * {
+  color:#AA9638!important; -webkit-text-fill-color:#AA9638!important;
+  background-color:#F0EAC5!important; background:#F0EAC5!important; border-color:#E5DCA9!important;
+}
+#trips #tripsTableBody td:nth-child(7) > *,
+#trips #tripsTableBody td:nth-child(7) > * > * {
+  color:#CDB49F!important; -webkit-text-fill-color:#CDB49F!important;
+  background-color:#F7F0E9!important; background:#F7F0E9!important; border-color:#E9DCCF!important;
+}
+#trips #tripsTableBody td:nth-child(1),
+#trips #tripsTableBody td:nth-child(2),
+#trips #tripsTableBody td:nth-child(3),
+#trips #tripsTableBody td:nth-child(4),
+#trips #tripsTableBody td:nth-child(5),
+#trips #tripsTableBody td:nth-child(7) {
+  background:transparent!important; background-color:transparent!important;
 }
 </style>
+
