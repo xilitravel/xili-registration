@@ -2065,7 +2065,7 @@ function renderRegistrations() {
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
-        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span><span class="registration-trip-meta">此行程報名名單</span></div></td>
+        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
         <td><span class="registration-count-pill">${people} 人</span></td>
         <td><span class="registration-status-pill">${escapeHTML(paySummary)}</span></td>
         <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-expand="${id}" aria-expanded="false">＋ 查看名單</button></div></td>
@@ -2271,7 +2271,7 @@ document.getElementById("exportRegistrationBtn")
 
     const body = data.map((row, i) =>
       `<tr>${row.map((value, col) =>
-        `<td class="c${col}" style="background:${i % 2 ? "#FFF8FB" : "#FFFFFF"};` +
+        `<td class="c${col}" style="background:#FFFFFF;` +
         `color:${["#2457A6","#5D4B59","#A04463","#76529A","#9A6418","#176D83","#28734D","#28734D","#65458A","#A04463"][col]};` +
         `border:1px solid #EADDE5;padding:9px 11px;mso-number-format:"\\\\@";">${safe(value)}</td>`
       ).join("")}</tr>`
