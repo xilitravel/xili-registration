@@ -2614,5 +2614,40 @@
   --trip-location-text:#DFC982; --trip-status-text:#DEBBA2;
 }
 </style>
+
+<style id="registration-export-size-and-operation-center-fix-20261209-v2">
+/* 本次僅修正：Excel 匯出按鈕尺寸，以及操作欄標題/名單按鈕的同軸置中 */
+#registrations #exportRegistrationBtn{
+  box-sizing:border-box!important;
+  width:158px!important;
+  min-width:158px!important;
+  max-width:158px!important;
+  height:48px!important;
+  min-height:48px!important;
+  padding:0 12px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  font-size:15px!important;
+  line-height:1!important;
+}
+#registrations #exportRegistrationBtn .excel-export-mark{
+  width:23px!important;height:23px!important;flex:0 0 23px!important;
+}
+#registrations .registration-group-table thead th:last-child,
+#registrations .registration-group-table tbody tr.registration-trip-summary td:last-child{
+  text-align:center!important;
+}
+#registrations .registration-group-table tbody tr.registration-trip-summary td:last-child{
+  padding-left:0!important;padding-right:0!important;
+}
+#registrations .registration-group-actions{
+  width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0!important;margin:0 auto!important;
+}
+</style>
+
 </body>
 \n</html>\n
