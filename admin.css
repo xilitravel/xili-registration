@@ -9737,3 +9737,102 @@ html body #registrations .admin-card:has(> .admin-table-wrapper > table.registra
   box-shadow: none !important;
   outline: none !important;
 }
+
+
+/* 2026-12-09｜精準修正報名列表 4 項：以「成功移除白底卡片」版本為底 */
+html body #registrations .admin-card:has(#registrationsTableBody) {
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* 1. 標題左起點及圖文間距比照 #trips .trip-list-heading */
+html body #registrations .admin-card:has(#registrationsTableBody) > .admin-section-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  margin: 14px 4px 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body #registrations .registration-list-heading {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* 2. 表格與標題間距比照行程列表；去掉額外 wrapper padding */
+html body #registrations .admin-card:has(#registrationsTableBody) > .admin-table-wrapper {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+}
+/* 3. 表格連續直線邊框，不再每筆資料各自圓角／卡片化 */
+html body #registrations table.registration-group-table {
+  width: 100% !important;
+  min-width: 660px !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 0 !important;
+  table-layout: auto !important;
+}
+html body #registrations table.registration-group-table thead th {
+  border-top: 1px solid #EBCBD7 !important;
+  border-bottom: 1px solid #EBCBD7 !important;
+  border-radius: 0 !important;
+}
+html body #registrations table.registration-group-table thead th:first-child {
+  border-left: 1px solid #EBCBD7 !important;
+  border-top-left-radius: 14px !important;
+}
+html body #registrations table.registration-group-table thead th:last-child {
+  border-right: 1px solid #EBCBD7 !important;
+  border-top-right-radius: 14px !important;
+}
+html body #registrations table.registration-group-table tbody tr.registration-trip-summary td {
+  border-top: 0 !important;
+  border-bottom: 1px solid #EAD6DF !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  background-image: none !important;
+}
+html body #registrations table.registration-group-table tbody tr.registration-trip-summary:first-child td {
+  border-top: 1px solid #EAD6DF !important;
+}
+html body #registrations table.registration-group-table tbody tr.registration-trip-summary td:first-child {
+  border-left: 1px solid #EAD6DF !important;
+}
+html body #registrations table.registration-group-table tbody tr.registration-trip-summary td:last-child {
+  border-right: 1px solid #EAD6DF !important;
+}
+/* 4. 標題下方分隔線完全移除 */
+html body #registrations .admin-card:has(#registrationsTableBody) > .admin-section-header,
+html body #registrations .admin-card:has(#registrationsTableBody) > .admin-section-header::after {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  content: none !important;
+}
+@media (max-width: 760px) {
+  html body #registrations .admin-card:has(#registrationsTableBody) { padding: 0 !important; }
+  html body #registrations .admin-card:has(#registrationsTableBody) > .admin-section-header {
+    margin: 14px 4px 8px !important;
+  }
+}
