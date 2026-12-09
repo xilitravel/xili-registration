@@ -3062,5 +3062,111 @@ html body #registrations table.registration-detail-table tbody tr:active > td {
   background-color: #F6D5E1 !important;
 }
 </style>
+<style id="registration-center-and-feet-v4">
+/* FINAL v4: lock each filter label/control to the same grid track */
+html body #registrations .registration-filter-grid {
+  display: grid !important;
+  grid-template-columns: minmax(230px, 1.55fr) repeat(7, minmax(112px, 1fr)) !important;
+  align-items: start !important;
+  column-gap: 14px !important;
+  row-gap: 14px !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: 34px 48px !important;
+  align-content: start !important;
+  justify-items: stretch !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group > label {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  width: 100% !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  box-sizing: border-box !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group > input,
+html body #registrations .registration-filter-grid > .admin-form-group > select {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group > input::placeholder {
+  text-align: center !important;
+}
+html body #registrations .registration-filter-grid select option {
+  text-align: left !important;
+  text-align-last: left !important;
+}
+@media (max-width: 1450px) {
+  html body #registrations .registration-filter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  html body #registrations .registration-filter-grid > .registration-search-group {
+    grid-column: span 2 !important;
+  }
+}
+@media (max-width: 980px) {
+  html body #registrations .registration-filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  html body #registrations .registration-filter-grid > .registration-search-group {
+    grid-column: span 3 !important;
+  }
+}
+@media (max-width: 640px) {
+  html body #registrations .registration-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  html body #registrations .registration-filter-grid > .registration-search-group {
+    grid-column: span 2 !important;
+  }
+}
+
+/* Match the visual bottom edge to the left character's feet at the normal desktop viewport.
+   Larger datasets stay inside this box and are scrolled within the table. */
+html body #registrations .registration-list-table-wrapper {
+  height: clamp(300px, calc(100vh - 238px), 420px) !important;
+  max-height: clamp(300px, calc(100vh - 238px), 420px) !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+}
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+</style>
 </body>
 </html>
