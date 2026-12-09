@@ -3257,5 +3257,84 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   }
 }
 </style>
+<style id="registration-filter-real-override">
+/* FINAL OVERRIDE — registrations search filters: four controls per row,
+   label immediately before its control. Keep filter panel anchored; compact control height. */
+html body section#registrations div.admin-filter.registration-filter-grid {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1.35fr) repeat(3, minmax(150px, 1fr)) !important;
+  grid-template-rows: 42px 42px !important;
+  grid-auto-flow: row !important;
+  align-items: center !important;
+  gap: 8px 14px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+}
+html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group {
+  grid-column: auto !important;
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr) !important;
+  grid-template-rows: 42px !important;
+  align-items: center !important;
+  justify-content: stretch !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group > label {
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  line-height: 1.15 !important;
+}
+html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group > input,
+html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group > select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 38px !important;
+  max-height: 38px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+html body section#registrations div.admin-filter.registration-filter-grid > div.registration-search-group {
+  grid-column: auto !important;
+}
+html body section#registrations div.admin-filter.registration-filter-grid > div.registration-search-group > input {
+  text-align: left !important;
+}
+@media (max-width: 1250px) {
+  html body section#registrations div.admin-filter.registration-filter-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: 42px 42px !important;
+  }
+  html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 18px 38px !important;
+    gap: 2px !important;
+  }
+  html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group > label {
+    text-align: center !important;
+  }
+  html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group > input,
+  html body section#registrations div.admin-filter.registration-filter-grid > div.admin-form-group > select {
+    height: 34px !important;
+    max-height: 34px !important;
+  }
+}
+@media (max-width: 760px) {
+  html body section#registrations div.admin-filter.registration-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(4, auto) !important;
+  }
+}
+</style>
 </body>
 </html>
