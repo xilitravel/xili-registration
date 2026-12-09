@@ -2718,110 +2718,68 @@
 </style>
 
 
-<style id="registration-expanded-table-contrast-and-square-final">
-/* 囍莉旅遊｜報名管理：主列表與展開名單清楚區分，表格邊緣保持直線 */
+
+
+
+
+
+
+<style id="xili-registration-header-continuous-gradient-final-20261209">
+/* 主表頭：整條表頭共用一張連續漸層，不逐欄分色 */
 #registrations table.registration-group-table{
-  border-collapse:collapse!important;
+  border-collapse:separate!important;
   border-spacing:0!important;
-  border-radius:0!important;
+}
+#registrations table.registration-group-table thead,
+#registrations table.registration-group-table thead tr{
+  background:linear-gradient(90deg,#F7C6D7 0%,#EFB9CB 50%,#E9ACC1 100%)!important;
+  background-color:transparent!important;
+  background-repeat:no-repeat!important;
 }
 #registrations table.registration-group-table thead th,
 #registrations table.registration-group-table thead th:first-child,
 #registrations table.registration-group-table thead th:last-child{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
   border-radius:0!important;
 }
-#registrations table.registration-group-table tbody tr.registration-trip-summary td,
-#registrations table.registration-group-table tbody tr.registration-trip-summary td:first-child,
-#registrations table.registration-group-table tbody tr.registration-trip-summary td:last-child{
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:#FFFFFF!important;
-  border-bottom:1px solid #E5D8DE!important;
+#registrations table.registration-group-table thead th:first-child{
+  border-radius:14px 0 0 14px!important;
+}
+#registrations table.registration-group-table thead th:last-child{
+  border-radius:0 14px 14px 0!important;
 }
 
-/* 展開列：不留白色圓角縫，使用淡玫瑰底讓它與主表區分 */
-#registrations table.registration-group-table tbody tr.registration-detail-row>td{
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:#FFF2F7!important;
-}
-#registrations .registration-detail-wrap{
-  box-sizing:border-box!important;
-  width:100%!important;
-  margin:0!important;
-  padding:0!important;
-  border:1px solid #DDB8C8!important;
-  border-radius:0!important;
-  background:#FFF2F7!important;
-  background-color:#FFF2F7!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  overflow-x:auto!important;
-}
+/* 展開表頭：同樣整條連續漸層，使用另一組指定色 */
 #registrations table.registration-detail-table{
-  width:100%!important;
-  min-width:850px!important;
-  border-collapse:collapse!important;
+  border-collapse:separate!important;
   border-spacing:0!important;
-  border-radius:0!important;
-  background:#FFF2F7!important;
+}
+#registrations table.registration-detail-table thead,
+#registrations table.registration-detail-table thead tr{
+  background:linear-gradient(90deg,#F9D7E2 0%,#F3C9D8 50%,#EDBED0 100%)!important;
+  background-color:transparent!important;
+  background-repeat:no-repeat!important;
 }
 #registrations table.registration-detail-table thead th,
 #registrations table.registration-detail-table thead th:first-child,
 #registrations table.registration-detail-table thead th:last-child{
-  border-radius:0!important;
-  background:linear-gradient(90deg,#F7C6D7 0%,#F0B8CD 50%,#E9ACC1 100%)!important;
-  background-color:transparent!important;
-}
-#registrations table.registration-detail-table tbody tr,
-#registrations table.registration-detail-table tbody td{
-  border-radius:0!important;
-  background:#FFF2F7!important;
-  background-color:#FFF2F7!important;
-  border-bottom:1px solid #E6CCD7!important;
-}
-#registrations table.registration-detail-table tbody tr:last-child td{
-  border-bottom:0!important;
-}
-</style>
-
-
-<style id="registration-header-gradient-round-corners-20261209">
-/* 主表頭：行程管理列表原本的三段淡櫻花粉 */
-#registrations .registration-group-table thead,
-#registrations .registration-group-table thead tr{
-  background:linear-gradient(90deg,#F7C6D7 0%,#EFB9CB 50%,#E9ACC1 100%)!important;
-  background-color:transparent!important;
-}
-/* 展開表頭：獨立使用指定的柔粉三段漸層 */
-#registrations .registration-detail-table thead,
-#registrations .registration-detail-table thead tr{
-  background:linear-gradient(90deg,#F9D7E2 0%,#F3C9D8 50%,#EDBED0 100%)!important;
-  background-color:transparent!important;
-}
-#registrations .registration-group-table thead th,
-#registrations .registration-detail-table thead th{
   background:transparent!important;
   background-color:transparent!important;
   background-image:none!important;
-  border-top:1px solid #E8C3D1!important;
-  border-bottom:1px solid #E8C3D1!important;
   border-radius:0!important;
 }
-#registrations .registration-group-table thead th:first-child,
-#registrations .registration-detail-table thead th:first-child{
+#registrations table.registration-detail-table thead th:first-child{
   border-radius:14px 0 0 14px!important;
-  border-left:1px solid #E8C3D1!important;
 }
-#registrations .registration-group-table thead th:last-child,
-#registrations .registration-detail-table thead th:last-child{
+#registrations table.registration-detail-table thead th:last-child{
   border-radius:0 14px 14px 0!important;
-  border-right:1px solid #E8C3D1!important;
 }
-#registrations .registration-detail-row>td,
-#registrations .registration-detail-wrap{
-  background-color:#FFF2F7!important;
+/* 兩個表頭最外側圓角，避免漸層底色露白 */
+#registrations table.registration-group-table thead th:first-child,
+#registrations table.registration-detail-table thead th:first-child{
+  overflow:hidden!important;
 }
 </style>
 
