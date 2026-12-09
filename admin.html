@@ -2833,5 +2833,41 @@
 })();
 </script>
 
+
+<style id="xili-registration-tables-no-white-background-final">
+/* 報名資料列表：主表與展開名單只清除表格白底，表頭及各色資料膠囊保留 */
+#registrations .admin-card:has(.registration-group-table),
+#registrations .admin-table-wrapper:has(.registration-group-table),
+#registrations table.registration-group-table,
+#registrations table.registration-group-table tbody,
+#registrations table.registration-group-table tbody tr,
+#registrations table.registration-group-table tbody tr.registration-trip-summary,
+#registrations table.registration-group-table tbody tr.registration-trip-summary td{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+
+/* 展開區不再鋪白底；保持現有表頭漸層、黑字及圓角設定 */
+#registrations table.registration-group-table tbody tr.registration-detail-row,
+#registrations table.registration-group-table tbody tr.registration-detail-row>td,
+#registrations .registration-detail-wrap,
+#registrations table.registration-detail-table,
+#registrations table.registration-detail-table tbody,
+#registrations table.registration-detail-table tbody tr,
+#registrations table.registration-detail-table tbody td{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* hover 不要重新刷出白色區塊 */
+#registrations .registration-trip-summary:hover td{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+</style>
+
 </body>
 </html>
