@@ -10713,15 +10713,15 @@ html body #registrations .admin-filter.registration-filter-grid > .registration-
 }
 
 
-/* 行程列表外框：補回完整圓角邊線（包含底部），不改變資料列高度與列表可視高度 */
-#trips .trip-list-card {
-  box-sizing: border-box !important;
+/* REGISTRATION LIST FRAME FINAL: restore one continuous rounded outline,
+   including the bottom edge; keep the fixed inner scroll viewport/row heights. */
+html body #registrations .admin-card:has(#registrationsTableBody) {
   border: 1px solid #E5BDC9 !important;
   border-radius: 20px !important;
-  background: #FFFFFF !important;
+  box-sizing: border-box !important;
   overflow: hidden !important;
 }
-#trips .trip-table-wrapper {
-  box-sizing: border-box !important;
-  border-radius: 19px !important;
+html body #registrations .registration-list-table-wrapper {
+  border: 0 !important;
+  border-radius: 0 0 19px 19px !important;
 }
