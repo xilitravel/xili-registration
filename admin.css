@@ -9932,3 +9932,59 @@ html body #registrations .admin-card:has(> .admin-table-wrapper > table.registra
     grid-column: span 2;
   }
 }
+
+
+/* 報名管理搜尋列：欄位標籤與控制項整體垂直節奏統一、下拉文字置中 */
+#registrations .registration-filter-grid {
+  align-items: stretch !important;
+}
+#registrations .registration-filter-grid .admin-form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  min-width: 0 !important;
+}
+#registrations .registration-filter-grid .admin-form-group label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: 34px !important;
+  margin: 0 0 8px !important;
+  line-height: 1.25 !important;
+}
+#registrations .registration-filter-grid input,
+#registrations .registration-filter-grid select {
+  height: 48px !important;
+  min-height: 48px !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  text-align-last: center !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+#registrations .registration-filter-grid input::placeholder {
+  text-align: center !important;
+}
+#registrations .registration-filter-grid select option {
+  text-align: center !important;
+}
+/* 快速搜尋輸入長度略加寬，但仍與其他控制項同高 */
+#registrations .registration-filter-grid .registration-search-group input {
+  width: 100% !important;
+}
+/* 報名資料表高度以頁面視窗為界，超出內容在表格區內滾動；
+   不讓列表底線延伸到左側人物腳下 */
+#registrations .registration-list-table-wrapper {
+  max-height: clamp(260px, calc(100vh - 365px), 560px) !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+/* 表格表頭在內部捲動時固定可見 */
+#registrations .registration-list-table-wrapper table.registration-table-aligned thead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 5 !important;
+}

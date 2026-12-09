@@ -2010,7 +2010,19 @@ function syncRegistrationFilterOptions() {
     const select=document.getElementById(id);
     if(!select) return;
     const current=select.value;
-    const unique=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    const unique=[...new Set(values.filter(Boolean))];
+    const roomOrder=["單人房","雙人房（一大床）","雙人房（兩小床）","三人房","四人房"];
+    if(id==="registrationStatusFilter"){
+      unique.sort((a,b)=>{
+        const ai=roomOrder.indexOf(a), bi=roomOrder.indexOf(b);
+        if(ai>=0 && bi>=0) return ai-bi;
+        if(ai>=0) return -1;
+        if(bi>=0) return 1;
+        return a.localeCompare(b,"zh-Hant");
+      });
+    } else {
+      unique.sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    }
     select.replaceChildren(new Option(defaultLabel,""));
     unique.forEach(value=>select.add(new Option(value,value)));
     if(unique.includes(current)) select.value=current;

@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261210-registration-search-month-alignment-room-options">
+<link rel="stylesheet" href="admin.css?v=20261210-registration-filter-alignment-scroll">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1326,10 +1326,6 @@
             <label for="registrationSearch">快速搜尋</label>
             <input id="registrationSearch" type="search" placeholder="姓名、電話、報名編號或行程名稱…" autocomplete="off">
           </div>
-          <div class="admin-form-group">
-            <label for="registrationTripFilter">選擇行程</label>
-            <select id="registrationTripFilter"><option value="">所有行程</option></select>
-          </div>
           <div class="admin-form-group registration-month-group">
             <label for="registrationTripMonthFilter">月份</label>
             <select id="registrationTripMonthFilter">
@@ -1343,10 +1339,14 @@
             </select>
           </div>
           <div class="admin-form-group">
+            <label for="registrationTripFilter">行程</label>
+            <select id="registrationTripFilter"><option value="">所有行程</option></select>
+          </div>
+          <div class="admin-form-group">
             <label for="registrationBirthdayFilter">當月壽星</label>
             <select id="registrationBirthdayFilter">
               <option value="">所有生日月份</option>
-              <option value="birthday-month">當月壽星（依行程出發月份）</option>
+              <option value="birthday-month">當月壽星</option>
             </select>
           </div>
           <div class="admin-form-group">
@@ -1629,7 +1629,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261210-registration-search-month-alignment-room-options"></script>
+  <script src="admin.js?v=20261210-registration-filter-alignment-scroll"></script>
 
 
   <style id="registration-grouped-layout-v1">
