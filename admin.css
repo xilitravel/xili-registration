@@ -10725,3 +10725,26 @@ html body #registrations .registration-list-table-wrapper {
   border: 0 !important;
   border-radius: 0 0 19px 19px !important;
 }
+
+/* FINAL USER CORRECTION: use the same complete rounded table frame as 行程列表.
+   Frame belongs to the scrolling table wrapper (not the heading/transparent card). */
+html body #registrations .admin-card:has(#registrationsTableBody) {
+  border: 0 !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html body #registrations .registration-list-table-wrapper {
+  border: 1px solid #E5DCE2 !important;
+  border-radius: 19px !important;
+  background: #FFFFFF !important;
+  box-sizing: border-box !important;
+  overflow: auto !important;
+  clip-path: inset(0 round 19px) !important;
+}
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: #FFFFFF !important;
+}
