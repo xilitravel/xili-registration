@@ -10062,3 +10062,49 @@ html body #registrations .admin-card:has(> .admin-table-wrapper > table.registra
   margin-right: auto !important;
   box-sizing: border-box !important;
 }
+
+
+/* 最終調整｜報名列表高度控制在左側人物腳部附近，內容超出時只在表格內捲動 */
+#registrations .registration-list-table-wrapper {
+  height: min(400px, calc(100vh - 260px)) !important;
+  max-height: min(400px, calc(100vh - 260px)) !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  contain: layout paint !important;
+  overscroll-behavior: contain !important;
+}
+#registrations .registration-list-table-wrapper table.registration-table-aligned {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* 主表格：滑過與展開列採用不透明實色底 */
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary > td {
+  background-color: #FFFFFF !important;
+  transition: background-color .15s ease !important;
+}
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary:hover > td {
+  background: #FFF0F5 !important;
+  background-color: #FFF0F5 !important;
+}
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded > td,
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded:hover > td {
+  background: #F8DDE7 !important;
+  background-color: #F8DDE7 !important;
+}
+
+/* 展開表格：外層與旅客明細選取/滑過時皆使用實色，不透出背景 */
+#registrations table.registration-table-aligned tbody tr.registration-detail-row > td {
+  background: #FFF9FB !important;
+  background-color: #FFF9FB !important;
+}
+#registrations table.registration-detail-table tbody tr > td {
+  background-color: #FFFFFF !important;
+  transition: background-color .15s ease !important;
+}
+#registrations table.registration-detail-table tbody tr:hover > td,
+#registrations table.registration-detail-table tbody tr:focus-within > td {
+  background: #FFF0F5 !important;
+  background-color: #FFF0F5 !important;
+}
