@@ -2971,5 +2971,96 @@
 #registrations .registration-detail-meal-cell{vertical-align:middle!important;white-space:normal!important}
 #registrations .registration-meal-line{display:block;line-height:1.55;white-space:normal}
 </style>
+<style id="registration-final-overrides-v3">
+/* FINAL OVERRIDE — registration search/filter controls: centered labels and selected values */
+html body #registrations .registration-filter-grid {
+  align-items: center !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group > label {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 34px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group > input,
+html body #registrations .registration-filter-grid > .admin-form-group > select {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  text-align-last: center !important;
+}
+html body #registrations .registration-filter-grid > .admin-form-group > input::placeholder {
+  text-align: center !important;
+}
+/* Keep the opened native option menu easy to scan; center only the currently selected value */
+html body #registrations .registration-filter-grid select option {
+  text-align: left !important;
+}
+
+/* Registration list: shorten the visible viewport; scroll the list internally */
+html body #registrations .registration-list-table-wrapper {
+  height: min(340px, calc(100vh - 300px)) !important;
+  max-height: min(340px, calc(100vh - 300px)) !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+}
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* Solid, non-transparent selection states for the grouped main table */
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary > td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  transition: background-color .12s ease !important;
+}
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary:hover > td {
+  background: #FFF0F5 !important;
+  background-color: #FFF0F5 !important;
+}
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded > td,
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded:hover > td {
+  background: #F6D5E1 !important;
+  background-color: #F6D5E1 !important;
+}
+
+/* Solid hover/focus selection for expanded traveler detail rows */
+html body #registrations table.registration-table-aligned tbody tr.registration-detail-row > td {
+  background: #FFF9FB !important;
+  background-color: #FFF9FB !important;
+}
+html body #registrations table.registration-detail-table tbody tr > td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  transition: background-color .12s ease !important;
+}
+html body #registrations table.registration-detail-table tbody tr:hover > td,
+html body #registrations table.registration-detail-table tbody tr:focus-within > td,
+html body #registrations table.registration-detail-table tbody tr:active > td {
+  background: #F6D5E1 !important;
+  background-color: #F6D5E1 !important;
+}
+</style>
 </body>
 </html>
