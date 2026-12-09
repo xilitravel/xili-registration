@@ -2794,6 +2794,9 @@
 </style>
 
 
+
+
+
 <style id="xili-expanded-traveler-header-text-black-final">
 /* 展開旅客明細表頭文字：指定純黑，只套用展開表 */
 #registrations table.registration-detail-table thead th,
@@ -2804,6 +2807,31 @@
   -webkit-text-fill-color:#000!important;
 }
 </style>
+
+
+<script id="xili-force-expanded-header-black-20261209">
+(function(){
+  function setExpandedHeaderBlack(){
+    document.querySelectorAll('#registrations table.registration-detail-table thead th').forEach(function(th){
+      th.style.setProperty('color','#000000','important');
+      th.style.setProperty('-webkit-text-fill-color','#000000','important');
+      th.querySelectorAll('*').forEach(function(node){
+        node.style.setProperty('color','#000000','important');
+        node.style.setProperty('-webkit-text-fill-color','#000000','important');
+      });
+    });
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',setExpandedHeaderBlack);
+  }else{
+    setExpandedHeaderBlack();
+  }
+  var root=document.getElementById('registrations');
+  if(root && window.MutationObserver){
+    new MutationObserver(setExpandedHeaderBlack).observe(root,{childList:true,subtree:true});
+  }
+})();
+</script>
 
 </body>
 </html>
