@@ -2786,5 +2786,41 @@
 }
 </style>
 
+
+<style id="registration-header-gradient-round-corners-20261209">
+/* 報名管理｜展開名單表頭：指定三段漸層，左右外角比照行程管理列表 */
+#registrations .registration-group-table thead,
+#registrations .registration-group-table thead tr,
+#registrations .registration-detail-table thead,
+#registrations .registration-detail-table thead tr{
+  background:linear-gradient(90deg,#F9D7E2 0%,#F3C9D8 50%,#EDBED0 100%)!important;
+  background-color:transparent!important;
+}
+#registrations .registration-group-table thead th,
+#registrations .registration-detail-table thead th{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-top:1px solid #E8C3D1!important;
+  border-bottom:1px solid #E8C3D1!important;
+  border-radius:0!important;
+}
+#registrations .registration-group-table thead th:first-child,
+#registrations .registration-detail-table thead th:first-child{
+  border-radius:14px 0 0 14px!important;
+  border-left:1px solid #E8C3D1!important;
+}
+#registrations .registration-group-table thead th:last-child,
+#registrations .registration-detail-table thead th:last-child{
+  border-radius:0 14px 14px 0!important;
+  border-right:1px solid #E8C3D1!important;
+}
+/* 展開表頭圓弧後，角落底色使用相同漸層，避免露出白底 */
+#registrations .registration-detail-row>td,
+#registrations .registration-detail-wrap{
+  background-color:#FFF2F7!important;
+}
+</style>
+
 </body>
 </html>
