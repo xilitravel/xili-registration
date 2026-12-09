@@ -2788,9 +2788,13 @@
 
 
 <style id="registration-header-gradient-round-corners-20261209">
-/* 報名管理｜展開名單表頭：指定三段漸層，左右外角比照行程管理列表 */
+/* 主表頭：行程管理列表原本的三段淡櫻花粉 */
 #registrations .registration-group-table thead,
-#registrations .registration-group-table thead tr,
+#registrations .registration-group-table thead tr{
+  background:linear-gradient(90deg,#F7C6D7 0%,#EFB9CB 50%,#E9ACC1 100%)!important;
+  background-color:transparent!important;
+}
+/* 展開表頭：獨立使用指定的柔粉三段漸層 */
 #registrations .registration-detail-table thead,
 #registrations .registration-detail-table thead tr{
   background:linear-gradient(90deg,#F9D7E2 0%,#F3C9D8 50%,#EDBED0 100%)!important;
@@ -2815,7 +2819,6 @@
   border-radius:0 14px 14px 0!important;
   border-right:1px solid #E8C3D1!important;
 }
-/* 展開表頭圓弧後，角落底色使用相同漸層，避免露出白底 */
 #registrations .registration-detail-row>td,
 #registrations .registration-detail-wrap{
   background-color:#FFF2F7!important;
