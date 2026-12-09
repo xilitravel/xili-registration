@@ -2038,7 +2038,10 @@ function renderRegistrations() {
   }
 
   const groups = new Map();
-  filtered.forEach(item => {
+  filtered
+    // 管理員重點提醒是後台提醒項目，不列入一般旅遊行程報名列表。
+    .filter(item => String(item.tripName ?? "").trim() !== "管理員重點提醒")
+    .forEach(item => {
     const key = String(item.tripId ?? item.tripName ?? "未命名行程");
     if (!groups.has(key)) groups.set(key, { key, name: String(item.tripName ?? item.tripId ?? "未命名行程"), items: [] });
     groups.get(key).items.push(item);
@@ -2079,7 +2082,7 @@ function renderRegistrations() {
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
-        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span><span class="registration-trip-meta">此行程報名名單</span></div></td>
+        <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
         <td><span class="registration-count-pill">${people} 人</span></td>
         <td><span class="registration-status-pill">${escapeHTML(paySummary)}</span></td>
         <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-expand="${id}" aria-expanded="false">＋ 查看名單</button></div></td>
