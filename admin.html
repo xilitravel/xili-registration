@@ -890,6 +890,24 @@
   #registrations .section-refresh-toolbar{flex-wrap:wrap;justify-content:flex-end}
 }
 </style>
+
+<style id="registration-list-spacing-and-white-bg-20261209">
+/* 僅調整報名資料列表：標題圖示間距比照行程列表，卡片採純白底 */
+#registrations .registration-list-heading {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+#registrations .registration-list-heading .registration-list-title-icon {
+  margin-right: 0 !important;
+}
+#registrations .admin-card:has(#registrationsTableBody) {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+</style>
+
 </head>
 
 <body class="admin-body">
