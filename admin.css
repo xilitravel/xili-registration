@@ -10292,3 +10292,63 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   min-height: 0 !important;
   margin: 0 !important;
 }
+
+
+
+/* Registration filters: two compact rows, each label sits before its control.
+   Only internal filter layout changes; section/container position and list styles remain untouched. */
+#registrations .registration-filter-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  grid-auto-rows: minmax(44px, auto) !important;
+  align-items: center !important;
+  gap: 12px 16px !important;
+}
+#registrations .registration-filter-grid .admin-form-group {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+#registrations .registration-filter-grid .admin-form-group label {
+  flex: 0 0 auto !important;
+  min-width: 58px !important;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+#registrations .registration-filter-grid .registration-search-group label {
+  min-width: 70px !important;
+}
+#registrations .registration-filter-grid .admin-form-group input,
+#registrations .registration-filter-grid .admin-form-group select {
+  flex: 1 1 auto !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  height: 42px !important;
+  box-sizing: border-box !important;
+}
+#registrations .registration-filter-grid .registration-search-group input {
+  text-align: left !important;
+}
+@media (max-width: 1180px) {
+  #registrations .registration-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  #registrations .registration-filter-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  #registrations .registration-filter-grid .admin-form-group label {
+    min-width: 76px !important;
+  }
+}
