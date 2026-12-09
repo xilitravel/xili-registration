@@ -2138,14 +2138,14 @@ function renderRegistrations() {
       : "尚無繳費狀態";
     const details = group.items.map(item => `
       <tr>
-        <td>${escapeHTML(item.name)}</td>
-        <td>${escapeHTML(item.birthDate)}</td>
-        <td><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td>
-        <td>${escapeHTML(item.phone)}</td>
-        <td>${escapeHTML(item.boarding1)}</td>
-        <td>${escapeHTML(item.boarding2)}</td>
-        <td>${escapeHTML(item.photoConsent)}</td>
-        <td>${escapeHTML(item.room)}</td>
+        <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
+        <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
+        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td>
+        <td><span class="reg-field-pill reg-phone-pill">${escapeHTML(item.phone)}</span></td>
+        <td><span class="reg-field-pill reg-boarding1-pill">${escapeHTML(item.boarding1)}</span></td>
+        <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
+        <td><span class="reg-field-pill reg-consent-pill">${escapeHTML(item.photoConsent)}</span></td>
+        <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
         <td class="registration-detail-meal-cell">${(() => {
           const rawMeal = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
           const textMeal = (Array.isArray(rawMeal) ? rawMeal.map(x => typeof x === "object" ? (x.name ?? x.type ?? x.meal ?? "") : x).join("；") : String(rawMeal)).trim();
