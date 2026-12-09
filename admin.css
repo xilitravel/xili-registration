@@ -9988,3 +9988,45 @@ html body #registrations .admin-card:has(> .admin-table-wrapper > table.registra
   top: 0 !important;
   z-index: 5 !important;
 }
+
+
+/* Dropdown option list: left-aligned text as requested */
+#registrations .registration-filter-grid select,
+#registrations .registration-filter-grid select option {
+  text-align: left !important;
+  text-align-last: left !important;
+}
+
+
+/* Registration list height ends near the left illustration's feet; overflow stays inside the list */
+#registrations .registration-list-table-wrapper {
+  height: auto !important;
+  max-height: clamp(280px, 68vh, 450px) !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable;
+}
+#registrations .registration-list-table-wrapper table.registration-table-aligned thead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 8 !important;
+}
+
+
+/* Registration summary selection/hover uses a solid blush fill like the trip list */
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary > td {
+  transition: background-color .15s ease;
+}
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary:hover > td {
+  background: #FFF0F5 !important;
+  background-color: #FFF0F5 !important;
+}
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded > td {
+  background: #FCE8EF !important;
+  background-color: #FCE8EF !important;
+}
+#registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded:hover > td {
+  background: #F8DDE7 !important;
+  background-color: #F8DDE7 !important;
+}

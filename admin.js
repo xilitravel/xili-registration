@@ -2146,6 +2146,7 @@ function renderRegistrations() {
         <td>${escapeHTML(item.boarding2)}</td>
         <td>${escapeHTML(item.photoConsent)}</td>
         <td>${escapeHTML(item.room)}</td>
+        <td>${escapeHTML(item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "")}</td>
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
@@ -2157,7 +2158,7 @@ function renderRegistrations() {
       <tr class="registration-detail-row" id="${id}" hidden>
         <td colspan="4"><div class="registration-detail-wrap">
           <table class="registration-detail-table">
-            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th></tr></thead>
+            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th><th>餐食</th></tr></thead>
             <tbody>${details}</tbody>
           </table>
         </div></td>
@@ -2172,6 +2173,10 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
     if (row) {
       const opening = row.hidden;
       row.hidden = !opening;
+      const summaryRow = row.previousElementSibling;
+      if (summaryRow?.classList.contains("registration-trip-summary")) {
+        summaryRow.classList.toggle("is-expanded", opening);
+      }
       expand.setAttribute("aria-expanded", String(opening));
       expand.textContent = opening ? "－ 收合名單" : "＋ 查看名單";
     }
