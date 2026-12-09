@@ -10613,3 +10613,101 @@ html body section#registrations .admin-filter.registration-filter-grid select op
     min-width: 86px !important;
   }
 }
+
+
+/* V5 HARD RESET: the older accumulated filter rules were assigning label and
+   control to separate grid rows. Explicitly reset each field into one inline row. */
+html body #registrations .admin-filter.registration-filter-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(48px, auto) minmax(48px, auto) !important;
+  grid-auto-flow: row !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 16px 20px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 20px 24px !important;
+}
+html body #registrations .admin-filter.registration-filter-grid > .admin-form-group,
+html body #registrations div.admin-filter.registration-filter-grid > div.admin-form-group {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  grid-template: none !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  align-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+html body #registrations .admin-filter.registration-filter-grid > .admin-form-group > label,
+html body #registrations div.admin-filter.registration-filter-grid > div.admin-form-group > label {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  grid-area: auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+}
+html body #registrations .admin-filter.registration-filter-grid > .admin-form-group > input,
+html body #registrations .admin-filter.registration-filter-grid > .admin-form-group > select,
+html body #registrations div.admin-filter.registration-filter-grid > div.admin-form-group > input,
+html body #registrations div.admin-filter.registration-filter-grid > div.admin-form-group > select {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: block !important;
+  flex: 1 1 0 !important;
+  grid-area: auto !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  box-sizing: border-box !important;
+}
+html body #registrations .admin-filter.registration-filter-grid > .registration-search-group > input {
+  text-align: left !important;
+}
+@media (max-width: 1180px) {
+  html body #registrations .admin-filter.registration-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 680px) {
+  html body #registrations .admin-filter.registration-filter-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+    padding: 14px !important;
+  }
+  html body #registrations .admin-filter.registration-filter-grid > .admin-form-group {
+    gap: 10px !important;
+  }
+}
