@@ -2892,5 +2892,41 @@
 }
 </style>
 
+
+<style id="xili-registration-header-top-corners-and-transparent-rows-20261210">
+/* 報名表頭：只圓左上、右上兩個外角；底邊及內部接縫保持直線 */
+#registrations table.registration-group-table thead th,
+#registrations table.registration-detail-table thead th{
+  border-radius:0!important;
+}
+#registrations table.registration-group-table thead th:first-child,
+#registrations table.registration-detail-table thead th:first-child{
+  border-radius:14px 0 0 0!important;
+}
+#registrations table.registration-group-table thead th:last-child,
+#registrations table.registration-detail-table thead th:last-child{
+  border-radius:0 14px 0 0!important;
+}
+/* 清除舊 CSS 對行程摘要列的白色漸層，讓頁面櫻花背景透出 */
+#registrations table.registration-group-table tbody tr.registration-trip-summary,
+#registrations table.registration-group-table tbody tr.registration-trip-summary>td,
+#registrations table.registration-group-table tbody tr.registration-detail-row,
+#registrations table.registration-group-table tbody tr.registration-detail-row>td,
+#registrations table.registration-detail-table tbody tr,
+#registrations table.registration-detail-table tbody tr>td,
+#registrations .registration-detail-wrap{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+#registrations table.registration-group-table tbody tr.registration-trip-summary:hover,
+#registrations table.registration-group-table tbody tr.registration-trip-summary:hover>td{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+</style>
+
 </body>
 </html>
