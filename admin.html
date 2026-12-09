@@ -2869,5 +2869,28 @@
 }
 </style>
 
+
+<style id="xili-registration-header-only-outer-corners-final-20261210">
+/* 報名列表主表與展開表：只讓表頭最左、最右欄外側圓弧；內側接縫全部直角 */
+#registrations table.registration-group-table thead th,
+#registrations table.registration-detail-table thead th{
+  border-radius:0!important;
+}
+#registrations table.registration-group-table thead th:first-child,
+#registrations table.registration-detail-table thead th:first-child{
+  border-radius:14px 0 0 14px!important;
+}
+#registrations table.registration-group-table thead th:last-child,
+#registrations table.registration-detail-table thead th:last-child{
+  border-radius:0 14px 14px 0!important;
+}
+/* 表頭列不裁切中間欄，確保漸層連續；左右外角由首末欄控制 */
+#registrations table.registration-group-table,
+#registrations table.registration-detail-table{
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+</style>
+
 </body>
 </html>
