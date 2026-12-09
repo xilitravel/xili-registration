@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261210-registration-filters-birthday-room-meal">
+<link rel="stylesheet" href="admin.css?v=20261210-registration-search-month-alignment-room-options">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1330,6 +1330,18 @@
             <label for="registrationTripFilter">選擇行程</label>
             <select id="registrationTripFilter"><option value="">所有行程</option></select>
           </div>
+          <div class="admin-form-group registration-month-group">
+            <label for="registrationTripMonthFilter">月份</label>
+            <select id="registrationTripMonthFilter">
+              <option value="">所有月份</option>
+              <option value="1">1 月</option><option value="2">2 月</option>
+              <option value="3">3 月</option><option value="4">4 月</option>
+              <option value="5">5 月</option><option value="6">6 月</option>
+              <option value="7">7 月</option><option value="8">8 月</option>
+              <option value="9">9 月</option><option value="10">10 月</option>
+              <option value="11">11 月</option><option value="12">12 月</option>
+            </select>
+          </div>
           <div class="admin-form-group">
             <label for="registrationBirthdayFilter">當月壽星</label>
             <select id="registrationBirthdayFilter">
@@ -1354,7 +1366,7 @@
             <select id="registrationStatusFilter"><option value="">所有房型</option></select>
           </div>
           <div class="admin-form-group">
-            <label for="registrationMealFilter">餐食（葷素）</label>
+            <label for="registrationMealFilter">餐食</label>
             <select id="registrationMealFilter">
               <option value="">全部餐食</option>
               <option value="meat">葷食</option>
@@ -1617,7 +1629,7 @@
   </main>
 
 
-  <script src="admin.js?v=20261210-registration-filters-birthday-room-meal"></script>
+  <script src="admin.js?v=20261210-registration-search-month-alignment-room-options"></script>
 
 
   <style id="registration-grouped-layout-v1">
