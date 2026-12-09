@@ -1329,7 +1329,7 @@
           <div class="admin-form-group registration-month-group">
             <label for="registrationTripMonthFilter">月份</label>
             <select id="registrationTripMonthFilter">
-              <option value="">所有月份</option>
+              <option value="">全部月份</option>
               <option value="1">1 月</option><option value="2">2 月</option>
               <option value="3">3 月</option><option value="4">4 月</option>
               <option value="5">5 月</option><option value="6">6 月</option>
@@ -1340,18 +1340,18 @@
           </div>
           <div class="admin-form-group">
             <label for="registrationTripFilter">行程</label>
-            <select id="registrationTripFilter"><option value="">所有行程</option></select>
+            <select id="registrationTripFilter"><option value="">全部行程</option></select>
           </div>
           <div class="admin-form-group">
             <label for="registrationBirthdayFilter">當月壽星</label>
             <select id="registrationBirthdayFilter">
-              <option value="">所有生日月份</option>
+              <option value="">全部生日月份</option>
               <option value="birthday-month">當月壽星</option>
             </select>
           </div>
           <div class="admin-form-group">
             <label for="registrationBoardingFilter">上車地點</label>
-            <select id="registrationBoardingFilter"><option value="">所有上車地點</option></select>
+            <select id="registrationBoardingFilter"><option value="">全部上車地點</option></select>
           </div>
           <div class="admin-form-group">
             <label for="registrationTripStateFilter">入鏡</label>
@@ -1363,7 +1363,7 @@
           </div>
           <div class="admin-form-group">
             <label for="registrationStatusFilter">房型</label>
-            <select id="registrationStatusFilter"><option value="">所有房型</option></select>
+            <select id="registrationStatusFilter"><option value="">全部房型</option></select>
           </div>
           <div class="admin-form-group">
             <label for="registrationMealFilter">餐食</label>
@@ -1417,7 +1417,7 @@
             <label for="paymentTripFilter">選擇行程</label>
 
             <select id="paymentTripFilter">
-              <option value="">所有行程</option>
+              <option value="">全部行程</option>
             </select>
 
           </div>
@@ -1427,7 +1427,7 @@
             <label for="paymentStatusFilter">繳費狀態</label>
 
             <select id="paymentStatusFilter">
-              <option value="">所有狀態</option>
+              <option value="">全部狀態</option>
               <option value="待付款">待付款</option>
               <option value="部分付款">部分付款</option>
               <option value="已結清">已結清</option>
@@ -2951,5 +2951,25 @@
 
 
 
+<style id="registration-filter-alignment-and-meal-lines-v2">
+/* 報名管理搜尋列：標題與欄位整齊置中；原生下拉選項仍靠左易讀 */
+#registrations .registration-filter-grid{align-items:center!important}
+#registrations .registration-filter-grid .admin-form-group{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;min-width:0;
+}
+#registrations .registration-filter-grid .admin-form-group>label{
+  display:block!important;width:100%!important;text-align:center!important;
+  line-height:1.35!important;margin:0!important;
+}
+#registrations .registration-filter-grid input,
+#registrations .registration-filter-grid select{
+  width:100%!important;min-width:0!important;min-height:46px!important;
+  box-sizing:border-box!important;text-align:center!important;
+}
+#registrations .registration-filter-grid select option{text-align:left!important}
+#registrations .registration-detail-meal-cell{vertical-align:middle!important;white-space:normal!important}
+#registrations .registration-meal-line{display:block;line-height:1.55;white-space:normal}
+</style>
 </body>
 </html>

@@ -2027,8 +2027,8 @@ function syncRegistrationFilterOptions() {
     unique.forEach(value=>select.add(new Option(value,value)));
     if(unique.includes(current)) select.value=current;
   };
-  fill("registrationBoardingFilter","所有上車地點",boardingValues);
-  fill("registrationStatusFilter","所有房型",[
+  fill("registrationBoardingFilter","全部上車地點",boardingValues);
+  fill("registrationStatusFilter","全部房型",[
     "單人房","雙人房（一大床）","雙人房（兩小床）","三人房","四人房",
     ...(Array.isArray(registrationData)?registrationData:[]).map(getRoom)
   ]);
@@ -2146,7 +2146,11 @@ function renderRegistrations() {
         <td>${escapeHTML(item.boarding2)}</td>
         <td>${escapeHTML(item.photoConsent)}</td>
         <td>${escapeHTML(item.room)}</td>
-        <td>${escapeHTML(item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "")}</td>
+        <td class="registration-detail-meal-cell">${(() => {
+          const rawMeal = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
+          const textMeal = (Array.isArray(rawMeal) ? rawMeal.map(x => typeof x === "object" ? (x.name ?? x.type ?? x.meal ?? "") : x).join("；") : String(rawMeal)).trim();
+          return textMeal.split(/[;；,，\\n]+/).map(line => line.trim()).filter(Boolean).map(line => `<div class="registration-meal-line">${escapeHTML(line)}</div>`).join("");
+        })()}</td>
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
@@ -2285,7 +2289,7 @@ function populateTripFilters() {
     select.innerHTML = `
 
       <option value="">
-        所有行程
+        全部行程
       </option>
 
     `;
