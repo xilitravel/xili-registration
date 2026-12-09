@@ -10531,3 +10531,85 @@ html body #registrations .admin-filter.registration-filter-grid select option {
     min-width: 82px !important;
   }
 }
+
+
+/* CACHE-BUSTED FINAL FIX — Registration filters: two rows, four inline label/control pairs.
+   The group order follows the HTML: search/month/trip/birthday, then boarding/photo/room/meal. */
+html body section#registrations .admin-filter.registration-filter-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: auto auto !important;
+  grid-auto-flow: row !important;
+  align-items: center !important;
+  justify-items: stretch !important;
+  gap: 18px 22px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 22px 24px !important;
+  box-sizing: border-box !important;
+}
+html body section#registrations .admin-filter.registration-filter-grid > .admin-form-group {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body section#registrations .admin-filter.registration-filter-grid > .admin-form-group > label {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+}
+html body section#registrations .admin-filter.registration-filter-grid > .admin-form-group > input,
+html body section#registrations .admin-filter.registration-filter-grid > .admin-form-group > select {
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+html body section#registrations .admin-filter.registration-filter-grid > .registration-search-group > input {
+  text-align: left !important;
+}
+html body section#registrations .admin-filter.registration-filter-grid select {
+  text-align: center !important;
+  text-align-last: center !important;
+}
+html body section#registrations .admin-filter.registration-filter-grid select option {
+  text-align: left !important;
+}
+@media (max-width: 1180px) {
+  html body section#registrations .admin-filter.registration-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 18px !important;
+  }
+}
+@media (max-width: 680px) {
+  html body section#registrations .admin-filter.registration-filter-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 16px !important;
+  }
+  html body section#registrations .admin-filter.registration-filter-grid > .admin-form-group {
+    gap: 10px !important;
+  }
+  html body section#registrations .admin-filter.registration-filter-grid > .admin-form-group > label {
+    min-width: 86px !important;
+  }
+}
