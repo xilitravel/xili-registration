@@ -1350,7 +1350,6 @@
               <option value="待付款">待付款</option>
               <option value="已結清">已結清</option>
               <option value="已取消">已取消</option>
-              <option value="未建立付款單">未建立付款單</option>
             </select>
           </div>
         </div>
@@ -1361,7 +1360,7 @@
 
         <div class="admin-table-wrapper registration-list-table-wrapper">
             <table class="admin-table registration-group-table registration-table-aligned">
-              <thead><tr><th>行程／名單</th><th>報名人數</th><th>繳費概況</th><th>操作</th></tr></thead>
+              <thead><tr><th>行程／名單</th><th>報名人數</th><th>繳費狀態</th><th>操作</th></tr></thead>
 
               <tbody id="registrationsTableBody">
 
@@ -2927,6 +2926,127 @@
   background-image:none!important;
 }
 </style>
+
+
+<script id="xili-registration-filter-options-and-payment-label-fix-20261210">
+(function(){
+  const getGlobalArray = function(name){
+    try { return typeof window[name] !== 'undefined' ? window[name] : (typeof boardingData !== 'undefined' && name==='boardingData' ? boardingData : (typeof registrationData !== 'undefined' && name==='registrationData' ? registrationData : [])); }
+    catch(e){ return []; }
+  };
+  function getStopName(x){
+    if(typeof x==='string') return x.trim();
+    if(!x || typeof x!=='object') return '';
+    return String(x.name || x.location || x.boardingName || x.pointName || '').trim();
+  }
+  function addDistinctFromRecords(list, value){
+    if(!value) return;
+    if(Array.isArray(value)){ value.forEach(v=>addDistinctFromRecords(list,v)); return; }
+    if(typeof value==='object'){
+      Object.keys(value).forEach(k=>{
+        const key=k.toLowerCase();
+        if(/boarding|上車點|上車地點|乘車點/.test(key)){
+          const v=value[k];
+          if(typeof v==='string' && v.trim()) list.push(v.trim());
+          else if(v && typeof v==='object') addDistinctFromRecords(list,v);
+        } else if(Array.isArray(value[k]) || (value[k] && typeof value[k]==='object')){
+          addDistinctFromRecords(list,value[k]);
+        }
+      });
+    }
+  }
+  function syncBoardingOptions(){
+    const select=document.getElementById('registrationBoardingFilter');
+    if(!select) return;
+    const selected=select.value;
+    const values=[];
+    const master=getGlobalArray('boardingData');
+    if(Array.isArray(master)) master.forEach(item=>{ const n=getStopName(item); if(n) values.push(n); });
+    addDistinctFromRecords(values,getGlobalArray('registrationData'));
+    const unique=[...new Set(values.filter(Boolean))];
+    const currentOptions=Array.from(select.options).map(o=>o.value);
+    if(unique.length===0 && currentOptions.length>1) return;
+    select.innerHTML='<option value="">所有上車地點</option>'+unique.map(n=>'<option value="'+n.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'">'+n.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</option>').join('');
+    if(unique.includes(selected)) select.value=selected;
+  }
+  function patchRegistrationHeader(){
+    const table=document.querySelector('#registrations table.registration-group-table');
+    if(!table) return;
+    table.querySelectorAll('thead th').forEach(th=>{
+      if(th.textContent.trim()==='繳費概況') th.textContent='繳費狀態';
+    });
+  }
+  function removeUnwantedPaymentOption(){
+    const select=document.getElementById('registrationStatusFilter');
+    if(!select) return;
+    Array.from(select.options).forEach(option=>{
+      if(option.value==='未建立付款單' || option.textContent.trim()==='未建立付款單') option.remove();
+    });
+  }
+  function recordHasStop(record, selected){
+    let found=false;
+    function walk(obj){
+      if(found || obj==null) return;
+      if(Array.isArray(obj)){ obj.forEach(walk); return; }
+      if(typeof obj!=='object') return;
+      Object.keys(obj).forEach(key=>{
+        if(found) return;
+        const norm=key.toLowerCase();
+        if(/boarding|上車點|上車地點|乘車點/.test(norm)){
+          const val=obj[key];
+          if(typeof val==='string' && val.trim()===selected) found=true;
+          else if(val && typeof val==='object') walk(val);
+        } else if(obj[key] && typeof obj[key]==='object') walk(obj[key]);
+      });
+    }
+    walk(record);
+    return found;
+  }
+  function attachFilter(){
+    const select=document.getElementById('registrationBoardingFilter');
+    if(select && !select.dataset.xiliFilterBound){
+      select.dataset.xiliFilterBound='1';
+      select.addEventListener('change',function(){
+        if(typeof renderRegistrations==='function') renderRegistrations();
+        else if(typeof loadRegistrations==='function') loadRegistrations();
+      });
+    }
+  }
+  function wrapRenderer(){
+    if(typeof renderRegistrations!=='function' || renderRegistrations.__xiliBoardingWrapped) return;
+    const original=renderRegistrations;
+    const wrapped=function(){
+      syncBoardingOptions();
+      patchRegistrationHeader();
+      const selected=document.getElementById('registrationBoardingFilter')?.value || '';
+      if(!selected || typeof registrationData==='undefined' || !Array.isArray(registrationData)){
+        return original.apply(this,arguments);
+      }
+      const originalData=registrationData;
+      registrationData=originalData.filter(item=>recordHasStop(item,selected));
+      try { return original.apply(this,arguments); }
+      finally { registrationData=originalData; }
+    };
+    wrapped.__xiliBoardingWrapped=true;
+    window.renderRegistrations=wrapped;
+  }
+  function run(){
+    syncBoardingOptions();
+    patchRegistrationHeader();
+    removeUnwantedPaymentOption();
+    attachFilter();
+    wrapRenderer();
+  }
+  run();
+  document.addEventListener('DOMContentLoaded',run);
+  const body=document.getElementById('registrationsTableBody');
+  if(body && window.MutationObserver) new MutationObserver(run).observe(body,{childList:true,subtree:true});
+  const boardingBody=document.getElementById('boardingTableBody');
+  if(boardingBody && window.MutationObserver) new MutationObserver(syncBoardingOptions).observe(boardingBody,{childList:true,subtree:true});
+  let tries=0;
+  const retry=setInterval(function(){ run(); if(++tries>=40) clearInterval(retry); },500);
+})();
+</script>
 
 </body>
 </html>
