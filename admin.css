@@ -9724,3 +9724,16 @@ width:36px!important;height:36px!important;min-width:36px!important;max-width:36
  background:#FBF2E7!important;background-color:#FBF2E7!important;
  border:0!important;border-color:transparent!important;
 }
+
+
+/* 修正：報名資料列表外層卡片底板真正移除（放在共用 CSS 最末端，避免舊樣式覆蓋） */
+html body #registrations.admin-section > .admin-card:has(#registrationsTableBody),
+html body #registrations .admin-card:has(> .admin-table-wrapper > table.registration-group-table > tbody#registrationsTableBody) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
