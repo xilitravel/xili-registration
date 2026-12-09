@@ -2717,5 +2717,74 @@
 }
 </style>
 
+
+<style id="registration-expanded-table-contrast-and-square-final">
+/* 囍莉旅遊｜報名管理：主列表與展開名單清楚區分，表格邊緣保持直線 */
+#registrations table.registration-group-table{
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  border-radius:0!important;
+}
+#registrations table.registration-group-table thead th,
+#registrations table.registration-group-table thead th:first-child,
+#registrations table.registration-group-table thead th:last-child{
+  border-radius:0!important;
+}
+#registrations table.registration-group-table tbody tr.registration-trip-summary td,
+#registrations table.registration-group-table tbody tr.registration-trip-summary td:first-child,
+#registrations table.registration-group-table tbody tr.registration-trip-summary td:last-child{
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:#FFFFFF!important;
+  border-bottom:1px solid #E5D8DE!important;
+}
+
+/* 展開列：不留白色圓角縫，使用淡玫瑰底讓它與主表區分 */
+#registrations table.registration-group-table tbody tr.registration-detail-row>td{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:#FFF2F7!important;
+}
+#registrations .registration-detail-wrap{
+  box-sizing:border-box!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #DDB8C8!important;
+  border-radius:0!important;
+  background:#FFF2F7!important;
+  background-color:#FFF2F7!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  overflow-x:auto!important;
+}
+#registrations table.registration-detail-table{
+  width:100%!important;
+  min-width:850px!important;
+  border-collapse:collapse!important;
+  border-spacing:0!important;
+  border-radius:0!important;
+  background:#FFF2F7!important;
+}
+#registrations table.registration-detail-table thead th,
+#registrations table.registration-detail-table thead th:first-child,
+#registrations table.registration-detail-table thead th:last-child{
+  border-radius:0!important;
+  background:linear-gradient(90deg,#F7C6D7 0%,#F0B8CD 50%,#E9ACC1 100%)!important;
+  background-color:transparent!important;
+}
+#registrations table.registration-detail-table tbody tr,
+#registrations table.registration-detail-table tbody td{
+  border-radius:0!important;
+  background:#FFF2F7!important;
+  background-color:#FFF2F7!important;
+  border-bottom:1px solid #E6CCD7!important;
+}
+#registrations table.registration-detail-table tbody tr:last-child td{
+  border-bottom:0!important;
+}
+</style>
+
 </body>
 </html>
