@@ -2289,7 +2289,7 @@ function populateTripFilters() {
     select.innerHTML = `
 
       <option value="">
-        全部行程
+        全部
       </option>
 
     `;
