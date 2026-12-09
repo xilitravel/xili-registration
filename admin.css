@@ -10030,3 +10030,35 @@ html body #registrations .admin-card:has(> .admin-table-wrapper > table.registra
   background: #F8DDE7 !important;
   background-color: #F8DDE7 !important;
 }
+
+
+/* 最新調整：報名管理搜尋欄位標題與控制框同欄置中 */
+#registrations .registration-filter-grid {
+  align-items: center !important;
+}
+#registrations .registration-filter-grid .admin-form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+}
+#registrations .registration-filter-grid .admin-form-group label {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin: 0 0 8px !important;
+  min-height: 34px !important;
+  line-height: 1.25 !important;
+}
+#registrations .registration-filter-grid .admin-form-group input,
+#registrations .registration-filter-grid .admin-form-group select {
+  display: block !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}

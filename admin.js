@@ -2027,8 +2027,8 @@ function syncRegistrationFilterOptions() {
     unique.forEach(value=>select.add(new Option(value,value)));
     if(unique.includes(current)) select.value=current;
   };
-  fill("registrationBoardingFilter","全部上車地點",boardingValues);
-  fill("registrationStatusFilter","全部房型",[
+  fill("registrationBoardingFilter","全部",boardingValues);
+  fill("registrationStatusFilter","全部",[
     "單人房","雙人房（一大床）","雙人房（兩小床）","三人房","四人房",
     ...(Array.isArray(registrationData)?registrationData:[]).map(getRoom)
   ]);
