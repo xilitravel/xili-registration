@@ -599,7 +599,7 @@ function getDaysUntilNearestDeadline() {
   const deadlines = (Array.isArray(tripsData) ? tripsData : [])
     .filter(trip => !["已取消", "已下架", "已截止", "取消"].includes(String(trip.status || "").trim()))
     .map(trip => getTripFormationConfirmDate(trip))
-    .filter(value => /^\\d{4}-\\d{2}-\\d{2}$/.test(value))
+    .filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value))
     .map(value => {
       const [y, m, d] = value.split("-").map(Number);
       return Math.round((Date.UTC(y, m - 1, d) - today) / 86400000);
@@ -1991,7 +1991,36 @@ function maskIdNumber(value) {
   return id.slice(0, 3) + "＊".repeat(Math.max(0, id.length - 5)) + id.slice(-2);
 }
 
+function syncRegistrationFilterOptions() {
+  const safeText = value => String(value ?? "").trim();
+  const getRoom = item => safeText(item.room ?? item.roomType ?? item.roomName ?? item["房型"]);
+  const getMeal = item => {
+    const raw = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
+    return safeText(Array.isArray(raw) ? raw.map(v => typeof v === "object" ? (v.name ?? v.type ?? v.meal ?? "") : v).join("、") : raw);
+  };
+  const boardingValues = [];
+  (Array.isArray(boardingData) ? boardingData : []).forEach(point => {
+    const name = typeof point === "string" ? point : (point?.name ?? point?.location ?? point?.boardingName ?? "");
+    if (safeText(name)) boardingValues.push(safeText(name));
+  });
+  (Array.isArray(registrationData) ? registrationData : []).forEach(item => {
+    [item.boarding1,item.boarding2,item.boardingPoint,item.boarding].forEach(v => { if(safeText(v)) boardingValues.push(safeText(v)); });
+  });
+  const fill = (id, defaultLabel, values) => {
+    const select=document.getElementById(id);
+    if(!select) return;
+    const current=select.value;
+    const unique=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-Hant"));
+    select.replaceChildren(new Option(defaultLabel,""));
+    unique.forEach(value=>select.add(new Option(value,value)));
+    if(unique.includes(current)) select.value=current;
+  };
+  fill("registrationBoardingFilter","所有上車地點",boardingValues);
+  fill("registrationStatusFilter","所有房型",(Array.isArray(registrationData)?registrationData:[]).map(getRoom));
+}
+
 function renderRegistrations() {
+  syncRegistrationFilterOptions();
   const tbody = document.getElementById("registrationsTableBody");
   if (!tbody) return;
 
@@ -1999,13 +2028,15 @@ function renderRegistrations() {
   const table = tbody.closest("table");
   if (table) {
     const thead = table.querySelector("thead");
-    if (thead) thead.innerHTML = `<tr><th>行程／名單</th><th>報名人數</th><th>繳費概況</th><th>操作</th></tr>`;
+    if (thead) thead.innerHTML = `<tr><th>行程／名單</th><th>報名人數</th><th>繳費狀態</th><th>操作</th></tr>`;
   }
 
   const tripFilter = document.getElementById("registrationTripFilter")?.value || "";
   const boardingFilter = document.getElementById("registrationBoardingFilter")?.value || "";
-  const stateFilter = document.getElementById("registrationTripStateFilter")?.value || "";
-  const paymentFilter = document.getElementById("registrationStatusFilter")?.value || "";
+  const consentFilter = document.getElementById("registrationTripStateFilter")?.value || "";
+  const roomFilter = document.getElementById("registrationStatusFilter")?.value || "";
+  const birthdayFilter = document.getElementById("registrationBirthdayFilter")?.value || "";
+  const mealFilter = document.getElementById("registrationMealFilter")?.value || "";
   const search = (document.getElementById("registrationSearch")?.value || "").trim().toLowerCase();
 
   const filtered = registrationData.filter(item => {
@@ -2017,18 +2048,36 @@ function renderRegistrations() {
       String(trip.id ?? trip.tripId ?? "") === tripId ||
       String(trip.name ?? trip.title ?? "").trim() === tripName.trim()
     );
-    const tripState = String(item.tripState ?? item.tripStatus ?? item.registrationState ??
-      linkedTrip?.tripState ?? linkedTrip?.tripStatus ?? linkedTrip?.status ?? "");
-    const normalizedTripState = tripState.toLowerCase();
-    const stateMatches = !stateFilter || stateFilter === "all" ||
-      (stateFilter === "active" && !/(cancel|取消|刪除|封存|archive)/i.test(normalizedTripState)) ||
-      (stateFilter === "cancelled" && /(cancel|取消)/i.test(normalizedTripState)) ||
-      (stateFilter === "archived" && /(archive|刪除|封存|歷史)/i.test(normalizedTripState));
+    const consent = String(item.photoConsent ?? item.cameraConsent ?? item["同意人鏡"] ?? "").trim();
+    const room = String(item.room ?? item.roomType ?? item.roomName ?? item["房型"] ?? "").trim();
+    const mealRaw = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
+    const mealText = (Array.isArray(mealRaw) ? mealRaw.map(x => typeof x === "object" ? (x.name ?? x.type ?? x.meal ?? "") : x).join(" ") : String(mealRaw)).trim();
+    const normalizedMeal = mealText.replace(/\s/g,"");
+    const consentMatches = !consentFilter || consent === consentFilter ||
+      (consentFilter === "不同意" && /(不同意|不允許|否)/.test(consent));
+    const roomMatches = !roomFilter || room === roomFilter;
+    const mealMatches = !mealFilter ||
+      (mealFilter === "vegetarian" && /素食/.test(normalizedMeal) && !/(葷食|葷|一般餐)/.test(normalizedMeal)) ||
+      (mealFilter === "meat" && /(葷食|葷|一般餐)/.test(normalizedMeal) && !/素食/.test(normalizedMeal));
+    const getMonth = value => {
+      const text = String(value ?? "").trim();
+      let match = text.match(/^\d{4}[-/年](\d{1,2})/);
+      if (match) return Number(match[1]);
+      match = text.match(/^\d{1,3}[/.-](\d{1,2})[/.-]\d{1,2}/);
+      if (match) return Number(match[1]);
+      match = text.match(/^(\d{1,2})[/.-]\d{1,2}/);
+      return match ? Number(match[1]) : 0;
+    };
+    const tripMonth = getMonth(linkedTrip?.date ?? linkedTrip?.departureDate ?? linkedTrip?.tripDate ?? linkedTrip?.startDate);
+    const birthMonth = getMonth(item.birthDate ?? item.birthday ?? item.dateOfBirth);
+    const birthdayMatches = birthdayFilter !== "birthday-month" || (tripMonth > 0 && birthMonth === tripMonth);
     const searchText = [tripName,item.name,item.phone,item.orderId,item.registrationId,item.boarding1,item.boarding2].join(" ").toLowerCase();
     return (!tripFilter || tripId === String(tripFilter) || tripName === String(tripFilter))
       && (!boardingFilter || boarding.includes(boardingFilter))
-      && stateMatches
-      && (!paymentFilter || status === paymentFilter)
+      && consentMatches
+      && roomMatches
+      && mealMatches
+      && birthdayMatches
       && (!search || searchText.includes(search));
   });
 
@@ -2255,6 +2304,8 @@ document.getElementById("registrationSearch")?.addEventListener("change", render
 document.getElementById("registrationBoardingFilter")?.addEventListener("change", renderRegistrations);
 document.getElementById("registrationTripStateFilter")?.addEventListener("change", renderRegistrations);
 document.getElementById("registrationStatusFilter")?.addEventListener("change", renderRegistrations);
+document.getElementById("registrationBirthdayFilter")?.addEventListener("change", renderRegistrations);
+document.getElementById("registrationMealFilter")?.addEventListener("change", renderRegistrations);
 document.getElementById("registrationSearch")?.addEventListener("input", renderRegistrations);
 
 
