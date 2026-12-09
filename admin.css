@@ -10711,3 +10711,17 @@ html body #registrations .admin-filter.registration-filter-grid > .registration-
     gap: 10px !important;
   }
 }
+
+
+/* 行程列表外框：補回完整圓角邊線（包含底部），不改變資料列高度與列表可視高度 */
+#trips .trip-list-card {
+  box-sizing: border-box !important;
+  border: 1px solid #E5BDC9 !important;
+  border-radius: 20px !important;
+  background: #FFFFFF !important;
+  overflow: hidden !important;
+}
+#trips .trip-table-wrapper {
+  box-sizing: border-box !important;
+  border-radius: 19px !important;
+}
