@@ -10261,3 +10261,34 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   min-height: 0 !important;
   margin: 0 !important;
 }
+
+
+
+/* FEET-BOUND FINAL: keep the registration list's entire visual frame above the character's feet.
+   Fixed compact viewport; long lists scroll inside this wrapper, never expand the page. */
+html body #registrations .admin-card:has(#registrationsTableBody) {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 370px !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: hidden !important;
+}
+html body #registrations .registration-list-table-wrapper {
+  display: block !important;
+  height: 320px !important;
+  min-height: 0 !important;
+  max-height: 320px !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+}
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
