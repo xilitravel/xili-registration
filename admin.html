@@ -3824,5 +3824,85 @@ html body #registrations .registration-list-table-wrapper .registration-detail-w
 }
 </style>
 
+
+<style id="xili-detail-table-layout-and-id-green-20261211-20">
+/* 展開區塊：標籤固定靠左，容器與表格完整撐滿，不使用 max-content */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 12px 14px 14px !important;
+  overflow: visible !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-label {
+  display: flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 0 auto 8px 0 !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+/* 展開表格完整寬度，九欄表頭與資料列一一對齊 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 900px !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead {
+  display: table-header-group !important;
+  position: static !important;
+  height: auto !important;
+  transform: none !important;
+  top: auto !important;
+  background: #CAD9F0 !important;
+  background-image: none !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr {
+  display: table-row !important;
+  position: static !important;
+  height: auto !important;
+  transform: none !important;
+  top: auto !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  display: table-cell !important;
+  position: static !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > tbody {
+  display: table-row-group !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > tbody > tr {
+  display: table-row !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > tbody > tr > td {
+  display: table-cell !important;
+  vertical-align: middle !important;
+}
+
+/* 身分證字號｜青翠葉綠 */
+html body #registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-id-pill {
+  color: #438B4F !important;
+  -webkit-text-fill-color: #438B4F !important;
+  background: #EDF5E9 !important;
+  background-color: #EDF5E9 !important;
+}
+</style>
+
 </body>
 </html>
