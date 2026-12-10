@@ -11233,3 +11233,137 @@ html body section#registrations #registrationsTableBody
 }
 
 /* 身分證查看按鈕維持原本紅字；膠囊外觀與無邊線設定不變。 */
+
+
+/* ==========================================================
+   囍莉旅遊｜表頭與展開名單最終整理 v22
+   以主列表容器作為唯一垂直捲動區；移除巢狀捲動。
+========================================================== */
+
+/* 行程列表：主列表單一垂直捲動，表頭固定且顯示連續粉色漸層 */
+html body section#trips .trip-list-card {
+  overflow: hidden !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper {
+  display: block !important;
+  position: relative !important;
+  height: 340px !important;
+  min-height: 0 !important;
+  max-height: 340px !important;
+  overflow: auto !important;
+  overscroll-behavior: contain !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: visible !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 120 !important;
+  background: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th {
+  position: static !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #874858 !important;
+}
+
+/* 報名列表：只保留主列表一個垂直捲動區，主表頭固定 */
+html body section#registrations .registration-list-table-wrapper {
+  display: block !important;
+  position: relative !important;
+  height: 340px !important;
+  min-height: 0 !important;
+  max-height: 340px !important;
+  overflow: auto !important;
+  overscroll-behavior: contain !important;
+}
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: visible !important;
+}
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 130 !important;
+  background: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+}
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th {
+  position: static !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #874858 !important;
+}
+
+/* 展開名單：取消巢狀垂直捲動與 sticky，表頭隨資料一起自然排列。
+   橫向需要時由外層主列表容器處理，九欄維持原生 table 對齊。 */
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead {
+  display: table-header-group !important;
+  position: static !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+  color: #172B49 !important;
+  -webkit-text-fill-color: #172B49 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > tbody > tr {
+  display: table-row !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > tbody > tr > td {
+  display: table-cell !important;
+  vertical-align: middle !important;
+}
+
+/* 身分證字號：只改文字與膠囊底色，不碰尺寸、形狀、邊線與陰影 */
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill {
+  color: #438B4F !important;
+  -webkit-text-fill-color: #438B4F !important;
+  background: #EDF5E9 !important;
+  background-color: #EDF5E9 !important;
+}
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill .id-mask,
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill * {
+  color: #438B4F !important;
+  -webkit-text-fill-color: #438B4F !important;
+}
+
+/* 電話欄維持已確認的字色；不更動膠囊底色與外觀 */
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-phone-pill {
+  color: #C97892 !important;
+  -webkit-text-fill-color: #C97892 !important;
+}
