@@ -3604,5 +3604,38 @@ html body section#registrations table.registration-detail-table tbody tr > td .r
 }
 </style>
 
+
+<style id="xili-main-header-gradient-and-nonoverlap-20261211-14">
+/* 主表頭：指定櫻花粉三段漸層，只套用行程管理與報名管理主表 */
+html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th,
+html body #registrations .registration-group-table > thead > tr > th {
+  background: linear-gradient(100deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-color: #EFB9CB !important;
+  background-image: linear-gradient(100deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  color: #75465A !important;
+  -webkit-text-fill-color: #75465A !important;
+}
+/* 展開表頭：維持霧藍色，固定時往下錯開主表頭，避免兩層重疊 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  top: 55px !important;
+  z-index: 650 !important;
+  background: #C9D9F2 !important;
+  background-color: #C9D9F2 !important;
+  background-image: none !important;
+  color: #233D60 !important;
+  -webkit-text-fill-color: #233D60 !important;
+}
+/* 主表頭維持最上層 */
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th {
+  top: 0 !important;
+  z-index: 750 !important;
+}
+html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th {
+  top: 0 !important;
+  z-index: 750 !important;
+}
+</style>
+
 </body>
 </html>
