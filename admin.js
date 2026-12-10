@@ -477,13 +477,12 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
   button.classList.add("is-loading");
   button.innerHTML = '<span aria-hidden="true">↻</span> 更新中…';
   try {
-    await Promise.all([loadTrips(), loadRegistrations(), loadPayments()]);
-    renderTrips();
+    // 此按鈕只更新報名名單；行程與繳費資料不重複讀取，縮短等待時間。
+    await loadRegistrations();
     updateDashboard();
-    updateTripLastUpdated();
   } catch (error) {
-    console.error("行程管理重新整理失敗：", error);
-    alert("重新整理失敗，請稍後再試。\n\n" + (error?.message || "未知錯誤"));
+    console.error("報名資料即時更新失敗：", error);
+    alert("報名資料更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
   } finally {
     button.disabled = false;
     button.classList.remove("is-loading");
@@ -1259,16 +1258,17 @@ document.getElementById("addTripBtn")
 // 取消行程編輯
 // =====================================================
 
+function cancelTripEditing() {
+  tripForm.reset();
+  document.getElementById("tripId").value = "";
+  tripFormCard.style.display = "none";
+}
+
 document.getElementById("cancelTripBtn")
-  .addEventListener("click", () => {
+  .addEventListener("click", cancelTripEditing);
 
-    tripForm.reset();
-
-    document.getElementById("tripId").value = "";
-
-    tripFormCard.style.display = "none";
-
-  });
+document.getElementById("cancelTripTopBtn")
+  ?.addEventListener("click", cancelTripEditing);
 
 
 // =====================================================
@@ -2027,8 +2027,8 @@ async function loadRegistrations() {
 }
 
 function getRegistrationIdNumber(item) {
-  // 整批名單只會收到遮蔽狀態，不會包含完整身分證字號。
-  return String(item?.idMasked ?? "").trim();
+  // 完整字號只存在已驗證管理員頁面的 JS 記憶體；表格仍只輸出遮蔽符號。
+  return String(item?.idNumber ?? "").trim();
 }
 
 function maskIdNumber(value) {
@@ -2184,7 +2184,7 @@ function renderRegistrations() {
       <tr>
         <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
         <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
-        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-sheet-name="${escapeHTML(item.sheetName || "")}" data-row-number="${Number(item.rowNumber) || 0}" data-revealed="false">查看</button></td>
+        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-registration-id="${escapeHTML(item.registrationId || "")}" data-revealed="false">查看</button></td>
         <td><span class="reg-field-pill reg-phone-pill">${escapeHTML(item.phone)}</span></td>
         <td><span class="reg-field-pill reg-boarding1-pill">${escapeHTML(item.boarding1)}</span></td>
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
@@ -2243,40 +2243,22 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", asy
     return;
   }
 
-  const sheetName = button.dataset.sheetName || "";
-  const rowNumber = Number(button.dataset.rowNumber || 0);
-  if (!sheetName || rowNumber < 2) {
-    alert("無法定位這筆報名資料，請重新整理名單。");
+  const registrationId = button.dataset.registrationId || "";
+  const record = registrationData.find(item =>
+    String(item.registrationId || "") === registrationId
+  );
+  const fullId = String(record?.idNumber || "").trim();
+
+  // 名單載入時已取得資料；點擊只更新目前這一格，不再等待 Apps Script 網路請求。
+  if (!fullId) {
+    span.textContent = "";
+    button.textContent = "查看";
+    button.dataset.revealed = "false";
     return;
   }
-
-  const originalText = button.textContent;
-  button.disabled = true;
-  button.textContent = "讀取中…";
-  try {
-    const result = await apiPost({
-      action: "adminRevealRegistrationId",
-      token: adminToken,
-      sheetName,
-      rowNumber
-    });
-    const fullId = String(result?.idNumber || "").trim();
-    if (!fullId) {
-      span.textContent = "";
-      button.textContent = "查看";
-      button.dataset.revealed = "false";
-      return;
-    }
-    span.textContent = fullId;
-    button.textContent = "遮蔽";
-    button.dataset.revealed = "true";
-  } catch (error) {
-    console.error("讀取身分證字號失敗：", error);
-    button.textContent = originalText;
-    alert(error?.message || "身分證字號讀取失敗，請稍後再試。");
-  } finally {
-    button.disabled = false;
-  }
+  span.textContent = fullId;
+  button.textContent = "遮蔽";
+  button.dataset.revealed = "true";
 });
 
 // =====================================================

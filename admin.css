@@ -10902,3 +10902,50 @@ html body #registrations .registration-detail-table .reveal-id-btn:focus {
   color: #C94F63 !important;
   -webkit-text-fill-color: #C94F63 !important;
 }
+
+
+/* 囍莉旅遊｜報名明細：餐食欄標題與內容置中對齊 */
+html body #registrations .registration-detail-table thead th:last-child,
+html body #registrations .registration-detail-table tbody td.registration-detail-meal-cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+html body #registrations .registration-detail-table tbody td.registration-detail-meal-cell .registration-meal-line {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 囍莉旅遊｜新增／編輯行程：表單標題右側固定顯示儲存與取消 */
+.trip-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0 0 20px;
+}
+.trip-form-heading h3 {
+  margin: 0 !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.trip-form-heading-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.trip-form-heading-actions .admin-btn {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .trip-form-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .trip-form-heading-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

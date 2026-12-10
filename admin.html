@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=registration-id-mask-fix-20261210-1301">
+<link rel="stylesheet" href="admin.css?v=admin-fast-id-meal-formtop-20261210-2">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1112,7 +1112,13 @@
         <!-- 行程表單 -->
         <div class="admin-card" id="tripFormCard">
 
-          <h3 id="tripFormTitle">新增行程</h3>
+          <div class="trip-form-heading">
+            <h3 id="tripFormTitle">新增行程</h3>
+            <div class="trip-form-heading-actions">
+              <button type="submit" form="tripForm" class="admin-btn admin-btn-primary">儲存行程</button>
+              <button type="button" class="admin-btn admin-btn-light" id="cancelTripTopBtn">取消</button>
+            </div>
+          </div>
 
           <form id="tripForm" autocomplete="off" data-form-autofill="disabled">
 
