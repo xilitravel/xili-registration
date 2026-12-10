@@ -10750,8 +10750,18 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
 }
 
 
-
-/* 囍莉旅遊｜報名資料展開表格・莫蘭迪陽光灰 9 色（直接指定，避免色碼對調） */
+/* 囍莉旅遊｜報名資料展開表格・莫蘭迪 9 色欄位標籤 */
+#registrations {
+  --name-text:#6F879E; --name-bg:#EEF3F8;
+  --birthday-text:#B9886D; --birthday-bg:#F8F1EB;
+  --id-text:#6E9F87; --id-bg:#EEF6F1;
+  --phone-text:#E1AABD; --phone-bg:#FEEBF1;
+  --boarding1-text:#BFA66A; --boarding1-bg:#FFF8E6;
+  --boarding2-text:#9A86B6; --boarding2-bg:#F4F0F8;
+  --consent-text:#7B8FB7; --consent-bg:#EDEFF9;
+  --room-text:#9B7C64; --room-bg:#F5EFEA;
+  --meal-text:#8F8E94; --meal-bg:#F2F2F4;
+}
 #registrations .registration-detail-table .reg-field-pill {
   display: inline-flex !important;
   align-items: center !important;
@@ -10760,119 +10770,126 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   min-height: 36px !important;
   padding: 7px 14px !important;
   box-sizing: border-box !important;
-  border: 0 !important;
-  outline: 0 !important;
+  border: 1px solid rgba(125,105,115,.12) !important;
   border-radius: 999px !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
   white-space: nowrap !important;
-  box-shadow: none !important;
+  box-shadow: 0 2px 5px rgba(110,80,95,.045) !important;
 }
-#registrations .registration-detail-table .reg-name-pill {
-  color: #6F879E !important; background-color: #EEF3F8 !important;
-}
-#registrations .registration-detail-table .reg-birthday-pill {
-  color: #B9886D !important; background-color: #F8F1EB !important;
-}
-#registrations .registration-detail-table .reg-id-pill {
-  color: #6E9F87 !important; background-color: #EEF6F1 !important;
-}
-#registrations .registration-detail-table .reg-phone-pill {
-  color: #E1AABD !important; background-color: #FEEBF1 !important;
-}
-#registrations .registration-detail-table .reg-boarding1-pill {
-  color: #BFA66A !important; background-color: #FFF8E6 !important;
-}
-#registrations .registration-detail-table .reg-boarding2-pill {
-  color: #9A86B6 !important; background-color: #F4F0F8 !important;
-}
-#registrations .registration-detail-table .reg-consent-pill {
-  color: #7B8FB7 !important; background-color: #EDEFF9 !important;
-}
-#registrations .registration-detail-table .reg-room-pill {
-  color: #9B7C64 !important; background-color: #F5EFEA !important;
-}
+#registrations .registration-detail-table .reg-name-pill { color:var(--name-text)!important;background:var(--name-bg)!important; }
+#registrations .registration-detail-table .reg-birthday-pill { color:var(--birthday-text)!important;background:var(--birthday-bg)!important; }
+#registrations .registration-detail-table .reg-id-pill { color:var(--id-text)!important;background:var(--id-bg)!important; }
+#registrations .registration-detail-table .reg-phone-pill { color:var(--phone-text)!important;background:var(--phone-bg)!important; }
+#registrations .registration-detail-table .reg-boarding1-pill { color:var(--boarding1-text)!important;background:var(--boarding1-bg)!important; }
+#registrations .registration-detail-table .reg-boarding2-pill { color:var(--boarding2-text)!important;background:var(--boarding2-bg)!important; }
+#registrations .registration-detail-table .reg-consent-pill { color:var(--consent-text)!important;background:var(--consent-bg)!important; }
+#registrations .registration-detail-table .reg-room-pill { color:var(--room-text)!important;background:var(--room-bg)!important; }
 #registrations .registration-detail-table .registration-meal-line {
-  display: block !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 3px auto !important;
-  padding: 5px 10px !important;
-  color: #8F8E94 !important;
-  background-color: #F2F2F4 !important;
-  border: 0 !important;
-  outline: 0 !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-  white-space: normal !important;
+  display:block !important;
+  width:fit-content !important;
+  max-width:100% !important;
+  margin:3px auto !important;
+  padding:5px 10px !important;
+  color:var(--meal-text)!important;
+  background:var(--meal-bg)!important;
+  border:1px solid rgba(143,142,148,.15)!important;
+  border-radius:999px !important;
+  font-weight:700 !important;
+  line-height:1.35 !important;
+  white-space:normal !important;
 }
 #registrations .registration-detail-table .reg-id-pill .id-mask {
-  color: inherit !important;
-  background: transparent !important;
+  color:inherit !important;
+  background:transparent !important;
+  border:0 !important;
+  padding:0 !important;
+}
+
+
+/* 囍莉旅遊｜報名展開名單 9 色最終修正
+   直接指定色碼並提高選擇器優先權，避免舊版全域膠囊樣式覆蓋。 */
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-name-pill {
+  color:#875F45!important; -webkit-text-fill-color:#875F45!important;
+  background:#F3E8DF!important; background-color:#F3E8DF!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-birthday-pill {
+  color:#7B8FB7!important; -webkit-text-fill-color:#7B8FB7!important;
+  background:#EDEFF9!important; background-color:#EDEFF9!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill,
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill .id-mask {
+  color:#648F91!important; -webkit-text-fill-color:#648F91!important;
+  background:#EAF2F1!important; background-color:#EAF2F1!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-phone-pill {
+  color:#C49A35!important; -webkit-text-fill-color:#C49A35!important;
+  background:#FFF4CF!important; background-color:#FFF4CF!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding1-pill {
+  color:#E1AABD!important; -webkit-text-fill-color:#E1AABD!important;
+  background:#FEEBF1!important; background-color:#FEEBF1!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding2-pill {
+  color:#C97842!important; -webkit-text-fill-color:#C97842!important;
+  background:#FFF0E4!important; background-color:#FFF0E4!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-consent-pill {
+  color:#6E9F87!important; -webkit-text-fill-color:#6E9F87!important;
+  background:#EEF6F1!important; background-color:#EEF6F1!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-room-pill {
+  color:#9A86B6!important; -webkit-text-fill-color:#9A86B6!important;
+  background:#F4F0F8!important; background-color:#F4F0F8!important;
+}
+html body #registrations .registration-detail-table tbody td .registration-meal-line {
+  color:#8F8E94!important; -webkit-text-fill-color:#8F8E94!important;
+  background:#F2F2F4!important; background-color:#F2F2F4!important;
+}
+
+
+/* 囍莉旅遊｜莫蘭迪陽光灰九色：最終欄位對應與無邊線 */
+html body #registrations .registration-detail-table tbody td .reg-field-pill {
   border: 0 !important;
-  padding: 0 !important;
-}
-
-
-
-/* FINAL OVERRIDE｜展開明細 9 色：最後載入，鎖定正確欄位底色/字色，標籤本身不留邊線 */
-html body #registrations table.registration-detail-table tbody tr td > span.reg-field-pill {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border: none !important;
   border-width: 0 !important;
-  outline: none !important;
+  outline: 0 !important;
   box-shadow: none !important;
-  background-image: none !important;
-  border-radius: 999px !important;
-  min-height: 36px !important;
-  padding: 7px 14px !important;
-  box-sizing: border-box !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-name-pill {
-  color: #6F879E !important; background: #EEF3F8 !important; background-color: #EEF3F8 !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-name-pill {
+  color:#6F879E !important; -webkit-text-fill-color:#6F879E !important;
+  background:#EEF3F8 !important; background-color:#EEF3F8 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-birthday-pill {
-  color: #B9886D !important; background: #F8F1EB !important; background-color: #F8F1EB !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-birthday-pill {
+  color:#B9886D !important; -webkit-text-fill-color:#B9886D !important;
+  background:#F8F1EB !important; background-color:#F8F1EB !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-id-pill {
-  color: #6E9F87 !important; background: #EEF6F1 !important; background-color: #EEF6F1 !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill,
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill .id-mask {
+  color:#6E9F87 !important; -webkit-text-fill-color:#6E9F87 !important;
+  background:#EEF6F1 !important; background-color:#EEF6F1 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-phone-pill {
-  color: #E1AABD !important; background: #FEEBF1 !important; background-color: #FEEBF1 !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-phone-pill {
+  color:#E1AABD !important; -webkit-text-fill-color:#E1AABD !important;
+  background:#FEEBF1 !important; background-color:#FEEBF1 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-boarding1-pill {
-  color: #BFA66A !important; background: #FFF8E6 !important; background-color: #FFF8E6 !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding1-pill {
+  color:#BFA66A !important; -webkit-text-fill-color:#BFA66A !important;
+  background:#FFF8E6 !important; background-color:#FFF8E6 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-boarding2-pill {
-  color: #9A86B6 !important; background: #F4F0F8 !important; background-color: #F4F0F8 !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding2-pill {
+  color:#9A86B6 !important; -webkit-text-fill-color:#9A86B6 !important;
+  background:#F4F0F8 !important; background-color:#F4F0F8 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-consent-pill {
-  color: #7B8FB7 !important; background: #EDEFF9 !important; background-color: #EDEFF9 !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-consent-pill {
+  color:#7B8FB7 !important; -webkit-text-fill-color:#7B8FB7 !important;
+  background:#EDEFF9 !important; background-color:#EDEFF9 !important;
 }
-html body #registrations table.registration-detail-table tbody tr td > span.reg-room-pill {
-  color: #9B7C64 !important; background: #F5EFEA !important; background-color: #F5EFEA !important;
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-room-pill {
+  color:#9B7C64 !important; -webkit-text-fill-color:#9B7C64 !important;
+  background:#F5EFEA !important; background-color:#F5EFEA !important;
 }
-html body #registrations table.registration-detail-table tbody tr td.registration-detail-meal-cell .registration-meal-line {
-  display: block !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  margin: 3px auto !important;
-  padding: 5px 10px !important;
-  color: #8F8E94 !important;
-  background: #F2F2F4 !important;
-  background-color: #F2F2F4 !important;
-  border: none !important;
-  border-width: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-}
-html body #registrations table.registration-detail-table tbody tr td > span.reg-id-pill .id-mask {
-  color: inherit !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
+html body #registrations .registration-detail-table tbody td.registration-detail-meal-cell .registration-meal-line {
+  color:#8F8E94 !important; -webkit-text-fill-color:#8F8E94 !important;
+  background:#F2F2F4 !important; background-color:#F2F2F4 !important;
+  border:0 !important; border-width:0 !important; outline:0 !important; box-shadow:none !important;
 }
