@@ -3459,5 +3459,98 @@ html body #registrations table.registration-detail-table tbody td span.reg-field
 }
 </style>
 
+
+<style id="xili-registration-hierarchy-blue-20261211-12">
+/* 報名列表層級區分：主表維持櫻花粉，旅客明細改為霧藍色 */
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary > td {
+  background-color: #FFF7FA !important;
+}
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded > td,
+html body #registrations table.registration-table-aligned tbody tr.registration-trip-summary.is-expanded:hover > td {
+  background-color: #F8DCE7 !important;
+}
+html body #registrations table.registration-table-aligned tbody tr.registration-detail-row > td {
+  background: #EEF3FB !important;
+  background-color: #EEF3FB !important;
+  padding: 12px 14px 16px !important;
+  border-top: 1px solid #D8E3F3 !important;
+  border-bottom: 1px solid #D8E3F3 !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap {
+  box-sizing: border-box !important;
+  padding: 12px 14px 14px !important;
+  background: linear-gradient(180deg, #F3F7FD 0%, #EAF1FA 100%) !important;
+  border: 1px solid #C9D9F0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 2px 7px rgba(88, 119, 164, .10) !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap::before {
+  content: "👥  報名名單" !important;
+  display: block !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 8px 2px !important;
+  padding: 5px 14px !important;
+  border: 1px solid #C6D8F0 !important;
+  border-radius: 999px !important;
+  background: #DCE8F8 !important;
+  color: #315987 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .04em !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  width: 100% !important;
+  min-width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid #D6E1F0 !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 2px 5px rgba(75, 103, 145, .07) !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  background: #C9D9F2 !important;
+  background-color: #C9D9F2 !important;
+  background-image: none !important;
+  color: #233D60 !important;
+  border-bottom: 1px solid #B7CBE8 !important;
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 700 !important;
+}
+html body #registrations table.registration-detail-table tbody tr > td {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html body #registrations table.registration-detail-table tbody tr:nth-child(even) > td {
+  background: #F9FBFE !important;
+  background-color: #F9FBFE !important;
+}
+html body #registrations table.registration-detail-table tbody tr:hover > td,
+html body #registrations table.registration-detail-table tbody tr:focus-within > td {
+  background: #EEF4FC !important;
+  background-color: #EEF4FC !important;
+}
+/* 保留已確認的電話文字色與膠囊底色 */
+html body #registrations table.registration-detail-table tbody td span.reg-field-pill.reg-phone-pill {
+  color: #C97892 !important;
+  -webkit-text-fill-color: #C97892 !important;
+}
+@media (max-width: 700px) {
+  html body #registrations table.registration-table-aligned tbody tr.registration-detail-row > td {
+    padding: 8px 6px 12px !important;
+  }
+  html body #registrations .registration-list-table-wrapper .registration-detail-wrap {
+    padding: 9px 8px 10px !important;
+    border-radius: 14px !important;
+  }
+}
+</style>
+
 </body>
 </html>
