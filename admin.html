@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=morandi9-force-apply-20261210b">
+<link rel="stylesheet" href="admin.css?v=morandi9-column-colors-final">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1629,7 +1629,7 @@
   </main>
 
 
-  <script src="admin.js?v=morandi9-force-apply-20261210b"></script>
+  <script src="admin.js?v=morandi9-column-colors-final"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -3336,5 +3336,57 @@ html body section#registrations div.admin-filter.registration-filter-grid > div.
   }
 }
 </style>
+
+<style id="registration-morandi-nine-columns-final">
+/* 囍莉旅遊｜報名資料展開表格・莫蘭迪 9 色
+   嚴格依欄位順序套用：姓名、生日、身分證、電話、上車點1、上車點2、入鏡、房型、餐食 */
+#registrations {
+  --name-text:#875F45; --name-bg:#F3E8DF;
+  --birthday-text:#7B8FB7; --birthday-bg:#EDEFF9;
+  --id-text:#648F91; --id-bg:#EAF2F1;
+  --phone-text:#C49A35; --phone-bg:#FFF4CF;
+  --boarding1-text:#E1AABD; --boarding1-bg:#FEEBF1;
+  --boarding2-text:#C97842; --boarding2-bg:#FFF0E4;
+  --consent-text:#6E9F87; --consent-bg:#EEF6F1;
+  --room-text:#9A86B6; --room-bg:#F4F0F8;
+  --meal-text:#8F8E94; --meal-bg:#F2F2F4;
+}
+#registrations table.registration-detail-table tbody td:nth-child(1) .reg-field-pill,
+#registrations table.registration-detail-table .reg-name-pill {
+  color:#875F45 !important; background:#F3E8DF !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(2) .reg-field-pill,
+#registrations table.registration-detail-table .reg-birthday-pill {
+  color:#7B8FB7 !important; background:#EDEFF9 !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(3) .reg-field-pill,
+#registrations table.registration-detail-table .reg-id-pill {
+  color:#648F91 !important; background:#EAF2F1 !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(4) .reg-field-pill,
+#registrations table.registration-detail-table .reg-phone-pill {
+  color:#C49A35 !important; background:#FFF4CF !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(5) .reg-field-pill,
+#registrations table.registration-detail-table .reg-boarding1-pill {
+  color:#E1AABD !important; background:#FEEBF1 !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(6) .reg-field-pill,
+#registrations table.registration-detail-table .reg-boarding2-pill {
+  color:#C97842 !important; background:#FFF0E4 !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(7) .reg-field-pill,
+#registrations table.registration-detail-table .reg-consent-pill {
+  color:#6E9F87 !important; background:#EEF6F1 !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(8) .reg-field-pill,
+#registrations table.registration-detail-table .reg-room-pill {
+  color:#9A86B6 !important; background:#F4F0F8 !important;
+}
+#registrations table.registration-detail-table tbody td:nth-child(9) .registration-meal-line {
+  color:#8F8E94 !important; background:#F2F2F4 !important;
+}
+</style>
+
 </body>
 </html>
