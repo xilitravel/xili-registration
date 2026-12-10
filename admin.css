@@ -10805,3 +10805,44 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   border:0 !important;
   padding:0 !important;
 }
+
+
+/* 囍莉旅遊｜報名展開名單 9 色最終修正
+   直接指定色碼並提高選擇器優先權，避免舊版全域膠囊樣式覆蓋。 */
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-name-pill {
+  color:#875F45!important; -webkit-text-fill-color:#875F45!important;
+  background:#F3E8DF!important; background-color:#F3E8DF!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-birthday-pill {
+  color:#7B8FB7!important; -webkit-text-fill-color:#7B8FB7!important;
+  background:#EDEFF9!important; background-color:#EDEFF9!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill,
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill .id-mask {
+  color:#648F91!important; -webkit-text-fill-color:#648F91!important;
+  background:#EAF2F1!important; background-color:#EAF2F1!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-phone-pill {
+  color:#C49A35!important; -webkit-text-fill-color:#C49A35!important;
+  background:#FFF4CF!important; background-color:#FFF4CF!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding1-pill {
+  color:#E1AABD!important; -webkit-text-fill-color:#E1AABD!important;
+  background:#FEEBF1!important; background-color:#FEEBF1!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding2-pill {
+  color:#C97842!important; -webkit-text-fill-color:#C97842!important;
+  background:#FFF0E4!important; background-color:#FFF0E4!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-consent-pill {
+  color:#6E9F87!important; -webkit-text-fill-color:#6E9F87!important;
+  background:#EEF6F1!important; background-color:#EEF6F1!important;
+}
+html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-room-pill {
+  color:#9A86B6!important; -webkit-text-fill-color:#9A86B6!important;
+  background:#F4F0F8!important; background-color:#F4F0F8!important;
+}
+html body #registrations .registration-detail-table tbody td .registration-meal-line {
+  color:#8F8E94!important; -webkit-text-fill-color:#8F8E94!important;
+  background:#F2F2F4!important; background-color:#F2F2F4!important;
+}
