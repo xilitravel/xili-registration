@@ -164,6 +164,17 @@ const travelerContainer = document.getElementById("travelerContainer");
 const boardingContainer = document.getElementById("boardingContainer");
 const submitButton = document.getElementById("submitButton");
 
+// 全表單關閉瀏覽器自動填入；動態欄位另於產生時套用設定。
+registrationForm.setAttribute("autocomplete", "off");
+registrationForm.querySelectorAll("input, select, textarea").forEach(function(field) {
+    field.setAttribute("autocomplete", field.tagName === "SELECT" ? "off" : "new-password");
+    field.setAttribute("autocorrect", "off");
+    field.setAttribute("autocapitalize", "off");
+    field.setAttribute("spellcheck", "false");
+});
+
+// 報名資料不寫入 localStorage / sessionStorage，也不在重新進頁時還原。
+// 僅保留座位流程必要的 sessionId（不含旅客姓名、身分證、電話等個資）。
 const REG_DRAFT_KEY = "xili_registration_draft_v2";
 const SEAT_SESSION_KEY = "xili_seat_session_v1";
 let currentOrderId = "";
@@ -175,63 +186,20 @@ if (!seatSessionId) {
     sessionStorage.setItem(SEAT_SESSION_KEY, seatSessionId);
 }
 let seatHeldByThisTab = new Set();
-let registrationDraft = null;
-let draftRestored = false;
 let boardingPointsReady = false;
 
-try { registrationDraft = JSON.parse(sessionStorage.getItem(REG_DRAFT_KEY) || "null"); } catch (_) { registrationDraft = null; }
+// 清除舊版曾儲存的整份報名草稿，避免舊個資繼續留在瀏覽器。
+try { sessionStorage.removeItem(REG_DRAFT_KEY); } catch (_) {}
 
 function saveRegistrationDraft() {
-    if (registrationFinalized) {
-        sessionStorage.removeItem(REG_DRAFT_KEY);
-        return;
-    }
-    if (!selectedTrip) return;
-    const fields = {};
-    registrationForm.querySelectorAll("input[id],select[id],textarea[id]").forEach(el => {
-        if (el.type === "checkbox" || el.type === "radio") fields[el.id] = {checked:el.checked, value:el.value};
-        else fields[el.id] = {value:el.value};
-    });
-    const draft = {
-        tripId: selectedTrip.id,
-        fields,
-        selectedSeatIds: [...selectedSeatIds],
-        currentOrderId: hasSubmittedOrder ? currentOrderId : "",
-        orderSubmitted: hasSubmittedOrder
-    };
-    try { sessionStorage.setItem(REG_DRAFT_KEY, JSON.stringify(draft)); } catch (e) { console.warn("報名草稿暫存失敗",e); }
+    // 保留舊函式名稱供既有座位流程呼叫，但不再儲存任何表單欄位。
+    return;
 }
 
 function restoreRegistrationDraft() {
-    if (draftRestored || !registrationDraft || !selectedTrip || !boardingPointsReady) return;
-    if (String(registrationDraft.tripId) !== String(selectedTrip.id)) return;
-    const fields = registrationDraft.fields || {};
-    const count = fields.peopleCount?.value;
-    if (count) {
-        peopleCountSelect.value = count;
-        renderTravelers();
-    }
-    Object.entries(fields).forEach(([id, saved]) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (el.type === "checkbox" || el.type === "radio") el.checked = !!saved.checked;
-        else el.value = saved.value ?? "";
-    });
-    selectedSeatIds = Array.isArray(registrationDraft.selectedSeatIds) ? registrationDraft.selectedSeatIds.map(String) : [];
-    // 只有曾經成功建立報名單的草稿才可進入「修改報名」流程。
-    // 舊版草稿可能殘留未成功送出的 orderId，不能拿它當作正式報名單。
-    hasSubmittedOrder = registrationDraft.orderSubmitted === true && !!registrationDraft.currentOrderId;
-    currentOrderId = hasSubmittedOrder ? String(registrationDraft.currentOrderId) : "";
-    refreshSeatSelection();
-    draftRestored = true;
-    saveRegistrationDraft();
-    loadSeatStatus();
-
+    // 不還原任何旅客輸入資料或舊訂單資料。
+    return;
 }
-
-registrationForm.addEventListener("input", saveRegistrationDraft);
-registrationForm.addEventListener("change", saveRegistrationDraft);
-window.addEventListener("pagehide", saveRegistrationDraft);
 
 
 /* =====================================================
@@ -733,7 +701,7 @@ function renderTravelers() {
                         maxlength="9"
                         placeholder="民國 84/06/24"
                         inputmode="numeric"
-                        autocomplete="bday"
+                        autocomplete="off"
                         onblur="normalizeRocBirthDate(${i})"
                         style="width:100%; max-width:310px;"
                     >
@@ -811,6 +779,14 @@ function renderTravelers() {
 
         `;
 
+
+        // 避免瀏覽器記住旅客輸入資料或顯示舊資料建議清單。
+        travelerCard.querySelectorAll("input, select, textarea").forEach(function(field) {
+            field.setAttribute("autocomplete", field.tagName === "SELECT" ? "off" : "new-password");
+            field.setAttribute("autocorrect", "off");
+            field.setAttribute("autocapitalize", "off");
+            field.setAttribute("spellcheck", "false");
+        });
 
         travelerContainer.appendChild(travelerCard);
                /* =============================================
@@ -974,6 +950,13 @@ function renderTravelers() {
 
         `;
 
+
+        boardingCard.querySelectorAll("input, select, textarea").forEach(function(field) {
+            field.setAttribute("autocomplete", field.tagName === "SELECT" ? "off" : "new-password");
+            field.setAttribute("autocorrect", "off");
+            field.setAttribute("autocapitalize", "off");
+            field.setAttribute("spellcheck", "false");
+        });
 
         boardingContainer.appendChild(boardingCard);
 
@@ -1598,6 +1581,10 @@ registrationForm.addEventListener(
    10. 顯示報名確認
 ===================================================== */
 
+function maskNationalId(value) {
+    return String(value || "").trim() ? "*" : "未提供";
+}
+
 function showRegistrationConfirmation(data) {
 
 
@@ -1633,7 +1620,7 @@ function showRegistrationConfirmation(data) {
 
                     <strong>身分證字號：</strong>
 
-                    ${traveler.idNumber}
+                    ${maskNationalId(traveler.idNumber)}
 
                 </p>
 
@@ -1946,7 +1933,7 @@ function showRegistrationConfirmation(data) {
     if (finalConfirmButton) finalConfirmButton.addEventListener("click", function() {
         if (!window.confirm("確認資料無誤並完成本次報名嗎？完成後若要更改，請聯絡阿冷。")) return;
         registrationFinalized = true;
-        sessionStorage.removeItem(REG_DRAFT_KEY);
+        try { sessionStorage.removeItem(REG_DRAFT_KEY); } catch (_) {}
         currentOrderId = "";
         hasSubmittedOrder = false;
         selectedSeatIds = [];
