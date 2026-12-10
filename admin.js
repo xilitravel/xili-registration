@@ -366,10 +366,9 @@ async function runSectionRefresh(button, loader, label) {
 }
 
 document.getElementById("refreshDataBtn-registrations")?.addEventListener("click", event => {
-  runSectionRefresh(event.currentTarget, async () => {
-    await loadRegistrations();
-    await loadTrips();
-  }, "報名資料");
+  // 報名頁的更新按鈕只重讀報名資料；不再重複載入行程 JSON，
+  // 避免一次點擊連續等待兩個互不依賴的資料來源。
+  runSectionRefresh(event.currentTarget, loadRegistrations, "報名資料");
 });
 
 document.getElementById("refreshDataBtn-payments")?.addEventListener("click", event => {
