@@ -477,9 +477,20 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
   button.classList.add("is-loading");
   button.innerHTML = '<span aria-hidden="true">↻</span> 更新中…';
   try {
-    // 此按鈕只更新報名名單；行程與繳費資料不重複讀取，縮短等待時間。
-    await loadRegistrations();
-    updateDashboard();
+    // 只讀取各行程工作表的「姓名」欄計數，不下載完整名單與身分證等個資。
+    const tripsForCount = (Array.isArray(tripsData) ? tripsData : []).map(trip => ({
+      id: String(trip.id || trip.tripId || ""),
+      name: String(trip.name || trip.title || ""),
+      date: String(trip.date || ""),
+      sheetName: String(trip.sheetName || "")
+    }));
+    const counts = await apiPost({
+      action: "adminGetTripRegistrationCounts",
+      token: adminToken,
+      trips: tripsForCount
+    });
+    tripRegistrationCountOverrides = counts || {};
+    renderTrips();
   } catch (error) {
     console.error("報名資料即時更新失敗：", error);
     alert("報名資料更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
@@ -1504,13 +1515,37 @@ tripForm.addEventListener("submit", async event => {
 // 顯示行程列表
 // =====================================================
 
+// 快速更新專用：只更新每個行程的報名人數，不必重新下載整份旅客個資。
+let tripRegistrationCountOverrides = null;
+
+function getTripRegisteredCount(trip) {
+  const id = String(trip.tripId || trip.id || "");
+  const name = String(trip.name || trip.title || "未命名行程").trim();
+
+  if (tripRegistrationCountOverrides) {
+    if (id && Object.prototype.hasOwnProperty.call(tripRegistrationCountOverrides, id)) {
+      return Number(tripRegistrationCountOverrides[id]) || 0;
+    }
+    if (Object.prototype.hasOwnProperty.call(tripRegistrationCountOverrides, name)) {
+      return Number(tripRegistrationCountOverrides[name]) || 0;
+    }
+  }
+
+  const registrations = Array.isArray(registrationData) ? registrationData : [];
+  return registrations.filter(item =>
+    (id && String(item.tripId || "") === id) ||
+    (id && !item.tripId && String(item.tripName || "").trim() === name) ||
+    (!id && String(item.tripName || "").trim() === name)
+  ).length;
+}
+
 function renderTrips() {
   const tbody = document.getElementById("tripsTableBody");
   if (!tbody) return;
 
   const search = (document.getElementById("tripSearch")?.value || "").trim().toLowerCase();
   const typeFilter = document.getElementById("tripTypeFilter")?.value || "";
-  const statusFilter = document.getElementById("tripStatusFilter")?.value || "";
+  const peopleFilter = document.getElementById("tripPeopleFilter")?.value || "";
   const monthFilter = document.getElementById("tripMonthFilter")?.value || "";
   const sortMode = document.getElementById("tripSort")?.value || "asc";
 
@@ -1520,10 +1555,16 @@ function renderTrips() {
     const id = String(trip.tripId || trip.id || "");
     const date = String(trip.date || "");
     const type = String(trip.type || "");
-    const status = String(trip.status || "");
+    const people = getTripRegisteredCount(trip);
+    const peopleMatches =
+      !peopleFilter ||
+      (peopleFilter === "0-19" && people >= 0 && people <= 19) ||
+      (peopleFilter === "20-29" && people >= 20 && people <= 29) ||
+      (peopleFilter === "30-39" && people >= 30 && people <= 39) ||
+      (peopleFilter === "40" && people >= 40);
     return (!search || name.toLowerCase().includes(search) || id.toLowerCase().includes(search))
       && (!typeFilter || type === typeFilter)
-      && (!statusFilter || status === statusFilter)
+      && peopleMatches
       && (!monthFilter || date.slice(5, 7) === monthFilter);
   });
 
@@ -1575,12 +1616,7 @@ function renderTrips() {
       : "未設定";
     const capacity = Number(trip.maxPeople || trip.capacity || 0);
     const tripId = String(trip.tripId || trip.id || "");
-    const tripRegistrations = registrations.filter(item =>
-      (tripId && String(item.tripId || "") === tripId) ||
-      (tripId && !item.tripId && String(item.tripName || "").trim() === name.trim()) ||
-      (!tripId && String(item.tripName || "").trim() === name.trim())
-    );
-    const people = tripRegistrations.length;
+    const people = getTripRegisteredCount(trip);
     const countClass = people >= 40 ? "count-purple" : people >= 30 ? "count-blue" : people >= 20 ? "count-green" : "count-red";
     const countText = capacity > 0 ? `${people} / ${capacity} 人` : `${people} 人`;
     const registrationStatusText =
@@ -1610,7 +1646,7 @@ function renderTrips() {
 }
 
 // 行程列表篩選條件即時更新，不需重新讀取伺服器資料。
-["tripSearch", "tripTypeFilter", "tripStatusFilter", "tripMonthFilter", "tripSort"].forEach(id => {
+["tripSearch", "tripTypeFilter", "tripPeopleFilter", "tripMonthFilter", "tripSort"].forEach(id => {
   const control = document.getElementById(id);
   if (!control) return;
   control.addEventListener(id === "tripSearch" ? "input" : "change", renderTrips);
@@ -2021,6 +2057,7 @@ async function deleteBoardingLocation(id) {
 
 async function loadRegistrations() {
   registrationData = await adminGetRegistrations();
+  tripRegistrationCountOverrides = null;
   renderRegistrations();
   renderDashboardTripList();
   renderDashboardRecentTrips();

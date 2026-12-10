@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=admin-fast-id-meal-formtop-20261210-2">
+<link rel="stylesheet" href="admin.css?v=trip-people-filter-fast-counts-20261210-1">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1279,8 +1279,14 @@
           <label class="trip-filter-control">行程類型
             <select id="tripTypeFilter"><option value="">全部類型</option><option value="一日遊">一日遊</option><option value="多日遊">多日遊</option></select>
           </label>
-          <label class="trip-filter-control">行程狀態
-            <select id="tripStatusFilter"><option value="">全部狀態</option><option>報名中</option><option>即將成團</option><option>已成團</option><option>已額滿</option><option>已截止</option><option>已取消</option><option>籌備中</option></select>
+          <label class="trip-filter-control">報名人數區間
+            <select id="tripPeopleFilter">
+              <option value="">全部人數</option>
+              <option value="0-19">0～19 人</option>
+              <option value="20-29">20～29 人</option>
+              <option value="30-39">30～39 人</option>
+              <option value="40">40 人</option>
+            </select>
           </label>
           <label class="trip-filter-control">出發月份
             <select id="tripMonthFilter"><option value="">全部</option><option value="01">1 月</option><option value="02">2 月</option><option value="03">3 月</option><option value="04">4 月</option><option value="05">5 月</option><option value="06">6 月</option><option value="07">7 月</option><option value="08">8 月</option><option value="09">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select>
@@ -1635,7 +1641,7 @@
   </main>
 
 
-  <script src="admin.js?v=registration-id-mask-fix-20261210-1301"></script>
+  <script src="admin.js?v=trip-people-filter-fast-counts-20261210-2"></script>
 
 
   <style id="registration-grouped-layout-v1">
