@@ -10870,7 +10870,6 @@ html body #registrations .registration-detail-table tbody td .reg-field-pill.reg
 }
 html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-phone-pill {
   color:#E1AABD !important; -webkit-text-fill-color:#E1AABD !important;
-  background:#FEEBF1 !important; background-color:#FEEBF1 !important;
 }
 html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-boarding1-pill {
   color:#BFA66A !important; -webkit-text-fill-color:#BFA66A !important;
@@ -11042,8 +11041,6 @@ html body #registrations .registration-detail-wrap > table.registration-detail-t
 html body #registrations .registration-detail-table tbody td .reg-field-pill.reg-phone-pill {
   color: #E1AABD !important;
   -webkit-text-fill-color: #E1AABD !important;
-  background: #FEEBF1 !important;
-  background-color: #FEEBF1 !important;
 }
 
 
@@ -11129,60 +11126,4 @@ html body section#registrations .registration-detail-wrap table.registration-det
 html body section#registrations table.registration-detail-table span.reg-field-pill.reg-phone-pill {
   color: #E1AABD !important;
   -webkit-text-fill-color: #E1AABD !important;
-  background: #FEEBF1 !important;
-  background-color: #FEEBF1 !important;
-}
-
-
-/* =========================================================
-   囍莉旅遊｜修正版 08：報名列表統一垂直捲動
-   外層 registration-list-table-wrapper 是唯一垂直捲動容器；
-   展開明細不再建立第二層垂直捲動，讓粉紅表頭固定於外層。
-========================================================= */
-html body section#registrations .registration-list-table-wrapper {
-  display: block !important;
-  position: relative !important;
-  height: 340px !important;
-  min-height: 0 !important;
-  max-height: 340px !important;
-  overflow-x: auto !important;
-  overflow-y: auto !important;
-  overscroll-behavior: contain !important;
-  scrollbar-gutter: stable !important;
-}
-
-html body section#registrations .registration-list-table-wrapper .registration-detail-wrap {
-  display: block !important;
-  position: relative !important;
-  width: 100% !important;
-  max-height: none !important;
-  height: auto !important;
-  overflow: visible !important;
-  overscroll-behavior: auto !important;
-}
-
-html body section#registrations .registration-list-table-wrapper
-.registration-detail-wrap table.registration-detail-table {
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-}
-
-html body section#registrations .registration-list-table-wrapper
-.registration-detail-wrap table.registration-detail-table thead th {
-  position: -webkit-sticky !important;
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 120 !important;
-  background: #F4BBD0 !important;
-  background-color: #F4BBD0 !important;
-  background-image: none !important;
-}
-
-/* 電話欄維持指定色碼 */
-html body section#registrations table.registration-detail-table
-span.reg-field-pill.reg-phone-pill {
-  color: #E1AABD !important;
-  -webkit-text-fill-color: #E1AABD !important;
-  background: #FEEBF1 !important;
-  background-color: #FEEBF1 !important;
 }
