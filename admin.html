@@ -1641,7 +1641,7 @@
   </main>
 
 
-  <script src="admin.js?v=sticky-phone-fix-20261211-06"></script>
+  <script src="admin.js?v=xili-reg-label-static-header-20261211-19"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -3759,6 +3759,68 @@ html body #registrations table.registration-detail-table tbody tr > td span.reg-
   -webkit-text-fill-color: #3F7F8E !important;
   background: #E3F0F3 !important;
   background-color: #E3F0F3 !important;
+}
+</style>
+
+
+<style id="xili-expanded-table-label-and-static-header-20261211-19">
+/* 展開名單標籤：直接顯示實際團名，不使用偽元素 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap::before,
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap::after {
+  content: none !important;
+  display: none !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 8px 2px !important;
+  padding: 5px 14px !important;
+  border: 1px solid #C6D8F0 !important;
+  border-radius: 999px !important;
+  background: #DCE8F8 !important;
+  color: #315987 !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .04em !important;
+}
+
+/* 展開表頭不固定、不位移：取消舊版 sticky 與 top 偏移，消除空白藍條/雙層表頭 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  position: static !important;
+  transform: none !important;
+  margin-top: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead,
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr {
+  position: static !important;
+  display: table-header-group !important;
+  height: auto !important;
+  min-height: 0 !important;
+  transform: none !important;
+  top: auto !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  position: static !important;
+  display: table-cell !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+  color: #172B49 !important;
+  -webkit-text-fill-color: #172B49 !important;
 }
 </style>
 

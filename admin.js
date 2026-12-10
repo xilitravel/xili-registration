@@ -2241,6 +2241,7 @@ function renderRegistrations() {
       </tr>
       <tr class="registration-detail-row" id="${id}" hidden>
         <td colspan="4"><div class="registration-detail-wrap">
+          <div class="registration-detail-label">👥 報名名單｜${escapeHTML(group.name)}</div>
           <table class="registration-detail-table">
             <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
             <tbody>${details}</tbody>
