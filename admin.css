@@ -10805,37 +10805,3 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   border:0 !important;
   padding:0 !important;
 }
-
-
-/* =========================================================
-   囍莉旅遊｜報名明細莫蘭迪陽光灰 9 色
-   依照最新配色圖，直接指定每個欄位的字色與底色。
-   不沿用舊 CSS 變數，避免顏色串欄或被舊變數帶錯。
-========================================================= */
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-name-pill {
-  color: #6F879E !important; background-color: #EEF3F8 !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-birthday-pill {
-  color: #B9886D !important; background-color: #F8F1EB !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill {
-  color: #6E9F87 !important; background-color: #EEF6F1 !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-phone-pill {
-  color: #E1AABD !important; background-color: #FEEBF1 !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-boarding1-pill {
-  color: #BFA66A !important; background-color: #FFF8E6 !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-boarding2-pill {
-  color: #9A86B6 !important; background-color: #F4F0F8 !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-consent-pill {
-  color: #7B8FB7 !important; background-color: #EDEFF9 !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-room-pill {
-  color: #9B7C64 !important; background-color: #F5EFEA !important;
-}
-html body #registrations .registration-detail-wrap table.registration-detail-table tbody td.registration-detail-meal-cell .registration-meal-line {
-  color: #8F8E94 !important; background-color: #F2F2F4 !important;
-}
