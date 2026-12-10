@@ -10893,3 +10893,12 @@ html body #registrations .registration-detail-table tbody td.registration-detail
   background:#F2F2F4 !important; background-color:#F2F2F4 !important;
   border:0 !important; border-width:0 !important; outline:0 !important; box-shadow:none !important;
 }
+
+
+/* 囍莉旅遊｜身分證字號「查看／遮蔽」按鍵紅字 */
+html body #registrations .registration-detail-table .reveal-id-btn,
+html body #registrations .registration-detail-table .reveal-id-btn:hover,
+html body #registrations .registration-detail-table .reveal-id-btn:focus {
+  color: #C94F63 !important;
+  -webkit-text-fill-color: #C94F63 !important;
+}

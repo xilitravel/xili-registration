@@ -1985,9 +1985,21 @@ async function loadRegistrations() {
   renderDashboardRecentTrips();
 }
 
+function getRegistrationIdNumber(item) {
+  const value = item?.idNumber
+    ?? item?.idCard
+    ?? item?.identityNumber
+    ?? item?.nationalId
+    ?? item?.["身分證字號"]
+    ?? item?.["身分證"]
+    ?? "";
+  return String(value ?? "").replace(/\\s+/g, "").trim();
+}
+
 function maskIdNumber(value) {
-  const id = String(value || "");
-  if (id.length <= 4) return id ? "＊".repeat(id.length) : "";
+  const id = String(value ?? "").replace(/\\s+/g, "").trim();
+  if (!id) return "";
+  if (id.length <= 4) return "＊".repeat(id.length);
   return id.slice(0, 3) + "＊".repeat(Math.max(0, id.length - 5)) + id.slice(-2);
 }
 
@@ -2140,7 +2152,7 @@ function renderRegistrations() {
       <tr>
         <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
         <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
-        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask" data-full-id="${escapeHTML(item.idNumber)}">${escapeHTML(maskIdNumber(item.idNumber))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn">查看</button></td>
+        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask" data-full-id="${escapeHTML(getRegistrationIdNumber(item))}">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-revealed="false">查看</button></td>
         <td><span class="reg-field-pill reg-phone-pill">${escapeHTML(item.phone)}</span></td>
         <td><span class="reg-field-pill reg-boarding1-pill">${escapeHTML(item.boarding1)}</span></td>
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
@@ -2162,7 +2174,7 @@ function renderRegistrations() {
       <tr class="registration-detail-row" id="${id}" hidden>
         <td colspan="4"><div class="registration-detail-wrap">
           <table class="registration-detail-table">
-            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>同意人鏡</th><th>房型</th><th>餐食</th></tr></thead>
+            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
             <tbody>${details}</tbody>
           </table>
         </div></td>
@@ -2188,10 +2200,18 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
   }
   const button = event.target.closest(".reveal-id-btn");
   if (!button) return;
-  const span = button.previousElementSibling;
+  const span = button.closest("td")?.querySelector(".id-mask");
   if (!span) return;
+  const fullId = String(span.dataset.fullId ?? "").trim();
+  if (!fullId) {
+    span.textContent = "";
+    button.textContent = "查看";
+    button.dataset.revealed = "false";
+    return;
+  }
   const isRevealed = button.dataset.revealed === "true";
-  span.textContent = isRevealed ? maskIdNumber(span.dataset.fullId) : span.dataset.fullId;
+  // 預設永遠遮蔽；只有本次點擊才顯示完整字號。
+  span.textContent = isRevealed ? maskIdNumber(fullId) : fullId;
   button.textContent = isRevealed ? "查看" : "遮蔽";
   button.dataset.revealed = isRevealed ? "false" : "true";
 });
@@ -2352,7 +2372,7 @@ document.getElementById("exportRegistrationBtn")
       return;
     }
     const headers = ["行程", "姓名", "出生年月日", "身分證字號", "電話", "上車點1", "上車點2", "同意人鏡", "房型"];
-    const csvRows = [headers, ...rows.map(item => [item.tripName, item.name, item.birthDate, maskIdNumber(item.idNumber), item.phone, item.boarding1, item.boarding2, item.photoConsent, item.room])];
+    const csvRows = [headers, ...rows.map(item => [item.tripName, item.name, item.birthDate, maskIdNumber(getRegistrationIdNumber(item)), item.phone, item.boarding1, item.boarding2, item.photoConsent, item.room])];
     const csv = "\uFEFF" + csvRows.map(row => row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
