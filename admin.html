@@ -3711,5 +3711,45 @@ html body section#registrations .registration-detail-table .reveal-id-btn {
 }
 </style>
 
+
+<style id="xili-final-header-cascade-fix-20261211-17">
+/* 主表頭：整列使用一條連續漸層，所有 th 透明顯示同一條漸層 */
+html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead,
+html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr {
+  background: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+}
+html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 800 !important;
+}
+
+/* 展開表頭：比主表頭低一個主表頭高度，避免兩個 sticky 表頭重疊 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 55px !important;
+  z-index: 790 !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+  color: #172B49 !important;
+  -webkit-text-fill-color: #172B49 !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead,
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr {
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+}
+</style>
+
 </body>
 </html>
