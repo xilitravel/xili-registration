@@ -10949,3 +10949,22 @@ html body #registrations .registration-detail-table tbody td.registration-detail
     justify-content: flex-end;
   }
 }
+
+
+/* 報名資料列表：內部捲動時固定每個表頭儲存格 */
+html body #registrations .registration-list-table-wrapper {
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  position: relative !important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-table-aligned {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-table-aligned thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 30 !important;
+  background: #F4BBD0 !important;
+  background-image: none !important;
+}
