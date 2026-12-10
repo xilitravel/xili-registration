@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=sticky-final-20261211-04">
+<link rel="stylesheet" href="admin.css?v=sticky-final-20261211-05">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1641,7 +1641,7 @@
   </main>
 
 
-  <script src="admin.js?v=sticky-final-20261211-04"></script>
+  <script src="admin.js?v=sticky-final-20261211-05"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -3432,50 +3432,45 @@ html body #registrations .registration-detail-table tbody td .reg-field-pill.reg
 
 
 
-<style id="xili-sticky-and-phone-final-20261211-04">
-/* 最終覆蓋：此區塊放在所有舊版內嵌樣式之後，避免舊規則蓋掉設定 */
-html body section#trips .trip-list-card { overflow: hidden !important; }
-html body section#trips .trip-list-card .trip-table-wrapper {
-  display: block !important; box-sizing: border-box !important;
-  height: 340px !important; min-height: 0 !important; max-height: 340px !important;
-  overflow-x: auto !important; overflow-y: auto !important;
-  overscroll-behavior: contain !important;
+<style id="xili-sticky-and-phone-final-20261211-05">
+/* 行程列表：固定高度的獨立捲動區，整個 thead 固定 */
+html body #trips .trip-list-card .trip-table-wrapper {
+  display:block !important; box-sizing:border-box !important;
+  height:340px !important; min-height:0 !important; max-height:340px !important;
+  overflow:auto !important; position:relative !important; overscroll-behavior:contain !important;
 }
-html body section#trips .trip-list-card .trip-admin-table {
-  border-collapse: separate !important; border-spacing: 0 !important;
+html body #trips .trip-list-card .trip-admin-table,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned,
+html body #registrations .registration-detail-wrap > table.registration-detail-table {
+  border-collapse:separate !important; border-spacing:0 !important;
 }
-html body section#trips .trip-list-card .trip-admin-table thead th {
-  position: -webkit-sticky !important; position: sticky !important;
-  top: 0 !important; z-index: 200 !important;
-  background: #F4BBD0 !important; background-color: #F4BBD0 !important;
-  background-image: none !important;
+html body #trips .trip-list-card .trip-admin-table > thead,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead,
+html body #registrations .registration-detail-wrap > table.registration-detail-table > thead {
+  position:sticky !important; top:0 !important; z-index:300 !important;
 }
-html body section#registrations .registration-list-table-wrapper {
-  display: block !important; box-sizing: border-box !important;
-  height: 340px !important; min-height: 0 !important; max-height: 340px !important;
-  overflow-x: auto !important; overflow-y: auto !important;
-  overscroll-behavior: contain !important;
+html body #trips .trip-list-card .trip-admin-table > thead > tr > th,
+html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th,
+html body #registrations .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  position:sticky !important; top:0 !important; z-index:301 !important;
+  background:#F4BBD0 !important; background-color:#F4BBD0 !important; background-image:none !important;
 }
-html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned {
-  border-collapse: separate !important; border-spacing: 0 !important;
+/* 報名主列表獨立捲動，固定粉色主表頭 */
+html body #registrations .registration-list-table-wrapper {
+  display:block !important; box-sizing:border-box !important;
+  height:340px !important; min-height:0 !important; max-height:340px !important;
+  overflow:auto !important; position:relative !important; overscroll-behavior:contain !important;
 }
-html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead th {
-  position: -webkit-sticky !important; position: sticky !important;
-  top: 0 !important; z-index: 200 !important;
-  background: #F4BBD0 !important; background-color: #F4BBD0 !important;
-  background-image: none !important;
+/* 展開名單獨立捲動，固定旅客欄名 */
+html body #registrations .registration-detail-wrap {
+  display:block !important; box-sizing:border-box !important;
+  height:auto !important; max-height:320px !important; overflow:auto !important;
+  position:relative !important; overscroll-behavior:contain !important;
 }
-html body section#registrations .registration-detail-wrap {
-  display: block !important; max-height: 320px !important;
-  overflow: auto !important; overscroll-behavior: contain !important;
-}
-html body section#registrations .registration-detail-wrap > table.registration-detail-table > thead th {
-  position: -webkit-sticky !important; position: sticky !important;
-  top: 0 !important; z-index: 150 !important;
-}
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-phone-pill {
-  color: #E1AABD !important; -webkit-text-fill-color: #E1AABD !important;
-  background: #FEEBF1 !important; background-color: #FEEBF1 !important;
+/* 電話欄指定字色與底色 */
+html body #registrations table.registration-detail-table tbody td span.reg-field-pill.reg-phone-pill {
+  color:#E1AABD !important; -webkit-text-fill-color:#E1AABD !important;
+  background:#FEEBF1 !important; background-color:#FEEBF1 !important;
 }
 </style>
 
