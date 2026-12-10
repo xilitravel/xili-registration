@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=phone-text-only-20261211-09">
+<link rel="stylesheet" href="admin.css?v=xili-sticky-phone-text-20261211-10">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -3415,6 +3415,7 @@ html body #registrations .registration-detail-wrap > table.registration-detail-t
 /* 電話膠囊：指定文字與底色 */
 html body #registrations table.registration-detail-table tbody td span.reg-field-pill.reg-phone-pill {
   color:#E1AABD !important; -webkit-text-fill-color:#E1AABD !important;
+  background:#FEEBF1 !important; background-color:#FEEBF1 !important;
 }
 </style>
 
@@ -3501,8 +3502,58 @@ html body section#registrations .registration-detail-wrap table.registration-det
 html body section#registrations table.registration-detail-table span.reg-field-pill.reg-phone-pill {
   color: #E1AABD !important;
   -webkit-text-fill-color: #E1AABD !important;
+  background: #FEEBF1 !important;
+  background-color: #FEEBF1 !important;
 }
 
+</style>
+
+<style id="xili-final-sticky-phone-text-20261211-10">
+/* 報名列表：外層作為唯一垂直捲動容器 */
+html body section#registrations .registration-list-table-wrapper {
+  display: block !important;
+  position: relative !important;
+  height: 340px !important;
+  min-height: 0 !important;
+  max-height: 340px !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+}
+
+/* 展開名單不再建立第二層垂直捲動區 */
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap {
+  display: block !important;
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* 展開名單粉紅表頭固定在外層捲動容器頂部 */
+html body section#registrations .registration-list-table-wrapper
+.registration-detail-wrap table.registration-detail-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+html body section#registrations .registration-list-table-wrapper
+.registration-detail-wrap table.registration-detail-table thead th {
+  position: -webkit-sticky !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 130 !important;
+  background: #F4BBD0 !important;
+  background-color: #F4BBD0 !important;
+  background-image: none !important;
+}
+
+/* 電話文字加深；不指定背景、邊框、圓角或陰影，保留膠囊原樣 */
+html body section#registrations table.registration-detail-table tbody td
+span.reg-field-pill.reg-phone-pill {
+  color: #C97892 !important;
+  -webkit-text-fill-color: #C97892 !important;
+}
 </style>
 </body>
 </html>
