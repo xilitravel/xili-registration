@@ -3904,5 +3904,71 @@ html body #registrations table.registration-detail-table tbody tr > td span.reg-
 }
 </style>
 
+
+<style id="xili-trip-header-opaque-id-mask-and-native-detail-table-20261211-21">
+/* 1) 行程列表主表頭：sticky th 必須有不透明底色，避免捲動時透出內容 */
+html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 850 !important;
+  opacity: 1 !important;
+  background-color: #EFB9CB !important;
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  background-clip: padding-box !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 2) 身分證字號：可見文字實際在內層 .id-mask，外層膠囊負責背景 */
+html body #registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill {
+  color: #438B4F !important;
+  -webkit-text-fill-color: #438B4F !important;
+  background: #EDF5E9 !important;
+  background-color: #EDF5E9 !important;
+}
+html body #registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill .id-mask,
+html body #registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill * {
+  color: #438B4F !important;
+  -webkit-text-fill-color: #438B4F !important;
+}
+
+/* 3) 展開表頭不吸附視窗；回到原生 table 排版，欄名與每筆資料共用同一欄寬 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  display: table !important;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  table-layout: auto !important;
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead {
+  display: table-header-group !important;
+  position: static !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr,
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > tbody > tr {
+  display: table-row !important;
+  position: static !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table th,
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table td {
+  display: table-cell !important;
+  position: static !important;
+  top: auto !important;
+  transform: none !important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+  color: #172B49 !important;
+  -webkit-text-fill-color: #172B49 !important;
+}
+</style>
+
 </body>
 </html>
