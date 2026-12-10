@@ -125,6 +125,47 @@ function escapeHTML(value) {
 }
 
 
+
+
+// =====================================================
+// 後台輸入欄位：避免瀏覽器記住表單內容並顯示歷史建議
+// =====================================================
+function disableAdminFormAutofill(root = document) {
+  const forms = [];
+  if (root.matches?.("form")) forms.push(root);
+  root.querySelectorAll?.("form").forEach(form => forms.push(form));
+  forms.forEach(form => form.setAttribute("autocomplete", "off"));
+
+  const controls = [];
+  if (root.matches?.("input,select,textarea")) controls.push(root);
+  root.querySelectorAll?.("input,select,textarea").forEach(control => controls.push(control));
+  controls.forEach(control => {
+    control.setAttribute("autocomplete", "off");
+    control.setAttribute("autocorrect", "off");
+    control.setAttribute("autocapitalize", "off");
+    control.setAttribute("spellcheck", "false");
+    control.setAttribute("data-lpignore", "true");
+    control.setAttribute("data-1p-ignore", "true");
+    control.setAttribute("data-bwignore", "true");
+  });
+}
+
+disableAdminFormAutofill();
+const adminAutofillObserver = new MutationObserver(records => {
+  records.forEach(record => record.addedNodes.forEach(node => {
+    if (node.nodeType === 1) disableAdminFormAutofill(node);
+  }));
+});
+adminAutofillObserver.observe(document.documentElement, { childList: true, subtree: true });
+
+// 行程名稱欄位特別防止 Chrome 顯示先前輸入過的文字清單。
+const tripTitleInput = document.getElementById("tripTitle");
+if (tripTitleInput) {
+  tripTitleInput.setAttribute("readonly", "readonly");
+  const unlockTripTitle = () => tripTitleInput.removeAttribute("readonly");
+  // 保持 readonly 到使用者真的開始輸入，避免欄位聚焦時跳出舊輸入清單。
+  tripTitleInput.addEventListener("keydown", unlockTripTitle, { once: true });
+}
 // =====================================================
 // 頁面切換
 // =====================================================
@@ -1986,21 +2027,12 @@ async function loadRegistrations() {
 }
 
 function getRegistrationIdNumber(item) {
-  const value = item?.idNumber
-    ?? item?.idCard
-    ?? item?.identityNumber
-    ?? item?.nationalId
-    ?? item?.["身分證字號"]
-    ?? item?.["身分證"]
-    ?? "";
-  return String(value ?? "").replace(/\\s+/g, "").trim();
+  // 整批名單只會收到遮蔽狀態，不會包含完整身分證字號。
+  return String(item?.idMasked ?? "").trim();
 }
 
 function maskIdNumber(value) {
-  const id = String(value ?? "").replace(/\\s+/g, "").trim();
-  if (!id) return "";
-  if (id.length <= 4) return "＊".repeat(id.length);
-  return id.slice(0, 3) + "＊".repeat(Math.max(0, id.length - 5)) + id.slice(-2);
+  return String(value ?? "").trim() ? "＊" : "";
 }
 
 function syncRegistrationFilterOptions() {
@@ -2152,7 +2184,7 @@ function renderRegistrations() {
       <tr>
         <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
         <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
-        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask" data-full-id="${escapeHTML(getRegistrationIdNumber(item))}">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-revealed="false">查看</button></td>
+        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-sheet-name="${escapeHTML(item.sheetName || "")}" data-row-number="${Number(item.rowNumber) || 0}" data-revealed="false">查看</button></td>
         <td><span class="reg-field-pill reg-phone-pill">${escapeHTML(item.phone)}</span></td>
         <td><span class="reg-field-pill reg-boarding1-pill">${escapeHTML(item.boarding1)}</span></td>
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
@@ -2182,7 +2214,7 @@ function renderRegistrations() {
   }).join("");
 }
 
-document.getElementById("registrationsTableBody")?.addEventListener("click", event => {
+document.getElementById("registrationsTableBody")?.addEventListener("click", async event => {
   const expand = event.target.closest("[data-reg-expand]");
   if (expand) {
     const row = document.getElementById(expand.dataset.regExpand);
@@ -2202,18 +2234,49 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", eve
   if (!button) return;
   const span = button.closest("td")?.querySelector(".id-mask");
   if (!span) return;
-  const fullId = String(span.dataset.fullId ?? "").trim();
-  if (!fullId) {
-    span.textContent = "";
+
+  // 已顯示時再次點擊，立即遮蔽；完整字號不留在 data-* 屬性。
+  if (button.dataset.revealed === "true") {
+    span.textContent = "＊";
     button.textContent = "查看";
     button.dataset.revealed = "false";
     return;
   }
-  const isRevealed = button.dataset.revealed === "true";
-  // 預設永遠遮蔽；只有本次點擊才顯示完整字號。
-  span.textContent = isRevealed ? maskIdNumber(fullId) : fullId;
-  button.textContent = isRevealed ? "查看" : "遮蔽";
-  button.dataset.revealed = isRevealed ? "false" : "true";
+
+  const sheetName = button.dataset.sheetName || "";
+  const rowNumber = Number(button.dataset.rowNumber || 0);
+  if (!sheetName || rowNumber < 2) {
+    alert("無法定位這筆報名資料，請重新整理名單。");
+    return;
+  }
+
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "讀取中…";
+  try {
+    const result = await apiPost({
+      action: "adminRevealRegistrationId",
+      token: adminToken,
+      sheetName,
+      rowNumber
+    });
+    const fullId = String(result?.idNumber || "").trim();
+    if (!fullId) {
+      span.textContent = "";
+      button.textContent = "查看";
+      button.dataset.revealed = "false";
+      return;
+    }
+    span.textContent = fullId;
+    button.textContent = "遮蔽";
+    button.dataset.revealed = "true";
+  } catch (error) {
+    console.error("讀取身分證字號失敗：", error);
+    button.textContent = originalText;
+    alert(error?.message || "身分證字號讀取失敗，請稍後再試。");
+  } finally {
+    button.disabled = false;
+  }
 });
 
 // =====================================================
