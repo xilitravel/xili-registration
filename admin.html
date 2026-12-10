@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=xili-sticky-headers-final-20261211-11">
+<link rel="stylesheet" href="admin.css?v=registration-layout-final-20261211">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -3349,19 +3349,6 @@ html body section#registrations div.admin-filter.registration-filter-grid > div.
 }
 </style>
 
-<style id="xili-morandi-sunlight-gray-final-override">
-/* 囍莉旅遊｜莫蘭迪陽光灰九色：置於所有舊版內嵌樣式之後，確保最終生效 */
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-name-pill { color:#6F879E !important; background-color:#EEF3F8 !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-birthday-pill { color:#B9886D !important; background-color:#F8F1EB !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-id-pill { color:#6E9F87 !important; background-color:#EEF6F1 !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-phone-pill { color:#E1AABD !important; background-color:#FEEBF1 !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-boarding1-pill { color:#BFA66A !important; background-color:#FFF8E6 !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-boarding2-pill { color:#9A86B6 !important; background-color:#F4F0F8 !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-consent-pill { color:#7B8FB7 !important; background-color:#EDEFF9 !important; }
-html body section#registrations table.registration-detail-table tbody tr > td span.reg-field-pill.reg-room-pill { color:#9B7C64 !important; background-color:#F5EFEA !important; }
-html body section#registrations table.registration-detail-table tbody tr > td .registration-meal-line { color:#8F8E94 !important; background-color:#F2F2F4 !important; }
-</style>
-
 <style id="xili-sticky-headers-final-20261211-11">
 /* 行程列表：讓表格容器成為唯一捲動區，表頭黏在容器頂端 */
 html body #trips .trip-list-card {
@@ -3605,35 +3592,122 @@ html body section#registrations table.registration-detail-table tbody tr > td .r
 </style>
 
 
-<style id="xili-main-header-gradient-and-nonoverlap-20261211-14">
-/* 主表頭：指定櫻花粉三段漸層，只套用行程管理與報名管理主表 */
-html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
-html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th,
-html body #registrations .registration-group-table > thead > tr > th {
-  background: linear-gradient(100deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
-  background-color: #EFB9CB !important;
-  background-image: linear-gradient(100deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
-  color: #75465A !important;
-  -webkit-text-fill-color: #75465A !important;
+<style id="xili-registration-table-final-structure-and-palette-20261211">
+/* 1) 主表頭：整列共用連續漸層，不讓每個 th 各自形成色塊 */
+html body section#trips .trip-table-wrapper table.trip-admin-table > thead,
+html body section#trips .trip-table-wrapper table.trip-admin-table > thead > tr,
+html body section#registrations .registration-list-table-wrapper table.registration-table-aligned > thead,
+html body section#registrations .registration-list-table-wrapper table.registration-table-aligned > thead > tr {
+  background: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
 }
-/* 展開表頭：維持霧藍色，固定時往下錯開主表頭，避免兩層重疊 */
-html body #registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
-  top: 55px !important;
-  z-index: 650 !important;
-  background: #C9D9F2 !important;
-  background-color: #C9D9F2 !important;
+html body section#trips .trip-table-wrapper table.trip-admin-table > thead > tr > th,
+html body section#registrations .registration-list-table-wrapper table.registration-table-aligned > thead > tr > th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 120 !important;
+  background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
-  color: #233D60 !important;
-  -webkit-text-fill-color: #233D60 !important;
 }
-/* 主表頭維持最上層 */
-html body #registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th {
-  top: 0 !important;
-  z-index: 750 !important;
+
+/* 2) 一個垂直捲動區：展開區不再另開內層捲動視窗 */
+html body section#registrations .registration-detail-wrap {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  overscroll-behavior: auto !important;
 }
-html body #trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th {
-  top: 0 !important;
-  z-index: 750 !important;
+html body section#registrations .registration-detail-wrap::before,
+html body section#registrations .registration-detail-wrap::after {
+  content: none !important;
+  display: none !important;
+}
+html body section#registrations table.registration-detail-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+html body section#registrations tr.registration-detail-row > td {
+  padding: 12px 14px !important;
+  background: #F1F5FC !important;
+  background-color: #F1F5FC !important;
+  background-image: none !important;
+}
+
+/* 3) 展開表頭：獨立霧藍色，固定在主表頭下方，不再粉紅、不重疊 */
+html body section#registrations .registration-detail-wrap table.registration-detail-table > thead {
+  position: static !important;
+  background: #CAD9F0 !important;
+  background-image: none !important;
+}
+html body section#registrations .registration-detail-wrap table.registration-detail-table > thead > tr > th {
+  position: sticky !important;
+  top: 54px !important;
+  z-index: 110 !important;
+  color: #172B49 !important;
+  -webkit-text-fill-color: #172B49 !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+  border-top: 1px solid #B9CBE8 !important;
+  border-bottom: 1px solid #B9CBE8 !important;
+}
+
+/* 4) 展開表九色：直接鎖定 JS 實際輸出的 class */
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-name-pill {
+  color:#875F45 !important; -webkit-text-fill-color:#875F45 !important;
+  background:#F3E8DF !important; background-color:#F3E8DF !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-birthday-pill {
+  color:#7B8FB7 !important; -webkit-text-fill-color:#7B8FB7 !important;
+  background:#EDEFF9 !important; background-color:#EDEFF9 !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-id-pill,
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-id-pill .id-mask {
+  color:#648F91 !important; -webkit-text-fill-color:#648F91 !important;
+  background:#EAF2F1 !important; background-color:#EAF2F1 !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-phone-pill {
+  color:#C49A35 !important; -webkit-text-fill-color:#C49A35 !important;
+  background:#FFF4CF !important; background-color:#FFF4CF !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-boarding1-pill {
+  color:#C97892 !important; -webkit-text-fill-color:#C97892 !important;
+  background:#FEEBF1 !important; background-color:#FEEBF1 !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-boarding2-pill {
+  color:#C97842 !important; -webkit-text-fill-color:#C97842 !important;
+  background:#FFF0E4 !important; background-color:#FFF0E4 !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-consent-pill {
+  color:#6E9F87 !important; -webkit-text-fill-color:#6E9F87 !important;
+  background:#EEF6F1 !important; background-color:#EEF6F1 !important;
+}
+html body section#registrations table.registration-detail-table tbody td .reg-field-pill.reg-room-pill {
+  color:#9A86B6 !important; -webkit-text-fill-color:#9A86B6 !important;
+  background:#F4F0F8 !important; background-color:#F4F0F8 !important;
+}
+html body section#registrations table.registration-detail-table tbody td .registration-meal-line {
+  color:#8F8E94 !important; -webkit-text-fill-color:#8F8E94 !important;
+  background:#F2F2F4 !important; background-color:#F2F2F4 !important;
+}
+/* 身分證查看按鈕維持原本紅字；膠囊尺寸、形狀、邊線不在此處更動 */
+html body section#registrations .registration-detail-table .reveal-id-btn {
+  color:#C94F63 !important; -webkit-text-fill-color:#C94F63 !important;
 }
 </style>
 
