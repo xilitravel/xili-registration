@@ -10814,3 +10814,65 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   padding: 0 !important;
 }
 
+
+
+/* FINAL OVERRIDE｜展開明細 9 色：最後載入，鎖定正確欄位底色/字色，標籤本身不留邊線 */
+html body #registrations table.registration-detail-table tbody tr td > span.reg-field-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  border-width: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  border-radius: 999px !important;
+  min-height: 36px !important;
+  padding: 7px 14px !important;
+  box-sizing: border-box !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-name-pill {
+  color: #6F879E !important; background: #EEF3F8 !important; background-color: #EEF3F8 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-birthday-pill {
+  color: #B9886D !important; background: #F8F1EB !important; background-color: #F8F1EB !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-id-pill {
+  color: #6E9F87 !important; background: #EEF6F1 !important; background-color: #EEF6F1 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-phone-pill {
+  color: #E1AABD !important; background: #FEEBF1 !important; background-color: #FEEBF1 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-boarding1-pill {
+  color: #BFA66A !important; background: #FFF8E6 !important; background-color: #FFF8E6 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-boarding2-pill {
+  color: #9A86B6 !important; background: #F4F0F8 !important; background-color: #F4F0F8 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-consent-pill {
+  color: #7B8FB7 !important; background: #EDEFF9 !important; background-color: #EDEFF9 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-room-pill {
+  color: #9B7C64 !important; background: #F5EFEA !important; background-color: #F5EFEA !important;
+}
+html body #registrations table.registration-detail-table tbody tr td.registration-detail-meal-cell .registration-meal-line {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 3px auto !important;
+  padding: 5px 10px !important;
+  color: #8F8E94 !important;
+  background: #F2F2F4 !important;
+  background-color: #F2F2F4 !important;
+  border: none !important;
+  border-width: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+html body #registrations table.registration-detail-table tbody tr td > span.reg-id-pill .id-mask {
+  color: inherit !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
