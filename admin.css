@@ -10750,27 +10750,8 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
 }
 
 
-/* 囍莉旅遊｜報名資料展開表格・莫蘭迪 9 色欄位標籤 */
-#registrations {
-  /* 姓名｜灰鋼藍 */
-  --name-text: #6F879E; --name-bg: #EEF3F8;
-  /* 出生年月日｜蜜杏橘 */
-  --birthday-text: #B9886D; --birthday-bg: #F8F1EB;
-  /* 身分證字號｜鼠尾草綠 */
-  --id-text: #6E9F87; --id-bg: #EEF6F1;
-  /* 電話｜灰玫瑰粉 */
-  --phone-text: #E1AABD; --phone-bg: #FEEBF1;
-  /* 上車點 1｜陽光黃 */
-  --boarding1-text: #BFA66A; --boarding1-bg: #FFF8E6;
-  /* 上車點 2｜薰衣草紫 */
-  --boarding2-text: #9A86B6; --boarding2-bg: #F4F0F8;
-  /* 同意入鏡｜霧藍紫 */
-  --consent-text: #7B8FB7; --consent-bg: #EDEFF9;
-  /* 房型｜奶茶棕 */
-  --room-text: #9B7C64; --room-bg: #F5EFEA;
-  /* 餐食｜雅緻灰 */
-  --meal-text: #8F8E94; --meal-bg: #F2F2F4;
-}
+
+/* 囍莉旅遊｜報名資料展開表格・莫蘭迪陽光灰 9 色（直接指定，避免色碼對調） */
 #registrations .registration-detail-table .reg-field-pill {
   display: inline-flex !important;
   align-items: center !important;
@@ -10779,38 +10760,57 @@ html body #registrations .registration-list-table-wrapper > table.registration-t
   min-height: 36px !important;
   padding: 7px 14px !important;
   box-sizing: border-box !important;
-  border: 1px solid rgba(125,105,115,.12) !important;
+  border: 0 !important;
+  outline: 0 !important;
   border-radius: 999px !important;
   font-weight: 700 !important;
   line-height: 1.35 !important;
   white-space: nowrap !important;
-  box-shadow: 0 2px 5px rgba(110,80,95,.045) !important;
+  box-shadow: none !important;
 }
-#registrations .registration-detail-table .reg-name-pill { color:var(--name-text)!important;background:var(--name-bg)!important; }
-#registrations .registration-detail-table .reg-birthday-pill { color:var(--birthday-text)!important;background:var(--birthday-bg)!important; }
-#registrations .registration-detail-table .reg-id-pill { color:var(--id-text)!important;background:var(--id-bg)!important; }
-#registrations .registration-detail-table .reg-phone-pill { color:var(--phone-text)!important;background:var(--phone-bg)!important; }
-#registrations .registration-detail-table .reg-boarding1-pill { color:var(--boarding1-text)!important;background:var(--boarding1-bg)!important; }
-#registrations .registration-detail-table .reg-boarding2-pill { color:var(--boarding2-text)!important;background:var(--boarding2-bg)!important; }
-#registrations .registration-detail-table .reg-consent-pill { color:var(--consent-text)!important;background:var(--consent-bg)!important; }
-#registrations .registration-detail-table .reg-room-pill { color:var(--room-text)!important;background:var(--room-bg)!important; }
+#registrations .registration-detail-table .reg-name-pill {
+  color: #6F879E !important; background-color: #EEF3F8 !important;
+}
+#registrations .registration-detail-table .reg-birthday-pill {
+  color: #B9886D !important; background-color: #F8F1EB !important;
+}
+#registrations .registration-detail-table .reg-id-pill {
+  color: #6E9F87 !important; background-color: #EEF6F1 !important;
+}
+#registrations .registration-detail-table .reg-phone-pill {
+  color: #E1AABD !important; background-color: #FEEBF1 !important;
+}
+#registrations .registration-detail-table .reg-boarding1-pill {
+  color: #BFA66A !important; background-color: #FFF8E6 !important;
+}
+#registrations .registration-detail-table .reg-boarding2-pill {
+  color: #9A86B6 !important; background-color: #F4F0F8 !important;
+}
+#registrations .registration-detail-table .reg-consent-pill {
+  color: #7B8FB7 !important; background-color: #EDEFF9 !important;
+}
+#registrations .registration-detail-table .reg-room-pill {
+  color: #9B7C64 !important; background-color: #F5EFEA !important;
+}
 #registrations .registration-detail-table .registration-meal-line {
-  display:block !important;
-  width:fit-content !important;
-  max-width:100% !important;
-  margin:3px auto !important;
-  padding:5px 10px !important;
-  color:var(--meal-text)!important;
-  background:var(--meal-bg)!important;
-  border:1px solid rgba(143,142,148,.15)!important;
-  border-radius:999px !important;
-  font-weight:700 !important;
-  line-height:1.35 !important;
-  white-space:normal !important;
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin: 3px auto !important;
+  padding: 5px 10px !important;
+  color: #8F8E94 !important;
+  background-color: #F2F2F4 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  white-space: normal !important;
 }
 #registrations .registration-detail-table .reg-id-pill .id-mask {
-  color:inherit !important;
-  background:transparent !important;
-  border:0 !important;
-  padding:0 !important;
+  color: inherit !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
 }
+
