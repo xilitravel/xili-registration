@@ -11127,3 +11127,109 @@ html body section#registrations table.registration-detail-table span.reg-field-p
   color: #E1AABD !important;
   -webkit-text-fill-color: #E1AABD !important;
 }
+
+
+/* =========================================================
+   囍莉旅遊｜報名展開名單・莫蘭迪九色最終覆寫
+   依 admin.js 實際輸出的 class 對應；覆蓋舊版「陽光灰九色」殘留規則
+   僅作用於展開旅客明細，不影響主表格、表頭或其他管理頁。
+========================================================= */
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table {
+  --name-text: #875F45;
+  --name-bg: #F3E8DF;
+  --birthday-text: #7B8FB7;
+  --birthday-bg: #EDEFF9;
+  --id-text: #648F91;
+  --id-bg: #EAF2F1;
+  --phone-text: #C49A35;
+  --phone-bg: #FFF4CF;
+  --boarding1-text: #C97892;
+  --boarding1-bg: #FEEBF1;
+  --boarding2-text: #C97842;
+  --boarding2-bg: #FFF0E4;
+  --consent-text: #6E9F87;
+  --consent-bg: #EEF6F1;
+  --room-text: #9A86B6;
+  --room-bg: #F4F0F8;
+  --meal-text: #8F8E94;
+  --meal-bg: #F2F2F4;
+}
+
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-name-pill {
+  color: #875F45 !important;
+  -webkit-text-fill-color: #875F45 !important;
+  background: #F3E8DF !important;
+  background-color: #F3E8DF !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-birthday-pill {
+  color: #7B8FB7 !important;
+  -webkit-text-fill-color: #7B8FB7 !important;
+  background: #EDEFF9 !important;
+  background-color: #EDEFF9 !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-id-pill,
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-id-pill .id-mask {
+  color: #648F91 !important;
+  -webkit-text-fill-color: #648F91 !important;
+  background: #EAF2F1 !important;
+  background-color: #EAF2F1 !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-phone-pill {
+  color: #C49A35 !important;
+  -webkit-text-fill-color: #C49A35 !important;
+  background: #FFF4CF !important;
+  background-color: #FFF4CF !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-boarding1-pill {
+  color: #C97892 !important;
+  -webkit-text-fill-color: #C97892 !important;
+  background: #FEEBF1 !important;
+  background-color: #FEEBF1 !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-boarding2-pill {
+  color: #C97842 !important;
+  -webkit-text-fill-color: #C97842 !important;
+  background: #FFF0E4 !important;
+  background-color: #FFF0E4 !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-consent-pill {
+  color: #6E9F87 !important;
+  -webkit-text-fill-color: #6E9F87 !important;
+  background: #EEF6F1 !important;
+  background-color: #EEF6F1 !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td
+span.reg-field-pill.reg-room-pill {
+  color: #9A86B6 !important;
+  -webkit-text-fill-color: #9A86B6 !important;
+  background: #F4F0F8 !important;
+  background-color: #F4F0F8 !important;
+}
+html body section#registrations #registrationsTableBody
+.registration-detail-row .registration-detail-wrap table.registration-detail-table tbody td.registration-detail-meal-cell
+.registration-meal-line {
+  color: #8F8E94 !important;
+  -webkit-text-fill-color: #8F8E94 !important;
+  background: #F2F2F4 !important;
+  background-color: #F2F2F4 !important;
+}
+
+/* 身分證查看按鈕維持原本紅字；膠囊外觀與無邊線設定不變。 */
