@@ -1826,227 +1826,121 @@ async function deleteTrip(id) {
 // =====================================================
 
 async function loadBoardingLocations() {
-
-  boardingData = await apiGet("boardingPoints");
-
+  // 後台需要完整地址與說明；前台報名下拉仍使用 boardingPoints 純名稱清單。
+  boardingData = await apiGet("boardingPointDetails");
   renderBoardingLocations();
-
 }
 
 
 // =====================================================
-// 新增上車地點
+// 新增／編輯上車地點
 // =====================================================
+const boardingForm = document.getElementById("boardingForm");
+const boardingOriginalName = document.getElementById("boardingOriginalName");
+const boardingFormTitle = document.getElementById("boardingFormTitle");
+const boardingSubmitBtn = document.getElementById("boardingSubmitBtn");
+const boardingCancelEditBtn = document.getElementById("boardingCancelEditBtn");
 
-const boardingForm =
-  document.getElementById("boardingForm");
+function resetBoardingEditor() {
+  boardingForm?.reset();
+  if (boardingOriginalName) boardingOriginalName.value = "";
+  if (boardingFormTitle) boardingFormTitle.textContent = "新增上車地點";
+  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增地點";
+  if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = true;
+}
 
+function editBoardingLocation(id) {
+  const location = boardingData.find(item => String(item.id || item.name) === String(id));
+  if (!location) return;
+  document.getElementById("boardingName").value = location.name || "";
+  document.getElementById("boardingAddress").value = location.address || "";
+  document.getElementById("boardingDescription").value = location.description || "";
+  boardingOriginalName.value = location.name || "";
+  boardingFormTitle.textContent = "編輯上車地點";
+  boardingSubmitBtn.textContent = "儲存修改";
+  boardingCancelEditBtn.hidden = false;
+  document.getElementById("boardingName")?.focus();
+}
+boardingCancelEditBtn?.addEventListener("click", resetBoardingEditor);
 
-boardingForm.addEventListener("submit", async event => {
-
+boardingForm?.addEventListener("submit", async event => {
   event.preventDefault();
-
-
   const location = {
-
-    name:
-      document.getElementById("boardingName")
-        .value.trim(),
-
-    address:
-      document.getElementById("boardingAddress")
-        .value.trim(),
-
-    description:
-      document.getElementById("boardingDescription")
-        .value.trim()
-
+    name: document.getElementById("boardingName").value.trim(),
+    address: document.getElementById("boardingAddress").value.trim(),
+    description: document.getElementById("boardingDescription").value.trim()
   };
-
-
+  if (!location.name) { alert("請輸入上車地點名稱"); return; }
+  const oldName = boardingOriginalName?.value.trim() || "";
+  const submitText = boardingSubmitBtn.textContent;
+  boardingSubmitBtn.disabled = true;
   try {
-
-    await apiPost({
-
-      action: "addBoardingPoint",
-
-      boardingPoint: location
-
-    });
-
-
-    alert(
-      "上車地點已成功新增！"
-    );
-
-
-    boardingForm.reset();
-
-
+    if (oldName) {
+      await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
+      alert("上車地點已更新！");
+    } else {
+      await apiPost({ action: "addBoardingPoint", boardingPoint: location });
+      alert("上車地點已成功新增！");
+    }
+    resetBoardingEditor();
     await loadBoardingLocations();
-
     populateTripFilters();
-
-
   } catch (error) {
-
     console.error(error);
-
-    alert(
-      "新增上車地點失敗：\n\n" +
-      error.message
-    );
-
+    alert((oldName ? "修改" : "新增") + "上車地點失敗：\n\n" + error.message);
+  } finally {
+    boardingSubmitBtn.disabled = false;
+    if (submitText && !boardingOriginalName?.value) boardingSubmitBtn.textContent = "新增地點";
   }
-
 });
 
-
-// =====================================================
-// 顯示上車地點
-// =====================================================
-
 function renderBoardingLocations() {
-
-  const tbody =
-    document.getElementById("boardingTableBody");
-
-
-  if (!boardingData || boardingData.length === 0) {
-
-    tbody.innerHTML = `
-
-      <tr>
-
-        <td colspan="4" class="empty-data">
-
-          尚無上車地點資料
-
-        </td>
-
-      </tr>
-
-    `;
-
+  const tbody = document.getElementById("boardingTableBody");
+  const count = document.getElementById("boardingLocationCount");
+  if (!tbody) return;
+  const list = Array.isArray(boardingData) ? boardingData : [];
+  if (count) count.textContent = `${list.length} 個地點`;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="4" class="empty-data">尚無上車地點資料</td></tr>';
     return;
-
   }
-
-
-  tbody.innerHTML = boardingData.map(location => {
-
-    const name =
-      typeof location === "string"
-        ? location
-        : location.name || location.location || "";
-
-
-    const address =
-      typeof location === "string"
-        ? ""
-        : location.address || "";
-
-
-    const description =
-      typeof location === "string"
-        ? ""
-        : location.description || "";
-
-
-    const id =
-      typeof location === "string"
-        ? location
-        : location.id || name;
-
-
-    return `
-
-      <tr>
-
-        <td>
-          ${escapeHTML(name)}
-        </td>
-
-        <td>
-          ${escapeHTML(address)}
-        </td>
-
-        <td>
-          ${escapeHTML(description)}
-        </td>
-
-        <td>
-
-          <button
-
-            class="admin-btn admin-btn-danger"
-
-            onclick="deleteBoardingLocation('${escapeHTML(id)}')"
-
-          >
-
-            刪除
-
-          </button>
-
-        </td>
-
-      </tr>
-
-    `;
-
+  tbody.innerHTML = list.map(location => {
+    const name = typeof location === "string" ? location : (location.name || location.location || "");
+    const address = typeof location === "string" ? "" : (location.address || "");
+    const description = typeof location === "string" ? "" : (location.description || "");
+    const id = typeof location === "string" ? location : (location.id || name);
+    return `<tr>
+      <td><strong>${escapeHTML(name)}</strong></td>
+      <td>${escapeHTML(address || "—")}</td>
+      <td>${escapeHTML(description || "—")}</td>
+      <td class="boarding-row-actions">
+        <button type="button" class="admin-btn admin-btn-light" data-boarding-edit="${escapeHTML(id)}">編輯</button>
+        <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(id)}">刪除</button>
+      </td></tr>`;
   }).join("");
-
 }
 
-
-// =====================================================
-// 刪除上車地點
-// =====================================================
+document.getElementById("boardingTableBody")?.addEventListener("click", event => {
+  const edit = event.target.closest("[data-boarding-edit]");
+  const del = event.target.closest("[data-boarding-delete]");
+  if (edit) editBoardingLocation(edit.dataset.boardingEdit);
+  if (del) deleteBoardingLocation(del.dataset.boardingDelete);
+});
 
 async function deleteBoardingLocation(id) {
-
-  if (!confirm("確定要刪除此上車地點嗎？")) {
-
-    return;
-
-  }
-
-
+  const location = boardingData.find(item => String(item.id || item.name) === String(id));
+  const name = location?.name || id;
+  if (!confirm(`確定要刪除「${name}」嗎？\n若此地點已被行程使用，建議優先停用或修改，避免影響既有資料。`)) return;
   try {
-
-    await apiPost({
-
-      action: "deleteBoardingPoint",
-
-      boardingPointId: id
-
-    });
-
-
-    alert(
-      "上車地點已刪除！"
-    );
-
-
+    await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
     await loadBoardingLocations();
-
     populateTripFilters();
-
-
+    if (boardingOriginalName?.value === name) resetBoardingEditor();
   } catch (error) {
-
     console.error(error);
-
-    alert(
-      "刪除上車地點失敗：\n\n" +
-      error.message
-    );
-
+    alert("刪除上車地點失敗：\n\n" + error.message);
   }
-
 }
-
 
 // =====================================================
 // 報名管理
@@ -2308,48 +2202,52 @@ async function loadPayments() {
   renderDashboardRecentTrips();
 }
 
+const expandedPaymentTrips = new Set();
 function renderPayments() {
-  const tbody = document.getElementById("paymentsTableBody");
-  if (!tbody) return;
+  const root = document.getElementById("paymentsTableBody");
+  if (!root) return;
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
-  // Rank is stable per trip, independent of payment-status filter.
   const rankByOrderId = new Map();
-  const groups = new Map();
-  paymentData.forEach(item => {
-    const key = String(item.tripId || "");
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
+  const allGroups = new Map();
+  (Array.isArray(paymentData) ? paymentData : []).forEach(item => {
+    const key = String(item.tripId || item.tripName || "未指定行程");
+    if (!allGroups.has(key)) allGroups.set(key, []);
+    allGroups.get(key).push(item);
   });
-  groups.forEach(group => {
-    group.sort((a,b) =>
-      (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER) - (Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) ||
-      new Date(a.createdAt||0) - new Date(b.createdAt||0) ||
-      String(a.orderId||"").localeCompare(String(b.orderId||""))
-    );
-    group.forEach((item,index) => {
-      const raw = Number(item.registrationNo);
-      rankByOrderId.set(String(item.orderId), Number.isFinite(raw) && raw > 0 ? raw : index + 1);
-    });
+  allGroups.forEach(group => {
+    group.sort((a,b) => (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER) - (Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0) || String(a.orderId||"").localeCompare(String(b.orderId||"")));
+    group.forEach((item,index) => { const raw=Number(item.registrationNo); rankByOrderId.set(String(item.orderId), Number.isFinite(raw)&&raw>0?raw:index+1); });
   });
-
-  const rows = paymentData.filter(x => (!tripFilter || String(x.tripId)===String(tripFilter)) && (!statusFilter || x.paymentStatus===statusFilter))
-    .sort((a,b) => String(a.tripId).localeCompare(String(b.tripId)) || (rankByOrderId.get(String(a.orderId))||999999)-(rankByOrderId.get(String(b.orderId))||999999));
-  if (!rows.length) { tbody.innerHTML = `<tr><td colspan="7" class="empty-data">目前沒有報名／繳費資料</td></tr>`; return; }
-  tbody.innerHTML = rows.map(x => `
-    <tr>
-      <td><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${escapeHTML(x.orderId)}</small><br><small style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td><td>${escapeHTML(x.tripName)}</td><td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod)}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+  const visibleGroups = [...allGroups.entries()].filter(([key,items]) => (!tripFilter || key===String(tripFilter)) && items.some(x => !statusFilter || String(x.paymentStatus||"")===statusFilter));
+  if (!visibleGroups.length) { root.innerHTML = '<div class="admin-card empty-data">目前沒有符合條件的繳費資料</div>'; return; }
+  root.innerHTML = visibleGroups.map(([key,items]) => {
+    const visible = items.filter(x => !statusFilter || String(x.paymentStatus||"")===statusFilter);
+    if (!visible.length) return "";
+    const tripName = visible[0].tripName || items[0].tripName || "未命名行程";
+    const pending = visible.filter(x => !["已結清","已取消"].includes(String(x.paymentStatus||""))).length;
+    const paid = visible.filter(x => String(x.paymentStatus||"")==="已結清").length;
+    const isOpen = expandedPaymentTrips.has(key);
+    const rows = visible.map(x => `<tr>
+      <td><strong class="payment-rank">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td>
+      <td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod||"未填付款方式")}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
-      <td>${escapeHTML(x.paymentStatus)}<br><small style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
+      <td>${escapeHTML(x.paymentStatus||"未設定")}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
-      <td>
-        ${x.paymentStatus!=="已結清" && x.paymentStatus!=="已取消" ? `<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>` : ""}
-        ${x.paymentStatus!=="已取消" ? `<button class="admin-btn admin-btn-light" data-cancel="${escapeHTML(x.orderId)}">取消</button>` : ""}
-      </td>
-    </tr>`).join("");
+      <td class="payment-actions">${x.paymentStatus!=="已結清"&&x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>`:""}${x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-light" data-cancel="${escapeHTML(x.orderId)}">取消</button>`:""}</td></tr>`).join("");
+    return `<article class="payment-trip-card ${isOpen?"is-expanded":""}" data-payment-trip="${escapeHTML(key)}">
+      <button type="button" class="payment-trip-toggle" data-payment-toggle="${escapeHTML(key)}" aria-expanded="${isOpen}">
+        <span class="payment-trip-name"><span class="payment-trip-chevron">${isOpen?"▾":"▸"}</span>${escapeHTML(tripName)}</span>
+        <span class="payment-trip-meta"><span>共 ${visible.length} 筆報名</span><span class="payment-paid-count">已結清 ${paid}</span><span class="payment-pending-count">待處理 ${pending}</span></span>
+      </button>
+      ${isOpen?`<div class="payment-trip-content"><div class="admin-table-wrapper payment-table-wrapper"><table class="admin-table payment-detail-table"><thead><tr><th>報名順位／單號／報名時間</th><th>旅客姓名</th><th>應繳金額</th><th>繳費狀態</th><th>繳費日期</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table></div></div>`:""}
+    </article>`;
+  }).join("");
 }
 function formatAdminDate(value) { if(!value)return "—"; const d=new Date(value); return isNaN(d)?String(value):d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",hour12:false}); }
 document.getElementById("paymentsTableBody")?.addEventListener("click", async event => {
+  const toggle = event.target.closest("[data-payment-toggle]");
+  if (toggle) { const key=toggle.dataset.paymentToggle; expandedPaymentTrips.has(key)?expandedPaymentTrips.delete(key):expandedPaymentTrips.add(key); renderPayments(); return; }
   const b=event.target.closest("button"); if(!b)return;
   try {
     if(b.dataset.pay){ const order=paymentData.find(x=>x.orderId===b.dataset.pay); await apiPost({action:"adminUpdatePayment",token:adminToken,orderId:b.dataset.pay,amountPaid:order.amountDue,status:"已結清"}); alert("已更新為已結清"); }
@@ -2360,7 +2258,6 @@ document.getElementById("paymentsTableBody")?.addEventListener("click", async ev
 });
 document.getElementById("paymentTripFilter")?.addEventListener("change",renderPayments);
 document.getElementById("paymentStatusFilter")?.addEventListener("change",renderPayments);
-
 
 // =====================================================
 // 行程下拉選單

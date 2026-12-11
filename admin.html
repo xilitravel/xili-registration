@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261211-v26">
+<link rel="stylesheet" href="admin.css?v=20261211-v27">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1470,38 +1470,8 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
         </div>
 
 
-        <div class="admin-card">
-
-          <div class="admin-table-wrapper">
-
-            <table class="admin-table">
-
-              <thead>
-                <tr>
-                  <th>報名順位／單號／報名時間</th>
-                  <th>行程</th>
-                  <th>旅客姓名</th>
-                  <th>應繳金額</th>
-                  <th>繳費狀態</th>
-                  <th>繳費日期</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-
-              <tbody id="paymentsTableBody">
-
-                <tr>
-                  <td colspan="7" class="empty-data">
-                    尚未連接繳費資料庫
-                  </td>
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
+        <div class="payment-trip-groups" id="paymentsTableBody" aria-live="polite">
+          <div class="admin-card empty-data">尚未連接繳費資料庫</div>
         </div>
 
       </section>
@@ -1517,73 +1487,48 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
         
 
 
-        <div class="admin-card">
-
-          <h3>新增上車地點</h3>
-
-          <form id="boardingForm">
-
-            <div class="admin-form-grid">
-
-              <div class="admin-form-group">
-                <label for="boardingName">上車地點名稱 *</label>
-                <input type="text" id="boardingName" required>
-              </div>
-
-              <div class="admin-form-group">
-                <label for="boardingAddress">詳細地址</label>
-                <input type="text" id="boardingAddress">
-              </div>
-
-              <div class="admin-form-group">
-                <label for="boardingDescription">地點說明</label>
-                <input type="text" id="boardingDescription">
-              </div>
-
+        <div class="boarding-manager-layout">
+          <div class="admin-card boarding-editor-card">
+            <div class="boarding-editor-heading">
+              <h3 id="boardingFormTitle">新增上車地點</h3>
+              <span class="boarding-editor-hint">新增或修改既有地點</span>
             </div>
-
-            <button type="submit" class="admin-btn admin-btn-primary">
-              新增地點
-            </button>
-
-          </form>
-
-        </div>
-
-
-        <div class="admin-card">
-
-          <h3>📋 上車地點列表</h3>
-
-          <div class="admin-table-wrapper">
-
-            <table class="admin-table">
-
-              <thead>
-                <tr>
-                  <th>地點名稱</th>
-                  <th>地址</th>
-                  <th>說明</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-
-              <tbody id="boardingTableBody">
-
-                <tr>
-                  <td colspan="4" class="empty-data">
-                    尚無上車地點資料
-                  </td>
-                </tr>
-
-              </tbody>
-
-            </table>
-
+            <form id="boardingForm">
+              <input type="hidden" id="boardingOriginalName" value="">
+              <div class="admin-form-grid boarding-form-grid">
+                <div class="admin-form-group">
+                  <label for="boardingName">上車地點名稱 *</label>
+                  <input type="text" id="boardingName" required maxlength="80">
+                </div>
+                <div class="admin-form-group">
+                  <label for="boardingAddress">詳細地址</label>
+                  <input type="text" id="boardingAddress" maxlength="200">
+                </div>
+                <div class="admin-form-group full-width">
+                  <label for="boardingDescription">地點說明</label>
+                  <input type="text" id="boardingDescription" maxlength="200">
+                </div>
+              </div>
+              <div class="boarding-form-actions">
+                <button type="submit" class="admin-btn admin-btn-primary" id="boardingSubmitBtn">新增地點</button>
+                <button type="button" class="admin-btn admin-btn-light" id="boardingCancelEditBtn" hidden>取消編輯</button>
+              </div>
+            </form>
           </div>
 
+          <div class="admin-card boarding-list-card">
+            <div class="boarding-list-heading">
+              <h3>📋 上車地點列表</h3>
+              <span id="boardingLocationCount" class="boarding-count">0 個地點</span>
+            </div>
+            <div class="admin-table-wrapper boarding-table-scroll">
+              <table class="admin-table boarding-admin-table">
+                <thead><tr><th>地點名稱</th><th>地址</th><th>說明</th><th>操作</th></tr></thead>
+                <tbody id="boardingTableBody"><tr><td colspan="4" class="empty-data">尚無上車地點資料</td></tr></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-
       </section>
 
 
@@ -1660,7 +1605,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261211-v26"></script>
+  <script src="admin.js?v=20261211-v27"></script>
 
 
   <style id="registration-grouped-layout-v1">

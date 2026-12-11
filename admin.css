@@ -11582,3 +11582,45 @@ html body section#registrations .registration-detail-table tbody td .reg-field-p
   background: #EDF5E9 !important;
   background-color: #EDF5E9 !important;
 }
+
+/* =====================================================
+   V27｜繳費分團管理＋上車地點精簡編輯版
+===================================================== */
+#payments .payment-trip-groups{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
+#payments .payment-trip-card{background:rgba(255,255,255,.96);border:1px solid #f0d5df;border-radius:16px;box-shadow:0 4px 14px rgba(190,110,145,.07);overflow:hidden}
+#payments .payment-trip-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 22px;border:0;background:linear-gradient(110deg,#fff8fb,#fff);color:#76505f;text-align:left;cursor:pointer;font:inherit}
+#payments .payment-trip-toggle:hover{background:linear-gradient(110deg,#fff0f6,#fff8fb)}
+#payments .payment-trip-name{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:900;color:#914a69;min-width:0}
+#payments .payment-trip-chevron{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:#f9e2eb;color:#a64e72;font-size:19px;flex:0 0 auto}
+#payments .payment-trip-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;font-size:13px;color:#806875}
+#payments .payment-trip-meta>span{padding:6px 11px;border-radius:20px;background:#f7f1f4;white-space:nowrap}
+#payments .payment-trip-meta .payment-paid-count{background:#edf5e9;color:#438b4f}
+#payments .payment-trip-meta .payment-pending-count{background:#fff3df;color:#a87931}
+#payments .payment-trip-content{padding:0 16px 15px;border-top:1px solid #f2e1e8}
+#payments .payment-table-wrapper{overflow-x:auto;margin-top:12px}
+#payments .payment-detail-table{min-width:900px}
+#payments .payment-detail-table th{font-size:14px;padding:11px 10px}
+#payments .payment-detail-table td{font-size:14px;padding:12px 10px;line-height:1.55}
+#payments .payment-detail-table td small{color:#6689ac;line-height:1.55}
+#payments .payment-rank{color:#6689ac}
+#payments .payment-actions{min-width:145px}
+#payments .payment-actions .admin-btn{font-size:12px;padding:7px 10px;margin:3px}
+
+#boarding .boarding-manager-layout{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.5fr);gap:16px;align-items:stretch}
+#boarding .boarding-editor-card,#boarding .boarding-list-card{margin:0;min-width:0;padding:19px 20px}
+#boarding .boarding-editor-heading,#boarding .boarding-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#boarding .boarding-editor-heading h3,#boarding .boarding-list-heading h3{margin:0;color:#a94e74;font-size:19px}
+#boarding .boarding-editor-hint,#boarding .boarding-count{font-size:12px;color:#9a7a86;white-space:nowrap}
+#boarding .boarding-form-grid{grid-template-columns:1fr;gap:11px}
+#boarding .boarding-form-grid .admin-form-group{gap:5px}
+#boarding .boarding-form-grid .admin-form-group input{padding:9px 11px;min-height:39px}
+#boarding .boarding-form-actions{display:flex;gap:9px;align-items:center;margin-top:13px}
+#boarding .boarding-form-actions [hidden]{display:none!important}
+#boarding .boarding-table-scroll{max-height:min(470px,calc(100vh - 330px));overflow:auto;border-radius:10px}
+#boarding .boarding-admin-table{min-width:540px}
+#boarding .boarding-admin-table th{position:sticky;top:0;z-index:2;padding:10px 11px;font-size:13px}
+#boarding .boarding-admin-table td{padding:9px 11px;font-size:13px;line-height:1.4}
+#boarding .boarding-row-actions{white-space:nowrap;min-width:135px}
+#boarding .boarding-row-actions .admin-btn{font-size:12px;padding:6px 10px;margin:2px}
+@media(max-width:1050px){#boarding .boarding-manager-layout{grid-template-columns:1fr}#boarding .boarding-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#boarding .boarding-form-grid .full-width{grid-column:1/-1}#boarding .boarding-table-scroll{max-height:380px}}
+@media(max-width:700px){#payments .payment-trip-toggle{align-items:flex-start;flex-direction:column;padding:14px}#payments .payment-trip-meta{justify-content:flex-start}#payments .payment-trip-name{font-size:16px}#boarding .boarding-form-grid{grid-template-columns:1fr}#boarding .boarding-form-grid .full-width{grid-column:auto}#boarding .boarding-editor-card,#boarding .boarding-list-card{padding:15px}#boarding .boarding-table-scroll{max-height:340px}}
