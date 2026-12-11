@@ -578,13 +578,13 @@ function renderTravelers() {
         const rawMealConfig = Array.isArray(selectedTrip.meals) ? selectedTrip.meals : [];
         const mealDefaults = rawMealConfig.find(x => x && x.kind === "defaults");
         const mealExceptionItems = rawMealConfig.find(x => x && x.kind === "exceptions")?.items || [];
+        // 新格式：旅客只選一次全程飲食；只有管理員明確設定的例外日期／餐次才另外詢問。
+        // 舊格式相容：把 day1_breakfast 等逐日欄位合併成一個「全程飲食」欄位，避免旅客逐餐重複選擇。
+        const legacyMeals = rawMealConfig.filter(meal => meal && meal.provided);
+        const legacyFirstDiet = legacyMeals.map(meal => meal.diet).find(Boolean) || "";
         const mealEntries = mealDefaults
-            ? [ ...(mealDefaults.provided && mealDefaults.provided.length ? [{key:"whole_trip", label:"全程餐食", provided:true}] : []), ...mealExceptionItems.filter(x=>x && x.date && x.meal).map((x,index)=>({key:"exception_"+index,label:x.date+" "+x.meal,provided:true})) ]
-            : rawMealConfig.filter(function(meal) { return meal && meal.provided; }).map(function(meal) {
-                const rawKey = String(meal.key || meal.label || meal.name || "餐食");
-                const cleanLabel = rawKey.replace(/^day\d+_/, "").replace(/^第\d+天/, "");
-                return {...meal, label: meal.label || meal.name || cleanLabel};
-            });
+            ? [ ...(mealDefaults.provided && mealDefaults.provided.length ? [{key:"whole_trip", label:"全程飲食", provided:true, diet:mealDefaults.diet}] : []), ...mealExceptionItems.filter(x=>x && x.date && x.meal && x.diet && x.diet !== "自理").map((x,index)=>({key:"exception_"+index,label:x.date+" "+x.meal,provided:true,diet:x.diet})) ]
+            : (legacyMeals.length ? [{key:"whole_trip", label:"全程飲食", provided:true, diet:legacyFirstDiet}] : []);
 
 
         const mealFieldsHTML = mealEntries.map(function(meal) {

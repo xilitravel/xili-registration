@@ -1136,9 +1136,10 @@ function renderTripMealsConfig(days, savedMeals = []) {
   const defaults = old.find(x => x && x.kind === "defaults") || {};
   const oldExceptions = old.find(x => x && x.kind === "exceptions")?.items || [];
   const offered = ["早餐", "午餐", "晚餐"];
-  const selected = defaults.provided || old.filter(x => x && x.provided).map(x => String(x.key || "").replace(/^day\d+_/, "").trim());
-  const uniqueOffered = [...new Set(selected)];
-  const defaultDiet = defaults.diet || "葷食";
+  const legacySelected = old.filter(x => x && x.provided).map(x => String(x.key || x.label || x.name || "").replace(/^day\d+_/, "").replace(/^第\d+天/, "").replace(/早餐|午餐|晚餐/g, m => m).trim());
+  const selected = Array.isArray(defaults.provided) ? defaults.provided : legacySelected;
+  const uniqueOffered = [...new Set(selected.map(x => String(x).replace(/^day\d+_/, "").replace(/^第\d+天/, "").replace(/.*(早餐|午餐|晚餐).*/, "$1")).filter(x => offered.includes(x)))];
+  const defaultDiet = defaults.diet || old.map(x => x && x.diet).find(Boolean) || "葷食";
   container.innerHTML = `
     <div class="meal-global-default">
       <div class="meal-global-row"><strong>全程預設</strong><label>預設飲食<select id="mealDefaultDiet"><option value="葷食" ${defaultDiet === "葷食" ? "selected" : ""}>全程葷食</option><option value="素食" ${defaultDiet === "素食" ? "selected" : ""}>全程素食</option></select></label></div>
@@ -1508,12 +1509,13 @@ tripForm.addEventListener("submit", async event => {
     populateTripFilters();
 
     // API 成功代表後端已完成儲存／發布；再背景拉取公開 JSON，確認前台資料一致。
-    loadTrips()
+    Promise.all([loadTrips(), loadRegistrations()])
       .then(() => {
         renderTrips();
+        renderRegistrations();
         updateDashboard();
         populateTripFilters();
-        saveNotice.textContent = "行程已同步發布；網站資料正在更新。";
+        saveNotice.textContent = "行程已同步發布；行程管理與報名列表已更新。";
       })
       .catch(error => {
         console.warn("行程已由後端儲存，公開 JSON 背景確認稍後重試：", error);
@@ -1916,7 +1918,9 @@ boardingForm?.addEventListener("submit", async event => {
   try {
     if (oldName) {
       await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
-      alert("上車地點已更新！");
+      // 後端同步改寫既有報名工作表後，重新讀取同一份報名資料，避免舊名稱殘留。
+      await loadRegistrations();
+      alert("上車地點已更新，既有報名名單也已同步！");
     } else {
       await apiPost({ action: "addBoardingPoint", boardingPoint: location });
       alert("上車地點已成功新增！");
@@ -2110,20 +2114,29 @@ function renderRegistrations() {
       && (!search || searchText.includes(search));
   });
 
-  if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="4" class="empty-data">目前沒有符合條件的報名資料</td></tr>`;
-    return;
-  }
-
   const groups = new Map();
+  // 無旅客條件篩選時，先放入全部行程，讓剛新增、尚未有人報名的行程也出現在報名列表。
+  const hasRegistrantFilters = !!(boardingFilter || consentFilter || roomFilter || birthdayFilter || mealFilter || search || tripMonthFilter);
+  if (!hasRegistrantFilters) (Array.isArray(tripsData) ? tripsData : []).forEach(trip => {
+    const key = String(trip.tripId || trip.id || trip.name || trip.title || "");
+    const name = String(trip.name || trip.title || "未命名行程");
+    if (key && (!tripFilter || key === String(tripFilter) || name === String(tripFilter))) {
+      groups.set(key, { key, name, items: [] });
+    }
+  });
   filtered
     // 管理員重點提醒是後台提醒項目，不列入一般旅遊行程報名列表。
     .filter(item => String(item.tripName ?? "").trim() !== "管理員重點提醒")
     .forEach(item => {
-    const key = String(item.tripId ?? item.tripName ?? "未命名行程");
-    if (!groups.has(key)) groups.set(key, { key, name: String(item.tripName ?? item.tripId ?? "未命名行程"), items: [] });
-    groups.get(key).items.push(item);
-  });
+      const key = String(item.tripId ?? item.tripName ?? "未命名行程");
+      if (!groups.has(key)) groups.set(key, { key, name: String(item.tripName ?? item.tripId ?? "未命名行程"), items: [] });
+      groups.get(key).items.push(item);
+    });
+
+  if (!groups.size) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty-data">目前沒有符合條件的行程／報名資料</td></tr>`;
+    return;
+  }
 
   tbody.innerHTML = Array.from(groups.values()).map((group, index) => {
     const id = `reg-group-${index}`;
@@ -2175,7 +2188,7 @@ function renderRegistrations() {
           <div class="registration-detail-label">👥 報名名單｜${escapeHTML(group.name)}</div>
           <table class="registration-detail-table">
             <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
-            <tbody>${details}</tbody>
+            <tbody>${details || '<tr><td colspan="9" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
           </table>
         </div></td>
       </tr>`;
