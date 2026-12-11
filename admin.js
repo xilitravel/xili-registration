@@ -40,9 +40,10 @@ async function apiGet(action) {
   const url =
     API_URL +
     "?action=" +
-    encodeURIComponent(action);
+    encodeURIComponent(action) +
+    "&_=" + Date.now();
 
-  const response = await fetch(url);
+  const response = await fetch(url, { cache: "no-store" });
 
   const result = await response.json();
 
@@ -803,7 +804,10 @@ function renderDashboardDetailStats(trip) {
   // 餐食統計只在行程至少有一餐設定為提供時顯示；自理／未設定則整張卡隱藏。
   const configuredMeals = Array.isArray(trip.meals) ? trip.meals : [];
   const showMealStatsCard = configuredMeals.some(meal =>
-    meal && (meal.provided === true || String(meal.provided).toLowerCase() === "true")
+    meal && (
+      (meal.provided === true || String(meal.provided).toLowerCase() === "true") ||
+      (Array.isArray(meal.provided) && meal.provided.length > 0)
+    )
   );
 
 
@@ -1128,30 +1132,59 @@ function updateDashboard() {
 // 彈性行程服務設定：天數、住宿、房型、餐食
 // =====================================================
 
-function renderTripMealsConfig(days, savedMeals = []) {
+function getTripMealDayRows_(days, savedMeals = []) {
+  const count = Math.max(1, Math.min(30, Number(days || 1)));
+  const rawDate = String(document.getElementById("tripDate")?.value || "");
+  const start = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+    ? new Date(Date.UTC(Number(rawDate.slice(0,4)), Number(rawDate.slice(5,7))-1, Number(rawDate.slice(8,10))))
+    : null;
+  const saved = Array.isArray(savedMeals) ? savedMeals : [];
+  const schedules = saved.filter(x => x && x.kind === "schedule");
+  const defaults = saved.find(x => x && x.kind === "defaults") || {};
+  const legacy = saved.filter(x => x && x.provided).map(x => {
+    const raw = String(x.key || x.label || x.name || "");
+    return raw.match(/早餐|午餐|晚餐/)?.[0] || "";
+  });
+  const fallback = Array.isArray(defaults.provided) ? defaults.provided : legacy;
+  return Array.from({length:count}, (_,i) => {
+    const d = start ? new Date(start.getTime() + i*86400000) : null;
+    const iso = d ? `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}` : `day${i+1}`;
+    const savedDay = schedules.find(x => String(x.date || "") === iso || Number(x.day) === i+1);
+    const provided = savedDay
+      ? (Array.isArray(savedDay.provided) ? savedDay.provided : [])
+      : fallback;
+    return {day:i+1,date:iso,label:d ? `第${i+1}天（${iso}）` : `第${i+1}天`,provided};
+  });
+}
+function renderTripMealsConfig(days, savedMeals = null) {
   const container = document.getElementById("tripMealsConfig");
   if (!container) return;
-  const old = Array.isArray(savedMeals) ? savedMeals : [];
-  const defaults = old.find(x => x && x.kind === "defaults") || {};
+  const previous = savedMeals === null ? collectTripMealsConfig() : savedMeals;
+  const rows = getTripMealDayRows_(days, previous);
   const offered = ["早餐", "午餐", "晚餐"];
-  const legacySelected = old.filter(x => x && x.provided).map(x =>
-    String(x.key || x.label || x.name || "").replace(/^day\d+_/, "").replace(/^第\d+天/, "")
-  );
-  const selected = Array.isArray(defaults.provided) ? defaults.provided : legacySelected;
-  const uniqueOffered = [...new Set(selected.map(x => {
-    const m = String(x).match(/早餐|午餐|晚餐/);
-    return m ? m[0] : "";
-  }).filter(x => offered.includes(x)))];
   container.innerHTML = `
     <div class="meal-global-default">
-      <strong>行程供餐餐次</strong>
-      <div class="meal-global-offered">
-        ${offered.map(m => `<label><input type="checkbox" class="meal-default-provided" value="${m}" ${uniqueOffered.includes(m) ? "checked" : ""}>${m}</label>`).join("")}
+      <strong>每日供餐設定</strong>
+      <div class="meal-day-schedule">
+        ${rows.map(row => `
+          <div class="meal-day-row" data-meal-day="${row.day}" data-meal-date="${row.date}">
+            <strong>${row.label}</strong>
+            <div class="meal-global-offered">
+              ${offered.map(m => `<label><input type="checkbox" class="meal-day-provided" value="${m}" ${row.provided.includes(m) ? "checked" : ""}>${m}</label>`).join("")}
+            </div>
+          </div>`).join("")}
       </div>
-      <p class="admin-help">此處只設定行程提供哪些餐次。旅客會在報名頁自行選擇全程葷食／素食，並可自行新增特定日期或餐次的飲食例外。</p>
+      <p class="admin-help">此處設定每天實際提供的餐次；旅客報名時只會在飲食例外清單看到有供餐的日期與餐次。</p>
     </div>`;
 }
 function collectTripMealsConfig() {
+  const rows = Array.from(document.querySelectorAll("#tripMealsConfig .meal-day-row"));
+  if (rows.length) return rows.map(row => ({
+    kind:"schedule",
+    day:Number(row.dataset.mealDay || 0),
+    date:String(row.dataset.mealDate || ""),
+    provided:Array.from(row.querySelectorAll(".meal-day-provided:checked")).map(x=>x.value)
+  }));
   const provided = Array.from(document.querySelectorAll(".meal-default-provided:checked")).map(x => x.value);
   return [{kind:"defaults", provided}];
 }
@@ -1164,7 +1197,12 @@ function updateLodgingSettings() {
 }
 
 document.getElementById("tripDays")?.addEventListener("input", event => {
-  renderTripMealsConfig(event.target.value);
+  const current = collectTripMealsConfig();
+  renderTripMealsConfig(event.target.value, current);
+});
+document.getElementById("tripDate")?.addEventListener("change", () => {
+  const current = collectTripMealsConfig();
+  renderTripMealsConfig(document.getElementById("tripDays")?.value || 1, current);
 });
 document.getElementById("tripLodging")?.addEventListener("change", updateLodgingSettings);
 renderTripMealsConfig(1);
@@ -1730,6 +1768,7 @@ function editTrip(id) {
 
   document.getElementById("tripDate")
     .value = trip.date || "";
+  renderTripMealsConfig(document.getElementById("tripDays").value, trip.meals || []);
 
 
   document.getElementById("tripPrice")
@@ -1859,7 +1898,14 @@ async function deleteTrip(id) {
 
 async function loadBoardingLocations() {
   // 後台需要完整地址與說明；前台報名下拉仍使用 boardingPoints 純名稱清單。
-  boardingData = await apiGet("boardingPointDetails");
+  const loaded = await apiGet("boardingPointDetails");
+  const unique = new Map();
+  (Array.isArray(loaded) ? loaded : []).forEach(item => {
+    const name = String(item?.name || item?.id || "").replace(/\\s+/g, " ").trim();
+    if (!name) return;
+    if (!unique.has(name)) unique.set(name, {...item, id:name, name});
+  });
+  boardingData = Array.from(unique.values());
   renderBoardingLocations();
 }
 
@@ -2043,23 +2089,46 @@ function syncRegistrationFilterOptions() {
 }
 
 function formatRegistrationMealText(rawMeal) {
-  const raw = (Array.isArray(rawMeal)
+  let raw = Array.isArray(rawMeal)
     ? rawMeal.map(x => typeof x === "object" ? (x.name ?? x.type ?? x.meal ?? "") : x).join("；")
-    : String(rawMeal ?? "")).trim();
+    : String(rawMeal ?? "");
+  raw = raw.trim();
   if (!raw) return "";
+
+  // 新格式由報名頁儲存為 JSON：飲食需求 + 旅客自行新增的日期／餐次例外。
+  if (raw.startsWith("{")) {
+    try {
+      const data = JSON.parse(raw);
+      if (data && typeof data === "object" && data.whole_trip) {
+        const lines = ["飲食需求：" + String(data.whole_trip)];
+        (Array.isArray(data.exceptions) ? data.exceptions : []).forEach(item => {
+          if (!item || !item.date || !item.meal || !item.diet) return;
+          const dateText = /^day\d+$/.test(String(item.date))
+            ? `第${String(item.date).replace("day","")}天`
+            : String(item.date);
+          lines.push(`${dateText}${item.meal}例外：${item.diet}`);
+        });
+        return lines.join("；");
+      }
+    } catch (_) {}
+  }
+
   const lines = raw.split(/[;；,，\n]+/).map(x => x.trim()).filter(Boolean);
   const legacy = [];
   const other = [];
   lines.forEach(line => {
     const match = line.match(/^day(\d+)_(早餐|午餐|晚餐)\s*[:：]\s*(.+)$/i);
     if (match) legacy.push({ day: Number(match[1]), meal: match[2], diet: match[3].trim() });
-    else other.push(line.replace(/^whole_trip\s*[:：]/i, "全程飲食：").replace(/^exception_\d+\s*[:：]/i, "例外飲食："));
+    else other.push(line
+      .replace(/^whole_trip\s*[:：]/i, "飲食需求：")
+      .replace(/^全程飲食\s*[:：]/, "飲食需求：")
+      .replace(/^exception_\d+\s*[:：]/i, "例外飲食："));
   });
   if (legacy.length) {
     const counts = new Map();
     legacy.forEach(x => counts.set(x.diet, (counts.get(x.diet) || 0) + 1));
     const baseDiet = [...counts.entries()].sort((a,b) => b[1]-a[1])[0][0];
-    other.unshift("全程飲食：" + baseDiet);
+    other.unshift("飲食需求：" + baseDiet);
     const exceptions = legacy.filter(x => x.diet !== baseDiet);
     const seen = new Set();
     exceptions.forEach(x => {

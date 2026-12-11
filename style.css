@@ -241,3 +241,13 @@ footer h2 { margin-bottom: 10px; }
 .traveler-meal-exception-row select{min-width:0;width:100%;padding:9px;border:1px solid #e8cbd6;border-radius:9px;background:#fff;color:#70445c}
 .traveler-meal-exception-remove{border:1px solid #e3b5c6;border-radius:16px;background:#fff7fa;color:#9b4f6b;padding:7px 10px;cursor:pointer}
 @media(max-width:600px){.traveler-meal-exception-row{grid-template-columns:1fr 1fr}.traveler-meal-exception-remove{justify-self:start}}
+
+
+/* v33｜旅客飲食需求與例外選單 */
+.traveler-meal-preference .meal-exception-help{margin:6px 0 12px;color:#8a7180;font-size:14px}
+.traveler-meal-preference .traveler-meal-exception-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 8px}
+.traveler-meal-preference .traveler-meal-exception-row{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(90px,1fr) minmax(100px,1fr) auto;gap:8px;align-items:center;margin:8px 0}
+.traveler-meal-preference .traveler-meal-exception-row select{min-width:0;width:100%}
+@media(max-width:640px){
+  .traveler-meal-preference .traveler-meal-exception-row{grid-template-columns:1fr 1fr}
+}

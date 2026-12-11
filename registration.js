@@ -130,10 +130,10 @@ async function postSeatAction(action, seatId, extra = {}) {
     return result.data;
 }
 
-let seatStatusLoading = false;
+let seatStatusRequestRevision = 0;
 async function loadSeatStatus(){
-  if(!selectedTrip?.id || seatStatusLoading) return;
-  seatStatusLoading = true;
+  if(!selectedTrip?.id) return;
+  const requestRevision = ++seatStatusRequestRevision;
   try {
     const response = await fetch(SUBMIT_API_URL, {
       method: "POST",
@@ -149,17 +149,16 @@ async function loadSeatStatus(){
     });
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位狀態讀取失敗");
+    // 只採用最後發出的查詢結果，較早的快取／輪詢回應不可蓋掉最新換位結果。
+    if (requestRevision !== seatStatusRequestRevision) return;
     const status = Array.isArray(result.data) ? result.data : [];
     lastSeatStatus = status;
     selectedTrip.staffSeatIds = status.filter(x => ["staff", "staff-only", "工作人員專用"].includes(String(x.status || "").trim().toLowerCase())).map(x => String(x.seatId));
     renderSeatMap(status);
   } catch (error) {
+    if (requestRevision !== seatStatusRequestRevision) return;
     console.warn("座位狀態同步失敗：", error);
-    // 狀態 API 短暫失敗時保留最後成功的占位資料；若從未成功取得，
-    // 顯示可點選的座位（後端 selectSeat 仍會再次檢查是否被占用）。
     if (selectedTrip) renderSeatMap(lastSeatStatus);
-  } finally {
-    seatStatusLoading = false;
   }
 }
 
@@ -551,32 +550,41 @@ function renderSelectedTrip() {
 
 
 function getTripMealDates_() {
-    const days = Math.max(1, Math.min(30, Number(selectedTrip?.tripDays || 1)));
+    const days = Math.max(1, Math.min(30, Number(selectedTrip?.tripDays || selectedTrip?.days || 1)));
     const raw = String(selectedTrip?.date || "");
     const match = raw.match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
-    if (!match) return Array.from({length:days},(_,i)=>({date:`第${i+1}天`,label:`第${i+1}天`}));
-    const start = new Date(Date.UTC(Number(match[1]), Number(match[2])-1, Number(match[3])));
-    return Array.from({length:days},(_,i)=>{
-        const d = new Date(start.getTime()+i*86400000);
-        const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`;
-        return {date:iso,label:`第${i+1}天（${iso}）`};
-    });
+    const schedule = Array.isArray(selectedTrip?.meals) ? selectedTrip.meals : [];
+    const dayRows = schedule.filter(x => x && x.kind === "schedule");
+    const start = match ? new Date(Date.UTC(Number(match[1]), Number(match[2])-1, Number(match[3]))) : null;
+    const result = [];
+    for (let i=0; i<days; i++) {
+        const d = start ? new Date(start.getTime()+i*86400000) : null;
+        const iso = d ? `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}` : `day${i+1}`;
+        const saved = dayRows.find(x => String(x.date || "") === iso || Number(x.day) === i+1);
+        const provided = Array.isArray(saved?.provided) ? saved.provided.filter(x=>["早餐","午餐","晚餐"].includes(x)) : [];
+        result.push({date:iso, label:d?`第${i+1}天（${iso}）`:`第${i+1}天`, meals:provided});
+    }
+    // 舊行程相容：舊版 defaults.provided 視為每天都有提供該餐次。
+    if (!dayRows.length) {
+        const defaults = schedule.find(x=>x && x.kind==="defaults");
+        const legacy = schedule.filter(x=>x && x.provided).map(x=>{
+            const rawKey=String(x.key||x.label||x.name||"");
+            return rawKey.match(/早餐|午餐|晚餐/)?.[0] || "";
+        });
+        const fallback = Array.isArray(defaults?.provided) ? defaults.provided : legacy;
+        result.forEach(x=>x.meals=[...new Set(fallback.filter(m=>["早餐","午餐","晚餐"].includes(m)))]);
+    }
+    return result;
 }
 function getTripProvidedMeals_() {
-    const config = Array.isArray(selectedTrip?.meals) ? selectedTrip.meals : [];
-    const defaults = config.find(x=>x && x.kind==="defaults");
-    const legacy = config.filter(x=>x && x.provided).map(x=>{
-        const raw=String(x.key||x.label||x.name||"");
-        const m=raw.match(/早餐|午餐|晚餐/);
-        return m?m[0]:"";
-    });
-    const meals = Array.isArray(defaults?.provided) ? defaults.provided : legacy;
-    return [...new Set(meals.filter(x=>["早餐","午餐","晚餐"].includes(x)))];
+    return [...new Set(getTripMealDates_().flatMap(x=>x.meals))];
 }
-function mealExceptionRowHTML_(index, dateOptions, mealOptions) {
+function mealExceptionRowHTML_(index, dateOptions) {
+    const first = dateOptions[0];
+    if (!first) return "";
     return `<div class="traveler-meal-exception-row" data-exception-row>
-      <select class="traveler-meal-exception-date" aria-label="例外日期">${dateOptions.map(x=>`<option value="${x.date}" >${x.label}</option>`).join("")}</select>
-      <select class="traveler-meal-exception-meal" aria-label="例外餐次">${mealOptions.map(x=>`<option value="${x}">${x}</option>`).join("")}</select>
+      <select class="traveler-meal-exception-date" aria-label="例外日期">${dateOptions.map(x=>`<option value="${x.date}">${x.label}</option>`).join("")}</select>
+      <select class="traveler-meal-exception-meal" aria-label="例外餐次">${first.meals.map(x=>`<option value="${x}">${x}</option>`).join("")}</select>
       <select class="traveler-meal-exception-diet" aria-label="例外飲食"><option value="葷食">改為葷食</option><option value="素食">改為素食</option></select>
       <button type="button" class="traveler-meal-exception-remove" aria-label="移除例外">移除</button>
     </div>`;
@@ -643,17 +651,16 @@ function renderTravelers() {
                 ];
 
 
-        /* 餐食設定：全程飲食由旅客選一次，例外日期／餐次由旅客自行新增。 */
-        const providedMeals = getTripProvidedMeals_();
-        const mealDates = getTripMealDates_();
-        const mealFieldsHTML = providedMeals.length ? `
+        /* 餐食：旅客選擇葷食／素食；例外僅列出行程實際提供的日期與餐次。 */
+        const mealDates = getTripMealDates_().filter(day => day.meals.length);
+        const mealFieldsHTML = mealDates.length ? `
           <div class="form-group traveler-meal-preference">
-            <label for="travelerMeal${i}_whole_trip">全程飲食需求 <span class="required">*</span></label>
+            <label for="travelerMeal${i}_whole_trip">飲食需求 <span class="required">*</span></label>
             <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required>
-              <option value="葷食" selected>全程葷食</option>
-              <option value="素食">全程素食</option>
+              <option value="葷食" selected>葷食</option>
+              <option value="素食">素食</option>
             </select>
-            <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外，不必每天重複選擇。</p>
+            <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外。</p>
             <div class="traveler-meal-exception-head">
               <strong>飲食例外（選填）</strong>
               <button type="button" class="btn-outline traveler-meal-exception-add">＋新增例外日期／餐次</button>
@@ -776,9 +783,7 @@ function renderTravelers() {
 
                 </div>
 
-                <small style="display:block; margin-top:6px; color:#8a7180;">
-                    可直接輸入民國年（例如 84/06/24），或使用日曆選擇；年份可直接輸入，不必逐年滑動。
-                </small>
+
 
             </div>
 
@@ -846,7 +851,17 @@ function renderTravelers() {
         if (mealExceptionList && mealExceptionAdd) {
             mealExceptionAdd.addEventListener("click", () => {
                 const idx = mealExceptionList.querySelectorAll("[data-exception-row]").length;
-                mealExceptionList.insertAdjacentHTML("beforeend", mealExceptionRowHTML_(idx, mealDates, providedMeals));
+                mealExceptionList.insertAdjacentHTML("beforeend", mealExceptionRowHTML_(idx, mealDates));
+            });
+            mealExceptionList.addEventListener("change", event => {
+                if (!event.target.matches(".traveler-meal-exception-date")) return;
+                const row = event.target.closest("[data-exception-row]");
+                const day = mealDates.find(x => x.date === event.target.value);
+                const mealSelect = row?.querySelector(".traveler-meal-exception-meal");
+                if (!mealSelect || !day) return;
+                const previous = mealSelect.value;
+                mealSelect.innerHTML = day.meals.map(x=>`<option value="${x}">${x}</option>`).join("");
+                if (day.meals.includes(previous)) mealSelect.value = previous;
             });
             mealExceptionList.addEventListener("click", event => {
                 if (event.target.closest(".traveler-meal-exception-remove")) {
