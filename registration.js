@@ -170,16 +170,44 @@ const travelerContainer = document.getElementById("travelerContainer");
 const boardingContainer = document.getElementById("boardingContainer");
 const submitButton = document.getElementById("submitButton");
 
-// 全表單關閉瀏覽器自動填入；動態欄位另於產生時套用設定。
+// 全表單防止瀏覽器帶出舊輸入紀錄；動態欄位也會套用。
 registrationForm.setAttribute("autocomplete", "off");
-registrationForm.querySelectorAll("input, select, textarea").forEach(function(field) {
-    field.setAttribute("autocomplete", field.tagName === "SELECT" ? "off" : "new-password");
-    field.setAttribute("data-lpignore", "true");
-    field.setAttribute("data-form-type", "other");
-    field.setAttribute("autocorrect", "off");
-    field.setAttribute("autocapitalize", "off");
-    field.setAttribute("spellcheck", "false");
+function hardenRegistrationAutofill(root = registrationForm) {
+    const controls = [];
+    if (root.matches?.("input,select,textarea")) controls.push(root);
+    root.querySelectorAll?.("input,select,textarea").forEach(field => controls.push(field));
+    controls.forEach(field => {
+        const isTextEntry = field.matches('input[type="text"],input[type="tel"],input[type="email"],input:not([type])');
+        field.setAttribute("autocomplete", isTextEntry ? "new-password" : "off");
+        field.setAttribute("data-lpignore", "true");
+        field.setAttribute("data-form-type", "other");
+        field.setAttribute("data-1p-ignore", "true");
+        field.setAttribute("data-bwignore", "true");
+        field.setAttribute("autocorrect", "off");
+        field.setAttribute("autocapitalize", "off");
+        field.setAttribute("spellcheck", "false");
+        if (isTextEntry) {
+            // 欄位先保持 readonly，避免 Chrome 在載入時直接彈出舊資料；
+            // 使用者點入後才開放輸入。收集資料是依 id，不依 name。
+            if (!field.dataset.autofillReady) {
+                field.dataset.autofillReady = "1";
+                field.setAttribute("readonly", "readonly");
+                field.addEventListener("pointerdown", () => {
+                    window.setTimeout(() => field.removeAttribute("readonly"), 80);
+                }, { once: true });
+                field.addEventListener("keydown", () => field.removeAttribute("readonly"), { once: true });
+            }
+            if (field.id) field.name = "xili_input_" + field.id + "_" + Math.random().toString(36).slice(2, 8);
+        }
+    });
+}
+hardenRegistrationAutofill();
+const registrationAutofillObserver = new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(node => {
+        if (node.nodeType === 1) hardenRegistrationAutofill(node);
+    }));
 });
+registrationAutofillObserver.observe(registrationForm, { childList: true, subtree: true });
 
 // 報名資料不寫入 localStorage / sessionStorage，也不在重新進頁時還原。
 // 僅保留座位流程必要的 sessionId（不含旅客姓名、身分證、電話等個資）。
@@ -722,7 +750,7 @@ function renderTravelers() {
                         data-lpignore="true"
                         data-form-type="other"
                         readonly
-                        onpointerdown="this.removeAttribute('readonly')"
+                        onpointerdown="window.setTimeout(()=>this.removeAttribute('readonly'),120)"
                         onblur="normalizeRocBirthDate(${i})"
                         style="width:100%; max-width:310px;"
                     >

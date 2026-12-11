@@ -1917,12 +1917,12 @@ boardingForm?.addEventListener("submit", async event => {
   boardingSubmitBtn.disabled = true;
   try {
     if (oldName) {
-      await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
-      // 後端同步改寫既有報名工作表後，重新讀取同一份報名資料，避免舊名稱殘留。
+      const renameResult = await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
+      // 重新讀取同一份 Google Sheets 報名資料與 GitHub 行程資料，讓篩選器和展開名單同時更新。
       await Promise.all([loadBoardingLocations(), loadRegistrations(), loadTrips()]);
       syncRegistrationFilterOptions();
       renderRegistrations();
-      alert("上車地點已更新，既有報名名單與行程上車點已同步！");
+      alert(`上車地點已更新！\\nGoogle Sheets 既有旅客資料同步 ${Number(renameResult?.updatedTravelerRows || 0)} 筆。`);
     } else {
       await apiPost({ action: "addBoardingPoint", boardingPoint: location });
       alert("上車地點已成功新增！");
@@ -2051,6 +2051,34 @@ function syncRegistrationFilterOptions() {
   ]);
 }
 
+function formatRegistrationMealText(rawMeal) {
+  const raw = (Array.isArray(rawMeal)
+    ? rawMeal.map(x => typeof x === "object" ? (x.name ?? x.type ?? x.meal ?? "") : x).join("；")
+    : String(rawMeal ?? "")).trim();
+  if (!raw) return "";
+  const lines = raw.split(/[;；,，\n]+/).map(x => x.trim()).filter(Boolean);
+  const legacy = [];
+  const other = [];
+  lines.forEach(line => {
+    const match = line.match(/^day(\d+)_(早餐|午餐|晚餐)\s*[:：]\s*(.+)$/i);
+    if (match) legacy.push({ day: Number(match[1]), meal: match[2], diet: match[3].trim() });
+    else other.push(line.replace(/^whole_trip\s*[:：]/i, "全程飲食：").replace(/^exception_\d+\s*[:：]/i, "例外飲食："));
+  });
+  if (legacy.length) {
+    const counts = new Map();
+    legacy.forEach(x => counts.set(x.diet, (counts.get(x.diet) || 0) + 1));
+    const baseDiet = [...counts.entries()].sort((a,b) => b[1]-a[1])[0][0];
+    other.unshift("全程飲食：" + baseDiet);
+    const exceptions = legacy.filter(x => x.diet !== baseDiet);
+    const seen = new Set();
+    exceptions.forEach(x => {
+      const line = `第${x.day}天${x.meal}例外：${x.diet}`;
+      if (!seen.has(line)) { other.push(line); seen.add(line); }
+    });
+  }
+  return other.join("；");
+}
+
 function renderRegistrations() {
   syncRegistrationFilterOptions();
   const tbody = document.getElementById("registrationsTableBody");
@@ -2174,7 +2202,7 @@ function renderRegistrations() {
         <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
         <td class="registration-detail-meal-cell">${(() => {
           const rawMeal = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
-          const textMeal = (Array.isArray(rawMeal) ? rawMeal.map(x => typeof x === "object" ? (x.name ?? x.type ?? x.meal ?? "") : x).join("；") : String(rawMeal)).trim();
+          const textMeal = formatRegistrationMealText(rawMeal);
           return textMeal.split(/[;；,，\\n]+/).map(line => line.trim()).filter(Boolean).map(line => `<div class="registration-meal-line">${escapeHTML(line)}</div>`).join("");
         })()}</td>
       </tr>`).join("");

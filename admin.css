@@ -11852,3 +11852,99 @@ html body #payments #paymentsTableBody table.payment-detail-table td{
 }
 html body #payments #paymentsTableBody table.payment-detail-table small{font-size:10px!important;line-height:1.2!important}
 html body #payments #paymentsTableBody .payment-actions .admin-btn{padding:4px 7px!important;font-size:11px!important;min-height:26px!important}
+
+
+/* =========================================================
+   囍莉旅遊｜依最新原始碼修正
+========================================================= */
+html body #registrations .registration-detail-table .reg-id-pill,
+html body #registrations .registration-detail-table .reg-id-pill .id-mask,
+html body #registrations .registration-detail-table span.reg-id-pill,
+html body #registrations .registration-detail-table span.reg-id-pill * {
+  color:#37614A!important;
+  -webkit-text-fill-color:#37614A!important;
+  background:#E5F0E9!important;
+  background-color:#E5F0E9!important;
+}
+html body #registrations .registration-list-table-wrapper {
+  width:100%!important;height:auto!important;
+  max-height:clamp(300px, min(66vh, 430px), 430px)!important;
+  min-height:0!important;overflow-x:auto!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+  border-radius:0 0 14px 14px!important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-table-aligned {
+  width:100%!important;min-width:760px!important;margin:0!important;
+  table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-table-aligned thead th {
+  position:sticky!important;top:0!important;z-index:9!important;
+  font-size:15px!important;line-height:1.35!important;padding:10px 12px!important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-table-aligned tbody td {
+  font-size:15px!important;line-height:1.35!important;padding:10px 12px!important;
+  vertical-align:middle!important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-detail-table {
+  width:100%!important;min-width:1080px!important;table-layout:fixed!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap {
+  width:100%!important;max-width:100%!important;overflow-x:auto!important;
+  overflow-y:visible!important;box-sizing:border-box!important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-detail-table th {
+  font-size:15px!important;line-height:1.35!important;padding:10px 9px!important;white-space:nowrap!important;
+}
+html body #registrations .registration-list-table-wrapper table.registration-detail-table td {
+  font-size:14px!important;line-height:1.35!important;padding:9px 9px!important;vertical-align:middle!important;
+}
+html body #registrations .registration-list-table-wrapper .reg-field-pill {
+  font-size:13px!important;line-height:1.3!important;padding:6px 9px!important;
+}
+html body #payments #paymentsTableBody {
+  display:flex!important;flex-direction:column!important;gap:7px!important;
+  max-height:min(430px,calc(100vh - 330px))!important;overflow-y:auto!important;
+  overflow-x:hidden!important;padding:0 8px 4px 0!important;overscroll-behavior:contain!important;
+}
+html body #payments #paymentsTableBody .payment-trip-card {
+  flex:0 0 auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;
+}
+html body #payments #paymentsTableBody .payment-trip-toggle {
+  min-height:48px!important;height:auto!important;padding:7px 14px!important;gap:10px!important;line-height:1.25!important;
+}
+html body #payments #paymentsTableBody .payment-trip-name {font-size:17px!important;line-height:1.25!important}
+html body #payments #paymentsTableBody .payment-trip-meta {gap:7px!important;font-size:13px!important}
+html body #payments #paymentsTableBody .payment-trip-meta>span {padding:4px 9px!important}
+html body #payments #paymentsTableBody .payment-trip-content {
+  display:block!important;width:100%!important;padding:10px 12px 12px!important;
+  visibility:visible!important;border-top:1px solid #f0dce4!important;box-sizing:border-box!important;
+}
+html body #payments #paymentsTableBody .payment-table-wrapper {
+  display:block!important;width:100%!important;max-width:100%!important;
+  overflow-x:auto!important;overflow-y:visible!important;margin:0!important;padding:0!important;
+}
+html body #payments #paymentsTableBody table.payment-detail-table {
+  display:table!important;width:100%!important;min-width:920px!important;margin:0!important;
+}
+html body #payments #paymentsTableBody table.payment-detail-table th {
+  font-size:15px!important;line-height:1.35!important;padding:11px 10px!important;
+}
+html body #payments #paymentsTableBody table.payment-detail-table td {
+  font-size:15px!important;line-height:1.45!important;padding:10px 10px!important;
+}
+html body #boarding .boarding-table-scroll {
+  max-height:min(430px,calc(100vh - 340px))!important;overflow:auto!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+}
+html body #boarding table.boarding-admin-table {min-width:680px!important}
+html body #boarding table.boarding-admin-table th {
+  font-size:15px!important;padding:12px 14px!important;white-space:nowrap!important;
+}
+html body #boarding table.boarding-admin-table td {
+  font-size:15px!important;line-height:1.45!important;padding:12px 14px!important;
+}
+@media(max-width:760px) {
+  html body #registrations .registration-list-table-wrapper {max-height:390px!important}
+  html body #payments #paymentsTableBody .payment-trip-toggle {align-items:flex-start!important;flex-direction:column!important}
+  html body #boarding .boarding-table-scroll {max-height:350px!important}
+}
