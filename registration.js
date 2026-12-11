@@ -796,7 +796,7 @@ function renderTravelers() {
                 <select id="travelerDocType${i}" name="travelerDocType${i}" required>
                     <option value="">請選擇證件類型</option>
                     <option value="national_id">台灣身分證</option>
-                    <option value="passport">外國護照</option>
+                    <option value="passport">護照</option>
                 </select>
                 <label for="travelerID${i}" style="margin-top:8px">
                     證件號碼 <span class="required">*</span>
@@ -1623,6 +1623,7 @@ registrationForm.addEventListener(
             tripName: selectedTrip.sheetName || selectedTrip.title,
             seatIds: selectedSeatIds,
             paymentMethod: document.getElementById("paymentMethod").value,
+            couponCode: (document.getElementById("couponCode")?.value || "").trim().toUpperCase(),
             peopleCount: peopleCount,
             travelers: travelers.map(function(traveler) {
                 return {

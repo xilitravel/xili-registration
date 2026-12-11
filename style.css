@@ -251,3 +251,23 @@ footer h2 { margin-bottom: 10px; }
 @media(max-width:640px){
   .traveler-meal-preference .traveler-meal-exception-row{grid-template-columns:1fr 1fr}
 }
+
+
+/* v34｜優惠券代碼輸入欄 */
+.coupon-code-group input{
+  width:100%;
+  max-width:420px;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid #e4c5d1;
+  border-radius:10px;
+  background:#fffafd;
+  color:#654657;
+  font:inherit;
+}
+.coupon-code-group small{
+  display:block;
+  margin-top:6px;
+  color:#8a7180;
+  font-size:13px;
+}

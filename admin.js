@@ -2373,7 +2373,7 @@ function renderPayments() {
     const isOpen = expandedPaymentTrips.has(key);
     const rows = visible.map(x => `<tr>
       <td><strong class="payment-rank">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td>
-      <td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod||"未填付款方式")}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
+      <td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod||"未填付款方式")}｜座位：${escapeHTML(x.seatIds||"未選")}<br>${x.couponCode?`優惠券：${escapeHTML(x.couponCode)}`:"優惠券：未使用"}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
       <td>${escapeHTML(displayPaymentStatus(x.paymentStatus))}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>

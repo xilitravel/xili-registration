@@ -12102,3 +12102,66 @@ html body #payments #paymentsTableBody .payment-detail-table td{
   html body #registrations .registration-list-table-wrapper{height:min(430px,calc(100vh - 280px))!important;max-height:min(430px,calc(100vh - 280px))!important}
   html body #payments #paymentsTableBody.payment-trip-groups{height:min(430px,calc(100vh - 280px))!important;max-height:min(430px,calc(100vh - 280px))!important}
 }
+
+
+/* v34｜身分證膠囊最終指定色，放在所有舊配色規則之後 */
+html body section#registrations .registration-list-table-wrapper .registration-detail-table tbody td .reg-field-pill.reg-id-pill,
+html body section#registrations .registration-list-table-wrapper .registration-detail-table tbody td .reg-field-pill.reg-id-pill .id-mask,
+html body section#registrations .registration-list-table-wrapper .registration-detail-table tbody td .reg-field-pill.reg-id-pill *{
+  color:#37614A!important;
+  -webkit-text-fill-color:#37614A!important;
+  background:#E5F0E9!important;
+  background-color:#E5F0E9!important;
+}
+
+/* v34｜報名主表格尺寸比照行程管理：18px 表頭、17px 內文、相同欄高 */
+html body section#registrations .registration-list-table-wrapper table.registration-group-table thead th{
+  font-size:18px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  padding:12px 12px!important;
+}
+html body section#registrations .registration-list-table-wrapper table.registration-group-table tbody td{
+  font-size:17px!important;
+  line-height:1.2!important;
+  padding:5px 10px!important;
+  vertical-align:middle!important;
+}
+
+/* v34｜報名清單高度固定，超出只在清單內捲動，不延伸到人物腳下 */
+html body section#registrations .registration-list-table-wrapper{
+  height:min(340px,calc(100vh - 350px))!important;
+  min-height:0!important;
+  max-height:min(340px,calc(100vh - 350px))!important;
+  overflow-y:auto!important;
+  overflow-x:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important;
+}
+
+/* v34｜繳費清單限制高度；展開明細字體放大 */
+html body section#payments #paymentsTableBody.payment-trip-groups{
+  height:min(370px,calc(100vh - 350px))!important;
+  min-height:0!important;
+  max-height:min(370px,calc(100vh - 350px))!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important;
+}
+html body section#payments #paymentsTableBody .payment-detail-table th,
+html body section#payments #paymentsTableBody .payment-detail-table td{
+  font-size:16px!important;
+  line-height:1.4!important;
+  padding:11px 12px!important;
+}
+@media(max-width:760px){
+  html body section#registrations .registration-list-table-wrapper{
+    height:min(340px,calc(100vh - 280px))!important;
+    max-height:min(340px,calc(100vh - 280px))!important;
+  }
+  html body section#payments #paymentsTableBody.payment-trip-groups{
+    height:min(370px,calc(100vh - 280px))!important;
+    max-height:min(370px,calc(100vh - 280px))!important;
+  }
+}

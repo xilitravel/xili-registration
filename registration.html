@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261211-v33">
+    <link rel="stylesheet" href="style.css?v=20261211-v34">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -296,6 +296,12 @@
                   <h2>⑥ 繳費方式</h2>
                   <div class="form-group"><label for="paymentMethod">請選擇繳費方式 <span class="required">*</span></label>
                     <select id="paymentMethod" name="paymentMethod" required><option value="">請選擇</option><option value="銀行轉帳">銀行轉帳</option><option value="面交繳費">面交繳費</option><option value="LINE Pay">LINE Pay</option></select></div>
+                  <div class="form-group coupon-code-group">
+                    <label for="couponCode">優惠券代碼（選填）</label>
+                    <input type="text" id="couponCode" name="couponCode" maxlength="40"
+                      placeholder="有優惠券請輸入代碼" autocomplete="off" autocapitalize="characters" spellcheck="false">
+                    <small>送出報名後，優惠券代碼會一併傳送至後台供核對。</small>
+                  </div>
                   <div class="payment-info">
                     <strong>💳 繳費方式</strong><br>
                     <strong>1️⃣ 銀行轉帳</strong><br>銀行代碼：012（台北富邦）<br>帳號：00730168502204<br>戶名：陳莉瀅<br>【若要打備註請打自己名字謝謝，不然小幫手對不到帳喔，如：阿冷百香果】<br><br>
@@ -604,7 +610,7 @@
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261211-v33"></script>
+    <script src="registration.js?v=20261211-v34"></script>
 
 
 
