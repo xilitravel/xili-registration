@@ -65,6 +65,7 @@ function renderSeatMap(occupied) {
     const wasSelected = selectedSeatIds.includes(id);
     let replacedSeatId = "";
     const previousSelection = [...selectedSeatIds];
+    const previousSeatStatus = [...lastSeatStatus];
     if (wasSelected) {
       selectedSeatIds = selectedSeatIds.filter(x => x !== id);
     } else if (selectedSeatIds.length < Number(peopleCountSelect.value || 1)) {
@@ -76,8 +77,11 @@ function renderSeatMap(occupied) {
       selectedSeatIds = [...selectedSeatIds.slice(0, -1), id];
     }
 
-    // 先更新畫面：舊座位立即取消藍／橘色選取，不等待 API 回應。
-    refreshSeatSelection();
+    // 先更新畫面：舊座位立即解除本機占位，不等待伺服器回應。
+    if (replacedSeatId) {
+      lastSeatStatus = lastSeatStatus.filter(x => String(x.seatId) !== replacedSeatId);
+    }
+    renderSeatMap(lastSeatStatus);
     saveRegistrationDraft();
     seatActionsInFlight.add(id);
     if (replacedSeatId) seatActionsInFlight.add(replacedSeatId);
@@ -88,7 +92,8 @@ function renderSeatMap(occupied) {
       await loadSeatStatus();
     } catch (error) {
       selectedSeatIds = previousSelection;
-      refreshSeatSelection();
+      lastSeatStatus = previousSeatStatus;
+      renderSeatMap(lastSeatStatus);
       saveRegistrationDraft();
       await loadSeatStatus();
       alert(error.message || "座位同步失敗，請重新選擇");
@@ -747,9 +752,9 @@ function renderTravelers() {
                     required
                     autocomplete="off"
                     autocapitalize="characters"
-                    placeholder="請先選擇證件類型"
-                    disabled
+                    placeholder=""
                 >
+                <small id="travelerIDHint${i}" class="document-validation-hint" aria-live="polite" hidden></small>
 
             </div>
 
@@ -787,25 +792,33 @@ function renderTravelers() {
 
         const docType = travelerCard.querySelector(`#travelerDocType${i}`);
         const docNumber = travelerCard.querySelector(`#travelerID${i}`);
+        const docHint = travelerCard.querySelector(`#travelerIDHint${i}`);
+        const updateDocumentHint = (show) => {
+            const type = docType.value;
+            const value = docNumber.value.trim().toUpperCase();
+            const invalidId = type === "national_id" && value && !/^[A-Z][0-9]{9}$/.test(value);
+            if (docHint) {
+                docHint.hidden = !(show && invalidId);
+                docHint.textContent = invalidId ? "身分證格式錯誤，請輸入 1 個英文字母＋9 個數字。" : "";
+            }
+            docNumber.setCustomValidity("");
+            return !invalidId;
+        };
         docType.addEventListener("change", () => {
+            // 切換證件類型時清空舊號碼，避免不同證件資料混用。
             docNumber.value = "";
             docNumber.disabled = !docType.value;
             docNumber.maxLength = docType.value === "national_id" ? 10 : 32;
-            docNumber.placeholder = docType.value === "national_id"
-              ? "1 個英文字母＋9 個數字"
-              : "請依護照上的號碼填寫";
+            docNumber.placeholder = "";
             docNumber.setCustomValidity("");
+            if (docHint) { docHint.hidden = true; docHint.textContent = ""; }
         });
         docNumber.addEventListener("input", () => {
-            const type = docType.value;
             const value = docNumber.value.trim().toUpperCase();
             docNumber.value = value;
-            if (type === "national_id" && value && !/^[A-Z][0-9]{9}$/.test(value)) {
-                docNumber.setCustomValidity("身分證格式錯誤，請輸入 1 個英文字母＋9 個數字。");
-            } else {
-                docNumber.setCustomValidity("");
-            }
+            updateDocumentHint(true);
         });
+        docNumber.addEventListener("blur", () => updateDocumentHint(true));
 
         // 避免瀏覽器記住旅客輸入資料或顯示舊資料建議清單。
         travelerCard.querySelectorAll("input, select, textarea").forEach(function(field) {
@@ -1351,11 +1364,15 @@ function collectTravelerData() {
 
         const travelerDocType = document.getElementById("travelerDocType" + i).value;
         const travelerID = document.getElementById("travelerID" + i).value.trim().toUpperCase();
+        const docHint = document.getElementById("travelerIDHint" + i);
         if (!travelerDocType) throw new Error(`第 ${i} 位旅客尚未選擇證件類型。`);
         if (!travelerID) throw new Error(`第 ${i} 位旅客尚未填寫證件號碼。`);
         if (travelerDocType === "national_id" && !/^[A-Z][0-9]{9}$/.test(travelerID)) {
-            throw new Error(`第 ${i} 位旅客身分證格式錯誤，請輸入 1 個英文字母＋9 個數字。`);
+            if (docHint) { docHint.hidden = false; docHint.textContent = "身分證格式錯誤，請輸入 1 個英文字母＋9 個數字。"; }
+            document.getElementById("travelerID" + i).focus();
+            throw new Error(`第 ${i} 位旅客身分證格式錯誤，請依欄位旁提醒修正。`);
         }
+        if (docHint) { docHint.hidden = true; docHint.textContent = ""; }
 
 
         const travelerBirth = document.getElementById(
@@ -1527,6 +1544,7 @@ registrationForm.addEventListener(
                     name: traveler.name,
                     birthDate: traveler.birthday,
                     idNumber: traveler.idNumber,
+                    documentType: traveler.documentType,
                     phone: traveler.phone,
                     boardingFirst: traveler.boardingFirst,
                     boardingSecond: traveler.boardingSecond,

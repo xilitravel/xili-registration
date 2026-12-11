@@ -224,3 +224,7 @@ footer h2 { margin-bottom: 10px; }
  .nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;}
  .nav-wrap{padding:8px 10px 12px;}
 }
+
+/* v25｜身分證格式錯誤時才在輸入框旁顯示提醒 */
+.document-validation-hint { display:block; margin-top:5px; color:#B5475D; font-size:12px; line-height:1.5; font-weight:600; }
+.document-validation-hint[hidden] { display:none !important; }
