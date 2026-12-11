@@ -22,6 +22,7 @@ let tripsData = [];
 let optimisticSavedTrips = [];
 
 let boardingData = [];
+let boardingAliases = {};
 
 let registrationData = [];
 
@@ -1693,7 +1694,7 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td><strong class="trip-name-text" style="color:#B96F8C!important;-webkit-text-fill-color:#B96F8C!important;background:#FEEBF1!important;background-color:#FEEBF1!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(name)}</strong></td>
+        <td>${trip.image ? `<img class="trip-list-poster-thumb" src="${escapeHTML(trip.image)}" alt="" loading="lazy" onerror="this.hidden=true">` : ""}<strong class="trip-name-text" style="color:#B96F8C!important;-webkit-text-fill-color:#B96F8C!important;background:#FEEBF1!important;background-color:#FEEBF1!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(name)}</strong></td>
         <td><span class="trip-formation-chip" style="color:#638B70!important;-webkit-text-fill-color:#638B70!important;background:#F1F7F2!important;background-color:#F1F7F2!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(formationDateDisplay)}</span></td>
         <td><span class="trip-date-chip" style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:#F2F6FC!important;background-color:#F2F6FC!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;"><small style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${escapeHTML(dateDisplay)}</strong></span></td>
         <td><span class="trip-type-chip" style="color:#8C70AD!important;-webkit-text-fill-color:#8C70AD!important;background:#F8F0F9!important;background-color:#F8F0F9!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(type || "未設定")}</span></td>
@@ -1702,7 +1703,7 @@ function renderTrips() {
         <td><span class="trip-status-chip" style="color:#A87550!important;-webkit-text-fill-color:#A87550!important;background:#FBF2E7!important;background-color:#FBF2E7!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
-          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="false">座位狀況</button>
+          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="false" onclick="window.toggleTripSeatStatus('${safeId}', this)">座位狀況</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
         </td>
       </tr>
@@ -1728,7 +1729,7 @@ async function loadTripSeatStatusPanel(tripId, panel) {
     const confirmed = [...map.values()].filter(x=>x.status==="confirmed").length;
     const pending = [...map.values()].filter(x=>x.status==="pending").length;
     const staff = [...map.values()].filter(x=>x.status==="staff").length;
-    panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" data-trip-seat-refresh="${escapeHTML(String(tripId))}">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 5 秒自動同步一次，也可手動立即更新。</p>`;
+    panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" data-trip-seat-refresh="${escapeHTML(String(tripId))}" onclick="window.refreshTripSeatStatus('${escapeHTML(String(tripId))}', this)">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 2 秒自動同步一次，也可手動立即更新。</p>`;
     panel.dataset.loaded = "1";
   } catch (error) {
     panel.textContent = "座位狀況讀取失敗：" + (error.message || error);
@@ -1756,7 +1757,7 @@ async function toggleTripSeatStatus(tripId, button) {
       const currentPanel = currentRow?.querySelector("[data-trip-seat-panel]");
       if (!currentRow || currentRow.hidden || !currentPanel) return;
       loadTripSeatStatusPanel(tripId, currentPanel);
-    }, 5000);
+    }, 2000);
     tripSeatStatusTimers.set(String(tripId), timer);
   }
 }
@@ -1766,24 +1767,7 @@ async function refreshTripSeatStatus(tripId, button) {
   if (panel) await loadTripSeatStatusPanel(tripId, panel);
 }
 
-// 行程列表按鈕使用事件委派，避免列表重繪後 inline handler 失效。
-document.getElementById("tripsTableBody")?.addEventListener("click", async event => {
-  const toggle = event.target.closest("[data-trip-seat-toggle]");
-  if (toggle) {
-    event.preventDefault();
-    event.stopPropagation();
-    await toggleTripSeatStatus(toggle.dataset.tripSeatToggle, toggle);
-    const row = document.getElementById(`trip-seat-status-${CSS.escape(String(toggle.dataset.tripSeatToggle))}`);
-    toggle.setAttribute("aria-expanded", row && !row.hidden ? "true" : "false");
-    return;
-  }
-  const refresh = event.target.closest("[data-trip-seat-refresh]");
-  if (refresh) {
-    event.preventDefault();
-    event.stopPropagation();
-    await refreshTripSeatStatus(refresh.dataset.tripSeatRefresh, refresh);
-  }
-});
+// 直接提供全域函式給行程列表的座位狀況按鈕。
 window.toggleTripSeatStatus = toggleTripSeatStatus;
 window.refreshTripSeatStatus = refreshTripSeatStatus;
 
@@ -1976,18 +1960,42 @@ async function deleteTrip(id) {
 // =====================================================
 
 async function loadBoardingLocations() {
-  // 後台需要完整地址與說明；前台報名下拉仍使用 boardingPoints 純名稱清單。
-  const loaded = await apiGet("boardingPointDetails");
+  // 正式地點與歷史別名一起讀取，避免舊報名資料把舊名稱重新加回篩選選單。
+  const [loaded, aliases] = await Promise.all([
+    apiGet("boardingPointDetails"),
+    apiGet("boardingPointAliases").catch(() => ({}))
+  ]);
+  boardingAliases = aliases && typeof aliases === "object" ? aliases : {};
+  const canonical = value => {
+    let name = String(value ?? "").replace(/\s+/g, " ").trim();
+    const seen = new Set();
+    while (boardingAliases[name] && !seen.has(name)) {
+      seen.add(name);
+      name = String(boardingAliases[name]).replace(/\s+/g, " ").trim();
+    }
+    return name;
+  };
   const unique = new Map();
   (Array.isArray(loaded) ? loaded : []).forEach(item => {
-    const name = String(item?.name || item?.id || "").replace(/\\s+/g, " ").trim();
+    const name = canonical(item?.name || item?.id || "");
     if (!name) return;
     if (!unique.has(name)) unique.set(name, {...item, id:name, name});
   });
   boardingData = Array.from(unique.values());
+  if (Array.isArray(registrationData)) {
+    registrationData.forEach(item => {
+      item.boarding1 = canonical(item.boarding1);
+      item.boarding2 = canonical(item.boarding2);
+      item.boardingPoint = canonical(item.boardingPoint);
+      item.boarding = canonical(item.boarding);
+    });
+  }
   renderBoardingLocations();
+  if (Array.isArray(registrationData) && registrationData.length) {
+    syncRegistrationFilterOptions();
+    renderRegistrations();
+  }
 }
-
 
 // =====================================================
 // 新增／編輯上車地點
@@ -2109,6 +2117,19 @@ async function deleteBoardingLocation(id) {
 
 async function loadRegistrations() {
   registrationData = await adminGetRegistrations();
+  const canonical = value => {
+    let name = String(value ?? "").replace(/\s+/g, " ").trim();
+    const seen = new Set();
+    while (boardingAliases[name] && !seen.has(name)) {
+      seen.add(name);
+      name = String(boardingAliases[name]).replace(/\s+/g, " ").trim();
+    }
+    return name;
+  };
+  (Array.isArray(registrationData) ? registrationData : []).forEach(item => {
+    item.boarding1 = canonical(item.boarding1);
+    item.boarding2 = canonical(item.boarding2);
+  });
   tripRegistrationCountOverrides = null;
   renderRegistrations();
   renderDashboardTripList();
@@ -2126,6 +2147,15 @@ function maskIdNumber(value) {
 
 function syncRegistrationFilterOptions() {
   const safeText = value => String(value ?? "").trim();
+  const canonicalBoarding = value => {
+    let name = safeText(value).replace(/\s+/g, " ");
+    const seen = new Set();
+    while (boardingAliases[name] && !seen.has(name)) {
+      seen.add(name);
+      name = safeText(boardingAliases[name]).replace(/\s+/g, " ");
+    }
+    return name;
+  };
   const getRoom = item => safeText(item.room ?? item.roomType ?? item.roomName ?? item["房型"]);
   const getMeal = item => {
     const raw = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
@@ -2134,10 +2164,10 @@ function syncRegistrationFilterOptions() {
   const boardingValues = [];
   (Array.isArray(boardingData) ? boardingData : []).forEach(point => {
     const name = typeof point === "string" ? point : (point?.name ?? point?.location ?? point?.boardingName ?? "");
-    if (safeText(name)) boardingValues.push(safeText(name));
+    if (canonicalBoarding(name)) boardingValues.push(canonicalBoarding(name));
   });
   (Array.isArray(registrationData) ? registrationData : []).forEach(item => {
-    [item.boarding1,item.boarding2,item.boardingPoint,item.boarding].forEach(v => { if(safeText(v)) boardingValues.push(safeText(v)); });
+    [item.boarding1,item.boarding2,item.boardingPoint,item.boarding].forEach(v => { if(canonicalBoarding(v)) boardingValues.push(canonicalBoarding(v)); });
   });
   const fill = (id, defaultLabel, values) => {
     const select=document.getElementById(id);

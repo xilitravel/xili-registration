@@ -12298,3 +12298,135 @@ html body #tripsTableBody .trip-seat-status-grid{
   background:#F1EAF7!important;
   border:1px solid #E2D5ED!important;
 }
+
+
+/* v37｜報名展開表：完全取消固定表頭，所有旅客資料依正常表格流排列 */
+html body section#registrations .registration-list-table-wrapper .registration-detail-label{
+  position:static!important;
+  display:block!important;
+  transform:none!important;
+  inset:auto!important;
+  margin:0 0 6px 0!important;
+  padding:8px 12px!important;
+  min-height:0!important;
+  line-height:1.35!important;
+  z-index:auto!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap{
+  display:block!important;
+  position:static!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table{
+  display:table!important;
+  position:static!important;
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+  table-layout:auto!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table thead{
+  display:table-header-group!important;
+  position:static!important;
+  top:auto!important;
+  inset:auto!important;
+  transform:none!important;
+  z-index:auto!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tbody{
+  display:table-row-group!important;
+  position:static!important;
+  transform:none!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tr{
+  display:table-row!important;
+  position:static!important;
+  height:auto!important;
+  min-height:0!important;
+  transform:none!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table th,
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table td{
+  display:table-cell!important;
+  position:static!important;
+  top:auto!important;
+  inset:auto!important;
+  transform:none!important;
+  vertical-align:middle!important;
+  white-space:nowrap!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table thead th{
+  background:#CAD9F0!important;
+  background-color:#CAD9F0!important;
+  color:#172B49!important;
+  -webkit-text-fill-color:#172B49!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  padding:11px 12px!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tbody td{
+  font-size:16px!important;
+  line-height:1.35!important;
+  padding:10px 12px!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-row>td{
+  padding:0 8px 8px!important;
+  overflow:visible!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill,
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill .id-mask,
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill *{
+  color:#37614A!important;
+  -webkit-text-fill-color:#37614A!important;
+  background-color:transparent!important;
+  opacity:1!important;
+  filter:none!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill{
+  background:#E5F0E9!important;
+  background-color:#E5F0E9!important;
+  border:1px solid #D3E5D9!important;
+  box-shadow:none!important;
+  font-weight:800!important;
+}
+
+/* v37｜繳費展開明細提高字級，但維持清單在人物底部裝飾上方 */
+html body section#payments #paymentsTableBody .payment-detail-table th,
+html body section#payments #paymentsTableBody .payment-detail-table td{
+  font-size:17px!important;
+  line-height:1.45!important;
+  padding:11px 12px!important;
+}
+html body section#payments #paymentsTableBody.payment-trip-groups{
+  height:min(370px,calc(100vh - 390px))!important;
+  max-height:min(370px,calc(100vh - 390px))!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+}
+
+/* v37｜行程海報縮圖，讓已上傳圖片直接出現在後台行程列表 */
+.trip-list-poster-thumb{
+  display:inline-block!important;
+  width:42px!important;
+  height:52px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  vertical-align:middle!important;
+  margin-right:9px!important;
+  border-radius:7px!important;
+  border:1px solid #ead5df!important;
+  box-shadow:0 2px 6px rgba(120,70,90,.12)!important;
+}

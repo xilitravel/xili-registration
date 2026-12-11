@@ -1686,8 +1686,6 @@ registrationForm.addEventListener(
             saveRegistrationDraft();
             // 報名成功後，座位狀態由後端訂單保留紀錄決定；此時已不是橘色暫選。
             await loadSeatStatus();
-            await new Promise(resolve => setTimeout(resolve, 350));
-            await loadSeatStatus();
 
             const registrationData = {
                 trip: {
