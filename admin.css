@@ -12212,3 +12212,89 @@ html body #registrations .registration-list-table-wrapper .reg-field-pill.reg-id
   background:#E5F0E9!important;background-color:#E5F0E9!important;
   border-color:#D1E4D7!important;opacity:1!important;filter:none!important;
 }
+
+
+/* v36｜修正展開名單表頭遮住第一筆旅客：表頭必須留在正常文件流 */
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap{
+  position:relative!important;
+  display:block!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  height:auto!important;
+  max-height:none!important;
+  padding-top:0!important;
+  margin-top:0!important;
+}
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table{
+  position:static!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  margin:0!important;
+}
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table>thead,
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table>thead>tr,
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table>thead>tr>th{
+  position:static!important;
+  top:auto!important;
+  inset-block-start:auto!important;
+  z-index:auto!important;
+  transform:none!important;
+}
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table>tbody>tr:first-child>td{
+  position:static!important;
+  transform:none!important;
+}
+
+/* v36｜身分證膠囊最終強制色碼 */
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#37614A!important;
+  -webkit-text-fill-color:#37614A!important;
+  background:#E5F0E9!important;
+  background-color:#E5F0E9!important;
+  background-image:none!important;
+  border:1px solid #D3E5D9!important;
+  box-shadow:none!important;
+  opacity:1!important;
+}
+html body section#registrations .registration-list-table-wrapper table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill span.id-mask{
+  color:#37614A!important;
+  -webkit-text-fill-color:#37614A!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  opacity:1!important;
+}
+
+/* v36｜座位狀況展開列與按鈕可操作 */
+html body #tripsTableBody tr.trip-seat-status-row[hidden]{
+  display:none!important;
+}
+html body #tripsTableBody tr.trip-seat-status-row:not([hidden]){
+  display:table-row!important;
+}
+html body #tripsTableBody [data-trip-seat-toggle],
+html body #tripsTableBody [data-trip-seat-refresh]{
+  position:relative!important;
+  z-index:2!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}
+html body #tripsTableBody .trip-seat-status-panel{
+  position:relative!important;
+  z-index:1!important;
+  min-height:70px!important;
+}
+html body #tripsTableBody .trip-seat-status-grid{
+  position:relative!important;
+  z-index:1!important;
+}
+
+/* 優惠券欄位膠囊 */
+#registrations .reg-coupon-pill{
+  color:#87619B!important;
+  background:#F1EAF7!important;
+  border:1px solid #E2D5ED!important;
+}

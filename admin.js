@@ -1702,7 +1702,7 @@ function renderTrips() {
         <td><span class="trip-status-chip" style="color:#A87550!important;-webkit-text-fill-color:#A87550!important;background:#FBF2E7!important;background-color:#FBF2E7!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
-          <button type="button" class="admin-btn admin-btn-light" onclick="toggleTripSeatStatus('${safeId}', this)">座位狀況</button>
+          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="false">座位狀況</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
         </td>
       </tr>
@@ -1716,7 +1716,7 @@ const tripSeatStatusTimers = new Map();
 async function loadTripSeatStatusPanel(tripId, panel) {
   panel.textContent = "正在讀取目前選位狀況…";
   try {
-    if (!adminToken) await adminLogin();
+    if (!adminToken) throw new Error("管理員登入已逾時，請重新登入後再查看座位狀況。");
     const status = await apiPost({action:"adminGetTripSeatStatus", token:adminToken, tripId:String(tripId)});
     const map = new Map((Array.isArray(status) ? status : []).map(item => [String(item.seatId), item]));
     const seats = (Array.isArray(ADMIN_SEAT_IDS) ? ADMIN_SEAT_IDS : []).map(id => {
@@ -1728,7 +1728,7 @@ async function loadTripSeatStatusPanel(tripId, panel) {
     const confirmed = [...map.values()].filter(x=>x.status==="confirmed").length;
     const pending = [...map.values()].filter(x=>x.status==="pending").length;
     const staff = [...map.values()].filter(x=>x.status==="staff").length;
-    panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" onclick="refreshTripSeatStatus('${escapeHTML(String(tripId))}', this)">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 5 秒自動同步一次，也可手動立即更新。</p>`;
+    panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" data-trip-seat-refresh="${escapeHTML(String(tripId))}">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 5 秒自動同步一次，也可手動立即更新。</p>`;
     panel.dataset.loaded = "1";
   } catch (error) {
     panel.textContent = "座位狀況讀取失敗：" + (error.message || error);
@@ -1765,6 +1765,27 @@ async function refreshTripSeatStatus(tripId, button) {
   const panel = row?.querySelector("[data-trip-seat-panel]");
   if (panel) await loadTripSeatStatusPanel(tripId, panel);
 }
+
+// 行程列表按鈕使用事件委派，避免列表重繪後 inline handler 失效。
+document.getElementById("tripsTableBody")?.addEventListener("click", async event => {
+  const toggle = event.target.closest("[data-trip-seat-toggle]");
+  if (toggle) {
+    event.preventDefault();
+    event.stopPropagation();
+    await toggleTripSeatStatus(toggle.dataset.tripSeatToggle, toggle);
+    const row = document.getElementById(`trip-seat-status-${CSS.escape(String(toggle.dataset.tripSeatToggle))}`);
+    toggle.setAttribute("aria-expanded", row && !row.hidden ? "true" : "false");
+    return;
+  }
+  const refresh = event.target.closest("[data-trip-seat-refresh]");
+  if (refresh) {
+    event.preventDefault();
+    event.stopPropagation();
+    await refreshTripSeatStatus(refresh.dataset.tripSeatRefresh, refresh);
+  }
+});
+window.toggleTripSeatStatus = toggleTripSeatStatus;
+window.refreshTripSeatStatus = refreshTripSeatStatus;
 
 // 行程列表篩選條件即時更新，不需重新讀取伺服器資料。
 ["tripSearch", "tripTypeFilter", "tripPeopleFilter", "tripMonthFilter", "tripSort"].forEach(id => {
@@ -2312,7 +2333,7 @@ function renderRegistrations() {
       <tr>
         <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
         <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
-        <td><span class="reg-field-pill reg-id-pill"><span class="id-mask">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-registration-id="${escapeHTML(item.registrationId || "")}" data-revealed="false">查看</button></td>
+        <td><span class="reg-field-pill reg-id-pill" style="color:#37614A!important;-webkit-text-fill-color:#37614A!important;background:#E5F0E9!important;background-color:#E5F0E9!important;border-color:#D3E5D9!important"><span class="id-mask" style="color:#37614A!important;-webkit-text-fill-color:#37614A!important;background:transparent!important">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-registration-id="${escapeHTML(item.registrationId || "")}" data-revealed="false">查看</button></td>
         <td><span class="reg-field-pill reg-phone-pill">${escapeHTML(item.phone)}</span></td>
         <td><span class="reg-field-pill reg-boarding1-pill">${escapeHTML(item.boarding1)}</span></td>
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
@@ -2323,6 +2344,7 @@ function renderRegistrations() {
           const textMeal = formatRegistrationMealText(rawMeal);
           return textMeal.split(/[;；,，\\n]+/).map(line => line.trim()).filter(Boolean).map(line => `<div class="registration-meal-line">${escapeHTML(line)}</div>`).join("");
         })()}</td>
+        <td>${item.couponCode ? `<span class="reg-field-pill reg-coupon-pill">${escapeHTML(item.couponCode)}</span>` : "—"}</td>
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
@@ -2335,8 +2357,8 @@ function renderRegistrations() {
         <td colspan="4"><div class="registration-detail-wrap">
           <div class="registration-detail-label">👥 報名名單｜${escapeHTML(group.name)}</div>
           <table class="registration-detail-table">
-            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
-            <tbody>${details || '<tr><td colspan="9" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
+            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th><th>優惠券代碼</th></tr></thead>
+            <tbody>${details || '<tr><td colspan="10" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
           </table>
         </div></td>
       </tr>`;
