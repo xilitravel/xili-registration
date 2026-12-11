@@ -231,3 +231,13 @@ footer h2 { margin-bottom: 10px; }
 
 /* 報名頁行程海報 */
 .selected-trip-poster{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:16px;margin:0 auto 16px;background:#fff8fb}
+
+
+.traveler-meal-preference{margin-top:12px}
+.meal-exception-help{margin:6px 0 10px;color:#8d747d;font-size:13px}
+.traveler-meal-exception-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 8px}
+.traveler-meal-exception-head .btn-outline{padding:7px 12px;border-radius:18px;font-size:13px}
+.traveler-meal-exception-row{display:grid;grid-template-columns:minmax(130px,1.2fr) minmax(80px,.8fr) minmax(100px,.9fr) auto;gap:8px;align-items:center;margin:7px 0}
+.traveler-meal-exception-row select{min-width:0;width:100%;padding:9px;border:1px solid #e8cbd6;border-radius:9px;background:#fff;color:#70445c}
+.traveler-meal-exception-remove{border:1px solid #e3b5c6;border-radius:16px;background:#fff7fa;color:#9b4f6b;padding:7px 10px;cursor:pointer}
+@media(max-width:600px){.traveler-meal-exception-row{grid-template-columns:1fr 1fr}.traveler-meal-exception-remove{justify-self:start}}

@@ -8,6 +8,7 @@ let selectedTrip = null;
 let selectedSeatIds = [];
 let lastSeatStatus = [];
 let seatMutationQueue = Promise.resolve();
+let seatSelectionRevision = 0;
 const SEAT_IDS = [
   "1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"
 ];
@@ -15,13 +16,17 @@ function renderSeatMap(occupied) {
   const root = document.getElementById("seatMap");
   if (!root) return;
   const normalizedStatus = x => String(x?.status || "").trim().toLowerCase();
+  const visibleOccupied = (occupied || []).filter(x => {
+    const ownPending = x?.mine && ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(normalizedStatus(x));
+    return !ownPending || hasSubmittedOrder || selectedSeatIds.includes(String(x.seatId));
+  });
   const isPendingStatus = x => ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(normalizedStatus(x));
   const isConfirmedStatus = x => ["confirmed", "paid", "已付款", "已結清"].includes(normalizedStatus(x));
   const isStaffStatus = x => ["staff", "staff-only", "工作人員專用"].includes(normalizedStatus(x));
-  const unavailable = new Set((occupied || []).filter(x => (isPendingStatus(x) || isConfirmedStatus(x)) && !x.mine).map(x => String(x.seatId)));
-  const pendingSeats = new Set((occupied || []).filter(isPendingStatus).map(x => String(x.seatId)));
-  const confirmedSeats = new Set((occupied || []).filter(isConfirmedStatus).map(x => String(x.seatId)));
-  const apiStaffSeats = (occupied || []).filter(isStaffStatus).map(x => String(x.seatId));
+  const unavailable = new Set(visibleOccupied.filter(x => (isPendingStatus(x) || isConfirmedStatus(x)) && !x.mine).map(x => String(x.seatId)));
+  const pendingSeats = new Set(visibleOccupied.filter(isPendingStatus).map(x => String(x.seatId)));
+  const confirmedSeats = new Set(visibleOccupied.filter(isConfirmedStatus).map(x => String(x.seatId)));
+  const apiStaffSeats = visibleOccupied.filter(isStaffStatus).map(x => String(x.seatId));
   const staffSeats = new Set(apiStaffSeats);
   const cells = [];
   const add = (id, col, row) => {
@@ -29,7 +34,7 @@ function renderSeatMap(occupied) {
     const taken = unavailable.has(id);
     const pending = pendingSeats.has(id);
     const confirmed = confirmedSeats.has(id);
-    const ownPending = pending && (occupied || []).some(x => String(x.seatId) === id && x.mine);
+    const ownPending = pending && visibleOccupied.some(x => String(x.seatId) === id && x.mine);
     const chosen = selectedSeatIds.includes(id) && !(hasSubmittedOrder && ownPending);
     // 座位表先立即顯示；行程設定尚未載入前暫時不能點選，
     // 避免 2-1／2-2 等工作人員座位在設定讀取前被誤選。
@@ -81,13 +86,16 @@ function renderSeatMap(occupied) {
     refreshSeatSelection();
 
     const nextSelection = [...selectedSeatIds];
+    const operationRevision = ++seatSelectionRevision;
     const action = wasSelected ? "releaseSeatSelection" : (replacedSeatId ? "replaceSeatSelection" : "selectSeat");
 
     // Apps Script 請求依點選順序排隊；畫面不等待網路回應，快速連續換位也不會互相覆蓋。
     const runMutation = async () => {
       try {
         await postSeatAction(action, id, { oldSeatId: replacedSeatId });
-        await loadSeatStatus();
+        // 只有最後一次點選的 API 完成後才讀回伺服器狀態；
+        // 中途的舊回應不可把已換掉的座位重新塗成藍色。
+        if (operationRevision === seatSelectionRevision) await loadSeatStatus();
       } catch (error) {
         // 只有目前畫面仍停留在這次操作結果時才回復，避免覆蓋使用者後續的新選擇。
         if (JSON.stringify(selectedSeatIds) === JSON.stringify(nextSelection)) {
@@ -541,6 +549,38 @@ function renderSelectedTrip() {
    3. 建立旅客資料欄位
 ===================================================== */
 
+
+function getTripMealDates_() {
+    const days = Math.max(1, Math.min(30, Number(selectedTrip?.tripDays || 1)));
+    const raw = String(selectedTrip?.date || "");
+    const match = raw.match(/(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})/);
+    if (!match) return Array.from({length:days},(_,i)=>({date:`第${i+1}天`,label:`第${i+1}天`}));
+    const start = new Date(Date.UTC(Number(match[1]), Number(match[2])-1, Number(match[3])));
+    return Array.from({length:days},(_,i)=>{
+        const d = new Date(start.getTime()+i*86400000);
+        const iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`;
+        return {date:iso,label:`第${i+1}天（${iso}）`};
+    });
+}
+function getTripProvidedMeals_() {
+    const config = Array.isArray(selectedTrip?.meals) ? selectedTrip.meals : [];
+    const defaults = config.find(x=>x && x.kind==="defaults");
+    const legacy = config.filter(x=>x && x.provided).map(x=>{
+        const raw=String(x.key||x.label||x.name||"");
+        const m=raw.match(/早餐|午餐|晚餐/);
+        return m?m[0]:"";
+    });
+    const meals = Array.isArray(defaults?.provided) ? defaults.provided : legacy;
+    return [...new Set(meals.filter(x=>["早餐","午餐","晚餐"].includes(x)))];
+}
+function mealExceptionRowHTML_(index, dateOptions, mealOptions) {
+    return `<div class="traveler-meal-exception-row" data-exception-row>
+      <select class="traveler-meal-exception-date" aria-label="例外日期">${dateOptions.map(x=>`<option value="${x.date}" >${x.label}</option>`).join("")}</select>
+      <select class="traveler-meal-exception-meal" aria-label="例外餐次">${mealOptions.map(x=>`<option value="${x}">${x}</option>`).join("")}</select>
+      <select class="traveler-meal-exception-diet" aria-label="例外飲食"><option value="葷食">改為葷食</option><option value="素食">改為素食</option></select>
+      <button type="button" class="traveler-meal-exception-remove" aria-label="移除例外">移除</button>
+    </div>`;
+}
 function renderTravelers() {
 
     const peopleCount = Number(peopleCountSelect.value);
@@ -603,55 +643,23 @@ function renderTravelers() {
                 ];
 
 
-        /* 餐食設定 */
-
-        const rawMealConfig = Array.isArray(selectedTrip.meals) ? selectedTrip.meals : [];
-        const mealDefaults = rawMealConfig.find(x => x && x.kind === "defaults");
-        const mealExceptionItems = rawMealConfig.find(x => x && x.kind === "exceptions")?.items || [];
-        // 新格式：旅客只選一次全程飲食；只有管理員明確設定的例外日期／餐次才另外詢問。
-        // 舊格式相容：把 day1_breakfast 等逐日欄位合併成一個「全程飲食」欄位，避免旅客逐餐重複選擇。
-        const legacyMeals = rawMealConfig.filter(meal => meal && meal.provided);
-        const legacyFirstDiet = legacyMeals.map(meal => meal.diet).find(Boolean) || "";
-        const mealEntries = mealDefaults
-            ? [ ...(mealDefaults.provided && mealDefaults.provided.length ? [{key:"whole_trip", label:"全程飲食", provided:true, diet:mealDefaults.diet}] : []), ...mealExceptionItems.filter(x=>x && x.date && x.meal && x.diet && x.diet !== "自理").map((x,index)=>({key:"exception_"+index,label:x.date+" "+x.meal,provided:true,diet:x.diet})) ]
-            : (legacyMeals.length ? [{key:"whole_trip", label:"全程飲食", provided:true, diet:legacyFirstDiet}] : []);
-
-
-        const mealFieldsHTML = mealEntries.map(function(meal) {
-
-            const label = meal.label || meal.name || (String(meal.key || "").startsWith("exception_") ? "例外餐食" : "全程飲食");
-
-            const key = meal.key || label.replace(/\s/g, "");
-
-
-            return `
-                <div class="form-group">
-
-                    <label for="travelerMeal${i}_${key}">
-
-                        ${label}飲食需求
-
-                        <span class="required">*</span>
-
-                    </label>
-
-                    <select
-                        id="travelerMeal${i}_${key}"
-                        name="travelerMeal${i}_${key}"
-                        required
-                    >
-
-                        <option value="葷食" ${(meal.diet || mealDefaults?.diet) === "葷食" ? "selected" : ""}>葷食</option>
-
-                        <option value="素食" ${(meal.diet || mealDefaults?.diet) === "素食" ? "selected" : ""}>素食</option>
-
-                    </select>
-
-                </div>
-            `;
-
-        }).join("");
-
+        /* 餐食設定：全程飲食由旅客選一次，例外日期／餐次由旅客自行新增。 */
+        const providedMeals = getTripProvidedMeals_();
+        const mealDates = getTripMealDates_();
+        const mealFieldsHTML = providedMeals.length ? `
+          <div class="form-group traveler-meal-preference">
+            <label for="travelerMeal${i}_whole_trip">全程飲食需求 <span class="required">*</span></label>
+            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required>
+              <option value="葷食" selected>全程葷食</option>
+              <option value="素食">全程素食</option>
+            </select>
+            <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外，不必每天重複選擇。</p>
+            <div class="traveler-meal-exception-head">
+              <strong>飲食例外（選填）</strong>
+              <button type="button" class="btn-outline traveler-meal-exception-add">＋新增例外日期／餐次</button>
+            </div>
+            <div class="traveler-meal-exception-list"></div>
+          </div>` : "";
 
         /* 住宿房型欄位 */
 
@@ -832,6 +840,20 @@ function renderTravelers() {
 
         `;
 
+
+        const mealExceptionList = travelerCard.querySelector(".traveler-meal-exception-list");
+        const mealExceptionAdd = travelerCard.querySelector(".traveler-meal-exception-add");
+        if (mealExceptionList && mealExceptionAdd) {
+            mealExceptionAdd.addEventListener("click", () => {
+                const idx = mealExceptionList.querySelectorAll("[data-exception-row]").length;
+                mealExceptionList.insertAdjacentHTML("beforeend", mealExceptionRowHTML_(idx, mealDates, providedMeals));
+            });
+            mealExceptionList.addEventListener("click", event => {
+                if (event.target.closest(".traveler-meal-exception-remove")) {
+                    event.target.closest("[data-exception-row]")?.remove();
+                }
+            });
+        }
 
         const docType = travelerCard.querySelector(`#travelerDocType${i}`);
         const docNumber = travelerCard.querySelector(`#travelerID${i}`);
@@ -1496,21 +1518,17 @@ function collectTravelerData() {
            餐食
         ========================= */
 
-        const meals = {};
-
-
-        document.querySelectorAll(
-            `[id^="travelerMeal${i}_"]`
-        ).forEach(function(element) {
-
-            meals[
-                element.id.replace(
-                    `travelerMeal${i}_`,
-                    ""
-                )
-            ] = element.value;
-
-        });
+        const mealSelect = document.getElementById(`travelerMeal${i}_whole_trip`);
+        const meals = mealSelect ? {
+            whole_trip: mealSelect.value,
+            exceptions: Array.from(document.querySelectorAll(`#travelerContainer .traveler-meal-exception-list`)[i-1]?.querySelectorAll("[data-exception-row]") || [])
+                .map(row => ({
+                    date: row.querySelector(".traveler-meal-exception-date")?.value || "",
+                    meal: row.querySelector(".traveler-meal-exception-meal")?.value || "",
+                    diet: row.querySelector(".traveler-meal-exception-diet")?.value || ""
+                }))
+                .filter(item => item.date && item.meal && item.diet)
+        } : {};
 
 
         /* =========================

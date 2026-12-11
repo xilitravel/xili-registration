@@ -1132,37 +1132,28 @@ function renderTripMealsConfig(days, savedMeals = []) {
   const container = document.getElementById("tripMealsConfig");
   if (!container) return;
   const old = Array.isArray(savedMeals) ? savedMeals : [];
-  const safeDays = Math.max(1, Math.min(30, Number(days) || 1));
   const defaults = old.find(x => x && x.kind === "defaults") || {};
-  const oldExceptions = old.find(x => x && x.kind === "exceptions")?.items || [];
   const offered = ["早餐", "午餐", "晚餐"];
-  const legacySelected = old.filter(x => x && x.provided).map(x => String(x.key || x.label || x.name || "").replace(/^day\d+_/, "").replace(/^第\d+天/, "").replace(/早餐|午餐|晚餐/g, m => m).trim());
+  const legacySelected = old.filter(x => x && x.provided).map(x =>
+    String(x.key || x.label || x.name || "").replace(/^day\d+_/, "").replace(/^第\d+天/, "")
+  );
   const selected = Array.isArray(defaults.provided) ? defaults.provided : legacySelected;
-  const uniqueOffered = [...new Set(selected.map(x => String(x).replace(/^day\d+_/, "").replace(/^第\d+天/, "").replace(/.*(早餐|午餐|晚餐).*/, "$1")).filter(x => offered.includes(x)))];
-  const defaultDiet = defaults.diet || old.map(x => x && x.diet).find(Boolean) || "葷食";
+  const uniqueOffered = [...new Set(selected.map(x => {
+    const m = String(x).match(/早餐|午餐|晚餐/);
+    return m ? m[0] : "";
+  }).filter(x => offered.includes(x)))];
   container.innerHTML = `
     <div class="meal-global-default">
-      <div class="meal-global-row"><strong>全程預設</strong><label>預設飲食<select id="mealDefaultDiet"><option value="葷食" ${defaultDiet === "葷食" ? "selected" : ""}>全程葷食</option><option value="素食" ${defaultDiet === "素食" ? "selected" : ""}>全程素食</option></select></label></div>
-      <div class="meal-global-offered"><span>提供餐次</span>${offered.map(m => `<label><input type="checkbox" class="meal-default-provided" value="${m}" ${uniqueOffered.includes(m) ? "checked" : ""}>${m}</label>`).join("")}</div>
-      <p class="admin-help">旅客只需選擇一次全程飲食；若有特殊日期或餐次，再於下方新增例外。</p>
-    </div>
-    <div class="meal-exception-head"><strong>例外設定</strong><button type="button" class="admin-btn admin-btn-light" id="addMealException">＋ 新增例外日期／餐次</button></div>
-    <div id="mealExceptionList">${oldExceptions.map((x,i)=>mealExceptionMarkup_(x,i)).join("")}</div>`;
-  const list = document.getElementById("mealExceptionList");
-  document.getElementById("addMealException")?.addEventListener("click", () => {
-    const idx = list.querySelectorAll(".meal-exception-row").length;
-    list.insertAdjacentHTML("beforeend", mealExceptionMarkup_({}, idx));
-  });
-  list.addEventListener("click", e => { if (e.target.closest(".meal-exception-remove")) e.target.closest(".meal-exception-row")?.remove(); });
-}
-function mealExceptionMarkup_(item = {}, index = 0) {
-  const meals = ["早餐","午餐","晚餐"];
-  return `<div class="meal-exception-row"><label>日期<input type="date" class="meal-exception-date" value="${String(item.date||"")}"></label><label>餐次<select class="meal-exception-meal">${meals.map(m=>`<option ${item.meal===m?"selected":""}>${m}</option>`).join("")}</select></label><label>改為<select class="meal-exception-diet"><option ${item.diet==="葷食"?"selected":""}>葷食</option><option ${item.diet==="素食"?"selected":""}>素食</option><option ${item.diet==="自理"?"selected":""}>自理</option></select></label><button type="button" class="meal-exception-remove" aria-label="刪除例外">移除</button></div>`;
+      <strong>行程供餐餐次</strong>
+      <div class="meal-global-offered">
+        ${offered.map(m => `<label><input type="checkbox" class="meal-default-provided" value="${m}" ${uniqueOffered.includes(m) ? "checked" : ""}>${m}</label>`).join("")}
+      </div>
+      <p class="admin-help">此處只設定行程提供哪些餐次。旅客會在報名頁自行選擇全程葷食／素食，並可自行新增特定日期或餐次的飲食例外。</p>
+    </div>`;
 }
 function collectTripMealsConfig() {
-  const provided = Array.from(document.querySelectorAll(".meal-default-provided:checked")).map(x=>x.value);
-  const exceptions = Array.from(document.querySelectorAll(".meal-exception-row")).map(row=>({date:row.querySelector(".meal-exception-date")?.value||"",meal:row.querySelector(".meal-exception-meal")?.value||"",diet:row.querySelector(".meal-exception-diet")?.value||""})).filter(x=>x.date);
-  return [{kind:"defaults",diet:document.getElementById("mealDefaultDiet")?.value||"葷食",provided}, {kind:"exceptions",items:exceptions}];
+  const provided = Array.from(document.querySelectorAll(".meal-default-provided:checked")).map(x => x.value);
+  return [{kind:"defaults", provided}];
 }
 
 function updateLodgingSettings() {
