@@ -340,24 +340,34 @@ function showSelectedTrip(apiTrip) {
 }
 
 async function loadBoardingPointsInBackground() {
-    try {
-        const response = await fetch(BOARDING_API_URL);
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        const result = await response.json();
-        if (result?.success && Array.isArray(result.data)) {
-            boardingPointsList = result.data;
-        } else if (Array.isArray(result?.boardingPoints)) {
-            boardingPointsList = result.boardingPoints;
-        } else {
-            boardingPointsList = [];
+    let lastError = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+            const url = new URL(BOARDING_API_URL);
+            url.searchParams.set("_refresh", String(Date.now() + attempt));
+            const response = await fetch(url.toString(), { cache: "no-store" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const result = await response.json();
+            const raw = Array.isArray(result?.data) ? result.data :
+                (Array.isArray(result?.boardingPoints) ? result.boardingPoints : null);
+            if (!result?.success || !raw) throw new Error(result?.message || "上車地點資料格式錯誤");
+            boardingPointsList = [...new Set(raw.map(x => String(typeof x === "object" ? (x.name || x.id || "") : x).replace(/\\s+/g, " ").trim()).filter(Boolean))];
+            if (!boardingPointsList.length) throw new Error("目前沒有可用的上車地點");
+            lastError = null;
+            break;
+        } catch (error) {
+            lastError = error;
+            await new Promise(resolve => setTimeout(resolve, 350 * (attempt + 1)));
         }
-    } catch (error) {
-        console.warn("載入上車地點失敗：", error);
-        boardingPointsList = [];
-    } finally {
-        boardingPointsReady = true;
-        restoreRegistrationDraft();
     }
+    if (lastError) {
+        console.warn("上車地點 API 暫時無法讀取，改用行程內已設定的地點：", lastError);
+        const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
+        boardingPointsList = [...new Set(tripPoints.map(x => String(x).trim()).filter(Boolean))];
+    }
+    boardingPointsReady = true;
+    if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) renderTravelers();
+    restoreRegistrationDraft();
 }
 
 function loadRegistrationTripsJsonp() {
@@ -615,7 +625,9 @@ function renderTravelers() {
 
     /* 使用已載入的上車地點 */
 
-    const boardingPoints = boardingPointsList;
+    const boardingPoints = boardingPointsList.length
+        ? boardingPointsList
+        : (Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : []);
 
 
     /* =================================================

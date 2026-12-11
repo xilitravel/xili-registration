@@ -1702,10 +1702,68 @@ function renderTrips() {
         <td><span class="trip-status-chip" style="color:#A87550!important;-webkit-text-fill-color:#A87550!important;background:#FBF2E7!important;background-color:#FBF2E7!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
+          <button type="button" class="admin-btn admin-btn-light" onclick="toggleTripSeatStatus('${safeId}', this)">座位狀況</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
         </td>
+      </tr>
+      <tr class="trip-seat-status-row" id="trip-seat-status-${safeId}" hidden>
+        <td colspan="8"><div class="trip-seat-status-panel" data-trip-seat-panel>載入座位狀況中…</div></td>
       </tr>`;
   }).join("");
+}
+
+const tripSeatStatusTimers = new Map();
+async function loadTripSeatStatusPanel(tripId, panel) {
+  panel.textContent = "正在讀取目前選位狀況…";
+  try {
+    if (!adminToken) await adminLogin();
+    const status = await apiPost({action:"adminGetTripSeatStatus", token:adminToken, tripId:String(tripId)});
+    const map = new Map((Array.isArray(status) ? status : []).map(item => [String(item.seatId), item]));
+    const seats = (Array.isArray(ADMIN_SEAT_IDS) ? ADMIN_SEAT_IDS : []).map(id => {
+      const item = map.get(String(id));
+      const kind = !item ? "available" : item.status === "confirmed" ? "confirmed" : item.status === "staff" ? "staff" : "pending";
+      const label = kind === "available" ? "空位" : kind === "confirmed" ? "已確認" : kind === "staff" ? "工作人員" : "保留中";
+      return `<span class="trip-seat-status-chip ${kind}" title="${label}">${escapeHTML(id)}<small>${label}</small></span>`;
+    }).join("");
+    const confirmed = [...map.values()].filter(x=>x.status==="confirmed").length;
+    const pending = [...map.values()].filter(x=>x.status==="pending").length;
+    const staff = [...map.values()].filter(x=>x.status==="staff").length;
+    panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" onclick="refreshTripSeatStatus('${escapeHTML(String(tripId))}', this)">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 5 秒自動同步一次，也可手動立即更新。</p>`;
+    panel.dataset.loaded = "1";
+  } catch (error) {
+    panel.textContent = "座位狀況讀取失敗：" + (error.message || error);
+  }
+}
+async function toggleTripSeatStatus(tripId, button) {
+  const row = document.getElementById(`trip-seat-status-${CSS.escape(String(tripId))}`);
+  if (!row) return;
+  if (!row.hidden) {
+    row.hidden = true;
+    button?.classList.remove("active");
+    const timer = tripSeatStatusTimers.get(String(tripId));
+    if (timer) clearInterval(timer);
+    tripSeatStatusTimers.delete(String(tripId));
+    return;
+  }
+  row.hidden = false;
+  button?.classList.add("active");
+  const panel = row.querySelector("[data-trip-seat-panel]");
+  if (!panel) return;
+  await loadTripSeatStatusPanel(tripId, panel);
+  if (!tripSeatStatusTimers.has(String(tripId))) {
+    const timer = setInterval(() => {
+      const currentRow = document.getElementById(`trip-seat-status-${CSS.escape(String(tripId))}`);
+      const currentPanel = currentRow?.querySelector("[data-trip-seat-panel]");
+      if (!currentRow || currentRow.hidden || !currentPanel) return;
+      loadTripSeatStatusPanel(tripId, currentPanel);
+    }, 5000);
+    tripSeatStatusTimers.set(String(tripId), timer);
+  }
+}
+async function refreshTripSeatStatus(tripId, button) {
+  const row = document.getElementById(`trip-seat-status-${CSS.escape(String(tripId))}`);
+  const panel = row?.querySelector("[data-trip-seat-panel]");
+  if (panel) await loadTripSeatStatusPanel(tripId, panel);
 }
 
 // 行程列表篩選條件即時更新，不需重新讀取伺服器資料。

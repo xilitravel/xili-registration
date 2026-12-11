@@ -12165,3 +12165,50 @@ html body section#payments #paymentsTableBody .payment-detail-table td{
     max-height:min(370px,calc(100vh - 280px))!important;
   }
 }
+
+
+/* v35｜行程列表內的遊覽車座位即時狀況 */
+.trip-seat-status-row>td{padding:10px 14px!important;background:#fffafd!important;border-bottom:1px solid #ead8e0!important}
+.trip-seat-status-panel{padding:14px 16px;border:1px solid #ead8e0;border-radius:14px;background:#fffafd}
+.trip-seat-status-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;color:#70445c}
+.trip-seat-status-head>span{font-size:13px;color:#826d79}
+.trip-seat-status-head button{margin-left:auto}
+.trip-seat-status-grid{display:grid;grid-template-columns:repeat(8,minmax(58px,1fr));gap:7px}
+.trip-seat-status-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:43px;border-radius:10px;border:1px solid #e5dfe3;background:#f5f5f5;color:#68727a;font-weight:700;font-size:13px}
+.trip-seat-status-chip small{font-size:10px;font-weight:500}
+.trip-seat-status-chip.confirmed{background:#f8dce7;border-color:#e8b7cb;color:#9b496b}
+.trip-seat-status-chip.pending{background:#fff0d8;border-color:#f0d5a4;color:#9a6b25}
+.trip-seat-status-chip.staff{background:#e9e0f4;border-color:#d5c4e8;color:#755a98}
+@media(max-width:760px){.trip-seat-status-grid{grid-template-columns:repeat(4,minmax(55px,1fr))}}
+
+/* v35｜列表內容不越過左側人物底部裝飾，長清單只在各自容器捲動 */
+html body #registrations .registration-list-table-wrapper{
+  height:min(370px,calc(100vh - 390px))!important;
+  max-height:min(370px,calc(100vh - 390px))!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+}
+html body #payments #paymentsTableBody.payment-trip-groups{
+  height:min(370px,calc(100vh - 390px))!important;
+  max-height:min(370px,calc(100vh - 390px))!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-group-table th,
+html body #registrations .registration-list-table-wrapper .registration-group-table td{
+  font-size:16px!important;line-height:1.35!important;padding:10px 12px!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-table th,
+html body #registrations .registration-list-table-wrapper .registration-detail-table td,
+html body #payments #paymentsTableBody .payment-detail-table th,
+html body #payments #paymentsTableBody .payment-detail-table td{
+  font-size:16px!important;line-height:1.4!important;padding:10px 11px!important;
+}
+html body #registrations .registration-list-table-wrapper .reg-field-pill.reg-id-pill,
+html body #registrations .registration-list-table-wrapper .reg-field-pill.reg-id-pill *,
+html body #registrations .registration-list-table-wrapper .reg-field-pill.reg-id-pill .id-mask{
+  color:#37614A!important;-webkit-text-fill-color:#37614A!important;
+  background:#E5F0E9!important;background-color:#E5F0E9!important;
+  border-color:#D1E4D7!important;opacity:1!important;filter:none!important;
+}
