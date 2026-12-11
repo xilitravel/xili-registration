@@ -1366,11 +1366,9 @@ tripForm.addEventListener("submit", async event => {
         .filter(Boolean),
 
     boardingPoints:
-      document.getElementById("tripBoardingPoints")
-        .value
-        .split("\n")
-        .map(item => item.trim())
-        .filter(Boolean),
+      (document.getElementById("tripBoardingPoints").value.trim()
+        ? document.getElementById("tripBoardingPoints").value.split("\n").map(item => item.trim()).filter(Boolean)
+        : (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.boardingPoints || [])),
 
     notes:
       document.getElementById("tripNotes")
@@ -1732,7 +1730,7 @@ function editTrip(id) {
 
 
   document.getElementById("tripBoardingPoints")
-    .value = (trip.boardingPoints || [])
+    .value = (Array.isArray(trip.boardingPoints) ? trip.boardingPoints : [])
       .join("\n");
 
 

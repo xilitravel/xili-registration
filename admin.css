@@ -11409,3 +11409,31 @@ html body section#registrations table.registration-detail-table tbody td span.re
 html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill {
   background: #EDF5E9 !important; background-color: #EDF5E9 !important;
 }
+
+
+/* 囍莉旅遊｜本次整合修正：單一展開表頭、字級與證件膠囊 */
+html body section#registrations .registration-list-table-wrapper {
+  height: 420px !important; max-height: 420px !important; overflow-y: auto !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead {
+  position: -webkit-sticky !important; position: sticky !important;
+  top: 54px !important; z-index: 125 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  position: static !important; top: auto !important; z-index: auto !important;
+  background: #CAD9F0 !important; color: #172B49 !important;
+}
+/* 主表頭仍固定在頂端；展開表頭作為單一 thead 固定在其正下方。 */
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead {
+  position: -webkit-sticky !important; position: sticky !important; top: 0 !important; z-index: 130 !important;
+}
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th {
+  position: static !important;
+}
+/* 行程列表加大標題與資料字級，維持原本欄位與配色。 */
+html body section#trips .trip-list-card .trip-table-wrapper table.trip-admin-table thead th {
+  font-size: 18px !important; font-weight: 800 !important; padding: 17px 14px !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper table.trip-admin-table tbody td {
+  font-size: 17px !important; padding: 16px 14px !important;
+}
