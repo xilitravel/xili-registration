@@ -22,7 +22,7 @@ function renderSeatMap(occupied) {
   const pendingSeats = new Set((occupied || []).filter(isPendingStatus).map(x => String(x.seatId)));
   const confirmedSeats = new Set((occupied || []).filter(isConfirmedStatus).map(x => String(x.seatId)));
   const apiStaffSeats = (occupied || []).filter(isStaffStatus).map(x => String(x.seatId));
-  const staffSeats = new Set([...(selectedTrip?.staffSeatIds || []).map(String), ...apiStaffSeats]);
+  const staffSeats = new Set(apiStaffSeats);
   const cells = [];
   const add = (id, col, row) => {
     const staff = staffSeats.has(id);
@@ -709,16 +709,20 @@ function renderTravelers() {
                     <input
                         type="text"
                         id="travelerBirth${i}"
-                        name="travelerBirth${i}"
+                        name="xili_birth_${i}_${Date.now()}_${Math.random().toString(36).slice(2,7)}"
+                        autocomplete="off"
+                        aria-autocomplete="none"
+                        data-lpignore="true"
                         required
                         maxlength="9"
                         placeholder="民國 84/06/24"
                         inputmode="numeric"
-                        autocomplete="new-password"
+                        autocomplete="off"
+                        aria-autocomplete="none"
                         data-lpignore="true"
                         data-form-type="other"
                         readonly
-                        onfocus="this.removeAttribute('readonly')"
+                        onpointerdown="this.removeAttribute('readonly')"
                         onblur="normalizeRocBirthDate(${i})"
                         style="width:100%; max-width:310px;"
                     >
