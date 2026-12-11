@@ -228,3 +228,6 @@ footer h2 { margin-bottom: 10px; }
 /* v25｜身分證格式錯誤時才在輸入框旁顯示提醒 */
 .document-validation-hint { display:block; margin-top:5px; color:#B5475D; font-size:12px; line-height:1.5; font-weight:600; }
 .document-validation-hint[hidden] { display:none !important; }
+
+/* 報名頁行程海報 */
+.selected-trip-poster{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:16px;margin:0 auto 16px;background:#fff8fb}

@@ -286,6 +286,7 @@ function normalizeSelectedTrip(apiTrip) {
         lodging: apiTrip.lodging === true || apiTrip.tripLodging === "true" || apiTrip.hasLodging === true,
         roomTypes: apiTrip.roomTypes || apiTrip.rooms || [],
         meals: apiTrip.meals || apiTrip.mealSettings || [],
+        image: apiTrip.image || "",
         staffSeatIds: Array.isArray(apiTrip.staffSeatIds) ? apiTrip.staffSeatIds.map(String) : []
     };
 }
@@ -470,6 +471,7 @@ function renderSelectedTrip() {
     selectedTripContainer.innerHTML = `
         <div class="selected-trip-card">
 
+            ${selectedTrip.image ? `<img class="selected-trip-poster" src="${selectedTrip.image}" alt="${selectedTrip.title} 行程海報">` : ""}
             <h3>🌸 ${selectedTrip.title}</h3>
 
             <p>
@@ -573,11 +575,16 @@ function renderTravelers() {
 
         /* 餐食設定 */
 
-        const mealEntries = Array.isArray(selectedTrip.meals)
-            ? selectedTrip.meals.filter(function(meal) {
-                return meal && meal.provided;
-            })
-            : [];
+        const rawMealConfig = Array.isArray(selectedTrip.meals) ? selectedTrip.meals : [];
+        const mealDefaults = rawMealConfig.find(x => x && x.kind === "defaults");
+        const mealExceptionItems = rawMealConfig.find(x => x && x.kind === "exceptions")?.items || [];
+        const mealEntries = mealDefaults
+            ? [ ...(mealDefaults.provided && mealDefaults.provided.length ? [{key:"whole_trip", label:"全程餐食", provided:true}] : []), ...mealExceptionItems.filter(x=>x && x.date && x.meal).map((x,index)=>({key:"exception_"+index,label:x.date+" "+x.meal,provided:true})) ]
+            : rawMealConfig.filter(function(meal) { return meal && meal.provided; }).map(function(meal) {
+                const rawKey = String(meal.key || meal.label || meal.name || "餐食");
+                const cleanLabel = rawKey.replace(/^day\d+_/, "").replace(/^第\d+天/, "");
+                return {...meal, label: meal.label || meal.name || cleanLabel};
+            });
 
 
         const mealFieldsHTML = mealEntries.map(function(meal) {
@@ -606,9 +613,9 @@ function renderTravelers() {
 
                         <option value="">請選擇</option>
 
-                        <option value="葷食">葷食</option>
+                        <option value="葷食" ${(meal.diet || mealDefaults?.diet) === "葷食" ? "selected" : ""}>葷食</option>
 
-                        <option value="素食">素食</option>
+                        <option value="素食" ${(meal.diet || mealDefaults?.diet) === "素食" ? "selected" : ""}>素食</option>
 
                     </select>
 

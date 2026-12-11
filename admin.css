@@ -11624,3 +11624,25 @@ html body section#registrations .registration-detail-table tbody td .reg-field-p
 #boarding .boarding-row-actions .admin-btn{font-size:12px;padding:6px 10px;margin:2px}
 @media(max-width:1050px){#boarding .boarding-manager-layout{grid-template-columns:1fr}#boarding .boarding-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#boarding .boarding-form-grid .full-width{grid-column:1/-1}#boarding .boarding-table-scroll{max-height:380px}}
 @media(max-width:700px){#payments .payment-trip-toggle{align-items:flex-start;flex-direction:column;padding:14px}#payments .payment-trip-meta{justify-content:flex-start}#payments .payment-trip-name{font-size:16px}#boarding .boarding-form-grid{grid-template-columns:1fr}#boarding .boarding-form-grid .full-width{grid-column:auto}#boarding .boarding-editor-card,#boarding .boarding-list-card{padding:15px}#boarding .boarding-table-scroll{max-height:340px}}
+
+
+/* 2026-12-11｜本次整合修正 */
+html body section#trips .trip-list-card .trip-table-wrapper{max-height:min(560px,calc(100vh - 360px))!important;overflow:auto!important;overscroll-behavior:contain}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table{min-width:900px}
+html body section#registrations .registration-list-table-wrapper{width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:visible}
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned{width:100%;min-width:980px;table-layout:auto}
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th,
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned>tbody>tr>td{font-size:14px!important;padding:11px 10px!important;line-height:1.45!important;vertical-align:middle!important}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead>tr>th,
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>tbody>tr>td{font-size:14px!important;padding:11px 10px!important;line-height:1.45!important}
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill,
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill .id-mask,
+html body section#registrations table.registration-detail-table tbody td span.reg-field-pill.reg-id-pill *{color:#37614A!important;-webkit-text-fill-color:#37614A!important;background:#E5F0E9!important;background-color:#E5F0E9!important}
+#payments .payment-table-wrapper{padding-bottom:0!important;margin-bottom:0!important;border-bottom:0!important}
+#payments .payment-detail-table{margin-bottom:0!important}
+#payments .payment-trip-card,#payments .payment-list-card{padding-bottom:18px!important}
+#boarding .boarding-admin-table th,#boarding .boarding-admin-table td{text-align:center!important;vertical-align:middle!important}
+#boarding .boarding-admin-table th:first-child,#boarding .boarding-admin-table td:first-child{text-align:center!important}
+.trip-poster-preview{display:flex;align-items:center;gap:12px;margin-top:10px;color:#8b4265;font-size:13px}.trip-poster-preview img{width:112px;height:150px;object-fit:cover;border-radius:10px;border:1px solid #ead0da}
+.meal-global-default{padding:14px;border:1px solid #ecd2dc;border-radius:12px;background:#fffafd}.meal-global-row,.meal-global-offered,.meal-exception-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.meal-global-row{justify-content:space-between}.meal-global-row label,.meal-exception-row label{display:flex;align-items:center;gap:7px}.meal-global-row select,.meal-exception-row input,.meal-exception-row select{padding:7px 9px;border:1px solid #e4c8d3;border-radius:8px;background:white}.meal-global-offered{margin-top:12px}.meal-global-offered label{display:inline-flex;align-items:center;gap:5px}.meal-exception-head{justify-content:space-between;margin:14px 0 8px}.meal-exception-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:10px;margin:8px 0;border:1px solid #ead5dd;border-radius:10px;background:#fff}.meal-exception-remove{border:0;border-radius:8px;padding:8px 12px;background:#f8e8ed;color:#9b4d68;cursor:pointer}
+@media(max-width:700px){.meal-exception-row{align-items:stretch}.meal-exception-row label{flex:1 1 130px;flex-direction:column;align-items:stretch}html body section#trips .trip-list-card .trip-table-wrapper{max-height:440px}}

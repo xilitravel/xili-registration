@@ -1131,29 +1131,37 @@ function updateDashboard() {
 function renderTripMealsConfig(days, savedMeals = []) {
   const container = document.getElementById("tripMealsConfig");
   if (!container) return;
-  const mealNames = ["早餐", "午餐", "晚餐"];
-  const saved = Array.isArray(savedMeals) ? savedMeals : [];
+  const old = Array.isArray(savedMeals) ? savedMeals : [];
   const safeDays = Math.max(1, Math.min(30, Number(days) || 1));
-  container.innerHTML = Array.from({ length: safeDays }, (_, index) => {
-    const day = index + 1;
-    return `<div class="meal-day-config" style="border:1px solid #f2c6dc;border-radius:12px;padding:12px;margin:10px 0;background:#fff9fc">
-      <strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">第 ${day} 天</strong>
-      <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">
-        ${mealNames.map(meal => {
-          const key = `day${day}_${meal}`;
-          const item = saved.find(x => x.key === key) || {};
-          return `<label style="display:inline-flex;align-items:center;gap:6px">
-            <input type="checkbox" class="meal-provided" data-key="${key}" ${item.provided ? "checked" : ""}> ${meal}
-          </label>`;
-        }).join("")}
-      </div>
-    </div>`;
-  }).join("");
+  const defaults = old.find(x => x && x.kind === "defaults") || {};
+  const oldExceptions = old.find(x => x && x.kind === "exceptions")?.items || [];
+  const offered = ["早餐", "午餐", "晚餐"];
+  const selected = defaults.provided || old.filter(x => x && x.provided).map(x => String(x.key || "").replace(/^day\d+_/, "").trim());
+  const uniqueOffered = [...new Set(selected)];
+  const defaultDiet = defaults.diet || "葷食";
+  container.innerHTML = `
+    <div class="meal-global-default">
+      <div class="meal-global-row"><strong>全程預設</strong><label>預設飲食<select id="mealDefaultDiet"><option value="葷食" ${defaultDiet === "葷食" ? "selected" : ""}>全程葷食</option><option value="素食" ${defaultDiet === "素食" ? "selected" : ""}>全程素食</option></select></label></div>
+      <div class="meal-global-offered"><span>提供餐次</span>${offered.map(m => `<label><input type="checkbox" class="meal-default-provided" value="${m}" ${uniqueOffered.includes(m) ? "checked" : ""}>${m}</label>`).join("")}</div>
+      <p class="admin-help">旅客只需選擇一次全程飲食；若有特殊日期或餐次，再於下方新增例外。</p>
+    </div>
+    <div class="meal-exception-head"><strong>例外設定</strong><button type="button" class="admin-btn admin-btn-light" id="addMealException">＋ 新增例外日期／餐次</button></div>
+    <div id="mealExceptionList">${oldExceptions.map((x,i)=>mealExceptionMarkup_(x,i)).join("")}</div>`;
+  const list = document.getElementById("mealExceptionList");
+  document.getElementById("addMealException")?.addEventListener("click", () => {
+    const idx = list.querySelectorAll(".meal-exception-row").length;
+    list.insertAdjacentHTML("beforeend", mealExceptionMarkup_({}, idx));
+  });
+  list.addEventListener("click", e => { if (e.target.closest(".meal-exception-remove")) e.target.closest(".meal-exception-row")?.remove(); });
 }
-
+function mealExceptionMarkup_(item = {}, index = 0) {
+  const meals = ["早餐","午餐","晚餐"];
+  return `<div class="meal-exception-row"><label>日期<input type="date" class="meal-exception-date" value="${String(item.date||"")}"></label><label>餐次<select class="meal-exception-meal">${meals.map(m=>`<option ${item.meal===m?"selected":""}>${m}</option>`).join("")}</select></label><label>改為<select class="meal-exception-diet"><option ${item.diet==="葷食"?"selected":""}>葷食</option><option ${item.diet==="素食"?"selected":""}>素食</option><option ${item.diet==="自理"?"selected":""}>自理</option></select></label><button type="button" class="meal-exception-remove" aria-label="刪除例外">移除</button></div>`;
+}
 function collectTripMealsConfig() {
-  return Array.from(document.querySelectorAll(".meal-provided"))
-    .map(input => ({ key: input.dataset.key, provided: input.checked }));
+  const provided = Array.from(document.querySelectorAll(".meal-default-provided:checked")).map(x=>x.value);
+  const exceptions = Array.from(document.querySelectorAll(".meal-exception-row")).map(row=>({date:row.querySelector(".meal-exception-date")?.value||"",meal:row.querySelector(".meal-exception-meal")?.value||"",diet:row.querySelector(".meal-exception-diet")?.value||""})).filter(x=>x.date);
+  return [{kind:"defaults",diet:document.getElementById("mealDefaultDiet")?.value||"葷食",provided}, {kind:"exceptions",items:exceptions}];
 }
 
 function updateLodgingSettings() {
@@ -1249,6 +1257,9 @@ document.getElementById("addTripBtn")
     updateLodgingSettings();
 
     document.getElementById("tripId").value = "";
+    document.getElementById("tripPosterFile").value = "";
+    document.getElementById("tripPosterUrl").value = "";
+    document.getElementById("tripPosterPreview").hidden = true;
 
     document.getElementById("tripFormTitle")
       .textContent = "新增行程";
@@ -1285,12 +1296,35 @@ document.getElementById("cancelTripTopBtn")
 // 儲存行程
 // =====================================================
 
+const tripPosterFile = document.getElementById("tripPosterFile");
+tripPosterFile?.addEventListener("change", () => {
+  const file = tripPosterFile.files?.[0];
+  const preview = document.getElementById("tripPosterPreview");
+  if (!file || !preview) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 8 * 1024 * 1024) {
+    alert("請選擇 JPG、PNG 或 WebP，且檔案不可超過 8MB。"); tripPosterFile.value = ""; return;
+  }
+  const url = URL.createObjectURL(file);
+  preview.hidden = false; preview.innerHTML = `<img src="${url}" alt="行程海報預覽"><span>${escapeHTML(file.name)}</span>`;
+});
+async function uploadTripPosterIfSelected() {
+  const file = tripPosterFile?.files?.[0];
+  if (!file) return document.getElementById("tripPosterUrl")?.value || "";
+  const dataUrl = await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=reject;r.readAsDataURL(file);});
+  const result = await apiPost({action:"adminUploadTripPoster",token:adminToken,fileName:file.name,mimeType:file.type,data:dataUrl.split(",")[1]});
+  document.getElementById("tripPosterUrl").value = result.url;
+  return result.url;
+}
+
 tripForm.addEventListener("submit", async event => {
 
   event.preventDefault();
 
   const tripId =
     document.getElementById("tripId").value;
+
+  let posterUrl = "";
+  try { posterUrl = await uploadTripPosterIfSelected(); } catch (error) { alert("海報上傳失敗：" + error.message); return; }
 
   const trip = {
 
@@ -1377,6 +1411,7 @@ tripForm.addEventListener("submit", async event => {
         .map(item => item.trim())
         .filter(Boolean),
 
+    image: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || ""),
     staffSeatIds: getStaffSeatIds()
 
   };
@@ -1694,6 +1729,10 @@ function editTrip(id) {
   });
 
   renderTripMealsConfig(document.getElementById("tripDays").value, trip.meals || []);
+  document.getElementById("tripPosterFile").value = "";
+  document.getElementById("tripPosterUrl").value = trip.image || "";
+  const posterPreview = document.getElementById("tripPosterPreview");
+  if (posterPreview) { posterPreview.hidden = !trip.image; posterPreview.innerHTML = trip.image ? `<img src="${escapeHTML(trip.image)}" alt="目前行程海報"><span>目前使用的海報</span>` : ""; }
   updateLodgingSettings();
 
   document.getElementById("tripDate")

@@ -1232,9 +1232,17 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
               </div>
 
               <div class="admin-form-group full-width">
-                <label>每日餐食設定</label>
-                <p class="admin-help">勾選有提供的餐食；有提供餐食時，前台可再讓旅客選擇葷食／素食。</p>
+                <label>餐食設定</label>
+                <p class="admin-help">先設定全程預設餐食，再新增特定日期／餐次的例外；未提供的餐食不會出現在旅客報名頁。</p>
                 <div id="tripMealsConfig"></div>
+              </div>
+
+              <div class="admin-form-group full-width">
+                <label for="tripPosterFile">行程海報</label>
+                <p class="admin-help">選擇 JPG、PNG 或 WebP 圖片；儲存時會上傳到 GitHub 圖片資料夾，並自動套用到旅客報名頁。</p>
+                <input type="file" id="tripPosterFile" accept="image/jpeg,image/png,image/webp">
+                <input type="hidden" id="tripPosterUrl">
+                <div id="tripPosterPreview" class="trip-poster-preview" hidden></div>
               </div>
 
               <div class="admin-form-group full-width">
