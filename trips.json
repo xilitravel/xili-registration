@@ -222,5 +222,81 @@
     ],
     "registeredPeople": 0,
     "staffSeatIds": []
+  },
+  {
+    "tripId": "75e76a34-a8de-4727-92e4-43c34467adc6",
+    "id": "75e76a34-a8de-4727-92e4-43c34467adc6",
+    "name": "666",
+    "title": "666",
+    "date": "2027-02-18",
+    "dateText": "2027-02-18",
+    "type": "多日遊",
+    "price": 1000,
+    "priceText": "$1,000",
+    "deadline": "2027-01-07",
+    "maxPeople": 3,
+    "status": "報名中",
+    "sheetName": "2027-02-18 666",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 4,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "key": "day1_早餐",
+        "provided": false
+      },
+      {
+        "key": "day1_午餐",
+        "provided": true
+      },
+      {
+        "key": "day1_晚餐",
+        "provided": false
+      },
+      {
+        "key": "day2_早餐",
+        "provided": false
+      },
+      {
+        "key": "day2_午餐",
+        "provided": true
+      },
+      {
+        "key": "day2_晚餐",
+        "provided": true
+      },
+      {
+        "key": "day3_早餐",
+        "provided": false
+      },
+      {
+        "key": "day3_午餐",
+        "provided": true
+      },
+      {
+        "key": "day3_晚餐",
+        "provided": false
+      },
+      {
+        "key": "day4_早餐",
+        "provided": false
+      },
+      {
+        "key": "day4_午餐",
+        "provided": true
+      },
+      {
+        "key": "day4_晚餐",
+        "provided": false
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
   }
 ]
