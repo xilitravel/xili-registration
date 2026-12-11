@@ -7,7 +7,7 @@ const selectedTripId = registrationParams.get("trip");
 let selectedTrip = null;
 let selectedSeatIds = [];
 let lastSeatStatus = [];
-const seatActionsInFlight = new Set();
+let seatMutationQueue = Promise.resolve();
 const SEAT_IDS = [
   "1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"
 ];
@@ -55,53 +55,53 @@ function renderSeatMap(occupied) {
   add('12-5', 3, 14);
 
   root.innerHTML = html + cells.join('');
-  root.querySelectorAll('button[data-seat]').forEach(btn => btn.addEventListener('click', async () => {
+  root.querySelectorAll('button[data-seat]').forEach(btn => btn.addEventListener('click', () => {
     const id = btn.dataset.seat;
-
-    // 同一個座位的同步請求尚未完成時，避免重複送出；
-    // 不停用按鈕，讓取消／換位的畫面反應保持即時。
-    if (seatActionsInFlight.has(id)) return;
-
     const wasSelected = selectedSeatIds.includes(id);
-    let replacedSeatId = "";
     const previousSelection = [...selectedSeatIds];
     const previousSeatStatus = [...lastSeatStatus];
+    let replacedSeatId = "";
+
     if (wasSelected) {
       selectedSeatIds = selectedSeatIds.filter(x => x !== id);
     } else if (selectedSeatIds.length < Number(peopleCountSelect.value || 1)) {
-      selectedSeatIds.push(id);
+      selectedSeatIds = [...selectedSeatIds, id];
     } else {
-      // 滿額時直接以新座位替換最後一個已選座位；只有實際人數超額才提示。
-      replacedSeatId = selectedSeatIds[selectedSeatIds.length - 1];
-      if (seatActionsInFlight.has(replacedSeatId)) return;
+      // 已達報名人數時，直接以新座位取代最後一個座位；不建立雙選狀態。
+      replacedSeatId = selectedSeatIds[selectedSeatIds.length - 1] || "";
       selectedSeatIds = [...selectedSeatIds.slice(0, -1), id];
     }
 
-    // 先更新畫面：舊座位立即解除本機占位，不等待伺服器回應。
+    // 本機畫面先完成替換：舊座位立即解除藍色／橘色狀態，新座位立即呈現橘色。
     if (replacedSeatId) {
       lastSeatStatus = lastSeatStatus.filter(x => String(x.seatId) !== replacedSeatId);
     }
     renderSeatMap(lastSeatStatus);
     saveRegistrationDraft();
-    seatActionsInFlight.add(id);
-    if (replacedSeatId) seatActionsInFlight.add(replacedSeatId);
+    refreshSeatSelection();
 
-    try {
-      if (replacedSeatId) await postSeatAction("releaseSeatSelection", replacedSeatId);
-      await postSeatAction(wasSelected ? "releaseSeatSelection" : "selectSeat", id);
-      await loadSeatStatus();
-    } catch (error) {
-      selectedSeatIds = previousSelection;
-      lastSeatStatus = previousSeatStatus;
-      renderSeatMap(lastSeatStatus);
-      saveRegistrationDraft();
-      await loadSeatStatus();
-      alert(error.message || "座位同步失敗，請重新選擇");
-    } finally {
-      seatActionsInFlight.delete(id);
-      if (replacedSeatId) seatActionsInFlight.delete(replacedSeatId);
-      refreshSeatSelection();
-    }
+    const nextSelection = [...selectedSeatIds];
+    const action = wasSelected ? "releaseSeatSelection" : (replacedSeatId ? "replaceSeatSelection" : "selectSeat");
+
+    // Apps Script 請求依點選順序排隊；畫面不等待網路回應，快速連續換位也不會互相覆蓋。
+    const runMutation = async () => {
+      try {
+        await postSeatAction(action, id, { oldSeatId: replacedSeatId });
+        await loadSeatStatus();
+      } catch (error) {
+        // 只有目前畫面仍停留在這次操作結果時才回復，避免覆蓋使用者後續的新選擇。
+        if (JSON.stringify(selectedSeatIds) === JSON.stringify(nextSelection)) {
+          selectedSeatIds = previousSelection;
+          lastSeatStatus = previousSeatStatus;
+          renderSeatMap(lastSeatStatus);
+          saveRegistrationDraft();
+          refreshSeatSelection();
+        }
+        console.warn("座位同步失敗：", error);
+        alert(error.message || "座位同步失敗，請重新選擇");
+      }
+    };
+    seatMutationQueue = seatMutationQueue.then(runMutation, runMutation);
   }));
   refreshSeatSelection();
 }
@@ -111,11 +111,11 @@ function refreshSeatSelection(){
   const el=document.getElementById('seatSelectionText');if(el)el.textContent=selectedSeatIds.length?`已選座位：${selectedSeatIds.join('、')}`:'尚未選擇座位';
 }
 
-async function postSeatAction(action, seatId) {
+async function postSeatAction(action, seatId, extra = {}) {
     const response = await fetch(SUBMIT_API_URL, {
         method: "POST",
         headers: {"Content-Type":"text/plain;charset=utf-8"},
-        body: JSON.stringify({action, tripId:selectedTrip.id, seatId, sessionId:seatSessionId, orderId:currentOrderId || ""})
+        body: JSON.stringify({action, tripId:selectedTrip.id, seatId, sessionId:seatSessionId, orderId:currentOrderId || "", ...extra})
     });
     const result = await response.json();
     if (!result || result.success !== true) throw new Error(result?.message || "座位同步失敗");
@@ -809,16 +809,25 @@ function renderTravelers() {
             docNumber.value = "";
             docNumber.disabled = !docType.value;
             docNumber.maxLength = docType.value === "national_id" ? 10 : 32;
-            docNumber.placeholder = "";
+            docNumber.setAttribute("placeholder", "");
+            docNumber.removeAttribute("title");
             docNumber.setCustomValidity("");
             if (docHint) { docHint.hidden = true; docHint.textContent = ""; }
         });
         docNumber.addEventListener("input", () => {
             const value = docNumber.value.trim().toUpperCase();
             docNumber.value = value;
-            updateDocumentHint(true);
+            // 輸入途中不一直跳錯誤；完整輸入 10 碼或離開欄位時才檢查。
+            if (docType.value === "national_id" && value.length >= 10) {
+                updateDocumentHint(true);
+            } else if (docHint) {
+                docHint.hidden = true;
+                docHint.textContent = "";
+            }
         });
-        docNumber.addEventListener("blur", () => updateDocumentHint(true));
+        docNumber.addEventListener("blur", () => {
+            if (docNumber.value.trim()) updateDocumentHint(true);
+        });
 
         // 避免瀏覽器記住旅客輸入資料或顯示舊資料建議清單。
         travelerCard.querySelectorAll("input, select, textarea").forEach(function(field) {

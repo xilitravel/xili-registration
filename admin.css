@@ -11520,3 +11520,65 @@ html body section#trips .trip-type-chip,
 html body section#trips .trip-status-chip { padding: 5px 11px !important; }
 html body section#trips .trip-people-chip { padding: 6px 11px !important; }
 html body section#trips .trip-actions-cell .admin-btn { padding: 6px 12px !important; }
+
+
+/* v26｜報名展開區：左側名單標籤與單層欄位表頭一起固定在主表頭下方 */
+html body section#registrations .registration-list-table-wrapper {
+  position: relative !important;
+  overflow-y: auto !important;
+  overflow-x: auto !important;
+  overscroll-behavior: contain !important;
+  scroll-padding-top: 54px !important;
+}
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 150 !important;
+}
+html body section#registrations .registration-list-table-wrapper > table.registration-table-aligned > thead > tr > th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 151 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-label {
+  position: sticky !important;
+  top: 54px !important;
+  z-index: 145 !important;
+  display: block !important;
+  min-height: 32px !important;
+  line-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  background: #F1F5FC !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  margin-top: 0 !important;
+  border-spacing: 0 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead {
+  position: sticky !important;
+  top: 86px !important;
+  z-index: 140 !important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table > thead > tr > th {
+  position: sticky !important;
+  top: 86px !important;
+  z-index: 141 !important;
+  background: #CAD9F0 !important;
+  background-color: #CAD9F0 !important;
+  background-image: none !important;
+  color: #172B49 !important;
+  -webkit-text-fill-color: #172B49 !important;
+}
+/* 身分證膠囊：明確覆蓋所有舊版變數與內層文字樣式，不改尺寸與外觀 */
+html body section#registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill,
+html body section#registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill .id-mask,
+html body section#registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill * {
+  color: #438B4F !important;
+  -webkit-text-fill-color: #438B4F !important;
+}
+html body section#registrations .registration-detail-table tbody td .reg-field-pill.reg-id-pill {
+  background: #EDF5E9 !important;
+  background-color: #EDF5E9 !important;
+}
