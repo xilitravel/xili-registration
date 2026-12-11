@@ -322,52 +322,38 @@
     "roomTypes": [],
     "meals": [
       {
-        "key": "day1_早餐",
-        "provided": false
+        "kind": "schedule",
+        "day": 1,
+        "date": "2027-02-18",
+        "provided": [
+          "午餐",
+          "晚餐"
+        ]
       },
       {
-        "key": "day1_午餐",
-        "provided": true
+        "kind": "schedule",
+        "day": 2,
+        "date": "2027-02-19",
+        "provided": [
+          "午餐",
+          "晚餐"
+        ]
       },
       {
-        "key": "day1_晚餐",
-        "provided": false
+        "kind": "schedule",
+        "day": 3,
+        "date": "2027-02-20",
+        "provided": [
+          "午餐"
+        ]
       },
       {
-        "key": "day2_早餐",
-        "provided": false
-      },
-      {
-        "key": "day2_午餐",
-        "provided": true
-      },
-      {
-        "key": "day2_晚餐",
-        "provided": true
-      },
-      {
-        "key": "day3_早餐",
-        "provided": false
-      },
-      {
-        "key": "day3_午餐",
-        "provided": true
-      },
-      {
-        "key": "day3_晚餐",
-        "provided": false
-      },
-      {
-        "key": "day4_早餐",
-        "provided": false
-      },
-      {
-        "key": "day4_午餐",
-        "provided": true
-      },
-      {
-        "key": "day4_晚餐",
-        "provided": false
+        "kind": "schedule",
+        "day": 4,
+        "date": "2027-02-21",
+        "provided": [
+          "午餐"
+        ]
       }
     ],
     "registeredPeople": 0,
