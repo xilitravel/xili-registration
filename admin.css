@@ -11646,3 +11646,122 @@ html body section#registrations table.registration-detail-table tbody td span.re
 .trip-poster-preview{display:flex;align-items:center;gap:12px;margin-top:10px;color:#8b4265;font-size:13px}.trip-poster-preview img{width:112px;height:150px;object-fit:cover;border-radius:10px;border:1px solid #ead0da}
 .meal-global-default{padding:14px;border:1px solid #ecd2dc;border-radius:12px;background:#fffafd}.meal-global-row,.meal-global-offered,.meal-exception-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.meal-global-row{justify-content:space-between}.meal-global-row label,.meal-exception-row label{display:flex;align-items:center;gap:7px}.meal-global-row select,.meal-exception-row input,.meal-exception-row select{padding:7px 9px;border:1px solid #e4c8d3;border-radius:8px;background:white}.meal-global-offered{margin-top:12px}.meal-global-offered label{display:inline-flex;align-items:center;gap:5px}.meal-exception-head{justify-content:space-between;margin:14px 0 8px}.meal-exception-row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;padding:10px;margin:8px 0;border:1px solid #ead5dd;border-radius:10px;background:#fff}.meal-exception-remove{border:0;border-radius:8px;padding:8px 12px;background:#f8e8ed;color:#9b4d68;cursor:pointer}
 @media(max-width:700px){.meal-exception-row{align-items:stretch}.meal-exception-row label{flex:1 1 130px;flex-direction:column;align-items:stretch}html body section#trips .trip-list-card .trip-table-wrapper{max-height:440px}}
+
+
+/* V29｜報名列表及繳費列表實際版面修正 */
+html body #registrations .registration-list-table-wrapper{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:420px!important;
+  max-height:420px!important;
+  min-height:0!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-gutter:stable!important;
+}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned{
+  width:100%!important;
+  min-width:900px!important;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th,
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>tbody>tr>td{
+  font-size:14px!important;
+  line-height:1.35!important;
+  padding:9px 10px!important;
+  height:auto!important;
+  vertical-align:middle!important;
+}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th:nth-child(1){width:42%!important}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th:nth-child(2){width:14%!important}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th:nth-child(3){width:26%!important}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th:nth-child(4){width:18%!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap{
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  box-sizing:border-box!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-table{
+  width:100%!important;
+  min-width:1050px!important;
+  table-layout:fixed!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-table th,
+html body #registrations .registration-list-table-wrapper .registration-detail-table td{
+  font-size:14px!important;
+  line-height:1.35!important;
+  padding:8px 9px!important;
+  vertical-align:middle!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-table .reg-id-pill,
+html body #registrations .registration-list-table-wrapper .registration-detail-table .reg-id-pill *,
+html body #registrations .registration-list-table-wrapper .registration-detail-table .reg-id-pill .id-mask{
+  color:#37614A!important;
+  -webkit-text-fill-color:#37614A!important;
+  background:#E5F0E9!important;
+  background-color:#E5F0E9!important;
+}
+
+/* 繳費行程摘要列縮短；展開內容明確顯示，避免被共用卡片規則隱藏 */
+html body #payments .payment-trip-groups{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:8px!important;
+  height:min(370px,calc(100vh - 300px))!important;
+  max-height:min(370px,calc(100vh - 300px))!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+}
+html body #payments .payment-trip-card{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+html body #payments .payment-trip-toggle{
+  min-height:58px!important;
+  padding:9px 16px!important;
+  gap:12px!important;
+}
+html body #payments .payment-trip-name{font-size:17px!important}
+html body #payments .payment-trip-chevron{width:24px!important;height:24px!important}
+html body #payments .payment-trip-meta{gap:7px!important;font-size:12px!important}
+html body #payments .payment-trip-meta>span{padding:4px 9px!important}
+html body #payments .payment-trip-content{
+  display:block!important;
+  width:100%!important;
+  padding:10px 12px 12px!important;
+  border-top:1px solid #f2e1e8!important;
+  box-sizing:border-box!important;
+  visibility:visible!important;
+}
+html body #payments .payment-table-wrapper{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+  margin:0!important;
+}
+html body #payments .payment-detail-table{
+  display:table!important;
+  width:100%!important;
+  min-width:900px!important;
+  margin:0!important;
+}
+html body #payments .payment-detail-table th,
+html body #payments .payment-detail-table td{
+  padding:8px 9px!important;
+  font-size:13px!important;
+  line-height:1.35!important;
+}
+@media(max-width:760px){
+  html body #registrations .registration-list-table-wrapper{height:390px!important;max-height:390px!important}
+  html body #payments .payment-trip-toggle{min-height:56px!important;padding:9px 12px!important}
+  html body #payments .payment-trip-meta{justify-content:flex-start!important}
+}

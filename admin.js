@@ -1919,8 +1919,10 @@ boardingForm?.addEventListener("submit", async event => {
     if (oldName) {
       await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
       // 後端同步改寫既有報名工作表後，重新讀取同一份報名資料，避免舊名稱殘留。
-      await loadRegistrations();
-      alert("上車地點已更新，既有報名名單也已同步！");
+      await Promise.all([loadBoardingLocations(), loadRegistrations(), loadTrips()]);
+      syncRegistrationFilterOptions();
+      renderRegistrations();
+      alert("上車地點已更新，既有報名名單與行程上車點已同步！");
     } else {
       await apiPost({ action: "addBoardingPoint", boardingPoint: location });
       alert("上車地點已成功新增！");
@@ -2260,6 +2262,7 @@ function renderPayments() {
   if (!root) return;
   const tripFilter = document.getElementById("paymentTripFilter")?.value || "";
   const statusFilter = document.getElementById("paymentStatusFilter")?.value || "";
+  const displayPaymentStatus = value => String(value || "").trim() === "部分付款" ? "待核帳" : String(value || "未設定");
   const rankByOrderId = new Map();
   const allGroups = new Map();
   (Array.isArray(paymentData) ? paymentData : []).forEach(item => {
@@ -2271,20 +2274,20 @@ function renderPayments() {
     group.sort((a,b) => (Number(a.registrationNo)||Number.MAX_SAFE_INTEGER) - (Number(b.registrationNo)||Number.MAX_SAFE_INTEGER) || new Date(a.createdAt||0)-new Date(b.createdAt||0) || String(a.orderId||"").localeCompare(String(b.orderId||"")));
     group.forEach((item,index) => { const raw=Number(item.registrationNo); rankByOrderId.set(String(item.orderId), Number.isFinite(raw)&&raw>0?raw:index+1); });
   });
-  const visibleGroups = [...allGroups.entries()].filter(([key,items]) => (!tripFilter || key===String(tripFilter)) && items.some(x => !statusFilter || String(x.paymentStatus||"")===statusFilter));
+  const visibleGroups = [...allGroups.entries()].filter(([key,items]) => (!tripFilter || key===String(tripFilter)) && items.some(x => !statusFilter || displayPaymentStatus(x.paymentStatus)===statusFilter));
   if (!visibleGroups.length) { root.innerHTML = '<div class="admin-card empty-data">目前沒有符合條件的繳費資料</div>'; return; }
   root.innerHTML = visibleGroups.map(([key,items]) => {
-    const visible = items.filter(x => !statusFilter || String(x.paymentStatus||"")===statusFilter);
+    const visible = items.filter(x => !statusFilter || displayPaymentStatus(x.paymentStatus)===statusFilter);
     if (!visible.length) return "";
     const tripName = visible[0].tripName || items[0].tripName || "未命名行程";
-    const pending = visible.filter(x => !["已結清","已取消"].includes(String(x.paymentStatus||""))).length;
+    const pending = visible.filter(x => !["已結清","已取消"].includes(displayPaymentStatus(x.paymentStatus))).length;
     const paid = visible.filter(x => String(x.paymentStatus||"")==="已結清").length;
     const isOpen = expandedPaymentTrips.has(key);
     const rows = visible.map(x => `<tr>
       <td><strong class="payment-rank">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td>
       <td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod||"未填付款方式")}｜座位：${escapeHTML(x.seatIds||"未選")}</small></td>
       <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
-      <td>${escapeHTML(x.paymentStatus||"未設定")}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
+      <td>${escapeHTML(displayPaymentStatus(x.paymentStatus))}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
       <td class="payment-actions">${x.paymentStatus!=="已結清"&&x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>`:""}${x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-light" data-cancel="${escapeHTML(x.orderId)}">取消</button>`:""}</td></tr>`).join("");
     return `<article class="payment-trip-card ${isOpen?"is-expanded":""}" data-payment-trip="${escapeHTML(key)}">
@@ -2299,7 +2302,13 @@ function renderPayments() {
 function formatAdminDate(value) { if(!value)return "—"; const d=new Date(value); return isNaN(d)?String(value):d.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",hour12:false}); }
 document.getElementById("paymentsTableBody")?.addEventListener("click", async event => {
   const toggle = event.target.closest("[data-payment-toggle]");
-  if (toggle) { const key=toggle.dataset.paymentToggle; expandedPaymentTrips.has(key)?expandedPaymentTrips.delete(key):expandedPaymentTrips.add(key); renderPayments(); return; }
+  if (toggle) {
+    const key = toggle.dataset.paymentToggle;
+    if (expandedPaymentTrips.has(key)) expandedPaymentTrips.delete(key);
+    else expandedPaymentTrips.add(key);
+    renderPayments();
+    return;
+  }
   const b=event.target.closest("button"); if(!b)return;
   try {
     if(b.dataset.pay){ const order=paymentData.find(x=>x.orderId===b.dataset.pay); await apiPost({action:"adminUpdatePayment",token:adminToken,orderId:b.dataset.pay,amountPaid:order.amountDue,status:"已結清"}); alert("已更新為已結清"); }

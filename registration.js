@@ -174,6 +174,8 @@ const submitButton = document.getElementById("submitButton");
 registrationForm.setAttribute("autocomplete", "off");
 registrationForm.querySelectorAll("input, select, textarea").forEach(function(field) {
     field.setAttribute("autocomplete", field.tagName === "SELECT" ? "off" : "new-password");
+    field.setAttribute("data-lpignore", "true");
+    field.setAttribute("data-form-type", "other");
     field.setAttribute("autocorrect", "off");
     field.setAttribute("autocapitalize", "off");
     field.setAttribute("spellcheck", "false");
@@ -589,7 +591,7 @@ function renderTravelers() {
 
         const mealFieldsHTML = mealEntries.map(function(meal) {
 
-            const label = meal.label || meal.name || meal.key || "餐食";
+            const label = meal.label || meal.name || (String(meal.key || "").startsWith("exception_") ? "例外餐食" : "全程飲食");
 
             const key = meal.key || label.replace(/\s/g, "");
 
@@ -610,8 +612,6 @@ function renderTravelers() {
                         name="travelerMeal${i}_${key}"
                         required
                     >
-
-                        <option value="">請選擇</option>
 
                         <option value="葷食" ${(meal.diet || mealDefaults?.diet) === "葷食" ? "selected" : ""}>葷食</option>
 
@@ -714,7 +714,11 @@ function renderTravelers() {
                         maxlength="9"
                         placeholder="民國 84/06/24"
                         inputmode="numeric"
-                        autocomplete="off"
+                        autocomplete="new-password"
+                        data-lpignore="true"
+                        data-form-type="other"
+                        readonly
+                        onfocus="this.removeAttribute('readonly')"
                         onblur="normalizeRocBirthDate(${i})"
                         style="width:100%; max-width:310px;"
                     >
