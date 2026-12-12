@@ -205,30 +205,23 @@ function createBoardingSheet(ss) {
 
   if (sheet.getLastRow() === 0) {
 
-    sheet.getRange("A1:B1").setValues([
-      ["上車地點", "啟用"]
-    ]);
+    sheet.getRange("A1:D1").setValues([["上車地點", "啟用", "詳細地址", "地點說明"]]);
 
   }
 
-  const header = sheet.getRange(
-    1,
-    1,
-    1,
-    2
-  ).getValues()[0];
+  const header = sheet.getRange(1, 1, 1, Math.max(4, sheet.getLastColumn())).getValues()[0];
 
   if (
     header[0] !== "上車地點" ||
     header[1] !== "啟用"
   ) {
 
-    sheet.getRange("A1:B1").setValues([
-      ["上車地點", "啟用"]
-    ]);
+    sheet.getRange("A1:D1").setValues([["上車地點", "啟用", "詳細地址", "地點說明"]]);
 
   }
 
+  // 舊版工作表只有 A:B；新增 C:D 欄儲存地址與說明，不覆蓋既有地點。
+  sheet.getRange("C1:D1").setValues([["詳細地址", "地點說明"]]);
   const lastRow = sheet.getLastRow();
 
   let existingPoints = [];
@@ -274,8 +267,9 @@ function createBoardingSheet(ss) {
   sheet.setFrozenRows(1);
 
   sheet.setColumnWidth(1, 180);
-
-  sheet.setColumnWidth(2, 100);
+  sheet.setColumnWidth(2, 80);
+  sheet.setColumnWidth(3, 260);
+  sheet.setColumnWidth(4, 260);
 
   if (sheet.getLastRow() >= 2) {
 
@@ -294,6 +288,20 @@ function createBoardingSheet(ss) {
 /**************************************************
  * 取得啟用中的上車地點
  **************************************************/
+
+function getBoardingAliases_() {
+  return parseJSONSafe(PropertiesService.getScriptProperties().getProperty("BOARDING_POINT_ALIASES"), {});
+}
+function resolveBoardingPointAlias_(value, aliases) {
+  let current = String(value || "").replace(/\s+/g, " ").replace(/　/g, " ").trim();
+  const map = aliases || getBoardingAliases_();
+  const seen = new Set();
+  while (map[current] && !seen.has(current)) {
+    seen.add(current);
+    current = String(map[current]).replace(/\s+/g, " ").replace(/　/g, " ").trim();
+  }
+  return current;
+}
 
 function getBoardingPoints() {
 
@@ -316,25 +324,16 @@ function getBoardingPoints() {
     2
   ).getValues();
 
-  const points = data
+  const points = [...new Set(data
     .filter(row => {
-
       const name = row[0];
-
       const enabled = row[1];
-
-      return name && (
-        enabled === true ||
-        enabled === "TRUE" ||
-        enabled === "啟用"
-      );
-
+      return name && (enabled === true || enabled === "TRUE" || enabled === "啟用");
     })
-    .map(row => String(row[0]).trim());
+    .map(row => resolveBoardingPointAlias_(row[0]))
+    .filter(Boolean))];
 
-  return points.length
-    ? points
-    : CONFIG.BOARDING_POINTS;
+  return points.length ? points : CONFIG.BOARDING_POINTS;
 
 }
 
@@ -698,8 +697,18 @@ function handleSpreadsheetEdit_(e) {
 
   // 旅客名單 O 欄「座位」由管理員在 Google Sheets 手動修改時，
   // 同步回 RegistrationOrders 與 SeatReservations；前台每 2 秒讀取 SeatReservations。
-  if (row >= 2 && column === 15) {
-    syncSeatReservationFromTravelerEdit_(sheet, row);
+  const reservedSystemSheets = new Set([
+    CONFIG.TRIP_MANAGEMENT_SHEET, CONFIG.BOARDING_SHEET,
+    "RegistrationOrders", "SeatReservations", "Blacklist",
+    "CancellationHistory", "管理員重點提醒"
+  ]);
+  const isTravelerSheet = !reservedSystemSheets.has(name) &&
+    String(sheet.getRange(1,15).getDisplayValue() || "").trim() === "座位";
+  if (isTravelerSheet && row >= 2 && column <= 15 && column + e.range.getNumColumns() - 1 >= 15) {
+    const rowCount = Math.max(1, e.range.getNumRows());
+    for (let offset = 0; offset < rowCount; offset++) {
+      syncSeatReservationFromTravelerEdit_(sheet, row + offset);
+    }
     return;
   }
 
@@ -728,8 +737,15 @@ function syncSeatReservationFromTravelerEdit_(travelerSheet, editedRow) {
     const last = reservation.getLastRow();
     const values = last < 2 ? [] : reservation.getRange(2,1,last-1,SEAT_HEADERS_.length).getValues();
     const now = new Date();
-    const status = String(orderRows[orderIndex][8] || "") === "已結清" ? "confirmed" : "held";
-    const holdUntil = status === "confirmed" ? "" : (orderRows[orderIndex][10] || new Date(Date.now()+24*60*60*1000));
+    const paymentStatus = String(orderRows[orderIndex][8] || "").trim();
+    const amountPaid = Number(orderRows[orderIndex][7] || 0);
+    const amountDue = Number(orderRows[orderIndex][6] || 0);
+    const isPaid = ["已結清", "已付款", "付款完成", "已收款"].includes(paymentStatus) ||
+      (amountDue > 0 && amountPaid >= amountDue);
+    const status = isPaid ? "confirmed" : "held";
+    // 管理員直接在 Google Sheets 改座位視為有效人工指定；未付款也要顯示，
+    // 並重新給 24 小時保留期，不因舊 holdUntil 過期而消失。
+    const holdUntil = status === "confirmed" ? "" : new Date(Date.now()+24*60*60*1000);
     const seatRows = values.map(r => {
       if (String(r[0]) === tripId && String(r[2]) === orderId) return [r[0],r[1],r[2],"released",r[4],now];
       return r;
@@ -761,22 +777,31 @@ function parseJSONSafe(value, fallback) {
  * 取得行程資料
  **************************************************/
 
+function normalizeTripsBoardingAliases_(trips) {
+  const aliases = getBoardingAliases_();
+  return (Array.isArray(trips) ? trips : []).map(trip => {
+    if (!Array.isArray(trip.boardingPoints)) return trip;
+    const points = [...new Set(trip.boardingPoints.map(value => resolveBoardingPointAlias_(value, aliases)).filter(Boolean))];
+    return Object.assign({}, trip, {boardingPoints:points});
+  });
+}
+
 function getTrips() {
   const cache = CacheService.getScriptCache();
   const cacheKey = "XILI_TRIPS_JSON_V1";
   const cached = cache.get(cacheKey);
   if (cached) {
-    try { return JSON.parse(cached); } catch (_) {}
+    try { return normalizeTripsBoardingAliases_(JSON.parse(cached)); } catch (_) {}
   }
 
   try {
-    const trips = readGitHubTrips_();
+    const trips = normalizeTripsBoardingAliases_(readGitHubTrips_());
     // 短暫快取只用於 Apps Script 內部查詢；行程發布成功時會立即清除。
     try { cache.put(cacheKey, JSON.stringify(trips), 10); } catch (_) {}
     return trips;
   } catch (error) {
     // 尚未建立 trips.json 時，僅為舊資料遷移而讀取舊行程管理表。
-    const legacyTrips = getTripsFromSheetLegacy_();
+    const legacyTrips = normalizeTripsBoardingAliases_(getTripsFromSheetLegacy_());
     if (legacyTrips.length) return legacyTrips;
     throw error;
   }
@@ -880,7 +905,7 @@ function readGitHubTripsSnapshot_(forceRefresh) {
 
   const file = JSON.parse(response.getContentText());
   const content = Utilities.newBlob(
-    Utilities.base64Decode(String(file.content || "").replace(/\\s/g, ""))
+    Utilities.base64Decode(String(file.content || "").replace(/\s/g, ""))
   ).getDataAsString("UTF-8");
   const trips = JSON.parse(content || "[]");
   if (!Array.isArray(trips)) throw new Error("trips.json 格式必須是陣列");
@@ -1004,7 +1029,7 @@ function normalizeTripForPublish_(trip) {
     highlights: Array.isArray(trip.highlights) ? trip.highlights : splitLines(trip.highlights),
     boardingPoints: Array.isArray(trip.boardingPoints) ? trip.boardingPoints : splitLines(trip.boardingPoints),
     notes: Array.isArray(trip.notes) ? trip.notes : splitLines(trip.notes),
-    image: trip.image || "", days: Number(trip.days || (trip.type === "一日遊" ? 1 : 2)),
+    image: trip.image || trip.posterUrl || trip.poster || trip.imageUrl || "", days: Number(trip.days || (trip.type === "一日遊" ? 1 : 2)),
     lodging: trip.lodging === true, roomTypes: Array.isArray(trip.roomTypes) ? trip.roomTypes : splitLines(trip.roomTypes),
     meals: Array.isArray(trip.meals) ? trip.meals : [], registeredPeople: Number(trip.registeredPeople || 0),
     staffSeatIds: Array.isArray(trip.staffSeatIds) ? [...new Set(trip.staffSeatIds.map(String))] : []
@@ -1338,10 +1363,9 @@ function addBoardingPoint(point) {
 
   }
 
-  sheet.appendRow([
-    locationName,
-    true
-  ]);
+  const address = typeof point === "object" && point ? String(point.address || "").trim() : "";
+  const description = typeof point === "object" && point ? String(point.description || "").trim() : "";
+  sheet.appendRow([locationName, true, address, description]);
 
   sheet.getRange(
     sheet.getLastRow(),
@@ -1366,42 +1390,141 @@ function addBoardingPoint(point) {
  **************************************************/
 
 function getAllBoardingPoints() {
-
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-
-  const sheet = ss.getSheetByName(
-    CONFIG.BOARDING_SHEET
-  );
-
-  if (!sheet || sheet.getLastRow() < 2) {
-
-    return [];
-
-  }
-
-  return sheet.getRange(
-    2,
-    1,
-    sheet.getLastRow() - 1,
-    2
-  ).getValues()
-    .filter(row => row[0])
-    .map(row => ({
-
-      name: String(row[0]).trim(),
-
-      enabled: row[1] === true ||
-        row[1] === "TRUE" ||
-        row[1] === "啟用"
-
-    }));
-
+  const sheet = ss.getSheetByName(CONFIG.BOARDING_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) return [];
+  const width = Math.max(4, sheet.getLastColumn());
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, width).getValues()
+    .filter(row => row[0]);
+  const aliases = getBoardingAliases_();
+  const unique = new Map();
+  rows.forEach(row => {
+    const name = resolveBoardingPointAlias_(row[0], aliases);
+    if (!name) return;
+    const item = {
+      id:name, name,
+      enabled:row[1] === true || row[1] === "TRUE" || row[1] === "啟用",
+      address:String(row[2] || "").trim(),
+      description:String(row[3] || "").trim()
+    };
+    if (!unique.has(name)) unique.set(name, item);
+    else {
+      const previous = unique.get(name);
+      unique.set(name, {
+        ...previous,
+        enabled:previous.enabled || item.enabled,
+        address:previous.address || item.address,
+        description:previous.description || item.description
+      });
+    }
+  });
+  return Array.from(unique.values());
 }
 
-
 /**************************************************
- * 刪除上車地點
+ * 編輯既有上車地點（原列更新，不刪除重建）
  **************************************************/
+function updateBoardingPoint(originalName, point) {
+  const normalizePointName = value => String(value || "").replace(/\s+/g, " ").replace(/　/g, " ").trim();
+  const oldInput = normalizePointName(originalName);
+  const newName = normalizePointName(point && point.name);
+  if (!oldInput) throw new Error("缺少原上車地點名稱");
+  if (!newName) throw new Error("上車地點名稱不可空白");
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(CONFIG.BOARDING_SHEET);
+  if (!sheet || sheet.getLastRow() < 2) throw new Error("找不到上車地點資料");
+
+  const props = PropertiesService.getScriptProperties();
+  const aliasKey = "BOARDING_POINT_ALIASES";
+  const aliases = parseJSONSafe(props.getProperty(aliasKey), {});
+  const canonical = value => {
+    let current = normalizePointName(value);
+    const seen = new Set();
+    while (aliases[current] && !seen.has(current)) {
+      seen.add(current);
+      current = normalizePointName(aliases[current]);
+    }
+    return current;
+  };
+  // 前端可能傳入已解析的顯示名稱；同時支援實際工作表仍保存舊名稱的情況。
+  const oldCanonical = canonical(oldInput);
+  const rawNames = sheet.getRange(2, 1, sheet.getLastRow() - 1, 1).getDisplayValues().flat();
+  const matchingRows = [];
+  rawNames.forEach((value, i) => {
+    if (normalizePointName(value) === oldInput || canonical(value) === oldCanonical) matchingRows.push(i + 2);
+  });
+  if (!matchingRows.length) throw new Error("找不到要修改的上車地點");
+
+  const newCanonical = canonical(newName);
+  const duplicateRows = [];
+  rawNames.forEach((value, i) => {
+    const rowNo = i + 2;
+    if (!matchingRows.includes(rowNo) && (normalizePointName(value) === newName || canonical(value) === newCanonical)) duplicateRows.push(rowNo);
+  });
+
+  const keepRow = matchingRows[0];
+  const allRowsToMerge = [...matchingRows.slice(1), ...duplicateRows];
+  const oldData = sheet.getRange(keepRow, 1, 1, 4).getValues()[0];
+  const otherData = allRowsToMerge.map(r => sheet.getRange(r, 1, 1, 4).getValues()[0]);
+  const enabled = [oldData, ...otherData].some(r => r[1] === true || r[1] === "TRUE" || r[1] === "啟用");
+  const address = String((point && point.address) || oldData[2] || otherData.map(r => r[2]).find(Boolean) || "").trim();
+  const description = String((point && point.description) || oldData[3] || otherData.map(r => r[3]).find(Boolean) || "").trim();
+
+  // 直接更新原資料列；同一地點若已有新名稱列，合併後刪除重複列。
+  sheet.getRange(keepRow, 1, 1, 4).setValues([[newName, enabled, address, description]]);
+  allRowsToMerge.sort((a, b) => b - a).forEach(rowNo => sheet.deleteRow(rowNo));
+
+  // 所有舊別名統一指向最新名稱，避免舊快取或歷史表格再次長出第二個地點。
+  Object.keys(aliases).forEach(key => {
+    if (canonical(key) === oldCanonical || canonical(aliases[key]) === oldCanonical) aliases[key] = newName;
+  });
+  aliases[oldInput] = newName;
+  aliases[oldCanonical] = newName;
+  props.setProperty(aliasKey, JSON.stringify(aliases));
+
+  // 將所有行程旅客表的上車點欄位直接改成新名稱（含舊版欄名）。
+  let updatedTravelerRows = 0;
+  const excludedSheets = new Set([CONFIG.TRIP_MANAGEMENT_SHEET, CONFIG.BOARDING_SHEET,
+    "RegistrationOrders", "SeatReservations", "Blacklist", "CancellationHistory", "管理員重點提醒"]);
+  ss.getSheets().forEach(travelerSheet => {
+    if (excludedSheets.has(travelerSheet.getName()) || travelerSheet.getLastRow() < 2) return;
+    const lastCol = travelerSheet.getLastColumn();
+    if (!lastCol) return;
+    const headers = travelerSheet.getRange(1, 1, 1, lastCol).getDisplayValues()[0]
+      .map(v => String(v || "").trim().replace(/[\s　]/g, ""));
+    const boardingCols = headers.map((header, colIndex) => ({header, colIndex}))
+      .filter(item => /^上車(?:點|地點)?(?:1|2|一|二)?$/.test(item.header))
+      .map(item => item.colIndex);
+    boardingCols.forEach(colIndex => {
+      const range = travelerSheet.getRange(2, colIndex + 1, travelerSheet.getLastRow() - 1, 1);
+      const values = range.getDisplayValues();
+      let changed = false;
+      values.forEach(entry => {
+        if (normalizePointName(entry[0]) === oldInput || canonical(entry[0]) === oldCanonical) {
+          entry[0] = newName;
+          changed = true;
+          updatedTravelerRows++;
+        }
+      });
+      if (changed) range.setValues(values);
+    });
+  });
+
+  // trips.json 的行程選項同步改名並去重，確保前台與後台下拉選單一致。
+  mutateGitHubTrips_(trips => trips.map(trip => {
+    if (!Array.isArray(trip.boardingPoints)) return trip;
+    const renamed = trip.boardingPoints.map(value => {
+      const raw = normalizePointName(value);
+      return raw === oldInput || canonical(raw) === oldCanonical ? newName : raw;
+    });
+    return {...trip, boardingPoints: [...new Set(renamed.filter(Boolean))]};
+  }), "Rename boarding point: " + oldInput + " -> " + newName);
+
+  refreshBoardingDropdowns();
+  SpreadsheetApp.flush();
+  return {name:newName, updatedTravelerRows, message:"上車地點已更新；既有報名名單與行程選項已同步，不會新增第二個地點"};
+}
 
 function deleteBoardingPoint(pointId) {
 
@@ -1489,8 +1612,14 @@ function getRegistrations() {
     "CancellationHistory", "管理員重點提醒"
   ]);
   const registrations = [];
-  // 旅客名單實際使用 A:O；固定讀取 15 欄，避免 getDataRange 因格式或多餘欄位擴大讀取量。
-  const DATA_COLUMNS = 16;
+  const orderCouponById = {};
+  const orderSheetForCoupons = ss.getSheetByName("RegistrationOrders");
+  if (orderSheetForCoupons && orderSheetForCoupons.getLastRow() >= 2) {
+    orderSheetForCoupons.getRange(2,1,orderSheetForCoupons.getLastRow()-1,ORDER_HEADERS_.length).getValues()
+      .forEach(order => { if (order[0] && order[18]) orderCouponById[String(order[0])] = String(order[18]); });
+  }
+  // 旅客名單讀取 A:Q，包含優惠券代碼。
+  const DATA_COLUMNS = 17;
 
   ss.getSheets().forEach(function (sheet) {
     const sheetName = sheet.getName();
@@ -1515,16 +1644,42 @@ function getRegistrations() {
     const hasTravelerHeaders = headerMap["姓名"] !== undefined ||
       (mappedTrip && (headers[0] === "編號" || headers[2] === "姓名"));
     if (!hasTravelerHeaders) return;
+    if (!headerMap["優惠券代碼"]) {
+      sheet.getRange(1,17).setValue("優惠券代碼");
+      headerMap["優惠券代碼"] = 16;
+      sheetValues[0][16] = "優惠券代碼";
+    }
 
     const col = function (name, fallback) {
       return headerMap[name] !== undefined ? headerMap[name] : fallback;
     };
+    // 後台讀取名單時順手整理舊版 day1_ 餐食字串，將結果回寫同一個「餐食需求」欄，不另建欄位。
+    const mealColumn = col("餐食需求", 10);
+    let mealColumnChanged = false;
+    for (let mealRowIndex = 1; mealRowIndex < sheetValues.length; mealRowIndex++) {
+      const oldMealText = String(sheetValues[mealRowIndex][mealColumn] || "");
+      if (/day\d+_(早餐|午餐|晚餐)|whole_trip\s*[:：]|exception_\d+\s*[:：]/i.test(oldMealText)) {
+        const normalizedMealText = normalizeLegacyMealText_(oldMealText);
+        sheetValues[mealRowIndex][mealColumn] = normalizedMealText;
+        mealColumnChanged = true;
+      }
+    }
+    if (mealColumnChanged) {
+      const normalizedValues = sheetValues.slice(1).map(row => [row[mealColumn] || ""]);
+      sheet.getRange(2, mealColumn + 1, normalizedValues.length, 1).setValues(normalizedValues);
+    }
     const hasTripIdColumn = headerMap["行程ID"] !== undefined;
     const isAmbiguousLegacySheet = legacyNameCounts[sheetName] > 1 &&
       !hasTripIdColumn && !/_([0-9a-f]{8})$/i.test(sheetName);
 
     for (let index = 1; index < sheetValues.length; index++) {
       const row = sheetValues[index];
+      const orderIdForCoupon = String(row[col("報名單號", -1)] || "").trim();
+      const savedCoupon = String(row[col("優惠券代碼", 16)] || "").trim();
+      if (!savedCoupon && orderIdForCoupon && orderCouponById[orderIdForCoupon]) {
+        row[col("優惠券代碼", 16)] = orderCouponById[orderIdForCoupon];
+        sheet.getRange(index + 1, 17).setValue(orderCouponById[orderIdForCoupon]);
+      }
       const name = row[col("姓名", 0)];
       if (!name || !String(name).trim()) continue;
 
@@ -1555,11 +1710,26 @@ function getRegistrations() {
         room: row[col("房型", 9)] || "",
         meals: row[col("餐食需求", 10)] || "",
         orderId: row[col("報名單號", -1)] || "",
-        documentType: row[col("證件類型", 15)] || "national_id"
+        documentType: row[col("證件類型", 15)] || "national_id",
+        couponCode: row[col("優惠券代碼", 16)] || ""
       });
     }
   });
 
+  const resolveBoardingAlias = value => resolveBoardingPointAlias_(value);
+  registrations.forEach(item => {
+    const old1 = String(item.boarding1 || "");
+    const old2 = String(item.boarding2 || "");
+    item.boarding1 = resolveBoardingAlias(old1);
+    item.boarding2 = resolveBoardingAlias(old2);
+    if (old1 !== item.boarding1 || old2 !== item.boarding2) {
+      const travelerSheet = ss.getSheetByName(item.sheetName);
+      if (travelerSheet && item.rowNumber >= 2) {
+        if (old1 !== item.boarding1) travelerSheet.getRange(item.rowNumber, 7).setValue(item.boarding1);
+        if (old2 !== item.boarding2) travelerSheet.getRange(item.rowNumber, 8).setValue(item.boarding2);
+      }
+    }
+  });
   return registrations;
 }
 
@@ -1743,6 +1913,12 @@ case "seatStatus":
 
         });
 
+      case "boardingPointDetails":
+        return outputResponse({ success: true, data: getAllBoardingPoints() });
+
+      case "boardingPointAliases":
+        return outputResponse({ success: true, data: getBoardingAliases_() });
+
 
       case "test":
 
@@ -1786,6 +1962,25 @@ case "seatStatus":
 }
 
 
+
+function adminUploadTripPoster_(payload) {
+  const name = String(payload.fileName || "poster").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
+  const mime = String(payload.mimeType || "");
+  if (!["image/jpeg","image/png","image/webp"].includes(mime)) throw new Error("海報格式僅支援 JPG、PNG、WebP");
+  const encoded = String(payload.data || "");
+  if (!encoded || encoded.length > 11500000) throw new Error("海報資料空白或超過 8MB 限制");
+  const s = githubTripsSettings_();
+  const ext = mime === "image/jpeg" ? "jpg" : mime.split("/")[1];
+  const safeName = name.replace(/\.[^.]+$/, "") || "poster";
+  const path = "assets/posters/" + Utilities.getUuid() + "_" + safeName + "." + ext;
+  const url = "https://api.github.com/repos/" + s.repo + "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+  const bytes = Utilities.base64Decode(encoded);
+  const response = UrlFetchApp.fetch(url, {method:"put", muteHttpExceptions:true, contentType:"application/json", headers:{Authorization:"Bearer "+s.token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}, payload:JSON.stringify({message:"Upload 囍莉旅遊 trip poster",content:Utilities.base64Encode(bytes),branch:s.branch})});
+  const status = response.getResponseCode();
+  if (status < 200 || status >= 300) throw new Error("GitHub 海報上傳失敗（HTTP "+status+"）");
+  return {url:"https://raw.githubusercontent.com/"+s.repo+"/"+s.branch+"/"+path};
+}
+
 /**************************************************
  * API：POST
  **************************************************/
@@ -1811,6 +2006,11 @@ function doPost(e) {
 
       case "adminLogin":
         result = adminLogin(payload.password);
+        break;
+
+      case "adminUploadTripPoster":
+        requireAdminToken(payload.token);
+        result = adminUploadTripPoster_(payload);
         break;
 
       case "adminGetRegistrations":
@@ -1845,6 +2045,10 @@ function doPost(e) {
       case "adminGetOrders":
         requireAdminToken(payload.token);
         result = adminGetOrders_();
+        break;
+      case "adminGetTripSeatStatus":
+        requireAdminToken(payload.token);
+        result = getSeatStatus_(payload.tripId || "", "", "");
         break;
 
       case "adminUpdatePayment":
@@ -1883,6 +2087,10 @@ function doPost(e) {
         result = holdSeatSelection_(payload.tripId, payload.seatId, payload.sessionId, false, payload.orderId);
         break;
 
+      case "replaceSeatSelection":
+        result = replaceSeatSelection_(payload.tripId, payload.oldSeatId, payload.seatId, payload.sessionId, payload.orderId);
+        break;
+
       case "migrateTrips":
         requireAdminToken(payload.token);
         result = migrateTripsToGitHub();
@@ -1904,6 +2112,11 @@ function doPost(e) {
       case "addBoardingPoint":
       case "add_boarding_point":
         result = addBoardingPoint(payload.boardingPoint || payload.point || payload.name);
+        break;
+
+      case "updateBoardingPoint":
+      case "update_boarding_point":
+        result = updateBoardingPoint(payload.originalName, payload.boardingPoint || payload.point || {});
         break;
 
       case "deleteBoardingPoint":
@@ -1956,7 +2169,7 @@ function ensureSystemSheet_(name, headers) {
   return sh;
 }
 
-const ORDER_HEADERS_ = ["orderId","tripId","tripName","travelerCount","seatIds","paymentMethod","amountDue","amountPaid","paymentStatus","createdAt","holdUntil","paidAt","cancelledAt","cancelReason","unexcusedCancel","mainName","mainPhone","identityKey"];
+const ORDER_HEADERS_ = ["orderId","tripId","tripName","travelerCount","seatIds","paymentMethod","amountDue","amountPaid","paymentStatus","createdAt","holdUntil","paidAt","cancelledAt","cancelReason","unexcusedCancel","mainName","mainPhone","identityKey","couponCode"];
 const SEAT_HEADERS_ = ["tripId","seatId","orderId","status","holdUntil","updatedAt"];
 const BLACKLIST_HEADERS_ = ["identityKey","name","phone","unexcusedCount","reason","createdAt"];
 
@@ -2045,7 +2258,7 @@ function ensureTripTravelerSheet_(trip) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const name = tripSheetName_(trip);
   let sh = ss.getSheetByName(name);
-  const headers = CONFIG.TRAVELER_HEADERS.concat(["報名單號","行程ID","付款方式","座位","證件類型"]);
+  const headers = CONFIG.TRAVELER_HEADERS.concat(["報名單號","行程ID","付款方式","座位","證件類型","優惠券代碼"]);
   if (!sh) sh = ss.insertSheet(name);
   const current = sh.getRange(1, 1, 1, headers.length).getValues()[0];
   let changed = false;
@@ -2101,24 +2314,35 @@ function cleanExpiredSeats_(tripId) {
 
 function getSeatStatus_(tripId, sessionId, orderId) {
   if (!tripId) throw new Error("缺少行程 ID");
-  // 狀態查詢只讀取資料，不必搶全域 ScriptLock，也不在每次輪詢時清理整張表。
   const sh = ensureSystemSheet_("SeatReservations", SEAT_HEADERS_);
   const now = Date.now();
   const rows = sh.getLastRow() < 2 ? [] : sh.getRange(2,1,sh.getLastRow()-1,SEAT_HEADERS_.length).getValues();
-  const result = rows
-    .filter(r => {
-      if (String(r[0]) !== String(tripId)) return false;
-      const status = String(r[3]);
-      if (status === "confirmed") return true;
-      return status === "held" && r[4] && new Date(r[4]).getTime() > now;
-    })
-    .map(r => ({
+  const latestBySeat = new Map();
+  rows.forEach(r => {
+    if (String(r[0]) !== String(tripId)) return;
+    const seatId = normalizeSeatId_(r[1]);
+    if (!seatId) return;
+    const updated = r[5] ? new Date(r[5]).getTime() : 0;
+    const prior = latestBySeat.get(seatId);
+    if (!prior || updated >= prior.updated) {
+      latestBySeat.set(seatId, {row:r, updated});
+    }
+  });
+  const result = [];
+  latestBySeat.forEach(({row:r}) => {
+    const status = String(r[3]);
+    const active = status === "confirmed" ||
+      (status === "held" && r[4] && new Date(r[4]).getTime() > now);
+    if (!active) return;
+    result.push({
       seatId: normalizeSeatId_(r[1]),
-      status: String(r[3]) === "confirmed" ? "confirmed" : "pending",
+      status: status === "confirmed" ? "confirmed" : "pending",
       holdUntil: r[4] ? new Date(r[4]).toISOString() : "",
       mine: (!!(orderId && String(r[2]) === String(orderId))) ||
-            (!!(sessionId && String(r[2]) === "TEMP:" + String(sessionId)))
-    }));
+            (!!(sessionId && String(r[2]) === "TEMP:" + String(sessionId))),
+      orderId: String(r[2] || "")
+    });
+  });
   const trip = getTripById_(tripId);
   (Array.isArray(trip.staffSeatIds) ? trip.staffSeatIds : []).forEach(seatId => {
     if (!result.some(x => x.seatId === String(seatId))) result.push({seatId:String(seatId),status:"staff",holdUntil:""});
@@ -2178,6 +2402,83 @@ function holdSeatSelection_(tripId, seatId, sessionId, selected, orderId) {
   } finally { lock.releaseLock(); }
 }
 
+/**
+ * 原子化換位：在同一把 ScriptLock 內檢查新座位、釋放舊座位並建立新暫留。
+ * 避免前端先 release 再 select 造成兩次往返與舊座位短暫殘留。
+ */
+function replaceSeatSelection_(tripId, oldSeatId, newSeatId, sessionId, orderId) {
+  if (!tripId || !newSeatId || !sessionId) throw new Error("座位資料不完整");
+  const valid = new Set(["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"]);
+  newSeatId = normalizeSeatId_(newSeatId);
+  oldSeatId = oldSeatId ? normalizeSeatId_(oldSeatId) : "";
+  if (!valid.has(newSeatId) || (oldSeatId && !valid.has(oldSeatId))) throw new Error("座位編號無效");
+  if (oldSeatId === newSeatId) return {tripId, oldSeatId, seatId:newSeatId, status:"held"};
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const trip = getTripById_(tripId);
+    const staff = new Set(Array.isArray(trip.staffSeatIds) ? trip.staffSeatIds.map(String) : []);
+    if (staff.has(newSeatId)) throw new Error("此座位為工作人員專用");
+
+    const sh = ensureSystemSheet_("SeatReservations", SEAT_HEADERS_);
+    const lastRow = sh.getLastRow();
+    const values = lastRow < 2 ? [] : sh.getRange(2,1,lastRow-1,SEAT_HEADERS_.length).getValues();
+    const tempId = "TEMP:" + String(sessionId);
+    const owners = new Set([tempId]);
+    if (orderId) owners.add(String(orderId));
+    const now = Date.now();
+    const oldRows = [];
+    const targetOwnRows = [];
+    let targetOccupiedByOther = false;
+
+    values.forEach((r, i) => {
+      if (String(r[0]) !== String(tripId)) return;
+      const seat = normalizeSeatId_(r[1]);
+      const status = String(r[3]);
+      const active = status === "confirmed" || (status === "held" && r[4] && new Date(r[4]).getTime() > now);
+      if (!active) return;
+      const owner = String(r[2]);
+      const isMine = owners.has(owner);
+      // 釋放此瀏覽器 session 名下所有舊的暫留座位，而不只依賴前端傳來的上一個座位。
+      // 這可清除快速連續換位時，前幾次操作留下的舊藍色暫留。
+      if (status === "held" && isMine && seat !== newSeatId) oldRows.push(i + 2);
+      if (seat === newSeatId) {
+        if (isMine) targetOwnRows.push(i + 2);
+        else targetOccupiedByOther = true;
+      }
+    });
+
+    if (targetOccupiedByOther) throw new Error("座位 " + newSeatId + " 剛被其他旅客選走，請改選其他座位");
+    const until = new Date(Date.now() + 5 * 60 * 1000);
+
+    // 批次釋放舊座位；不逐列呼叫 setValue。
+    if (oldRows.length) {
+      const updates = values.map(r => [r[3], r[4], r[5]]);
+      oldRows.forEach(row => {
+        updates[row - 2][0] = "released";
+        updates[row - 2][2] = new Date();
+      });
+      sh.getRange(2,4,updates.length,3).setValues(updates);
+    }
+
+    if (targetOwnRows.length) {
+      sh.getRange(targetOwnRows[0],4,1,3).setValues([["held", until, new Date()]]);
+      // 若同一 session 曾重複暫留同一座位，保留一筆，其餘釋放。
+      if (targetOwnRows.length > 1) {
+        targetOwnRows.slice(1).forEach(row => {
+          sh.getRange(row,4,1,3).setValues([["released", sh.getRange(row,5).getValue(), new Date()]]);
+        });
+      }
+    } else {
+      appendSeatReservation_(sh, tripId, newSeatId, tempId, "held", until, new Date());
+    }
+    return {tripId, oldSeatId, seatId:newSeatId, status:"held", holdUntil:until.toISOString()};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function cleanupExpiredSeatHolds() {
   const sh = ensureSystemSheet_("SeatReservations", SEAT_HEADERS_);
   if (sh.getLastRow() < 2) return;
@@ -2225,6 +2526,65 @@ function validateTravelerDocuments_(travelers) {
   });
 }
 
+/**
+ * 將旅客的全程飲食與例外餐次轉成可讀文字，避免將技術欄位 whole_trip／exception_0 寫進表格。
+ */
+function formatTravelerMealsForSheet_(mealAnswers, trip) {
+  if (!mealAnswers || typeof mealAnswers !== "object") {
+    return normalizeLegacyMealText_(String(mealAnswers || ""));
+  }
+  const lines = [];
+  if (mealAnswers.whole_trip) lines.push("飲食需求：" + String(mealAnswers.whole_trip));
+  const exceptions = Array.isArray(mealAnswers.exceptions) ? mealAnswers.exceptions : [];
+  exceptions.forEach(item => {
+    const date = String(item?.date || "").trim();
+    const meal = String(item?.meal || "").trim();
+    const diet = String(item?.diet || "").trim();
+    if (date && meal && diet && diet !== "自理") lines.push(`${date} ${meal}例外：${diet}`);
+  });
+  const legacyExceptionItems = (Array.isArray(trip?.meals) ? trip.meals : [])
+    .find(item => item && item.kind === "exceptions")?.items || [];
+  Object.keys(mealAnswers).forEach(key => {
+    const match = key.match(/^exception_(\d+)$/);
+    if (!match) return;
+    const item = legacyExceptionItems[Number(match[1])] || {};
+    const diet = String(mealAnswers[key] || "").trim();
+    if (!diet || diet === "自理") return;
+    const date = String(item.date || "").trim();
+    const meal = String(item.meal || "").trim();
+    if (date && meal) lines.push(`${date} ${meal}例外：${diet}`);
+  });
+  // 相容舊版表單的逐日欄位；若全都相同，直接折疊成飲食需求。
+  if (!lines.length) {
+    return normalizeLegacyMealText_(Object.entries(mealAnswers).map(([key,value]) => key + "：" + value).join("；"));
+  }
+  return lines.join("；");
+}
+
+/**
+ * 將舊版 day1_午餐：葷食資料轉為可讀格式。
+ * 同一批舊餐食若飲食一致，折疊成飲食需求；不同的項目保留為日期例外。
+ */
+function normalizeLegacyMealText_(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  const parts = raw.split(/[;；,，\n]+/).map(x => x.trim()).filter(Boolean);
+  const legacy = [];
+  const other = [];
+  parts.forEach(line => {
+    const match = line.match(/^day(\d+)_(早餐|午餐|晚餐)\s*[:：]\s*(.+)$/i);
+    if (match) legacy.push({day:Number(match[1]), meal:match[2], diet:match[3].trim()});
+    else other.push(line.replace(/^whole_trip\s*[:：]/i, "飲食需求：").replace(/^exception_\d+\s*[:：]/i, "例外飲食："));
+  });
+  if (!legacy.length) return other.join("；");
+  const counts = {};
+  legacy.forEach(x => counts[x.diet] = (counts[x.diet] || 0) + 1);
+  const baseDiet = Object.keys(counts).sort((a,b) => counts[b]-counts[a])[0];
+  other.unshift("飲食需求：" + baseDiet);
+  legacy.filter(x => x.diet !== baseDiet).forEach(x => other.push(`第${x.day}天${x.meal}例外：${x.diet}`));
+  return [...new Set(other)].join("；");
+}
+
 function submitRegistration(payload) {
   const travelers = payload.travelers;
   if (!Array.isArray(travelers) || !travelers.length) throw new Error("沒有旅客資料");
@@ -2270,7 +2630,8 @@ function submitRegistration(payload) {
     const orderSheet = ensureSystemSheet_("RegistrationOrders", ORDER_HEADERS_);
     const main = travelers[0] || {};
     const idKey = identityKey_(main.idNumber || main.id);
-    orderSheet.appendRow([orderId,trip.id,tripName,travelers.length,requestedSeats.join(","),paymentMethod,amountDue,0,"待付款",now,holdUntil,"","","",false,main.name||"",main.phone||"",idKey]);
+    const couponCode = String(payload.couponCode || "").trim().toUpperCase();
+    orderSheet.appendRow([orderId,trip.id,tripName,travelers.length,requestedSeats.join(","),paymentMethod,amountDue,0,"待付款",now,holdUntil,"","","",false,main.name||"",main.phone||"",idKey,couponCode]);
 
     // 暫選座位釋放合併成一次 D:F 批次寫入，不逐列呼叫 setValue。
     if (ownTempId && active.length && requestedSeats.length) {
@@ -2298,7 +2659,7 @@ function submitRegistration(payload) {
     const rows = travelers.map((t,i)=>[
       i+1,tripName,t.name||"",String(t.birthDate||t.birthday||""),t.idNumber||t.id||"",t.phone||"",
       t.boardingFirst||"",t.boardingSecond||"",t.photoConsent||payload.photoConsent||"",t.roomType||"",
-      t.meals && typeof t.meals === "object" ? Object.entries(t.meals).map(([k,v])=>k+"："+v).filter(Boolean).join("；") : String(t.meals||""),orderId,trip.id,paymentMethod,requestedSeats[i]||"",t.documentType||"national_id"]);
+      formatTravelerMealsForSheet_(t.meals, trip),orderId,trip.id,paymentMethod,requestedSeats[i]||"",t.documentType||"national_id",String(payload.couponCode||"").trim().toUpperCase()]);
     const row = travelerSheet.getLastRow()+1;
     travelerSheet.getRange(row,4,rows.length,1).setNumberFormat("@");
     travelerSheet.getRange(row,1,rows.length,rows[0].length).setValues(rows);
@@ -2357,10 +2718,13 @@ function updateRegistration_(payload) {
     const main = travelers[0] || {};
     const price = Number(trip.price || 0);
     const amountDue = price * travelers.length;
+    const couponCode = payload.couponCode !== undefined
+      ? String(payload.couponCode || "").trim().toUpperCase()
+      : String(old[18] || "");
     found.sheet.getRange(found.row,1,1,ORDER_HEADERS_.length).setValues([[
       orderId,trip.id,String(trip.title || trip.sheetName || ""),travelers.length,requestedSeats.join(","),
       paymentMethod,amountDue,Number(old[7]||0),String(old[8] || "待付款"),now,holdUntil,"","","",false,
-      main.name||"",main.phone||"",identityKey_(main.idNumber||main.id)
+      main.name||"",main.phone||"",identityKey_(main.idNumber||main.id),couponCode
     ]]);
 
     const travelerSh = ensureTripTravelerSheet_(trip);
@@ -2370,8 +2734,9 @@ function updateRegistration_(payload) {
       i+1,String(trip.title || trip.sheetName || ""),t.name||"",String(t.birthDate||t.birthday||""),
       t.idNumber||t.id||"",t.phone||"",t.boardingFirst||"",t.boardingSecond||"",
       t.photoConsent||payload.photoConsent||"",t.roomType||"",
-      t.meals && typeof t.meals==="object" ? Object.entries(t.meals).map(([k,v])=>k+"："+v).filter(Boolean).join("；") : String(t.meals||""),
-      orderId,trip.id,paymentMethod,requestedSeats[i]||"",t.documentType||"national_id"
+      formatTravelerMealsForSheet_(t.meals, trip),
+      orderId,trip.id,paymentMethod,requestedSeats[i]||"",t.documentType||"national_id",
+      String(payload.couponCode !== undefined ? payload.couponCode : (old[18] || "")).trim().toUpperCase()
     ]);
     const targetRows = [];
     existing.forEach((r,i)=>{ if(String(r[11])===orderId) targetRows.push(i+2); });
@@ -2390,7 +2755,7 @@ function updateRegistration_(payload) {
       travelerSh.getRange(start,1,writeRows.length,writeRows[0].length).setValues(writeRows);
     }
     // 若旅客人數減少，清空該報名單多出的舊旅客列，避免舊資料殘留。
-    targetRows.slice(rows.length).forEach(row => travelerSh.getRange(row,1,1,16).clearContent());
+    targetRows.slice(rows.length).forEach(row => travelerSh.getRange(row,1,1,17).clearContent());
     return {orderId,tripId:trip.id,count:travelers.length,seatIds:requestedSeats,paymentMethod,amountDue,holdUntil:holdUntil.toISOString(),message:"原報名資料已更新，沒有重複新增報名單。"};
   } finally {
     lock.releaseLock();
@@ -2401,7 +2766,7 @@ function adminGetOrders_() {
   const sh = ensureSystemSheet_("RegistrationOrders", ORDER_HEADERS_);
   if (sh.getLastRow()<2) return [];
   return sh.getRange(2,1,sh.getLastRow()-1,ORDER_HEADERS_.length).getValues().map(r=>({
-    orderId:r[0],tripId:r[1],tripName:r[2],travelerCount:r[3],seatIds:r[4],paymentMethod:r[5],amountDue:r[6],amountPaid:r[7],paymentStatus:r[8],createdAt:r[9],holdUntil:r[10],paidAt:r[11],cancelledAt:r[12],cancelReason:r[13],unexcusedCancel:r[14],mainName:r[15],mainPhone:r[16]
+    orderId:r[0],tripId:r[1],tripName:r[2],travelerCount:r[3],seatIds:r[4],paymentMethod:r[5],amountDue:r[6],amountPaid:r[7],paymentStatus:r[8],createdAt:r[9],holdUntil:r[10],paidAt:r[11],cancelledAt:r[12],cancelReason:r[13],unexcusedCancel:r[14],mainName:r[15],mainPhone:r[16],couponCode:r[18]||""
   }));
 }
 function findOrderRow_(orderId) {
