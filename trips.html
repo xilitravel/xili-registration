@@ -806,9 +806,9 @@
                 <div class="trip-photo">
 
                     ${
-                        trip.image
+                        (trip.image || trip.posterUrl || trip.poster || trip.imageUrl)
                         ?
-                        `<img src="${trip.image}" alt="${trip.title}">`
+                        `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" alt="${String(trip.title || trip.name || "行程海報").replace(/"/g, "&quot;")}" loading="lazy" onerror="this.remove();this.parentElement.textContent='🌸';">`
                         :
                         "🌸"
                     }

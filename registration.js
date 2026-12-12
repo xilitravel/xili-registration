@@ -1684,8 +1684,9 @@ registrationForm.addEventListener(
             hasSubmittedOrder = !!currentOrderId;
             seatHeldByThisTab.clear();
             saveRegistrationDraft();
-            // 報名成功後，座位狀態由後端訂單保留紀錄決定；此時已不是橘色暫選。
-            await loadSeatStatus();
+            // 先顯示報名成功，不等待額外的座位狀態查詢；狀態在背景更新。
+            // 這個 GET 不影響報名寫入結果，避免客人送出後又多等一次網路往返。
+            loadSeatStatus().catch(error => console.warn("報名完成後背景更新座位狀態失敗：", error));
 
             const registrationData = {
                 trip: {

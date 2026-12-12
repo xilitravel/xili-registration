@@ -1703,7 +1703,7 @@ function renderTrips() {
         <td><span class="trip-status-chip" style="color:#A87550!important;-webkit-text-fill-color:#A87550!important;background:#FBF2E7!important;background-color:#FBF2E7!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
-          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="false" onclick="window.toggleTripSeatStatus('${safeId}', this)">座位狀況</button>
+          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="false" >座位狀況</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
         </td>
       </tr>
@@ -1757,7 +1757,7 @@ async function toggleTripSeatStatus(tripId, button) {
       const currentPanel = currentRow?.querySelector("[data-trip-seat-panel]");
       if (!currentRow || currentRow.hidden || !currentPanel) return;
       loadTripSeatStatusPanel(tripId, currentPanel);
-    }, 2000);
+    }, 1500);
     tripSeatStatusTimers.set(String(tripId), timer);
   }
 }
@@ -1770,6 +1770,15 @@ async function refreshTripSeatStatus(tripId, button) {
 // 直接提供全域函式給行程列表的座位狀況按鈕。
 window.toggleTripSeatStatus = toggleTripSeatStatus;
 window.refreshTripSeatStatus = refreshTripSeatStatus;
+
+// 使用事件委派處理座位狀況按鈕，避免動態表格重繪後 inline onclick 失效。
+document.getElementById("tripsTableBody")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-trip-seat-toggle]");
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  toggleTripSeatStatus(button.dataset.tripSeatToggle, button);
+});
 
 // 行程列表篩選條件即時更新，不需重新讀取伺服器資料。
 ["tripSearch", "tripTypeFilter", "tripPeopleFilter", "tripMonthFilter", "tripSort"].forEach(id => {
