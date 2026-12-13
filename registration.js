@@ -1684,9 +1684,8 @@ registrationForm.addEventListener(
             hasSubmittedOrder = !!currentOrderId;
             seatHeldByThisTab.clear();
             saveRegistrationDraft();
-            // 先顯示報名成功，不等待額外的座位狀態查詢；狀態在背景更新。
-            // 這個 GET 不影響報名寫入結果，避免客人送出後又多等一次網路往返。
-            loadSeatStatus().catch(error => console.warn("報名完成後背景更新座位狀態失敗：", error));
+            // 報名資料已由伺服器確認儲存；座位狀態改為背景更新，不阻塞成功畫面。
+            loadSeatStatus().catch(error => console.warn("背景更新座位狀態失敗：", error));
 
             const registrationData = {
                 trip: {

@@ -1740,6 +1740,7 @@ async function toggleTripSeatStatus(tripId, button) {
   if (!row) return;
   if (!row.hidden) {
     row.hidden = true;
+    button?.setAttribute("aria-expanded", "false");
     button?.classList.remove("active");
     const timer = tripSeatStatusTimers.get(String(tripId));
     if (timer) clearInterval(timer);
@@ -1747,6 +1748,7 @@ async function toggleTripSeatStatus(tripId, button) {
     return;
   }
   row.hidden = false;
+  button?.setAttribute("aria-expanded", "true");
   button?.classList.add("active");
   const panel = row.querySelector("[data-trip-seat-panel]");
   if (!panel) return;
@@ -1757,7 +1759,7 @@ async function toggleTripSeatStatus(tripId, button) {
       const currentPanel = currentRow?.querySelector("[data-trip-seat-panel]");
       if (!currentRow || currentRow.hidden || !currentPanel) return;
       loadTripSeatStatusPanel(tripId, currentPanel);
-    }, 1500);
+    }, 2000);
     tripSeatStatusTimers.set(String(tripId), timer);
   }
 }
@@ -1771,13 +1773,24 @@ async function refreshTripSeatStatus(tripId, button) {
 window.toggleTripSeatStatus = toggleTripSeatStatus;
 window.refreshTripSeatStatus = refreshTripSeatStatus;
 
-// 使用事件委派處理座位狀況按鈕，避免動態表格重繪後 inline onclick 失效。
-document.getElementById("tripsTableBody")?.addEventListener("click", event => {
+// 固定 tbody 的事件委派：行程列表重新 render 後，座位按鍵仍然有效。
+document.getElementById("tripsTableBody")?.addEventListener("click", async event => {
   const button = event.target.closest("[data-trip-seat-toggle]");
   if (!button) return;
   event.preventDefault();
-  event.stopPropagation();
-  toggleTripSeatStatus(button.dataset.tripSeatToggle, button);
+  const tripId = button.getAttribute("data-trip-seat-toggle");
+  if (!tripId) return;
+  button.disabled = true;
+  try {
+    await toggleTripSeatStatus(tripId, button);
+    const row = document.getElementById(`trip-seat-status-${CSS.escape(String(tripId))}`);
+    button.setAttribute("aria-expanded", String(!!row && !row.hidden));
+  } catch (error) {
+    console.error("座位狀況展開失敗：", error);
+    alert("座位狀況讀取失敗：" + (error.message || error));
+  } finally {
+    button.disabled = false;
+  }
 });
 
 // 行程列表篩選條件即時更新，不需重新讀取伺服器資料。

@@ -808,7 +808,7 @@
                     ${
                         (trip.image || trip.posterUrl || trip.poster || trip.imageUrl)
                         ?
-                        `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" alt="${String(trip.title || trip.name || "行程海報").replace(/"/g, "&quot;")}" loading="lazy" onerror="this.remove();this.parentElement.textContent='🌸';">`
+                        `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" alt="${String(trip.title || "行程海報").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" loading="lazy" onerror="this.hidden=true">`
                         :
                         "🌸"
                     }
