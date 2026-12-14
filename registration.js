@@ -697,16 +697,18 @@ function renderTravelers() {
                     <select
                         id="travelerRoom${i}"
                         name="travelerRoom${i}"
-                        required
+                        class="xili-choice-source"
+                        aria-hidden="true"
+                        tabindex="-1"
                     >
-
                         <option value="">請選擇房型</option>
-
                         ${roomOptions.map(function(room) {
                             return `<option value="${room}">${room}</option>`;
                         }).join("")}
-
                     </select>
+                    <div class="xili-choice-group xili-room-choice" data-choice-group="room" data-select-id="travelerRoom${i}">
+                        ${roomOptions.map(room => `<button type="button" class="xili-choice-btn" data-choice-value="${String(room).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(room).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
+                    </div>
 
                 </div>
             `
@@ -769,7 +771,7 @@ function renderTravelers() {
                         aria-autocomplete="none"
                         data-lpignore="true"
                         required
-                        maxlength="9"
+                        maxlength="14"
                         placeholder="民國 84/06/24"
                         inputmode="numeric"
                         autocomplete="off"
@@ -1027,13 +1029,18 @@ function renderTravelers() {
                 <select
                     id="boardingFirst${i}"
                     name="boardingFirst${i}"
-                    required
+                    class="xili-choice-source"
+                    aria-hidden="true"
+                    tabindex="-1"
                 >
 
                     ${firstOptionsHTML}
 
                 </select>
-
+                <div class="xili-choice-group xili-boarding-choice" data-choice-group="boarding" data-select-id="boardingFirst${i}">
+                    ${boardingPoints.map(point => `<button type="button" class="xili-choice-btn" data-choice-value="${String(point).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(point).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
+                    <button type="button" class="xili-choice-btn" data-choice-value="custom">自行輸入</button>
+                </div>
 
                 <input
                     type="text"
@@ -1064,12 +1071,19 @@ function renderTravelers() {
                 <select
                     id="boardingSecond${i}"
                     name="boardingSecond${i}"
+                    class="xili-choice-source"
+                    aria-hidden="true"
+                    tabindex="-1"
                 >
 
                     ${secondOptionsHTML}
 
                 </select>
-
+                <div class="xili-choice-group xili-boarding-choice" data-choice-group="boarding" data-select-id="boardingSecond${i}">
+                    <button type="button" class="xili-choice-btn" data-choice-value="">不需要</button>
+                    ${boardingPoints.map(point => `<button type="button" class="xili-choice-btn" data-choice-value="${String(point).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(point).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
+                    <button type="button" class="xili-choice-btn" data-choice-value="custom">自行輸入</button>
+                </div>
 
                 <input
                     type="text"
@@ -1303,20 +1317,16 @@ window.birthCalendarState = window.birthCalendarState || {};
 function normalizeRocBirthDate(index) {
     const input = document.getElementById("travelerBirth" + index);
     if (!input) return;
-
-    const match = input.value.trim().match(/^0*(\d{1,3})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    const match = input.value.trim().match(/^(?:民國\s*)?0*(\d{1,4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
     if (!match) return;
-
-    const year = Number(match[1]);
+    let year = Number(match[1]);
     const month = Number(match[2]);
     const day = Number(match[3]);
-
-    if (year <= 0 || month < 1 || month > 12 || day < 1 || day > 31) return;
-
-    input.value =
-        String(year) + "/" +
-        String(month).padStart(2, "0") + "/" +
-        String(day).padStart(2, "0");
+    if (year > 1911) year -= 1911;
+    if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31) return;
+    const check = new Date(year + 1911, month - 1, day);
+    if (check.getFullYear() !== year + 1911 || check.getMonth() !== month - 1 || check.getDate() !== day) return;
+    input.value = "民國 " + String(year) + "/" + String(month).padStart(2, "0") + "/" + String(day).padStart(2, "0");
 }
 
 function toggleBirthCalendar(index) {
@@ -1330,11 +1340,12 @@ function toggleBirthCalendar(index) {
     }
 
     const textInput = document.getElementById("travelerBirth" + index);
-    const match = textInput && textInput.value.match(/^(\d{1,3})\/(\d{1,2})\/(\d{1,2})$/);
+    const match = textInput && textInput.value.match(/^(?:民國\s*)?(\d{1,4})\/(\d{1,2})\/(\d{1,2})$/);
     let year, month;
 
     if (match) {
-        year = Number(match[1]) + 1911;
+        year = Number(match[1]);
+        if (year <= 1911) year += 1911;
         month = Number(match[2]);
     } else {
         const now = new Date();
@@ -1342,7 +1353,7 @@ function toggleBirthCalendar(index) {
         month = now.getMonth() + 1;
     }
 
-    window.birthCalendarState[index] = { year, month };
+    window.birthCalendarState[index] = { year, month, era: "gregorian" };
     panel.style.display = "block";
     renderBirthCalendar(index);
 }
@@ -1354,6 +1365,8 @@ function renderBirthCalendar(index) {
 
     const year = Number(state.year);
     const month = Number(state.month);
+    const era = state.era === "roc" ? "roc" : "gregorian";
+    const shownYear = era === "roc" ? year - 1911 : year;
     const firstDay = new Date(year, month - 1, 1).getDay();
     const daysInMonth = new Date(year, month, 0).getDate();
     const today = new Date();
@@ -1382,9 +1395,13 @@ function renderBirthCalendar(index) {
 
     panel.innerHTML = `
         <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">
-            <label style="font-size:13px;color:#71334f;white-space:nowrap;">西元年</label>
-            <input type="number" min="1912" max="${today.getFullYear()}" step="1"
-                value="${year}" aria-label="輸入西元年份"
+            <select aria-label="日期顯示曆法" onchange="changeBirthCalendarEra(${index},this.value)"
+                style="min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;color:#71334f;">
+                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元</option>
+                <option value="roc" ${era==="roc"?"selected":""}>民國</option>
+            </select>
+            <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
+                value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
                 onchange="changeBirthCalendarYear(${index},this.value)"
                 onkeydown="if(event.key==='Enter'){changeBirthCalendarYear(${index},this.value)}"
                 style="width:105px;min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;">
@@ -1404,15 +1421,26 @@ function renderBirthCalendar(index) {
         </div>`;
 }
 
+function changeBirthCalendarEra(index, era) {
+    if (!window.birthCalendarState[index]) return;
+    window.birthCalendarState[index].era = era === "roc" ? "roc" : "gregorian";
+    renderBirthCalendar(index);
+}
+
 function changeBirthCalendarYear(index, value) {
-    const year = Number(value);
+    const state = window.birthCalendarState[index];
+    if (!state) return;
+    let year = Number(value);
     const currentYear = new Date().getFullYear();
+    if (state.era === "roc") year += 1911;
     if (!Number.isInteger(year) || year < 1912 || year > currentYear) {
-        alert("請輸入 1912 到 " + currentYear + " 之間的西元年份。");
+        alert(state.era === "roc"
+            ? "請輸入有效民國年份（1 到 " + (currentYear - 1911) + "）。"
+            : "請輸入 1912 到 " + currentYear + " 之間的西元年份。");
         renderBirthCalendar(index);
         return;
     }
-    window.birthCalendarState[index].year = year;
+    state.year = year;
     renderBirthCalendar(index);
 }
 
@@ -1431,7 +1459,7 @@ function selectBirthCalendarDate(index, year, month, day) {
     if (!textInput || rocYear <= 0) return;
 
     textInput.value =
-        String(rocYear) + "/" +
+        "民國 " + String(rocYear) + "/" +
         String(month).padStart(2, "0") + "/" +
         String(day).padStart(2, "0");
 
@@ -1476,6 +1504,7 @@ function collectTravelerData() {
         if (docHint) { docHint.hidden = true; docHint.textContent = ""; }
 
 
+        normalizeRocBirthDate(i);
         const travelerBirth = document.getElementById(
             "travelerBirth" + i
         ).value;
@@ -1501,9 +1530,11 @@ function collectTravelerData() {
 
 
         if (boardingFirst === "custom") {
-
             boardingFirst = boardingFirstCustom;
-
+        }
+        if (!boardingFirst) throw new Error(`第 ${i} 位旅客尚未選擇第一上車地點。`);
+        if (document.getElementById("boardingFirst" + i).value === "custom" && !boardingFirstCustom) {
+            throw new Error(`第 ${i} 位旅客請填寫自行輸入的第一上車地點。`);
         }
 
 
@@ -1522,9 +1553,10 @@ function collectTravelerData() {
 
 
         if (boardingSecond === "custom") {
-
             boardingSecond = boardingSecondCustom;
-
+        }
+        if (document.getElementById("boardingSecond" + i).value === "custom" && !boardingSecondCustom) {
+            throw new Error(`第 ${i} 位旅客請填寫自行輸入的第二上車地點。`);
         }
 
 
@@ -1539,6 +1571,7 @@ function collectTravelerData() {
         const roomType = roomElement
             ? roomElement.value
             : "";
+        if (roomElement && !roomType) throw new Error(`第 ${i} 位旅客尚未選擇房型。`);
 
 
         /* =========================
@@ -1627,6 +1660,9 @@ registrationForm.addEventListener(
         const confirmData = document.getElementById("confirmData").checked;
 
         // 將目前表單資料轉成 Code.gs submitRegistration 所需格式
+        const selectedPaymentMethod = document.getElementById("paymentMethod")?.value || "";
+        if (!selectedPaymentMethod) throw new Error("請選擇繳費方式。");
+
         const payload = {
             action: hasSubmittedOrder && currentOrderId ? "updateRegistration" : "submitRegistration",
             orderId: hasSubmittedOrder ? currentOrderId : "",
@@ -1634,7 +1670,7 @@ registrationForm.addEventListener(
             tripId: selectedTrip.id,
             tripName: selectedTrip.sheetName || selectedTrip.title,
             seatIds: selectedSeatIds,
-            paymentMethod: document.getElementById("paymentMethod").value,
+            paymentMethod: selectedPaymentMethod,
             couponCode: (document.getElementById("couponCode")?.value || "").trim().toUpperCase(),
             peopleCount: peopleCount,
             travelers: travelers.map(function(traveler) {
@@ -1684,8 +1720,8 @@ registrationForm.addEventListener(
             hasSubmittedOrder = !!currentOrderId;
             seatHeldByThisTab.clear();
             saveRegistrationDraft();
-            // 報名已由伺服器成功寫入；座位狀態改為背景刷新，不再多等一次 API 才顯示完成。
-            loadSeatStatus().catch(error => console.warn("背景刷新座位狀態失敗：", error));
+            // 報名成功後不等待第二次座位查詢，先顯示已成功儲存的結果，再背景更新座位圖。
+            loadSeatStatus().catch(error => console.warn("背景更新座位狀態失敗：", error));
 
             const registrationData = {
                 trip: {
@@ -2142,3 +2178,30 @@ document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible") loadSeatStatus();
 });
 startSeatStatusSync();
+
+// 囍莉旅遊：按鈕式選項。保留原 select 作為資料來源，按鈕只負責選取。
+document.addEventListener("click", function(event) {
+    const button = event.target.closest(".xili-choice-btn");
+    if (!button) return;
+    const group = button.closest(".xili-choice-group");
+    if (!group) return;
+    const select = document.getElementById(group.dataset.selectId || "");
+    if (!select) return;
+    select.value = button.dataset.choiceValue ?? "";
+    select.dispatchEvent(new Event("change", {bubbles:true}));
+    group.querySelectorAll(".xili-choice-btn").forEach(item => {
+        item.classList.toggle("is-selected", item === button);
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+    });
+});
+document.addEventListener("change", function(event) {
+    const select = event.target;
+    if (!select || !select.id) return;
+    const group = document.querySelector(`.xili-choice-group[data-select-id="${CSS.escape(select.id)}"]`);
+    if (!group) return;
+    group.querySelectorAll(".xili-choice-btn").forEach(button => {
+        const selected = (button.dataset.choiceValue ?? "") === select.value;
+        button.classList.toggle("is-selected", selected);
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+});

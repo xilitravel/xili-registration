@@ -30,6 +30,24 @@
 /* 12-5 位於第 14 列中央欄，與 12-1、12-2、12-3、12-4 同一排 */.seat-map .aisle{background:#e7efff;border:1px solid #9fb3d8;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:bold;letter-spacing:8px;color:#805064}.seat-map .door{background:#e7efff;border:1px solid #9fb3d8;color:#17243b;display:flex;align-items:center;justify-content:center;font-weight:bold;min-height:38px}.seat-map .door.front{font-size:22px}.seat-map .door.safety,.seat-map .door.middle{font-size:22px}.seat-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.seat-legend span:before{content:'';display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px;background:#980d20}.seat-legend .chosen:before{background:#e99a20}.seat-legend .pending-legend:before{background:#bde0fe!important;border:1px solid #91c5f4;box-sizing:border-box}.seat-legend .unavailable:before{background:#777}.payment-info{background:#fff5fa;border:1px solid #f0c8dc;border-radius:12px;padding:16px;line-height:1.9}.payment-info a{overflow-wrap:anywhere}
 @media(max-width:560px){.seat-map{gap:3px}.seat-map button{font-size:11px;min-height:31px;padding:3px 1px}.seat-map .door{font-size:12px}}
 </style>
+
+<style id="xili-choice-buttons-20261214">
+.xili-choice-source{
+  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+.xili-choice-group{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 4px}
+.xili-choice-btn{
+  appearance:none;border:1px solid #e6dce1;border-radius:999px;background:#fff;color:#51434a;
+  padding:10px 17px;min-height:42px;font:inherit;font-size:15px;font-weight:650;line-height:1.25;
+  box-shadow:0 2px 5px rgba(90,55,70,.08);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s;
+}
+.xili-choice-btn:hover{border-color:#c889a5;background:#fff5f9}
+.xili-choice-btn.is-selected{color:#fff;background:#984d70;border-color:#984d70;box-shadow:0 3px 8px rgba(152,77,112,.2)}
+.xili-payment-choice{margin-top:9px}.xili-boarding-choice{margin-top:8px}
+@media(max-width:600px){.xili-choice-btn{padding:9px 13px;min-height:40px;font-size:14px}}
+</style>
+
 </head>
 
 
@@ -295,7 +313,7 @@
                 <section class="card">
                   <h2>⑥ 繳費方式</h2>
                   <div class="form-group"><label for="paymentMethod">請選擇繳費方式 <span class="required">*</span></label>
-                    <select id="paymentMethod" name="paymentMethod" required><option value="">請選擇</option><option value="銀行轉帳">銀行轉帳</option><option value="面交繳費">面交繳費</option><option value="LINE Pay">LINE Pay</option></select></div>
+                    <select id="paymentMethod" name="paymentMethod" class="xili-choice-source" aria-required="true"><option value="">請選擇</option><option value="銀行轉帳">銀行轉帳</option><option value="面交繳費">面交繳費</option><option value="LINE Pay">LINE Pay</option></select><div class="xili-choice-group xili-payment-choice" data-choice-group="payment" data-select-id="paymentMethod"><button type="button" class="xili-choice-btn" data-choice-value="銀行轉帳">銀行轉帳</button><button type="button" class="xili-choice-btn" data-choice-value="面交繳費">現場現金</button><button type="button" class="xili-choice-btn" data-choice-value="LINE Pay">LINE Pay</button></div></div>
                   <div class="form-group coupon-code-group">
                     <label for="couponCode">優惠券代碼（選填）</label>
                     <input type="text" id="couponCode" name="couponCode" maxlength="40"
@@ -610,7 +628,7 @@
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261213-v40"></script>
+    <script src="registration.js?v=20261214-v40"></script>
 
 
 

@@ -1442,7 +1442,8 @@ tripForm.addEventListener("submit", async event => {
         .map(item => item.trim())
         .filter(Boolean),
 
-    image: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || ""),
+    image: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
+    posterUrl: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
     staffSeatIds: getStaffSeatIds()
 
   };
@@ -1606,11 +1607,19 @@ function getTripRegisteredCount(trip) {
 function renderTrips() {
   const tbody = document.getElementById("tripsTableBody");
   if (!tbody) return;
-  // 先記住已展開的座位面板；後台定時更新行程資料重畫 tbody 時，不可把面板清掉。
+
+  // 重繪前記住已展開的行程；輪詢更新時保留座位狀況面板。
+  const expandedSeatRows = Array.from(tbody.querySelectorAll(".trip-seat-status-row:not([hidden])"));
   const expandedSeatTripIds = new Set(
-    Array.from(tbody.querySelectorAll(".trip-seat-status-row:not([hidden])"))
-      .map(row => row.id.replace(/^trip-seat-status-/, ""))
+    expandedSeatRows.map(row => String(row.id || "").replace(/^trip-seat-status-/, ""))
   );
+  const expandedSeatPanelContent = new Map(
+    expandedSeatRows.map(row => [
+      String(row.id || "").replace(/^trip-seat-status-/, ""),
+      row.querySelector("[data-trip-seat-panel]")?.innerHTML || "正在更新座位狀況…"
+    ])
+  );
+
 
   const search = (document.getElementById("tripSearch")?.value || "").trim().toLowerCase();
   const typeFilter = document.getElementById("tripTypeFilter")?.value || "";
@@ -1699,7 +1708,7 @@ function renderTrips() {
     const safeId = escapeHTML(id);
     return `
       <tr class="trip-list-row">
-        <td>${trip.image ? `<img class="trip-list-poster-thumb" src="${escapeHTML(trip.image)}" alt="" loading="lazy" onerror="this.hidden=true">` : ""}<strong class="trip-name-text" style="color:#B96F8C!important;-webkit-text-fill-color:#B96F8C!important;background:#FEEBF1!important;background-color:#FEEBF1!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(name)}</strong></td>
+        <td>${(trip.image || trip.posterUrl || trip.poster || trip.imageUrl) ? `<img class="trip-list-poster-thumb" src="${escapeHTML(trip.image || trip.posterUrl || trip.poster || trip.imageUrl)}" alt="" loading="lazy" onerror="this.hidden=true">` : ""}<strong class="trip-name-text" style="color:#B96F8C!important;-webkit-text-fill-color:#B96F8C!important;background:#FEEBF1!important;background-color:#FEEBF1!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(name)}</strong></td>
         <td><span class="trip-formation-chip" style="color:#638B70!important;-webkit-text-fill-color:#638B70!important;background:#F1F7F2!important;background-color:#F1F7F2!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(formationDateDisplay)}</span></td>
         <td><span class="trip-date-chip" style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:#F2F6FC!important;background-color:#F2F6FC!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;"><small style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${dateParts ? `${dateParts[1]} 年` : "出發日期"}</small><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${escapeHTML(dateDisplay)}</strong></span></td>
         <td><span class="trip-type-chip" style="color:#8C70AD!important;-webkit-text-fill-color:#8C70AD!important;background:#F8F0F9!important;background-color:#F8F0F9!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(type || "未設定")}</span></td>
@@ -1708,33 +1717,19 @@ function renderTrips() {
         <td><span class="trip-status-chip" style="color:#A87550!important;-webkit-text-fill-color:#A87550!important;background:#FBF2E7!important;background-color:#FBF2E7!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
-          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="false" onclick="window.toggleTripSeatStatus('${safeId}', this)">座位狀況</button>
+          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="${expandedSeatTripIds.has(id) ? "true" : "false"}">座位狀況</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
         </td>
       </tr>
-      <tr class="trip-seat-status-row" id="trip-seat-status-${safeId}" hidden>
-        <td colspan="8"><div class="trip-seat-status-panel" data-trip-seat-panel>載入座位狀況中…</div></td>
+      <tr class="trip-seat-status-row" id="trip-seat-status-${safeId}" ${expandedSeatTripIds.has(id) ? "" : "hidden"}>
+        <td colspan="8"><div class="trip-seat-status-panel" data-trip-seat-panel>${expandedSeatPanelContent.get(id) || "載入座位狀況中…"}</div></td>
       </tr>`;
   }).join("");
-
-  // 還原座位狀況面板的展開狀態；既有輪詢計時器會繼續更新，不再因列表重畫而消失。
-  expandedSeatTripIds.forEach(tripId => {
-    const row = document.getElementById(`trip-seat-status-${CSS.escape(String(tripId))}`);
-    const button = tbody.querySelector(`[data-trip-seat-toggle="${CSS.escape(String(tripId))}"]`);
-    if (!row) return;
-    row.hidden = false;
-    button?.classList.add("active");
-    button?.setAttribute("aria-expanded", "true");
-    const panel = row.querySelector("[data-trip-seat-panel]");
-    if (panel) loadTripSeatStatusPanel(tripId, panel);
-  });
 }
 
 const tripSeatStatusTimers = new Map();
 async function loadTripSeatStatusPanel(tripId, panel) {
-  if (!panel || panel.dataset.loading === "1") return;
-  panel.dataset.loading = "1";
-  if (!panel.dataset.loaded) panel.textContent = "正在連線讀取遊覽車選位狀況…";
+  panel.textContent = "正在讀取目前選位狀況…";
   try {
     if (!adminToken) throw new Error("管理員登入已逾時，請重新登入後再查看座位狀況。");
     const status = await apiPost({action:"adminGetTripSeatStatus", token:adminToken, tripId:String(tripId)});
@@ -1751,9 +1746,7 @@ async function loadTripSeatStatusPanel(tripId, panel) {
     panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" data-trip-seat-refresh="${escapeHTML(String(tripId))}" onclick="window.refreshTripSeatStatus('${escapeHTML(String(tripId))}', this)">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 2 秒自動同步一次，也可手動立即更新。</p>`;
     panel.dataset.loaded = "1";
   } catch (error) {
-    panel.textContent = "座位狀況連線失敗：" + (error.message || error) + "。請確認後台登入狀態與 Apps Script 部署版本。";
-  } finally {
-    delete panel.dataset.loading;
+    panel.textContent = "座位狀況讀取失敗：" + (error.message || error);
   }
 }
 async function toggleTripSeatStatus(tripId, button) {
@@ -1780,7 +1773,7 @@ async function toggleTripSeatStatus(tripId, button) {
       const currentPanel = currentRow?.querySelector("[data-trip-seat-panel]");
       if (!currentRow || currentRow.hidden || !currentPanel) return;
       loadTripSeatStatusPanel(tripId, currentPanel);
-    }, 2000);
+    }, 1000);
     tripSeatStatusTimers.set(String(tripId), timer);
   }
 }
@@ -1792,6 +1785,25 @@ async function refreshTripSeatStatus(tripId, button) {
 
 // 直接提供全域函式給行程列表的座位狀況按鈕。
 window.toggleTripSeatStatus = toggleTripSeatStatus;
+
+// xili-seat-toggle-delegation：固定 tbody 上的事件委派，列表重繪後按鍵仍有效。
+document.getElementById("tripsTableBody")?.addEventListener("click", async event => {
+  const button = event.target.closest("[data-trip-seat-toggle]");
+  if (!button) return;
+  event.preventDefault();
+  const tripId = button.getAttribute("data-trip-seat-toggle");
+  if (!tripId || button.dataset.loading === "1") return;
+  button.dataset.loading = "1";
+  try {
+    await toggleTripSeatStatus(tripId, button);
+  } catch (error) {
+    console.error("讀取座位狀況失敗", error);
+    alert("座位狀況讀取失敗：" + (error.message || error));
+  } finally {
+    delete button.dataset.loading;
+  }
+});
+
 window.refreshTripSeatStatus = refreshTripSeatStatus;
 
 // 行程列表篩選條件即時更新，不需重新讀取伺服器資料。
@@ -2184,14 +2196,6 @@ function syncRegistrationFilterOptions() {
     const raw = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
     return safeText(Array.isArray(raw) ? raw.map(v => typeof v === "object" ? (v.name ?? v.type ?? v.meal ?? "") : v).join("、") : raw);
   };
-  // 每次重建篩選器前，先把已報名資料中的舊上車點名稱轉成目前正式名稱。
-  // 避免 loadBoardingLocations 與 loadRegistrations 並行完成時，舊名稱又被帶回畫面。
-  (Array.isArray(registrationData) ? registrationData : []).forEach(item => {
-    item.boarding1 = canonicalBoarding(item.boarding1);
-    item.boarding2 = canonicalBoarding(item.boarding2);
-    item.boardingPoint = canonicalBoarding(item.boardingPoint);
-    item.boarding = canonicalBoarding(item.boarding);
-  });
   const boardingValues = [];
   (Array.isArray(boardingData) ? boardingData : []).forEach(point => {
     const name = typeof point === "string" ? point : (point?.name ?? point?.location ?? point?.boardingName ?? "");
@@ -2400,12 +2404,6 @@ function renderRegistrations() {
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
         <td><span class="reg-field-pill reg-consent-pill">${escapeHTML(item.photoConsent)}</span></td>
         <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
-        <td class="registration-detail-meal-cell">${(() => {
-          const rawMeal = item.meals ?? item.meal ?? item.food ?? item.diet ?? item["餐食需求"] ?? item["餐食"] ?? "";
-          const textMeal = formatRegistrationMealText(rawMeal);
-          return textMeal.split(/[;；,，\\n]+/).map(line => line.trim()).filter(Boolean).map(line => `<div class="registration-meal-line">${escapeHTML(line)}</div>`).join("");
-        })()}</td>
-        <td>${item.couponCode ? `<span class="reg-field-pill reg-coupon-pill">${escapeHTML(item.couponCode)}</span>` : "—"}</td>
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
@@ -2418,8 +2416,8 @@ function renderRegistrations() {
         <td colspan="4"><div class="registration-detail-wrap">
           <div class="registration-detail-label">👥 報名名單｜${escapeHTML(group.name)}</div>
           <table class="registration-detail-table">
-            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th><th>優惠券代碼</th></tr></thead>
-            <tbody>${details || '<tr><td colspan="10" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
+            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th></tr></thead>
+            <tbody>${details || '<tr><td colspan="8" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
           </table>
         </div></td>
       </tr>`;
