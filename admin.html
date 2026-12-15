@@ -1178,7 +1178,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
 
               <div class="admin-form-group full-width">
                 <label>遊覽車工作人員專用座位（每團獨立設定）</label>
-                <p class="admin-help">勾選後，該團旅客無法選擇這些座位；未勾選的座位照常開放。儲存行程後，前台座位表約 3 秒內自動同步，無須重新整理。</p>
+                <p class="admin-help">空位可直接勾選／取消為工作人員專用。要幫旅客改位：點一下已占用座位選取，再點空位完成移動；再次點同一個已選取座位即可取消該座位。已付款與待付款都能調整，會同步更新 Google 試算表與前台座位表。</p>
                 <div id="tripStaffSeats" class="admin-checkbox-group"></div>
               </div>
 
@@ -1612,7 +1612,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v46"></script>
+  <script src="admin.js?v=20261216-v47"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4429,6 +4429,87 @@ html body section#registrations .registration-list-table-wrapper>table.registrat
     flex-basis:300px!important;height:300px!important;min-height:300px!important;max-height:300px!important;
   }
   #tripStaffSeats.admin-seat-map .admin-seat-option{min-height:56px!important;padding:4px!important}
+}
+</style>
+
+
+<style id="xili-v47-seat-direct-control-and-sticky-detail">
+/* 後台座位圖固定 14 列高度，避免每一欄被撐成長條；座位編號維持白字。 */
+#tripStaffSeats.admin-seat-map{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:repeat(14,46px)!important;grid-auto-rows:46px!important;
+  align-items:stretch!important;align-content:start!important;gap:4px!important;
+  min-height:0!important;height:auto!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option{
+  display:flex!important;align-self:stretch!important;justify-self:stretch!important;
+  width:auto!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+  box-sizing:border-box!important;padding:3px 5px!important;overflow:hidden!important;
+  flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;border-radius:9px!important;cursor:pointer!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;margin:0!important;white-space:nowrap!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name b{
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  font-size:15px!important;font-weight:900!important;line-height:1.15!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name input{margin:0!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-occupancy{
+  display:block!important;flex:none!important;margin:0!important;text-align:center!important;
+  color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+  font-size:10px!important;font-weight:800!important;line-height:1!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-confirmed{
+  background:#648B72!important;border:1px solid #557A62!important;color:#FFFFFF!important;cursor:pointer!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-pending{
+  background:#C18A32!important;border:1px solid #A97625!important;color:#FFFFFF!important;cursor:pointer!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-staff-selected{
+  background:#315B91!important;border:1px solid #274C7C!important;color:#FFFFFF!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-admin-edit-source{
+  outline:4px solid #F2B84B!important;outline-offset:1px!important;z-index:5!important;
+  box-shadow:0 0 0 5px rgba(242,184,75,.22)!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.is-saving{opacity:.55!important;pointer-events:none!important}
+
+/* 展開報名名單使用自己的捲動區，欄位表頭固定在明細框最上方。 */
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap{
+  display:block!important;position:relative!important;width:100%!important;
+  height:360px!important;min-height:360px!important;max-height:360px!important;
+  overflow:auto!important;overscroll-behavior:contain!important;
+  padding:0!important;margin:0!important;scrollbar-gutter:stable!important;
+  background:#FFFFFF!important;border:1px solid #D7E1F0!important;border-radius:0 0 12px 12px!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap .registration-detail-label{
+  position:relative!important;z-index:1!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table{
+  width:max-content!important;min-width:100%!important;table-layout:fixed!important;
+  border-collapse:separate!important;border-spacing:0!important;margin:0!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead{
+  position:static!important;display:table-header-group!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead>tr>th{
+  position:sticky!important;top:0!important;z-index:60!important;
+  background:#CAD9F0!important;background-color:#CAD9F0!important;
+  color:#172B49!important;-webkit-text-fill-color:#172B49!important;
+  font-size:15px!important;font-weight:900!important;line-height:1.3!important;
+  padding:13px 8px!important;white-space:nowrap!important;
+  border-bottom:1px solid #AFC3E3!important;
+}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>tbody>tr>td{
+  vertical-align:middle!important;
+}
+@media(max-width:760px){
+  html body section#registrations .registration-list-table-wrapper .registration-detail-wrap{height:300px!important;min-height:300px!important;max-height:300px!important}
+  #tripStaffSeats.admin-seat-map{grid-template-rows:repeat(14,42px)!important;grid-auto-rows:42px!important}
+  #tripStaffSeats.admin-seat-map .admin-seat-option{height:42px!important;min-height:42px!important;max-height:42px!important}
 }
 </style>
 

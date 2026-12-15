@@ -1650,6 +1650,11 @@ registrationForm.addEventListener(
         }
 
         const peopleCount = Number(peopleCountSelect.value);
+        if (selectedSeatIds.length !== peopleCount) {
+            alert(`請為 ${peopleCount} 位旅客各選擇一個座位，目前已選 ${selectedSeatIds.length} 個。`);
+            document.getElementById("seatMap")?.scrollIntoView({behavior:"smooth",block:"center"});
+            return;
+        }
         let travelers;
         try { travelers = collectTravelerData(); }
         catch (validationError) { alert(validationError.message); return; }

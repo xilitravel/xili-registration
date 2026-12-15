@@ -461,6 +461,7 @@ async function loadTrips() {
   renderDashboardTripList();
   renderDashboardRecentTrips();
   updateTripLastUpdated();
+  refreshTripRegistrationCountsInBackground();
 
   } catch (error) {
     updateTripLastUpdated("error", error);
@@ -479,19 +480,7 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
   button.innerHTML = '<span aria-hidden="true">↻</span> 更新中…';
   try {
     // 只讀取各行程工作表的「姓名」欄計數，不下載完整名單與身分證等個資。
-    const tripsForCount = (Array.isArray(tripsData) ? tripsData : []).map(trip => ({
-      id: String(trip.id || trip.tripId || ""),
-      name: String(trip.name || trip.title || ""),
-      date: String(trip.date || ""),
-      sheetName: String(trip.sheetName || "")
-    }));
-    const counts = await apiPost({
-      action: "adminGetTripRegistrationCounts",
-      token: adminToken,
-      trips: tripsForCount
-    });
-    tripRegistrationCountOverrides = counts || {};
-    renderTrips();
+    await refreshTripRegistrationCountsInBackground(true);
   } catch (error) {
     console.error("報名資料即時更新失敗：", error);
     alert("報名資料更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
@@ -1214,6 +1203,7 @@ const ADMIN_SEAT_IDS = ["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3
 let tripEditorSeatStatusTimer = null;
 let tripEditorSeatStatusTripId = "";
 let tripEditorSeatStatusMap = new Map();
+let adminSeatEditSourceId = "";
 
 function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusMap) {
   const root = document.getElementById("tripStaffSeats");
@@ -1263,17 +1253,15 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
     const classes = [
       "admin-seat-option",
       isPassenger ? (status.status === "confirmed" ? "seat-occupied-confirmed" : "seat-occupied-pending") : "",
-      isStaff ? "seat-staff-selected" : ""
+      isStaff ? "seat-staff-selected" : "",
+      adminSeatEditSourceId === String(id) ? "seat-admin-edit-source" : ""
     ].filter(Boolean).join(" ");
     const checked = isStaff ? "checked" : "";
     const disabled = isPassenger ? "disabled" : "";
     const title = statusLabel ? `${id}｜${statusLabel}` : id;
-    const moveButton = isPassenger
-      ? `<button type="button" class="admin-seat-move-btn" data-seat-id="${id}" title="調整此座位">改位</button>`
-      : "";
-    return `<div class="${classes}" style="grid-column:${column};grid-row:${row}" title="${escapeHTML(title)}">
+    return `<div class="${classes}" data-seat-id="${id}" data-passenger-seat="${isPassenger ? "true" : "false"}" style="grid-column:${column};grid-row:${row}" title="${escapeHTML(title)}">
       <label class="admin-seat-name"><input type="checkbox" class="staff-seat-option" value="${id}" ${checked} ${disabled}><b>${id}</b></label>
-      ${statusLabel ? `<small class="admin-seat-occupancy">${statusLabel}</small>` : ""}${moveButton}
+      ${statusLabel ? `<small class="admin-seat-occupancy">${statusLabel}</small>` : ""}
     </div>`;
   }).join("");
 
@@ -1311,34 +1299,64 @@ function getStaffSeatIds() {
 }
 renderStaffSeatOptions();
 
-// 管理員可直接從行程座位圖調整已占用座位；繳費與未繳費皆可，後端會同步更新訂單、座位表及旅客工作表。
+// 管理員直接點座位即可操作：點已占用座位選取來源，再點空位完成移動；
+// 再點一次已選取的來源座位即可取消該座位。空位在未選取來源時仍可勾選為工作人員專用。
 document.getElementById("tripStaffSeats")?.addEventListener("click", async event => {
-  const button = event.target.closest(".admin-seat-move-btn");
-  if (!button) return;
+  const card = event.target.closest(".admin-seat-option[data-seat-id]");
+  if (!card) return;
+  const seatId = String(card.dataset.seatId || "");
+  const isPassenger = card.dataset.passengerSeat === "true";
+  const tripId = String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || "");
+  if (!tripId || !seatId) return;
+
+  // 點擊 checkbox 本身時保留原生勾選行為；乘客座位的 checkbox 為 disabled。
+  if (event.target.matches("input.staff-seat-option")) return;
   event.preventDefault();
   event.stopPropagation();
-  const fromSeatId = String(button.dataset.seatId || "");
-  const tripId = String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || "");
-  if (!tripId || !fromSeatId) return;
-  const toSeatId = window.prompt(`目前座位：${fromSeatId}\n請輸入要改到的空位（例如 3-2）：`, "");
-  if (toSeatId === null) return;
-  const normalized = toSeatId.trim();
-  if (!ADMIN_SEAT_IDS.includes(normalized)) {
-    alert("座位格式不正確，請輸入座位表上的編號，例如 3-2。");
+
+  if (isPassenger) {
+    if (!adminSeatEditSourceId) {
+      adminSeatEditSourceId = seatId;
+      renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
+      return;
+    }
+    if (adminSeatEditSourceId === seatId) {
+      const source = adminSeatEditSourceId;
+      card.classList.add("is-saving");
+      try {
+        await apiPost({action:"adminClearTripSeat", token:adminToken, tripId, seatId:source});
+        adminSeatEditSourceId = "";
+        await refreshTripEditorSeatOccupancy(tripId);
+      } catch (error) {
+        alert("取消座位失敗：" + (error?.message || "請稍後再試"));
+      } finally { card.classList.remove("is-saving"); }
+      return;
+    }
+    // 點到另一個已占用座位，改以該座位作為新的移動來源。
+    adminSeatEditSourceId = seatId;
+    renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
     return;
   }
-  if (normalized === fromSeatId) return;
-  button.disabled = true;
-  button.textContent = "處理中";
-  try {
-    await apiPost({action:"adminMoveTripSeat", token:adminToken, tripId, fromSeatId, toSeatId:normalized});
-    await refreshTripEditorSeatOccupancy(tripId);
-    alert(`已將座位 ${fromSeatId} 調整為 ${normalized}，報名單及 Google 試算表已同步。`);
-  } catch (error) {
-    alert("調整座位失敗：" + (error?.message || "請稍後再試"));
-  } finally {
-    button.disabled = false;
-    button.textContent = "改位";
+
+  if (adminSeatEditSourceId) {
+    const fromSeatId = adminSeatEditSourceId;
+    card.classList.add("is-saving");
+    try {
+      await apiPost({action:"adminMoveTripSeat", token:adminToken, tripId, fromSeatId, toSeatId:seatId});
+      adminSeatEditSourceId = "";
+      await refreshTripEditorSeatOccupancy(tripId);
+    } catch (error) {
+      alert("更動座位失敗：" + (error?.message || "請稍後再試"));
+    } finally { card.classList.remove("is-saving"); }
+    return;
+  }
+
+  // 沒有待移動旅客時，點空位直接切換工作人員專用設定。
+  const checkbox = card.querySelector("input.staff-seat-option");
+  if (checkbox && !checkbox.disabled) {
+    checkbox.checked = !checkbox.checked;
+    checkbox.dispatchEvent(new Event("change", {bubbles:true}));
+    renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
   }
 });
 
@@ -1361,6 +1379,7 @@ document.getElementById("addTripBtn")
     tripEditorSeatStatusTimer = null;
     tripEditorSeatStatusTripId = "";
     tripEditorSeatStatusMap = new Map();
+    adminSeatEditSourceId = "";
     renderStaffSeatOptions([], new Map());
 
     document.getElementById("tripDays").value = 1;
@@ -1662,6 +1681,30 @@ tripForm.addEventListener("submit", async event => {
 
 // 快速更新專用：只更新每個行程的報名人數，不必重新下載整份旅客個資。
 let tripRegistrationCountOverrides = null;
+let lastTripCountRefreshAt = 0;
+let tripCountRefreshPromise = null;
+
+function refreshTripRegistrationCountsInBackground(force = false) {
+  if (!adminToken || !Array.isArray(tripsData) || !tripsData.length) return;
+  const now = Date.now();
+  if (tripCountRefreshPromise) return tripCountRefreshPromise;
+  if (!force && now - lastTripCountRefreshAt < 12000) return;
+  lastTripCountRefreshAt = now;
+  const descriptors = tripsData.map(trip => ({
+    id:String(trip.tripId || trip.id || ""),
+    name:String(trip.name || trip.title || ""),
+    date:String(trip.date || ""),
+    sheetName:String(trip.sheetName || "")
+  }));
+  tripCountRefreshPromise = apiPost({action:"adminGetTripRegistrationCounts", token:adminToken, trips:descriptors})
+    .then(counts => {
+      tripRegistrationCountOverrides = counts || {};
+      renderTrips();
+    })
+    .catch(error => console.warn("背景更新行程報名人數失敗：", error))
+    .finally(() => { tripCountRefreshPromise = null; });
+  return tripCountRefreshPromise;
+}
 
 function getTripRegisteredCount(trip) {
   const id = String(trip.tripId || trip.id || "");
@@ -1896,6 +1939,7 @@ function editTrip(id) {
       .join("\n");
 
 
+  adminSeatEditSourceId = "";
   renderStaffSeatOptions(trip.staffSeatIds || [], new Map());
   startTripEditorSeatSync(id);
 
@@ -2792,3 +2836,8 @@ tripFormCard.style.display = "none";
 
 // 登入前不載入任何後台資料
 initializeAdminLock();
+
+// 行程人數自動同步：管理後台開啟時每 15 秒更新一次，不需手動按即時更新。
+setInterval(() => {
+  if (document.visibilityState === "visible") refreshTripRegistrationCountsInBackground(true);
+}, 15000);
