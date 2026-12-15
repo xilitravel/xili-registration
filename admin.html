@@ -4269,6 +4269,49 @@ html body #registrations .registration-list-table-wrapper .registration-detail-w
 html body #registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table thead th{position:sticky!important;top:0!important;z-index:30!important;background:#CAD9F0!important}
 </style>
 
+
+<style id="xili-v44-seat-map-and-meal-column">
+/* 座位即時狀態直接顯示在既有行程編輯遊覽車座位圖，不另增座位狀況按鈕。 */
+#tripStaffSeats.admin-seat-map .admin-seat-option{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;min-height:46px!important;flex-wrap:wrap!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-occupancy{
+  display:block!important;flex-basis:100%!important;text-align:center!important;
+  font-size:11px!important;line-height:1.1!important;font-weight:800!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-confirmed{
+  background:#E5F0E9!important;border:1px solid #A9CBB5!important;color:#37614A!important;
+  cursor:not-allowed!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-pending{
+  background:#FFF0D8!important;border:1px solid #E8C98D!important;color:#946A22!important;
+  cursor:not-allowed!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-staff-selected{
+  background:#E8EFFB!important;border:1px solid #B8CBE8!important;color:#315B91!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option input:disabled{opacity:.55!important;cursor:not-allowed!important}
+
+/* 餐食欄獨立使用雅緻灰色，三筆飲食資訊逐行置中。 */
+html body #registrations .registration-detail-wrap table.registration-detail-table th:nth-child(9),
+html body #registrations .registration-detail-wrap table.registration-detail-table td:nth-child(9){
+  width:230px!important;min-width:230px!important;
+}
+html body #registrations .registration-detail-table td.registration-meal-cell{
+  text-align:center!important;vertical-align:middle!important;padding:8px 10px!important;
+}
+html body #registrations .registration-detail-table td.registration-meal-cell .reg-meal-pill{
+  display:block!important;width:100%!important;box-sizing:border-box!important;
+  margin:0 auto!important;padding:8px 9px!important;border-radius:12px!important;
+  color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;
+  background:#F2F2F4!important;background-color:#F2F2F4!important;
+  border:1px solid #E5E5E8!important;box-shadow:none!important;
+  text-align:center!important;white-space:normal!important;
+  font-size:14px!important;font-weight:650!important;line-height:1.65!important;
+}
+</style>
+
 </body>
 </html>
 

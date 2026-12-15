@@ -1211,22 +1211,25 @@ updateLodgingSettings();
 
 // 每團工作人員專用座位設定（不影響其他行程）
 const ADMIN_SEAT_IDS = ["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3-2","3-3","3-4","4-1","4-2","4-3","4-4","5-1","5-2","5-3","5-4","6-1","6-2","7-1","7-2","8-1","8-2","9-1","9-2","9-3","9-4","10-1","10-2","10-3","10-4","11-1","11-2","11-3","11-4","12-1","12-2","12-3","12-4","12-5"];
-function renderStaffSeatOptions(selected = []) {
+let tripEditorSeatStatusTimer = null;
+let tripEditorSeatStatusTripId = "";
+let tripEditorSeatStatusMap = new Map();
+
+function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusMap) {
   const root = document.getElementById("tripStaffSeats");
   if (!root) return;
 
   const chosen = new Set((selected || []).map(String));
+  const statusMap = occupancy instanceof Map ? occupancy : new Map();
   root.classList.add("admin-seat-map");
 
   // 欄位：左側 1、2｜走道 3｜右側 3、4
-  // 位置依前台遊覽車座位表排列；2-1、2-2 仍可依每團勾選／取消。
   const positions = {};
   for (let row = 1; row <= 7; row++) {
     positions[`${row}-1`] = [1, row];
     positions[`${row}-2`] = [2, row];
   }
   for (let row = 1; row <= 5; row++) {
-    // 前門佔兩列，因此右側前半段座位從第 3 列開始。
     positions[`${row}-3`] = [4, row + 2];
     positions[`${row}-4`] = [5, row + 2];
   }
@@ -1235,11 +1238,9 @@ function renderStaffSeatOptions(selected = []) {
     positions[`${row}-2`] = [2, row + 1];
   }
   for (let row = 9; row <= 11; row++) {
-    // 中門佔第 8、9 列，後半段座位從第 10 列開始。
     positions[`${row}-3`] = [4, row + 1];
     positions[`${row}-4`] = [5, row + 1];
   }
-  // 最後一排右側 12-3、12-4 必須與左側 12-1、12-2 及中央 12-5 同列。
   positions["12-3"] = [4, 13];
   positions["12-4"] = [5, 13];
   positions["12-5"] = [3, 13];
@@ -1253,13 +1254,54 @@ function renderStaffSeatOptions(selected = []) {
 
   const seats = ADMIN_SEAT_IDS.map(id => {
     const [column, row] = positions[id] || [1, 1];
-    return `<label class="admin-seat-option" style="grid-column:${column};grid-row:${row}" title="${id}">
-      <input type="checkbox" class="staff-seat-option" value="${id}" ${chosen.has(id) ? "checked" : ""}>
-      <span>${id}</span>
+    const status = statusMap.get(String(id));
+    const isPassenger = !!status && status.status !== "staff";
+    const isStaff = chosen.has(id);
+    const statusLabel = isPassenger
+      ? (status.status === "confirmed" ? "已選位" : "保留中")
+      : (isStaff ? "工作人員" : "");
+    const classes = [
+      "admin-seat-option",
+      isPassenger ? (status.status === "confirmed" ? "seat-occupied-confirmed" : "seat-occupied-pending") : "",
+      isStaff ? "seat-staff-selected" : ""
+    ].filter(Boolean).join(" ");
+    const checked = isStaff ? "checked" : "";
+    const disabled = isPassenger ? "disabled" : "";
+    const title = statusLabel ? `${id}｜${statusLabel}` : id;
+    return `<label class="${classes}" style="grid-column:${column};grid-row:${row}" title="${escapeHTML(title)}">
+      <input type="checkbox" class="staff-seat-option" value="${id}" ${checked} ${disabled}>
+      <span>${id}</span>${statusLabel ? `<small class="admin-seat-occupancy">${statusLabel}</small>` : ""}
     </label>`;
   }).join("");
 
   root.innerHTML = doors + seats;
+}
+
+async function refreshTripEditorSeatOccupancy(tripId) {
+  if (!tripId || !adminToken) return;
+  try {
+    const result = await apiPost({action:"adminGetTripSeatStatus", token:adminToken, tripId:String(tripId)});
+    if (String(tripEditorSeatStatusTripId) !== String(tripId)) return;
+    const map = new Map((Array.isArray(result) ? result : []).map(item => [String(item.seatId), item]));
+    tripEditorSeatStatusMap = map;
+    // 保留目前畫面勾選狀態，避免每次同步把管理員尚未儲存的工作人員座位改回舊值。
+    const configured = getStaffSeatIds();
+    renderStaffSeatOptions(configured, map);
+  } catch (error) {
+    console.warn("讀取行程座位即時狀況失敗", error);
+  }
+}
+
+function startTripEditorSeatSync(tripId) {
+  if (tripEditorSeatStatusTimer) clearInterval(tripEditorSeatStatusTimer);
+  tripEditorSeatStatusTripId = String(tripId || "");
+  tripEditorSeatStatusMap = new Map();
+  if (!tripEditorSeatStatusTripId) return;
+  refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId);
+  tripEditorSeatStatusTimer = setInterval(() => {
+    if (document.getElementById("tripFormCard")?.style.display === "none") return;
+    refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId);
+  }, 4000);
 }
 function getStaffSeatIds() {
   return Array.from(document.querySelectorAll(".staff-seat-option:checked")).map(x => x.value);
@@ -1281,7 +1323,11 @@ document.getElementById("addTripBtn")
   .addEventListener("click", () => {
 
     tripForm.reset();
-    renderStaffSeatOptions([]);
+    if (tripEditorSeatStatusTimer) clearInterval(tripEditorSeatStatusTimer);
+    tripEditorSeatStatusTimer = null;
+    tripEditorSeatStatusTripId = "";
+    tripEditorSeatStatusMap = new Map();
+    renderStaffSeatOptions([], new Map());
 
     document.getElementById("tripDays").value = 1;
     renderTripMealsConfig(1);
@@ -1724,12 +1770,8 @@ function renderTrips() {
         <td><span class="trip-status-chip" style="color:#A87550!important;-webkit-text-fill-color:#A87550!important;background:#FBF2E7!important;background-color:#FBF2E7!important;background-image:none!important;border:0!important;border-color:transparent!important;opacity:1!important;filter:none!important;">${escapeHTML(registrationStatusText)}</span></td>
         <td class="trip-actions-cell">
           <button type="button" class="admin-btn admin-btn-light" onclick="editTrip('${safeId}')">編輯</button>
-          <button type="button" class="admin-btn admin-btn-light" data-trip-seat-toggle="${safeId}" aria-expanded="${expandedSeatTripIds.has(id) ? "true" : "false"}">座位狀況</button>
           <button type="button" class="admin-btn admin-btn-danger" onclick="deleteTrip('${safeId}')">刪除</button>
         </td>
-      </tr>
-      <tr class="trip-seat-status-row" id="trip-seat-status-${safeId}" ${expandedSeatTripIds.has(id) ? "" : "hidden"}>
-        <td colspan="8"><div class="trip-seat-status-panel" data-trip-seat-panel>${expandedSeatPanelContent.get(id) || "載入座位狀況中…"}</div></td>
       </tr>`;
   }).join("");
   // 重繪後還原座位面板捲動位置，避免輪詢／列表刷新把座位圖跳回頂端。
@@ -1927,7 +1969,8 @@ function editTrip(id) {
       .join("\n");
 
 
-  renderStaffSeatOptions(trip.staffSeatIds || []);
+  renderStaffSeatOptions(trip.staffSeatIds || [], new Map());
+  startTripEditorSeatSync(id);
 
   document.getElementById("tripFormTitle")
     .textContent = "修改行程";
@@ -2258,48 +2301,51 @@ function formatRegistrationMealText(rawMeal) {
   raw = raw.trim();
   if (!raw) return "";
 
-  // 新格式由報名頁儲存為 JSON：飲食需求 + 旅客自行新增的日期／餐次例外。
+  const cleanLine = value => String(value || "")
+    .replace(/^飲食需求\s*[:：]\s*/, "")
+    .replace(/^全程飲食\s*[:：]\s*/, "")
+    .replace(/^whole_trip\s*[:：]\s*/i, "")
+    .replace(/^例外飲食\s*[:：]\s*/, "")
+    .replace(/^exception_\d+\s*[:：]\s*/i, "")
+    .replace(/\s*例外\s*[:：]\s*/g, " ")
+    .trim();
+
+  // 新格式：全程飲食 + 旅客自行新增的日期／餐次例外。
   if (raw.startsWith("{")) {
     try {
       const data = JSON.parse(raw);
       if (data && typeof data === "object" && data.whole_trip) {
-        const lines = ["飲食需求：" + String(data.whole_trip)];
+        const lines = [cleanLine(data.whole_trip)];
         (Array.isArray(data.exceptions) ? data.exceptions : []).forEach(item => {
           if (!item || !item.date || !item.meal || !item.diet) return;
           const dateText = /^day\d+$/.test(String(item.date))
             ? `第${String(item.date).replace("day","")}天`
             : String(item.date);
-          lines.push(`${dateText}${item.meal}例外：${item.diet}`);
+          lines.push(cleanLine(`${dateText} ${item.meal} ${item.diet}`));
         });
-        return lines.join("；");
+        return lines.filter(Boolean).join("\n");
       }
     } catch (_) {}
   }
 
-  const lines = raw.split(/[;；,，\n]+/).map(x => x.trim()).filter(Boolean);
+  const sourceLines = raw.split(/[;；,，\n]+/).map(x => x.trim()).filter(Boolean);
+  const output = [];
   const legacy = [];
-  const other = [];
-  lines.forEach(line => {
+  sourceLines.forEach(line => {
     const match = line.match(/^day(\d+)_(早餐|午餐|晚餐)\s*[:：]\s*(.+)$/i);
     if (match) legacy.push({ day: Number(match[1]), meal: match[2], diet: match[3].trim() });
-    else other.push(line
-      .replace(/^whole_trip\s*[:：]/i, "飲食需求：")
-      .replace(/^全程飲食\s*[:：]/, "飲食需求：")
-      .replace(/^exception_\d+\s*[:：]/i, "例外飲食："));
+    else output.push(cleanLine(line));
   });
   if (legacy.length) {
     const counts = new Map();
     legacy.forEach(x => counts.set(x.diet, (counts.get(x.diet) || 0) + 1));
     const baseDiet = [...counts.entries()].sort((a,b) => b[1]-a[1])[0][0];
-    other.unshift("飲食需求：" + baseDiet);
-    const exceptions = legacy.filter(x => x.diet !== baseDiet);
-    const seen = new Set();
-    exceptions.forEach(x => {
-      const line = `第${x.day}天${x.meal}例外：${x.diet}`;
-      if (!seen.has(line)) { other.push(line); seen.add(line); }
+    if (!output.length) output.push(cleanLine(baseDiet));
+    legacy.filter(x => x.diet !== baseDiet).forEach(x => {
+      output.push(`第${x.day}天 ${x.meal} ${x.diet}`);
     });
   }
-  return other.join("；");
+  return output.filter(Boolean).join("\n");
 }
 
 function renderRegistrations() {
@@ -2423,7 +2469,7 @@ function renderRegistrations() {
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
         <td><span class="reg-field-pill reg-consent-pill">${escapeHTML(item.photoConsent)}</span></td>
         <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
-        <td><span class="reg-field-pill reg-meal-pill">${escapeHTML(item.meals || item.meal || "")}</span></td>
+        <td class="registration-meal-cell"><span class="reg-field-pill reg-meal-pill">${escapeHTML(formatRegistrationMealText(item.meals || item.meal || "")).replace(/\n/g, "<br>")}</span></td>
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
