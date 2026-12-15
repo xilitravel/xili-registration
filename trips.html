@@ -8,7 +8,7 @@
 
     <title>旅遊行程｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261214-v41">
 
     <style>
 
@@ -808,7 +808,7 @@
                     ${
                         (trip.image || trip.posterUrl || trip.poster || trip.imageUrl)
                         ?
-                        `<img src="${trip.image || trip.posterUrl || trip.poster || trip.imageUrl}" alt="${trip.title || "行程海報"}" loading="lazy" onerror="this.hidden=true">`
+                        `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${String(trip.title || "行程海報").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" loading="lazy" onerror="this.hidden=true">`
                         :
                         "🌸"
                     }

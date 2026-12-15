@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261211-v37">
+<link rel="stylesheet" href="admin.css?v=20261214-v41">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1612,7 +1612,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261214-v40"></script>
+  <script src="admin.js?v=20261214-v41"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4205,6 +4205,52 @@ html body section#registrations .registration-detail-label{
 }
 
 html body section#registrations tr.registration-detail-row[hidden]{display:none!important;}
+</style>
+
+
+<style id="xili-final-registration-detail-lock-v41">
+/* 展開旅客名單：只在自己的捲動區固定表頭，主表格不再干擾明細 sticky。 */
+html body #registrations .registration-list-table-wrapper .registration-detail-row>td>.registration-detail-wrap{
+  display:block!important;position:relative!important;width:100%!important;max-width:100%!important;
+  height:330px!important;max-height:330px!important;min-height:0!important;
+  overflow-y:auto!important;overflow-x:auto!important;overscroll-behavior:contain!important;
+  isolation:isolate!important;transform:none!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table{
+  display:table!important;width:100%!important;min-width:1130px!important;max-width:none!important;
+  table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;
+  position:static!important;transform:none!important;margin:0!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead{
+  display:table-header-group!important;position:static!important;transform:none!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead>tr>th{
+  position:sticky!important;top:0!important;z-index:20!important;display:table-cell!important;
+  height:50px!important;padding:11px 9px!important;font-size:16px!important;line-height:1.25!important;
+  white-space:nowrap!important;text-align:center!important;background:#CAD9F0!important;
+  color:#000!important;-webkit-text-fill-color:#000!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>tbody>tr>td{
+  display:table-cell!important;position:static!important;height:54px!important;padding:9px 8px!important;
+  font-size:16px!important;line-height:1.35!important;vertical-align:middle!important;
+}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(1),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(1){width:120px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(2),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(2){width:140px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(3),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(3){width:185px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(4),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(4){width:145px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(5),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(5){width:155px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(6),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(6){width:155px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(7),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(7){width:105px!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table th:nth-child(8),
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table td:nth-child(8){width:145px!important}
+@media(max-width:760px){html body #registrations .registration-list-table-wrapper .registration-detail-wrap{height:300px!important;max-height:300px!important}}
 </style>
 
 </body>

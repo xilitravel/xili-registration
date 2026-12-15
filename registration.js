@@ -131,8 +131,12 @@ async function postSeatAction(action, seatId, extra = {}) {
 }
 
 let seatStatusRequestRevision = 0;
+let seatStatusInFlight = false;
+let seatStatusRefreshQueued = false;
 async function loadSeatStatus(){
   if(!selectedTrip?.id) return;
+  if (seatStatusInFlight) { seatStatusRefreshQueued = true; return; }
+  seatStatusInFlight = true;
   const requestRevision = ++seatStatusRequestRevision;
   try {
     const response = await fetch(SUBMIT_API_URL, {
@@ -159,6 +163,12 @@ async function loadSeatStatus(){
     if (requestRevision !== seatStatusRequestRevision) return;
     console.warn("座位狀態同步失敗：", error);
     if (selectedTrip) renderSeatMap(lastSeatStatus);
+  } finally {
+    seatStatusInFlight = false;
+    if (seatStatusRefreshQueued) {
+      seatStatusRefreshQueued = false;
+      Promise.resolve().then(loadSeatStatus);
+    }
   }
 }
 
@@ -518,7 +528,7 @@ function renderSelectedTrip() {
     selectedTripContainer.innerHTML = `
         <div class="selected-trip-card">
 
-            ${selectedTrip.image ? `<img class="selected-trip-poster" src="${selectedTrip.image}" alt="${selectedTrip.title} 行程海報">` : ""}
+            ${(selectedTrip.image || selectedTrip.posterUrl || selectedTrip.poster || selectedTrip.imageUrl) ? `<img class="selected-trip-poster" src="${String(selectedTrip.image || selectedTrip.posterUrl || selectedTrip.poster || selectedTrip.imageUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${String(selectedTrip.title || "行程海報").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" onerror="this.hidden=true">` : ""}
             <h3>🌸 ${selectedTrip.title}</h3>
 
             <p>
@@ -595,7 +605,11 @@ function mealExceptionRowHTML_(index, dateOptions) {
     return `<div class="traveler-meal-exception-row" data-exception-row>
       <select class="traveler-meal-exception-date" aria-label="例外日期">${dateOptions.map(x=>`<option value="${x.date}">${x.label}</option>`).join("")}</select>
       <select class="traveler-meal-exception-meal" aria-label="例外餐次">${first.meals.map(x=>`<option value="${x}">${x}</option>`).join("")}</select>
-      <select class="traveler-meal-exception-diet" aria-label="例外飲食"><option value="葷食">改為葷食</option><option value="素食">改為素食</option></select>
+      <select id="travelerMealExceptionDiet${index}" class="traveler-meal-exception-diet xili-choice-source" aria-label="例外飲食"><option value="">選擇葷素</option><option value="葷食">葷食</option><option value="素食">素食</option></select>
+      <div class="xili-choice-group xili-diet-choice" data-choice-group="diet" data-select-id="travelerMealExceptionDiet${index}" aria-label="例外飲食">
+        <button type="button" class="xili-choice-btn" data-choice-value="葷食" aria-pressed="false">葷食</button>
+        <button type="button" class="xili-choice-btn" data-choice-value="素食" aria-pressed="false">素食</button>
+      </div>
       <button type="button" class="traveler-meal-exception-remove" aria-label="移除例外">移除</button>
     </div>`;
 }
@@ -668,10 +682,14 @@ function renderTravelers() {
         const mealFieldsHTML = mealDates.length ? `
           <div class="form-group traveler-meal-preference">
             <label for="travelerMeal${i}_whole_trip">飲食需求 <span class="required">*</span></label>
-            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required>
+            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" class="xili-choice-source" aria-hidden="true" tabindex="-1" required>
               <option value="葷食" selected>葷食</option>
               <option value="素食">素食</option>
             </select>
+            <div class="xili-choice-group xili-diet-choice" data-choice-group="diet" data-select-id="travelerMeal${i}_whole_trip" aria-label="飲食需求">
+              <button type="button" class="xili-choice-btn is-selected" data-choice-value="葷食" aria-pressed="true">葷食</button>
+              <button type="button" class="xili-choice-btn" data-choice-value="素食" aria-pressed="false">素食</button>
+            </div>
             <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外。</p>
             <div class="traveler-meal-exception-head">
               <strong>飲食例外（選填）</strong>
@@ -865,7 +883,7 @@ function renderTravelers() {
         if (mealExceptionList && mealExceptionAdd) {
             mealExceptionAdd.addEventListener("click", () => {
                 const idx = mealExceptionList.querySelectorAll("[data-exception-row]").length;
-                mealExceptionList.insertAdjacentHTML("beforeend", mealExceptionRowHTML_(idx, mealDates));
+                mealExceptionList.insertAdjacentHTML("beforeend", mealExceptionRowHTML_(i + "_" + idx, mealDates));
             });
             mealExceptionList.addEventListener("change", event => {
                 if (!event.target.matches(".traveler-meal-exception-date")) return;
@@ -1080,7 +1098,6 @@ function renderTravelers() {
 
                 </select>
                 <div class="xili-choice-group xili-boarding-choice" data-choice-group="boarding" data-select-id="boardingSecond${i}">
-                    <button type="button" class="xili-choice-btn" data-choice-value="">不需要</button>
                     ${boardingPoints.map(point => `<button type="button" class="xili-choice-btn" data-choice-value="${String(point).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(point).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
                     <button type="button" class="xili-choice-btn" data-choice-value="custom">自行輸入</button>
                 </div>
@@ -1394,12 +1411,14 @@ function renderBirthCalendar(index) {
     }
 
     panel.innerHTML = `
-        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">
-            <select aria-label="日期顯示曆法" onchange="changeBirthCalendarEra(${index},this.value)"
-                style="min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;color:#71334f;">
-                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元</option>
-                <option value="roc" ${era==="roc"?"selected":""}>民國</option>
-            </select>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-bottom:10px;">
+            <div role="group" aria-label="選擇日期曆法" style="display:inline-flex;gap:5px;padding:3px;border:1px solid #e7a1bd;border-radius:10px;background:#fff5f9;">
+              <button type="button" aria-pressed="${era==="gregorian"?"true":"false"}" onclick="changeBirthCalendarEra(${index},'gregorian')"
+                style="min-height:34px;padding:5px 11px;border:1px solid ${era==="gregorian"?"#984d70":"transparent"};border-radius:7px;background:${era==="gregorian"?"#984d70":"transparent"};color:${era==="gregorian"?"#fff":"#71334f"};font-weight:700;cursor:pointer;">西元年曆</button>
+              <button type="button" aria-pressed="${era==="roc"?"true":"false"}" onclick="changeBirthCalendarEra(${index},'roc')"
+                style="min-height:34px;padding:5px 11px;border:1px solid ${era==="roc"?"#984d70":"transparent"};border-radius:7px;background:${era==="roc"?"#984d70":"transparent"};color:${era==="roc"?"#fff":"#71334f"};font-weight:700;cursor:pointer;">民國年曆</button>
+            </div>
+            <strong style="font-size:13px;color:#71334f;">目前顯示：${era==="roc"?"民國":"西元"} ${shownYear} 年</strong>
             <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
                 value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
                 onchange="changeBirthCalendarYear(${index},this.value)"
@@ -2187,11 +2206,14 @@ document.addEventListener("click", function(event) {
     if (!group) return;
     const select = document.getElementById(group.dataset.selectId || "");
     if (!select) return;
-    select.value = button.dataset.choiceValue ?? "";
+    const isOptionalSecondBoarding = /^boardingSecond\d+$/.test(select.id);
+    const shouldClear = isOptionalSecondBoarding && button.classList.contains("is-selected");
+    select.value = shouldClear ? "" : (button.dataset.choiceValue ?? "");
     select.dispatchEvent(new Event("change", {bubbles:true}));
     group.querySelectorAll(".xili-choice-btn").forEach(item => {
-        item.classList.toggle("is-selected", item === button);
-        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+        const selected = !shouldClear && item === button;
+        item.classList.toggle("is-selected", selected);
+        item.setAttribute("aria-pressed", selected ? "true" : "false");
     });
 });
 document.addEventListener("change", function(event) {
