@@ -1619,6 +1619,13 @@ function renderTrips() {
       row.querySelector("[data-trip-seat-panel]")?.innerHTML || "正在更新座位狀況…"
     ])
   );
+  const expandedSeatPanelScroll = new Map(
+    expandedSeatRows.map(row => [
+      String(row.id || "").replace(/^trip-seat-status-/, ""),
+      row.querySelector("[data-trip-seat-panel]")?.scrollTop || 0
+    ])
+  );
+  const tripListScrollTop = tbody.parentElement?.scrollTop || 0;
 
 
   const search = (document.getElementById("tripSearch")?.value || "").trim().toLowerCase();
@@ -1725,11 +1732,20 @@ function renderTrips() {
         <td colspan="8"><div class="trip-seat-status-panel" data-trip-seat-panel>${expandedSeatPanelContent.get(id) || "載入座位狀況中…"}</div></td>
       </tr>`;
   }).join("");
+  // 重繪後還原座位面板捲動位置，避免輪詢／列表刷新把座位圖跳回頂端。
+  expandedSeatPanelScroll.forEach((scrollTop, id) => {
+    const panel = tbody.querySelector(`#trip-seat-status-${CSS.escape(id)} [data-trip-seat-panel]`);
+    if (panel) panel.scrollTop = scrollTop;
+  });
+  if (tbody.parentElement) tbody.parentElement.scrollTop = tripListScrollTop;
 }
 
 const tripSeatStatusTimers = new Map();
 async function loadTripSeatStatusPanel(tripId, panel) {
-  panel.textContent = "正在讀取目前選位狀況…";
+  if (!panel || panel.dataset.loading === "1") return;
+  panel.dataset.loading = "1";
+  const previousScrollTop = panel.scrollTop;
+  if (!panel.dataset.loaded) panel.textContent = "正在讀取目前選位狀況…";
   try {
     if (!adminToken) throw new Error("管理員登入已逾時，請重新登入後再查看座位狀況。");
     const status = await apiPost({action:"adminGetTripSeatStatus", token:adminToken, tripId:String(tripId)});
@@ -1745,8 +1761,11 @@ async function loadTripSeatStatusPanel(tripId, panel) {
     const staff = [...map.values()].filter(x=>x.status==="staff").length;
     panel.innerHTML = `<div class="trip-seat-status-head"><strong>遊覽車目前選位</strong><span>已確認 ${confirmed}｜保留中 ${pending}｜工作人員 ${staff}｜空位 ${Math.max(0,ADMIN_SEAT_IDS.length-confirmed-pending-staff)}</span><button type="button" class="admin-btn admin-btn-light" data-trip-seat-refresh="${escapeHTML(String(tripId))}" onclick="window.refreshTripSeatStatus('${escapeHTML(String(tripId))}', this)">立即更新</button></div><div class="trip-seat-status-grid">${seats}</div><p class="admin-help">資料來源：SeatReservations；每 2 秒自動同步一次，也可手動立即更新。</p>`;
     panel.dataset.loaded = "1";
+    panel.scrollTop = previousScrollTop;
   } catch (error) {
-    panel.textContent = "座位狀況讀取失敗：" + (error.message || error);
+    if (!panel.dataset.loaded) panel.textContent = "座位狀況讀取失敗：" + (error.message || error);
+  } finally {
+    delete panel.dataset.loading;
   }
 }
 async function toggleTripSeatStatus(tripId, button) {
@@ -1773,7 +1792,7 @@ async function toggleTripSeatStatus(tripId, button) {
       const currentPanel = currentRow?.querySelector("[data-trip-seat-panel]");
       if (!currentRow || currentRow.hidden || !currentPanel) return;
       loadTripSeatStatusPanel(tripId, currentPanel);
-    }, 1000);
+    }, 2000);
     tripSeatStatusTimers.set(String(tripId), timer);
   }
 }

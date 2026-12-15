@@ -4253,5 +4253,21 @@ html body #registrations .registration-list-table-wrapper .registration-detail-w
 @media(max-width:760px){html body #registrations .registration-list-table-wrapper .registration-detail-wrap{height:300px!important;max-height:300px!important}}
 </style>
 
+
+<style id="xili-v42-payment-readable-and-detail-scroll">
+/* 繳費明細字體整列放大，包含原本被壓到 10px 的輔助文字。 */
+html body #payments #paymentsTableBody table.payment-detail-table th{font-size:15px!important;line-height:1.35!important;padding:10px 9px!important;font-weight:800!important}
+html body #payments #paymentsTableBody table.payment-detail-table td{font-size:15px!important;line-height:1.45!important;padding:10px 9px!important;vertical-align:middle!important}
+html body #payments #paymentsTableBody table.payment-detail-table td small{font-size:13px!important;line-height:1.45!important;display:inline-block!important}
+html body #payments #paymentsTableBody .payment-actions .admin-btn{font-size:13px!important;min-height:32px!important;padding:6px 10px!important}
+html body #payments #paymentsTableBody .payment-table-wrapper{max-height: min(360px, calc(100vh - 390px))!important;overflow:auto!important;overscroll-behavior:contain!important;padding-bottom:8px!important;margin-bottom:12px!important}
+html body section#payments{padding-bottom:100px!important}
+html body #payments #paymentsTableBody{padding-bottom:36px!important}
+/* 旅客明細的表頭只在明細捲動框內固定，避免外層主表格規則干擾。 */
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap{position:relative!important;overflow:auto!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table{border-collapse:separate!important;border-spacing:0!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap table.registration-detail-table thead th{position:sticky!important;top:0!important;z-index:30!important;background:#CAD9F0!important}
+</style>
+
 </body>
 </html>

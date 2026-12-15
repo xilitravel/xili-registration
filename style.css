@@ -271,9 +271,3 @@ footer h2 { margin-bottom: 10px; }
   color:#8a7180;
   font-size:13px;
 }
-
-
-/* 2026-12-14 V41：飲食需求按鈕與例外日期按鈕 */
-.xili-diet-choice{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 4px}
-.traveler-meal-exception-row .xili-diet-choice{display:inline-flex;vertical-align:middle;margin:4px 0}
-.traveler-meal-exception-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
