@@ -1268,10 +1268,13 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
     const checked = isStaff ? "checked" : "";
     const disabled = isPassenger ? "disabled" : "";
     const title = statusLabel ? `${id}｜${statusLabel}` : id;
-    return `<label class="${classes}" style="grid-column:${column};grid-row:${row}" title="${escapeHTML(title)}">
-      <input type="checkbox" class="staff-seat-option" value="${id}" ${checked} ${disabled}>
-      <span>${id}</span>${statusLabel ? `<small class="admin-seat-occupancy">${statusLabel}</small>` : ""}
-    </label>`;
+    const moveButton = isPassenger
+      ? `<button type="button" class="admin-seat-move-btn" data-seat-id="${id}" title="調整此座位">改位</button>`
+      : "";
+    return `<div class="${classes}" style="grid-column:${column};grid-row:${row}" title="${escapeHTML(title)}">
+      <label class="admin-seat-name"><input type="checkbox" class="staff-seat-option" value="${id}" ${checked} ${disabled}><b>${id}</b></label>
+      ${statusLabel ? `<small class="admin-seat-occupancy">${statusLabel}</small>` : ""}${moveButton}
+    </div>`;
   }).join("");
 
   root.innerHTML = doors + seats;
@@ -1307,6 +1310,37 @@ function getStaffSeatIds() {
   return Array.from(document.querySelectorAll(".staff-seat-option:checked")).map(x => x.value);
 }
 renderStaffSeatOptions();
+
+// 管理員可直接從行程座位圖調整已占用座位；繳費與未繳費皆可，後端會同步更新訂單、座位表及旅客工作表。
+document.getElementById("tripStaffSeats")?.addEventListener("click", async event => {
+  const button = event.target.closest(".admin-seat-move-btn");
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  const fromSeatId = String(button.dataset.seatId || "");
+  const tripId = String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || "");
+  if (!tripId || !fromSeatId) return;
+  const toSeatId = window.prompt(`目前座位：${fromSeatId}\n請輸入要改到的空位（例如 3-2）：`, "");
+  if (toSeatId === null) return;
+  const normalized = toSeatId.trim();
+  if (!ADMIN_SEAT_IDS.includes(normalized)) {
+    alert("座位格式不正確，請輸入座位表上的編號，例如 3-2。");
+    return;
+  }
+  if (normalized === fromSeatId) return;
+  button.disabled = true;
+  button.textContent = "處理中";
+  try {
+    await apiPost({action:"adminMoveTripSeat", token:adminToken, tripId, fromSeatId, toSeatId:normalized});
+    await refreshTripEditorSeatOccupancy(tripId);
+    alert(`已將座位 ${fromSeatId} 調整為 ${normalized}，報名單及 Google 試算表已同步。`);
+  } catch (error) {
+    alert("調整座位失敗：" + (error?.message || "請稍後再試"));
+  } finally {
+    button.disabled = false;
+    button.textContent = "改位";
+  }
+});
 
 // =====================================================
 // 新增行程

@@ -1612,7 +1612,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261214-v41"></script>
+  <script src="admin.js?v=20261216-v46"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4379,6 +4379,56 @@ html body section#registrations .registration-list-table-wrapper .registration-d
 }
 @media(max-width:760px){
   html body section#registrations .registration-list-table-wrapper .registration-detail-wrap{height:300px!important;max-height:300px!important}
+}
+</style>
+
+
+<style id="xili-v46-admin-seat-edit-and-feet-bound">
+/* 座位狀態字樣不再擠在按鈕底部；第一排顯示座位，第二排顯示狀態與管理員改位操作。 */
+#tripStaffSeats.admin-seat-map .admin-seat-option{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;align-content:center!important;justify-items:center!important;
+  column-gap:6px!important;row-gap:3px!important;min-height:62px!important;height:auto!important;
+  box-sizing:border-box!important;padding:5px 7px!important;overflow:visible!important;
+  cursor:default!important;white-space:normal!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name{
+  grid-column:1 / -1!important;grid-row:1!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;line-height:1.2!important;white-space:nowrap!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name input{margin:0!important;flex:0 0 auto!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name b{font-size:15px!important;line-height:1.2!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-occupancy{
+  grid-column:1!important;grid-row:2!important;display:block!important;min-width:0!important;
+  font-size:11px!important;line-height:1.2!important;font-weight:800!important;white-space:nowrap!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-move-btn{
+  grid-column:2!important;grid-row:2!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;min-width:42px!important;height:22px!important;padding:0 7px!important;
+  border:1px solid #9D6680!important;border-radius:999px!important;background:#FFF!important;
+  color:#8A3E61!important;font-size:11px!important;font-weight:800!important;line-height:1!important;
+  cursor:pointer!important;z-index:3!important;
+}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-move-btn:hover{background:#FCEAF1!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-move-btn:disabled{opacity:.6!important;cursor:wait!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-confirmed,
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-pending{cursor:default!important}
+
+/* 報名列表整體高度固定，超過的行程在框內捲動；底線不再延伸到左側人物腳下。 */
+html body section#registrations .registration-list-table-wrapper{
+  display:block!important;flex:0 0 350px!important;height:350px!important;min-height:350px!important;
+  max-height:350px!important;box-sizing:border-box!important;overflow:auto!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
+  padding:0!important;margin:0!important;border-bottom:1px solid #E6D4DC!important;
+}
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned{
+  height:auto!important;min-height:0!important;margin:0!important;
+}
+@media(max-width:760px){
+  html body section#registrations .registration-list-table-wrapper{
+    flex-basis:300px!important;height:300px!important;min-height:300px!important;max-height:300px!important;
+  }
+  #tripStaffSeats.admin-seat-map .admin-seat-option{min-height:56px!important;padding:4px!important}
 }
 </style>
 
