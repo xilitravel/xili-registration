@@ -271,3 +271,18 @@ footer h2 { margin-bottom: 10px; }
   color:#8a7180;
   font-size:13px;
 }
+
+
+/* V43: 顯眼的西元／民國切換，不更動生日輸出格式。 */
+.birth-calendar-era-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;width:100%}
+.birth-calendar-era-switch .birth-era-btn{min-height:42px;padding:8px 12px;border:1px solid #d98eae;border-radius:12px;background:#fff;color:#8b4265;font-size:15px;font-weight:800;cursor:pointer}
+.birth-calendar-era-switch .birth-era-btn.is-active{background:#a84f76;color:#fff;border-color:#a84f76;box-shadow:0 3px 9px rgba(168,79,118,.22)}
+.birth-calendar-controls{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.birth-calendar-controls input{width:112px;min-height:38px;padding:6px 8px;border:1px solid #e7a1bd;border-radius:9px}
+.birth-calendar-controls label{font-size:14px;color:#71334f}
+.birth-calendar-controls select{flex:1;min-height:38px;padding:6px;border:1px solid #e7a1bd;border-radius:9px;background:#fff}
+.traveler-meal-preference .xili-choice-source{display:none!important}
+.traveler-meal-preference .xili-diet-choice{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.traveler-meal-preference .xili-diet-choice .xili-choice-btn{min-width:92px;min-height:42px;padding:8px 18px;border:1px solid #e2cbd5;border-radius:22px;background:#fff;color:#654653;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 2px 5px rgba(90,50,65,.08)}
+.traveler-meal-preference .xili-diet-choice .xili-choice-btn.is-selected{background:#9f4f72;border-color:#9f4f72;color:#fff}
+.traveler-meal-preference .xili-diet-choice-compact .xili-choice-btn{min-width:70px;min-height:34px;padding:5px 12px;font-size:13px}
