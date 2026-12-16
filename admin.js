@@ -1334,7 +1334,12 @@ document.addEventListener("click",async event=>{
   const bar=document.getElementById("tripSeatActionBar");
   const action=button.dataset.seatAction;const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"");
   if(action==="close"){adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);return;}
-  let ids=[];try{ids=JSON.parse(bar?.dataset.seatIds||"[]");}catch(_){ids=[];} if(!ids.length||!tripId){if(action!=="close")alert("請先選擇座位，再選擇要套用的狀態。");return;}
+  let ids=[];try{ids=JSON.parse(bar?.dataset.seatIds||"[]");}catch(_){ids=[];}
+  // 防止座位表重繪後工具列 dataset 尚未同步：以目前勾選框及 Set 作為最後依據。
+  if(!Array.isArray(ids)||!ids.length) ids=Array.from(adminSelectedSeatIds);
+  if(!ids.length) ids=Array.from(document.querySelectorAll('#tripStaffSeats input.admin-seat-select:checked')).map(input=>String(input.value));
+  ids=[...new Set(ids.map(String).filter(Boolean))];
+  if(!ids.length||!tripId){if(action!=="close")alert("請先勾選一個或多個座位，再選擇要套用的狀態。");return;}
   if(action==="move"){
     if(ids.length!==1)return; adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear();
     renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
@@ -1745,9 +1750,10 @@ function renderTrips() {
     const date = String(trip.date || trip.departureDate || trip.tripDate || "").slice(0,10);
     const type = String(trip.type || "").trim();
     const departure = String(trip.departure || "").trim();
-    const keys = [id ? `id:${id}` : "", name && date ? `trip:${name}|${date}|${type}|${departure}` : ""].filter(Boolean);
-    if (keys.some(key => tripSeen.has(key))) return false;
-    keys.forEach(key => tripSeen.add(key)); return true;
+    const identity = name && date ? `trip:${name}|${date}|${type}|${departure}` : (id ? `id:${id}` : "");
+    if (identity && tripSeen.has(identity)) return false;
+    if (identity) tripSeen.add(identity);
+    return true;
   });
   const filtered = sourceTrips.filter(trip => {
     const name = String(trip.name || trip.title || "");
@@ -1980,12 +1986,14 @@ async function deleteTrip(id) {
 
   const targetId = String(id);
   const previousTrips = tripsData.slice();
-  const previousCount = tripsData.length;
+  const deletedTarget = previousTrips.find(item => [item.tripId,item.id].some(value=>String(value||"")===targetId));
+  const duplicateKey = deletedTarget ? [String(deletedTarget.name||deletedTarget.title||deletedTarget.tripName||"").trim().replace(/\s+/g," ").toLowerCase(),String(deletedTarget.date||deletedTarget.departureDate||deletedTarget.tripDate||"").slice(0,10),String(deletedTarget.type||"").trim(),String(deletedTarget.departure||"").trim()].join("|") : "";
+  const isDeletedDuplicate = item => duplicateKey && [String(item.name||item.title||item.tripName||"").trim().replace(/\s+/g," ").toLowerCase(),String(item.date||item.departureDate||item.tripDate||"").slice(0,10),String(item.type||"").trim(),String(item.departure||"").trim()].join("|")===duplicateKey;
 
   // Optimistic UI: remove the trip from the local list immediately,
   // before waiting for Apps Script / GitHub publishing.
   tripsData = tripsData.filter(item =>
-    ![item.tripId, item.id].some(value => String(value || "") === targetId)
+    ![item.tripId, item.id].some(value => String(value || "") === targetId) && !isDeletedDuplicate(item)
   );
 
   renderTrips();
@@ -2015,7 +2023,7 @@ async function deleteTrip(id) {
       await loadTrips();
       // GitHub Pages／CDN 可能短暫回傳舊 JSON；刪除 API 已成功時，刷新結果仍強制排除該 ID。
       tripsData = tripsData.filter(item =>
-        ![item.tripId, item.id].some(value => String(value || "") === targetId)
+        ![item.tripId, item.id].some(value => String(value || "") === targetId) && !isDeletedDuplicate(item)
       );
       renderTrips();
       updateDashboard();

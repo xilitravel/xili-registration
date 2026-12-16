@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261216-v62">
+    <link rel="stylesheet" href="style.css?v=20261216-v63">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -57,6 +57,16 @@
 .registration-fleet-grid .fleet-seat.taken{background:#668f79;cursor:not-allowed}.registration-fleet-grid .fleet-seat.pending{background:#9dc9e9;color:#23445d;cursor:not-allowed}.registration-fleet-grid .fleet-seat.staff-only{background:#777;cursor:not-allowed}
 @media(max-width:560px){.registration-fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+
+<style id="xili-v63-full-width-full-seat-map">
+/* 固定完整車型座位圖：外層 seatMap 不可再把每台車當成 5 欄格子的一格 */
+#seatMap:has(.registration-fleet){display:block!important;width:100%!important;max-width:100%!important;margin:12px 0!important;grid-template-columns:none!important;grid-template-rows:none!important;gap:14px!important}
+#seatMap .registration-fleet{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 16px!important;padding:14px!important;box-sizing:border-box!important}
+#seatMap .registration-fleet-grid.seat-layout-grid{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(14,42px)!important;grid-auto-rows:42px!important}
+#seatMap .registration-fleet-grid.seat-layout-grid .fleet-seat{width:100%!important;min-width:0!important}
+@media(max-width:560px){#seatMap .registration-fleet-grid.seat-layout-grid{grid-template-rows:repeat(14,34px)!important;gap:3px!important}#seatMap .registration-fleet-grid.seat-layout-grid .fleet-seat{height:34px!important;min-height:34px!important;font-size:11px!important}}
+</style>
+
 </head>
 
 
@@ -636,7 +646,7 @@
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261216-v62"></script>
+    <script src="registration.js?v=20261216-v63"></script>
 
 
 

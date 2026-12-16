@@ -20,10 +20,9 @@ function renderSeatMap(occupied) {
   if (fleet.length) {
     const statuses = new Map((occupied || []).map(x=>[String(x.seatId),x]));
     root.innerHTML = fleet.map((vehicle,index)=>{
-      const configuredCount=Math.max(1,Math.min(100,Number(vehicle.seats)||45));
-      const count=Math.max(SEAT_IDS.length,configuredCount);
       const name=String(vehicle.name||`第${index+1}車`);
-      const visualCount=Math.min(count,SEAT_IDS.length);
+      // 每台車固定顯示完整 43 格座位圖；乘客人數只限制可選數量，不縮小座位圖。
+      const visualCount=SEAT_IDS.length;
       const cells=SEAT_IDS.slice(0,visualCount).map((displayId,n)=>{
         const id=`V${index+1}-${n+1}`;const status=statuses.get(id);const st=normalizedStatus(status);
         const staff=st==="staff"||st==="staff-only";const confirmed=["confirmed","paid","已付款","已結清"].includes(st);
