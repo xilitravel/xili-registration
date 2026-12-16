@@ -1521,7 +1521,7 @@ tripForm.addEventListener("submit", async event => {
     image: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
     posterUrl: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
     staffSeatIds: getStaffSeatIds(),
-    vehicleConfigs: (document.getElementById("tripVehicleSeats")?.value || "").split(",").map((v,i)=>({name:`第${i+1}車`,seats:Number(v.trim())})).filter(v=>Number.isFinite(v.seats)&&v.seats>0)
+    vehicleConfigs: (document.getElementById("tripVehicleSeats")?.value || "").split(",").map((v,i)=>{const parts=v.trim().split(":");return {name:`第${i+1}車`,seats:Number(parts[0]),price:Math.max(0,Number(parts[1])||0)}}).filter(v=>Number.isFinite(v.seats)&&v.seats>0)
 
   };
 
@@ -1886,7 +1886,7 @@ function editTrip(id) {
     .value = trip.maxPeople || "";
   const vehicleConfigs = Array.isArray(trip.vehicleConfigs) ? trip.vehicleConfigs : [];
   const vehicleInput = document.getElementById("tripVehicleSeats");
-  if (vehicleInput) vehicleInput.value = vehicleConfigs.map(v=>Number(v.seats)||45).join(", ");
+  if (vehicleInput) vehicleInput.value = vehicleConfigs.map(v=>`${Number(v.seats)||45}${Number(v.price)>0?":"+Number(v.price):""}`).join(", ");
 
 
   document.getElementById("tripDeadline")
@@ -2704,7 +2704,9 @@ document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async eve
   const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="照片上傳中…";
   try{
     for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
-    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";if(status)status.textContent="已儲存，首頁照片與顯示名稱已更新。";renderHomePhotoPreview();
+    const videoFiles=[...(document.getElementById("homeVideoFiles")?.files||[])];
+    for(const file of videoFiles){if(homePhotoItems.length>=6)throw new Error("首頁照片與短影片合計最多 6 個版位");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>8*1024*1024)throw new Error("單支影片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
+    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent="已儲存，首頁照片與短影片已更新。";renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });
 loadHomePhotos();
