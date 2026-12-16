@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261214-v41">
+<link rel="stylesheet" href="admin.css?v=20261216-v48">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1295,9 +1295,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
           </form>
 
         </div>
-
-
-        <!-- 行程列表：搜尋、篩選與報名人數色彩提示 -->
+<!-- 行程列表：搜尋、篩選與報名人數色彩提示 -->
         <div class="trip-filter-bar admin-card">
           <label class="trip-search-field" aria-label="搜尋行程">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -1525,7 +1523,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
 
           <div class="admin-card boarding-list-card">
             <div class="boarding-list-heading">
-              <h3>📋 上車地點列表</h3>
+              <h3 class="boarding-list-title">上車地點列表</h3>
               <span id="boardingLocationCount" class="boarding-count">0 個地點</span>
             </div>
             <div class="admin-table-wrapper boarding-table-scroll">
@@ -1585,26 +1583,17 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
         </div>
 
 
-        <div class="admin-card">
 
-          <h3>🔗 資料庫連線</h3>
-
-          <div class="admin-warning">
-
-            <p>
-              目前尚未連接 Google Sheets。
-            </p>
-
-            <p>
-              下一階段將建立 Google Apps Script API，
-              讓網站能夠讀取及儲存行程、報名與繳費資料。
-            </p>
-
-          </div>
-
+        
+      
+        <div class="admin-card home-photo-settings-card">
+          <h3>首頁旅遊照片管理</h3>
+          <p class="home-photo-help">上傳旅客出遊照片，儲存後會顯示在網站首頁；最多保留 6 張。請先確認已取得照片使用同意。</p>
+          <div class="admin-form-group"><label for="homePhotoFiles">新增照片（JPG／PNG／WebP，單張 8MB 內）</label><input type="file" id="homePhotoFiles" accept="image/jpeg,image/png,image/webp" multiple></div>
+          <div id="homePhotoPreview" class="home-photo-preview" aria-live="polite"><span>讀取首頁照片中…</span></div>
+          <div class="home-photo-actions"><button type="button" class="admin-btn admin-btn-primary" id="saveHomePhotosBtn">儲存首頁照片</button><span id="homePhotoStatus" role="status"></span></div>
         </div>
-
-      </section>
+</section>
 
 
     </div>
@@ -1612,7 +1601,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v47"></script>
+  <script src="admin.js?v=20261216-v48"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4511,6 +4500,23 @@ html body section#registrations .registration-list-table-wrapper .registration-d
   #tripStaffSeats.admin-seat-map{grid-template-rows:repeat(14,42px)!important;grid-auto-rows:42px!important}
   #tripStaffSeats.admin-seat-map .admin-seat-option{height:42px!important;min-height:42px!important;max-height:42px!important}
 }
+</style>
+
+
+<style id="xili-v48-final-fixes">
+/* 上車地點標題：不使用圖示，統一寶藍色 */
+#boarding .boarding-editor-heading h3,#boarding .boarding-list-heading h3,#boarding .boarding-list-title{color:#2457A6!important;font-weight:900!important}
+#boarding .boarding-list-heading h3:before,#boarding .boarding-editor-heading h3:before{content:none!important;display:none!important}
+#boarding .admin-page-title-icon{display:none!important}
+/* 報名列表表頭固定在自己的捲動容器頂端 */
+#registrations .registration-list-table-wrapper{max-height:560px!important;overflow:auto!important;position:relative!important;overscroll-behavior:contain}
+#registrations .registration-list-table-wrapper>table>thead th{position:sticky!important;top:0!important;z-index:80!important;background:#CAD9F0!important;color:#2457A6!important}
+#registrations .registration-list-table-wrapper table.registration-detail-table thead th{position:sticky!important;top:0!important;z-index:90!important;background:#CAD9F0!important;color:#2457A6!important}
+#registrations .registration-detail-wrap{overflow:auto!important;max-height:460px!important;position:relative!important}
+/* 首頁照片管理 */
+.home-photo-help{color:#806777;line-height:1.8}.home-photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}.home-photo-item{position:relative;border:1px solid #ead0db;border-radius:12px;overflow:hidden;background:#fff7fa}.home-photo-item img{width:100%;height:120px;object-fit:cover;display:block}.home-photo-item button{margin:8px;border:1px solid #dca5b9;background:#fff;color:#8b4265;border-radius:16px;padding:5px 10px;cursor:pointer}.home-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.home-photo-actions [role=status]{color:#638B70;font-weight:700}
+/* 行程列表人數即時顯示 */
+#tripsTableBody .trip-people-chip{white-space:nowrap}
 </style>
 
 </body>

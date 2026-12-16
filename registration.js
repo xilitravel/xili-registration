@@ -62,54 +62,19 @@ function renderSeatMap(occupied) {
   root.innerHTML = html + cells.join('');
   root.querySelectorAll('button[data-seat]').forEach(btn => btn.addEventListener('click', () => {
     const id = btn.dataset.seat;
+    if (btn.disabled) return;
     const wasSelected = selectedSeatIds.includes(id);
-    const previousSelection = [...selectedSeatIds];
-    const previousSeatStatus = [...lastSeatStatus];
-    let replacedSeatId = "";
-
     if (wasSelected) {
       selectedSeatIds = selectedSeatIds.filter(x => x !== id);
     } else if (selectedSeatIds.length < Number(peopleCountSelect.value || 1)) {
       selectedSeatIds = [...selectedSeatIds, id];
     } else {
-      // 已達報名人數時，直接以新座位取代最後一個座位；不建立雙選狀態。
-      replacedSeatId = selectedSeatIds[selectedSeatIds.length - 1] || "";
       selectedSeatIds = [...selectedSeatIds.slice(0, -1), id];
     }
-
-    // 本機畫面先完成替換：舊座位立即解除藍色／橘色狀態，新座位立即呈現橘色。
-    if (replacedSeatId) {
-      lastSeatStatus = lastSeatStatus.filter(x => String(x.seatId) !== replacedSeatId);
-    }
+    // 不在點選時先占位；伺服器只在成功送出報名時，以 ScriptLock 決定先後。
     renderSeatMap(lastSeatStatus);
     saveRegistrationDraft();
     refreshSeatSelection();
-
-    const nextSelection = [...selectedSeatIds];
-    const operationRevision = ++seatSelectionRevision;
-    const action = wasSelected ? "releaseSeatSelection" : (replacedSeatId ? "replaceSeatSelection" : "selectSeat");
-
-    // Apps Script 請求依點選順序排隊；畫面不等待網路回應，快速連續換位也不會互相覆蓋。
-    const runMutation = async () => {
-      try {
-        await postSeatAction(action, id, { oldSeatId: replacedSeatId });
-        // 只有最後一次點選的 API 完成後才讀回伺服器狀態；
-        // 中途的舊回應不可把已換掉的座位重新塗成藍色。
-        if (operationRevision === seatSelectionRevision) await loadSeatStatus();
-      } catch (error) {
-        // 只有目前畫面仍停留在這次操作結果時才回復，避免覆蓋使用者後續的新選擇。
-        if (JSON.stringify(selectedSeatIds) === JSON.stringify(nextSelection)) {
-          selectedSeatIds = previousSelection;
-          lastSeatStatus = previousSeatStatus;
-          renderSeatMap(lastSeatStatus);
-          saveRegistrationDraft();
-          refreshSeatSelection();
-        }
-        console.warn("座位同步失敗：", error);
-        alert(error.message || "座位同步失敗，請重新選擇");
-      }
-    };
-    seatMutationQueue = seatMutationQueue.then(runMutation, runMutation);
   }));
   refreshSeatSelection();
 }
@@ -1650,8 +1615,8 @@ registrationForm.addEventListener(
         }
 
         const peopleCount = Number(peopleCountSelect.value);
-        if (selectedSeatIds.length !== peopleCount) {
-            alert(`請為 ${peopleCount} 位旅客各選擇一個座位，目前已選 ${selectedSeatIds.length} 個。`);
+        if (selectedSeatIds.length !== 0 && selectedSeatIds.length !== peopleCount) {
+            alert(`若要選位，請為 ${peopleCount} 位旅客各選擇一個座位；也可以全部不選。`);
             document.getElementById("seatMap")?.scrollIntoView({behavior:"smooth",block:"center"});
             return;
         }

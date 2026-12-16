@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261216-v48">
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -24,7 +24,6 @@
     </div>
     <nav class="nav-wrap" aria-label="網站主要導覽">
       <div class="nav">
-        <a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a>
         <a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a>
         <a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a>
         <a href="process.html" aria-label="報名流程"><img src="04-registration-flow.webp" alt="報名流程"></a>
@@ -45,6 +44,12 @@
         <a class="hero-cta" href="trips.html">瀏覽旅遊行程 <span>→</span></a>
       </div>
       <div class="hero-bottom-note">台南出發　｜　遊覽車旅行　｜　輕鬆慢遊　｜　溫暖同行</div>
+    </section>
+
+
+    <section class="home-memory-section" id="home-memory-gallery" hidden>
+      <div class="section-heading"><div class="heading-title"><span class="heading-icon">✿</span><h2>一起出遊的美好時光</h2></div><span class="memory-subtitle">囍莉旅遊・旅途紀錄</span></div>
+      <div class="home-memory-grid" id="homeMemoryGrid"></div>
     </section>
 
     <section class="recent-trips-section" id="recent-trips">
@@ -108,5 +113,9 @@
     <p>跟著囍莉・開心出遊　｜　台南出發・溫暖同行</p>
     <p>© 2026 囍莉旅遊 All Rights Reserved.</p>
   </footer>
+
+<script>
+(async function(){try{const r=await fetch("https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=homePhotos&t="+Date.now(),{cache:"no-store"});const j=await r.json();const photos=Array.isArray(j.data)?j.data:[];if(!photos.length)return;const section=document.getElementById("home-memory-gallery"),grid=document.getElementById("homeMemoryGrid");grid.innerHTML=photos.map((p,i)=>`<figure class="home-memory-card"><img src="${String(p.url||"").replace(/&/g,"&amp;").replace(/\"/g,"&quot;")}" alt="${String(p.alt||"囍莉旅遊出遊照片").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\"/g,"&quot;")}" loading="lazy"><figcaption>旅途回憶 ${String(i+1).padStart(2,"0")}</figcaption></figure>`).join("");section.hidden=false;}catch(e){console.warn("首頁照片載入失敗",e);}})();
+</script>
 </body>
 </html>
