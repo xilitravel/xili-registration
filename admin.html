@@ -1652,7 +1652,7 @@ html body #registrations .admin-card:has(#registrationsTableBody){background:#ff
   </main>
 
 
-  <script src="admin.js?v=20261216-v63"></script>
+  <script src="admin.js?v=20261216-v64"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4666,6 +4666,25 @@ html body section#trips .trip-list-card .trip-admin-table thead{width:100%!impor
 html body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:16px!important}
 /* 報名資料列表統一白底 */
 html body section#registrations .admin-card:has(#registrationsTableBody),html body section#registrations .admin-card:has(#registrationsTableBody) .admin-table-wrapper,html body section#registrations .admin-card:has(#registrationsTableBody) table tbody,html body section#registrations .admin-card:has(#registrationsTableBody) table tbody td{background:#fff!important;background-image:none!important}
+</style>
+
+
+<style id="xili-v64-list-edge-white-bg-seat-map">
+/* V64：行程列表表頭與表格同寬，右側不留下捲軸白縫。 */
+html body #trips .trip-list-card{width:100%!important;max-width:100%!important;padding:0!important;box-sizing:border-box!important;overflow:hidden!important;background:#fff!important}
+html body #trips .trip-list-card .trip-table-wrapper{width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:auto!important;background:#fff!important;scrollbar-width:none!important}
+html body #trips .trip-list-card .trip-table-wrapper::-webkit-scrollbar{width:0!important;height:8px!important}
+html body #trips .trip-list-card .trip-table-wrapper>table.trip-admin-table{width:100%!important;min-width:100%!important;table-layout:fixed!important;box-sizing:border-box!important}
+html body #trips .trip-list-card .trip-table-wrapper>table.trip-admin-table thead th:last-child{border-right:0!important}
+/* V64：報名資料列表外卡、表格容器與資料列全部純白底。 */
+html body #registrations .admin-card:has(#registrationsTableBody),
+html body #registrations .registration-list-table-wrapper,
+html body #registrations .admin-table-wrapper,
+html body #registrations .registration-group-table,
+html body #registrations .registration-group-table tbody,
+html body #registrations .registration-group-table tbody tr,
+html body #registrations .registration-group-table tbody td{background:#fff!important;background-color:#fff!important;background-image:none!important}
+html body #registrations .admin-card:has(#registrationsTableBody){border:1px solid #ead7df!important;border-radius:18px!important;box-shadow:0 8px 22px rgba(142,59,81,.07)!important}
 </style>
 
 </body>

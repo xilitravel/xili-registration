@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261216-v63">
+    <link rel="stylesheet" href="style.css?v=20261216-v64">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -51,11 +51,11 @@
 <style>
 .registration-fleet{margin:14px 0;padding:14px;border:1px solid #e8c5d1;border-radius:16px;background:#fff9fb}
 .registration-fleet h4{margin:0 0 10px;color:#87334f}.registration-fleet h4 small{font-weight:500;color:#98717e;margin-left:8px}
-.registration-fleet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.registration-fleet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(14,42px);grid-auto-rows:42px;gap:7px;width:100%;min-width:680px;align-items:stretch}
 .registration-fleet-grid .fleet-seat{min-height:42px;border:1px solid #d6a6b7;border-radius:9px;background:#a20f2e;color:#fff;font-weight:700;cursor:pointer}
 .registration-fleet-grid .fleet-seat.selected{background:#e7a8c0;color:#64223a;outline:2px solid #b64d76}
 .registration-fleet-grid .fleet-seat.taken{background:#668f79;cursor:not-allowed}.registration-fleet-grid .fleet-seat.pending{background:#9dc9e9;color:#23445d;cursor:not-allowed}.registration-fleet-grid .fleet-seat.staff-only{background:#777;cursor:not-allowed}
-@media(max-width:560px){.registration-fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.registration-fleet{overflow-x:auto;-webkit-overflow-scrolling:touch}.registration-fleet-grid{min-width:680px;grid-template-rows:repeat(14,38px);grid-auto-rows:38px;gap:4px}.registration-fleet-grid .fleet-seat{height:38px;min-height:38px}}
 </style>
 
 <style id="xili-v63-full-width-full-seat-map">
@@ -646,7 +646,7 @@
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261216-v63"></script>
+    <script src="registration.js?v=20261216-v64"></script>
 
 
 
