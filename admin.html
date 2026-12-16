@@ -1026,6 +1026,20 @@ html body #registrations .admin-card:has(#registrationsTableBody),html body #reg
 html body #registrations .admin-card:has(#registrationsTableBody){background:#fff!important;border:1px solid #ead7df!important;border-radius:18px!important;box-shadow:0 5px 18px rgba(120,65,85,.07)!important}
 </style>
 
+
+<style id="xili-admin-layout-v1">
+/* 繳費篩選：標題在左、選單縮短 */
+#payments .admin-filter{display:flex!important;align-items:center!important;gap:24px!important;flex-wrap:wrap!important;padding:14px 18px!important}
+#payments .admin-filter .admin-form-group{display:grid!important;grid-template-columns:92px minmax(180px,300px)!important;align-items:center!important;gap:10px!important;flex:0 1 auto!important;margin:0!important;min-width:0!important}
+#payments .admin-filter .admin-form-group label{width:auto!important;margin:0!important;white-space:nowrap!important;text-align:left!important}
+#payments .admin-filter .admin-form-group select{width:100%!important;min-width:0!important;height:42px!important;margin:0!important}
+/* 行程列表操作欄保留右側留白，刪除鍵不貼邊 */
+#trips .trip-table-wrapper table{border-collapse:separate!important;border-spacing:0!important}
+#trips td.trip-actions-cell,#trips th:last-child{padding-right:24px!important}
+#trips .trip-actions-cell{white-space:nowrap!important}
+#trips .trip-actions-cell .admin-btn{margin:0 4px!important}
+@media(max-width:760px){#payments .admin-filter{display:grid!important;gap:12px!important}#payments .admin-filter .admin-form-group{grid-template-columns:88px minmax(0,1fr)!important;width:100%!important}}
+</style>
 </head>
 
 <body class="admin-body">

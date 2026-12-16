@@ -569,6 +569,12 @@
 
     </style>
 
+
+<style id="xili-nav-active-v1">
+.nav a{display:block;position:relative;transition:transform .18s ease,filter .18s ease; border-radius:18px}
+.nav a[aria-current="page"]{filter:drop-shadow(0 4px 5px rgba(163,48,83,.28));transform:translateY(-4px) scale(1.035)}
+.nav a[aria-current="page"]:after{content:"";position:absolute;left:18%;right:18%;bottom:-5px;height:4px;border-radius:9px;background:linear-gradient(90deg,#d86a91,#f4c17c)}
+</style>
 </head>
 
 
@@ -629,7 +635,10 @@
 
     <main>
 
-        <section class="trip-section">
+        <div class="xili-trip-tabs" role="group" aria-label="選擇行程類型"><button type="button" class="active" data-trip-kind="一日遊"><span>☀️ 一日遊</span><small>精選當日輕旅行</small></button><button type="button" data-trip-kind="多日遊"><span>🌙 多日遊</span><small>深度漫遊・輕鬆出發</small></button></div>
+<style id="xili-trip-tabs-v1">.xili-trip-tabs{max-width:1120px;margin:22px auto 8px;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.xili-trip-tabs button{border:1px solid #e5b9c7;border-radius:22px;padding:10px 12px;background:linear-gradient(135deg,#fffafc,#f9e8ef);color:#98516a;cursor:pointer;box-shadow:0 3px 10px #b85c791c}.xili-trip-tabs button span{display:block;font-size:22px;font-weight:800}.xili-trip-tabs button small{display:block;font-size:13px;margin-top:2px}.xili-trip-tabs button.active{background:linear-gradient(135deg,#e76f9b,#bd356b);color:#fff;border-color:#d66a92;box-shadow:0 5px 14px #b94d783d}.xili-trip-tabs button.active:after{content:"";display:block;height:3px;background:#f5d18b;border-radius:8px;margin:6px 18% 0}@media(max-width:600px){.xili-trip-tabs{margin:14px auto 4px;gap:8px}.xili-trip-tabs button span{font-size:18px}.xili-trip-tabs button small{font-size:11px}}</style>
+<script id="xili-trip-tabs-js">document.addEventListener('DOMContentLoaded',function(){var bs=[...document.querySelectorAll('[data-trip-kind]')];bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.trip-category').forEach(function(c){var t=c.querySelector('.category-title')?.textContent||'';c.hidden=!t.includes(b.dataset.tripKind)});});});});</script>
+<section class="trip-section">
 
             <div id="tripContainer">
 

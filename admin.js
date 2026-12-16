@@ -1216,24 +1216,8 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
   const fleet = Array.isArray(currentTrip?.vehicleConfigs) ? currentTrip.vehicleConfigs : [];
   if (fleet.length) {
     root.classList.add("admin-seat-map","admin-fleet-seat-map");
-    const positions = {};
-    for (let row=1;row<=7;row++){positions[`${row}-1`]=[1,row];positions[`${row}-2`]=[2,row];}
-    for (let row=1;row<=5;row++){positions[`${row}-3`]=[4,row+2];positions[`${row}-4`]=[5,row+2];}
-    for (let row=8;row<=12;row++){positions[`${row}-1`]=[1,row+1];positions[`${row}-2`]=[2,row+1];}
-    for (let row=9;row<=11;row++){positions[`${row}-3`]=[4,row+2];positions[`${row}-4`]=[5,row+2];}
-    positions["12-3"]=[4,14];positions["12-4"]=[5,14];positions["12-5"]=[3,14];
-    root.innerHTML = fleet.map((v,i)=>{
-      const count=ADMIN_SEAT_IDS.length; // 固定顯示完整座位圖；可售名額另由行程容量控制。
-      const doors=`<div class="admin-seat-door front" style="grid-column:4 / span 2;grid-row:1 / span 2">前門</div><div class="admin-seat-door safety" style="grid-column:1 / span 2;grid-row:10 / span 2">安全門</div><div class="admin-seat-door middle" style="grid-column:4 / span 2;grid-row:8 / span 3">中門</div><div class="admin-seat-aisle" style="grid-column:3;grid-row:1 / span 13">走道</div>`;
-      const seats=ADMIN_SEAT_IDS.slice(0,count).map((displayId,n)=>{
-        const id=`V${i+1}-${n+1}`;const [column,row]=positions[displayId]||[1,1];const status=statusMap.get(id);
-        const isPassenger=!!status&&status.status!=="staff";const isStaff=status?.status==="staff"||configured.has(id);const checked=adminSelectedSeatIds.has(id);
-        const label=isPassenger?(status.status==="confirmed"?"客人已付款":"客人保留中"):(isStaff?"工作人員位":"");
-        const cls=["admin-seat-option",isPassenger?(status.status==="confirmed"?"seat-occupied-confirmed":"seat-occupied-pending"):"",isStaff?"seat-staff-selected":"",checked?"admin-seat-checked":""].filter(Boolean).join(" ");
-        return `<div class="${cls}" data-seat-id="${id}" style="grid-column:${column};grid-row:${row}"><label class="admin-seat-name"><input type="checkbox" class="staff-seat-option admin-seat-select" value="${id}" ${checked?"checked":""}><b>${displayId}</b></label>${label?`<small class="admin-seat-occupancy">${label}</small>`:""}</div>`;
-      }).join("");
-      return `<section class="admin-fleet-block"><h4>${escapeHTML(v.name||`第${i+1}車`)}・${count} 位</h4><div class="admin-fleet-grid admin-seat-map-grid">${doors}${seats}</div></section>`;
-    }).join("");
+    const allIds = fleet.flatMap((v,i)=>Array.from({length:Math.max(1,Number(v.seats)||45)},(_,n)=>`V${i+1}-${n+1}`));
+    root.innerHTML = fleet.map((v,i)=>`<section class="admin-fleet-block"><h4>${escapeHTML(v.name||`第${i+1}車`)}・${Number(v.seats)||45} 位</h4><div class="admin-fleet-grid">${Array.from({length:Math.max(1,Number(v.seats)||45)},(_,n)=>{const id=`V${i+1}-${n+1}`;const status=statusMap.get(id);const isPassenger=!!status&&status.status!=="staff";const isStaff=status?.status==="staff"||configured.has(id);const checked=adminSelectedSeatIds.has(id);const label=isPassenger?(status.status==="confirmed"?"客人已付款":"客人保留中"):(isStaff?"工作人員位":"");const cls=["admin-seat-option",isPassenger?(status.status==="confirmed"?"seat-occupied-confirmed":"seat-occupied-pending"):"",isStaff?"seat-staff-selected":"",checked?"admin-seat-checked":""].filter(Boolean).join(" ");return `<div class="${cls}" data-seat-id="${id}"><label class="admin-seat-name"><input type="checkbox" class="staff-seat-option admin-seat-select" value="${id}" ${checked?"checked":""}><b>${id}</b></label>${label?`<small class="admin-seat-occupancy">${label}</small>`:""}</div>`}).join("")}</div></section>`).join("");
     return;
   }
   root.classList.remove("admin-fleet-seat-map");
@@ -1301,64 +1285,56 @@ function renderTripSeatActionBar(seatId="") {
 
 renderStaffSeatOptions();
 
-// 座位管理：以 change 事件讀取核取方框的最終狀態，避免點擊 label 時重複切換。
-const staffSeatRoot = document.getElementById("tripStaffSeats");
-staffSeatRoot?.addEventListener("change", event => {
-  const checkbox = event.target.closest("input.admin-seat-select");
-  if (!checkbox) return;
-  const card = checkbox.closest(".admin-seat-option[data-seat-id]");
-  if (!card) return;
-  const seatId = String(checkbox.value || card.dataset.seatId || "");
-  if (adminSeatEditSourceId && seatId !== adminSeatEditSourceId && checkbox.checked) {
-    const fromSeatId = adminSeatEditSourceId;
-    if (tripEditorSeatStatusMap.has(seatId)) { checkbox.checked = false; alert("新位置必須是空位，請重新選擇。"); return; }
-    const previous = new Map(tripEditorSeatStatusMap);
-    const source = previous.get(fromSeatId);
-    tripEditorSeatStatusMap.delete(fromSeatId);
-    tripEditorSeatStatusMap.set(seatId, { ...(source || {}), seatId });
-    adminSeatEditSourceId = ""; adminSelectedSeatIds.clear();
-    renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap); renderTripSeatActionBar("");
-    apiPost({ action:"adminMoveTripSeat", token:adminToken, tripId:String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || ""), fromSeatId, toSeatId:seatId })
-      .then(result => { if (result && result.success === false) throw new Error(result.message || "伺服器未完成更新"); return refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId); })
-      .catch(error => { tripEditorSeatStatusMap=previous; renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap); alert("更動座位失敗："+(error?.message||"請稍後再試")); });
+// 座位管理：先勾選座位，再選擇已鎖定、工作人員位、保留中或取消。
+document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
+  const card=event.target.closest(".admin-seat-option[data-seat-id]"); if(!card)return;
+  const seatId=String(card.dataset.seatId||"");
+  if(event.target.closest("input.admin-seat-select")){
+    // 移位模式：勾選新空位即完成移位。
+    if(adminSeatEditSourceId && seatId !== adminSeatEditSourceId && event.target.checked){
+      const fromSeatId=adminSeatEditSourceId;
+      if(tripEditorSeatStatusMap.has(seatId)){event.target.checked=false;alert("新位置必須是空位，請重新選擇。");return;}
+      const previous=new Map(tripEditorSeatStatusMap);
+      const source=previous.get(fromSeatId);
+      tripEditorSeatStatusMap.delete(fromSeatId);
+      tripEditorSeatStatusMap.set(seatId,{...(source||{}),seatId});
+      adminSeatEditSourceId="";adminSelectedSeatIds.clear();
+      renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar("");
+      apiPost({action:"adminMoveTripSeat",token:adminToken,tripId:String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||""),fromSeatId,toSeatId:seatId})
+        .then(()=>refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId))
+        .catch(error=>{tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("更動座位失敗："+(error?.message||"請稍後再試"));});
+      return;
+    }
+    if(event.target.checked) adminSelectedSeatIds.add(seatId); else adminSelectedSeatIds.delete(seatId);
+    renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap); renderTripSeatActionBar();
     return;
   }
-  if (checkbox.checked) adminSelectedSeatIds.add(seatId); else adminSelectedSeatIds.delete(seatId);
-  renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
-  renderTripSeatActionBar();
+  // 點座位本體也可快速勾選，避免小螢幕難以點中核取方框。
+  const checkbox=card.querySelector("input.admin-seat-select");
+  if(checkbox){checkbox.checked=!checkbox.checked;if(checkbox.checked)adminSelectedSeatIds.add(seatId);else adminSelectedSeatIds.delete(seatId);renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar();}
 });
-// 點座位卡片空白處也可勾選；點 label/input 本身交由原生 checkbox 處理，避免重複切換。
-staffSeatRoot?.addEventListener("click", event => {
-  if (event.target.closest("input.admin-seat-select, label.admin-seat-name, button")) return;
-  const card = event.target.closest(".admin-seat-option[data-seat-id]");
-  const checkbox = card?.querySelector("input.admin-seat-select");
-  if (checkbox && !checkbox.disabled) { checkbox.checked = !checkbox.checked; checkbox.dispatchEvent(new Event("change", { bubbles:true })); }
-});
-document.addEventListener("click", async event => {
-  const button = event.target.closest("#tripSeatActionBar button[data-seat-action]"); if (!button) return;
-  const bar = document.getElementById("tripSeatActionBar");
-  const action = button.dataset.seatAction;
-  const tripId = String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || "");
-  if (action === "close") { adminSelectedSeatIds.clear(); adminSeatEditSourceId=""; renderTripSeatActionBar(""); renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap); return; }
-  let ids = Array.from(adminSelectedSeatIds);
-  if (!ids.length) ids = Array.from(document.querySelectorAll('#tripStaffSeats input.admin-seat-select:checked')).map(input => String(input.value));
-  ids = [...new Set(ids.map(String).filter(Boolean))];
-  if (!ids.length || !tripId) { if (action !== "close") alert("請先勾選一個或多個座位，再選擇要套用的狀態。"); return; }
-  if (action === "move") {
-    if (ids.length !== 1) return;
-    adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear(); renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
-    const moveBar=document.getElementById("tripSeatActionBar");
-    if(moveBar){moveBar.hidden=false;moveBar.dataset.seatIds="[]";moveBar.innerHTML=`<strong>正在移動座位 ${escapeHTML(adminSeatEditSourceId)}</strong><span>請直接勾選一個空位，系統會立即完成移位。</span><button type="button" data-seat-action="close">取消移位</button>`;}
-    return;
+document.getElementById("tripSeatActionBar")?.addEventListener("click",async event=>{
+  const button=event.target.closest("button[data-seat-action]");if(!button)return;
+  const action=button.dataset.seatAction;const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"");
+  if(action==="close"){adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);return;}
+  const ids=JSON.parse(event.currentTarget.dataset.seatIds||"[]"); if(!ids.length||!tripId)return;
+  if(action==="move"){
+    if(ids.length!==1)return; adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear();
+    renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    const bar=document.getElementById("tripSeatActionBar");if(bar){bar.hidden=false;bar.dataset.seatIds="[]";bar.innerHTML=`<strong>正在移動座位 ${escapeHTML(adminSeatEditSourceId)}</strong><span>請直接勾選一個空位，系統會立即完成移位。</span><button type="button" data-seat-action="close">取消移位</button>`;}return;
   }
-  const previous = new Map(tripEditorSeatStatusMap); button.disabled=true;
-  try {
-    const result=await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,action});
-    if(!result || result.success!==true) throw new Error(result?.message || "伺服器未確認完成更新");
-    ids.forEach(seatId=>{if(action==="clear")tripEditorSeatStatusMap.delete(seatId);else if(action==="staff")tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});else tripEditorSeatStatusMap.set(seatId,{seatId,status:action==="confirmed"?"confirmed":"pending",manual:true});});
-    adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);await refreshTripEditorSeatOccupancy(tripId);
-  } catch(error) { tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("座位狀態更新失敗："+(error?.message||"請稍後再試")); }
-  finally { button.disabled=false; }
+  const previous=new Map(tripEditorSeatStatusMap); button.disabled=true;
+  try{
+    await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,action});
+    ids.forEach(seatId=>{
+      if(action==="clear") tripEditorSeatStatusMap.delete(seatId);
+      else if(action==="staff") tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
+      else tripEditorSeatStatusMap.set(seatId,{seatId,status:action==="confirmed"?"confirmed":"pending",manual:true});
+    });
+    adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    await refreshTripEditorSeatOccupancy(tripId);
+  }catch(error){tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("座位狀態更新失敗："+(error?.message||"請稍後再試"));}
+  finally{button.disabled=false;}
 });
 // =====================================================
 // 新增行程
@@ -1742,20 +1718,7 @@ function renderTrips() {
   const monthFilter = document.getElementById("tripMonthFilter")?.value || "";
   const sortMode = document.getElementById("tripSort")?.value || "asc";
 
-  const sourceTripsRaw = Array.isArray(tripsData) ? tripsData : [];
-  // 同一行程可能同時由舊資料與暫存資料回傳；以行程 ID 去重，無 ID 時用名稱+出發日。
-  const tripSeen = new Set();
-  const sourceTrips = sourceTripsRaw.filter(trip => {
-    const id = String(trip.tripId || trip.id || "").trim();
-    const name = String(trip.name || trip.title || trip.tripName || "").trim().replace(/\s+/g, " ").toLowerCase();
-    const date = String(trip.date || trip.departureDate || trip.tripDate || "").slice(0,10);
-    const type = String(trip.type || "").trim();
-    const departure = String(trip.departure || "").trim();
-    const identity = name && date ? `trip:${name}|${date}|${type}|${departure}` : (id ? `id:${id}` : "");
-    if (identity && tripSeen.has(identity)) return false;
-    if (identity) tripSeen.add(identity);
-    return true;
-  });
+  const sourceTrips = Array.isArray(tripsData) ? tripsData : [];
   const filtered = sourceTrips.filter(trip => {
     const name = String(trip.name || trip.title || "");
     const id = String(trip.tripId || trip.id || "");
@@ -1987,14 +1950,12 @@ async function deleteTrip(id) {
 
   const targetId = String(id);
   const previousTrips = tripsData.slice();
-  const deletedTarget = previousTrips.find(item => [item.tripId,item.id].some(value=>String(value||"")===targetId));
-  const duplicateKey = deletedTarget ? [String(deletedTarget.name||deletedTarget.title||deletedTarget.tripName||"").trim().replace(/\s+/g," ").toLowerCase(),String(deletedTarget.date||deletedTarget.departureDate||deletedTarget.tripDate||"").slice(0,10),String(deletedTarget.type||"").trim(),String(deletedTarget.departure||"").trim()].join("|") : "";
-  const isDeletedDuplicate = item => duplicateKey && [String(item.name||item.title||item.tripName||"").trim().replace(/\s+/g," ").toLowerCase(),String(item.date||item.departureDate||item.tripDate||"").slice(0,10),String(item.type||"").trim(),String(item.departure||"").trim()].join("|")===duplicateKey;
+  const previousCount = tripsData.length;
 
   // Optimistic UI: remove the trip from the local list immediately,
   // before waiting for Apps Script / GitHub publishing.
   tripsData = tripsData.filter(item =>
-    ![item.tripId, item.id].some(value => String(value || "") === targetId) && !isDeletedDuplicate(item)
+    String(item.tripId || item.id || "") !== targetId
   );
 
   renderTrips();
@@ -2024,7 +1985,7 @@ async function deleteTrip(id) {
       await loadTrips();
       // GitHub Pages／CDN 可能短暫回傳舊 JSON；刪除 API 已成功時，刷新結果仍強制排除該 ID。
       tripsData = tripsData.filter(item =>
-        ![item.tripId, item.id].some(value => String(value || "") === targetId) && !isDeletedDuplicate(item)
+        String(item.tripId || item.id || "") !== targetId
       );
       renderTrips();
       updateDashboard();
@@ -2034,7 +1995,6 @@ async function deleteTrip(id) {
     }
     const cleanupMessage = deleteResult?.message || "行程已刪除並同步清理。";
     console.info(cleanupMessage, deleteResult || {});
-    if(deleteResult?.githubSyncPending) alert("Google Sheets 已清理，但 GitHub 同步暫時失敗：\n"+(deleteResult.githubError||"請稍後重試同步")+"\n系統已先隱藏此行程，避免前台 API 再顯示。");
   } catch (error) {
     // Revert only on a definite backend failure.
     tripsData = previousTrips;
@@ -2574,7 +2534,7 @@ function renderPayments() {
     const rows = visible.map(x => `<tr>
       <td><strong class="payment-rank">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td>
       <td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod||"未填付款方式")}｜座位：${escapeHTML(x.seatIds||"未選")}<br>${x.couponCode?`優惠券：${escapeHTML(x.couponCode)}`:"優惠券：未使用"}</small></td>
-      <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}${x.assignedVehicle?`<br><small>${escapeHTML(x.assignedVehicle)}</small>`:""}${Number(x.refundDue||0)>0?`<br><strong class="refund-due-note">車上待退 $${Number(x.refundDue).toLocaleString()}</strong>`:""}</td>
+      <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
       <td>${escapeHTML(displayPaymentStatus(x.paymentStatus))}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
       <td class="payment-actions">${x.paymentStatus!=="已結清"&&x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>`:""}${x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-light" data-cancel="${escapeHTML(x.orderId)}">取消</button>`:""}</td></tr>`).join("");
@@ -2726,7 +2686,7 @@ document.getElementById("settingsForm")?.addEventListener("submit", async event 
 let homePhotoItems=[];
 function renderHomePhotoPreview(){
   const root=document.getElementById("homePhotoPreview");if(!root)return;
-  root.innerHTML=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item">${item.type==="video"?`<video src="${escapeHTML(item.url)}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="auto"></video>`:`<img src="${escapeHTML(item.url)}" alt="首頁旅遊照片 ${i+1}" draggable="false">`}<small>${item.type==="video"?"短影片":"照片"}</small><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入顯示名稱"><button type="button" data-remove-home-photo="${i}">移除此項目</button></div>`).join(""):'<span>目前尚未設定首頁照片／短影片</span>';
+  root.innerHTML=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item">${item.type==="video"?`<video src="${escapeHTML(item.url)}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`:`<img src="${escapeHTML(item.url)}" alt="首頁旅遊照片 ${i+1}" draggable="false">`}<small>${item.type==="video"?"短影片":"照片"}</small><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入顯示名稱"><button type="button" data-remove-home-photo="${i}">移除此項目</button></div>`).join(""):'<span>目前尚未設定首頁照片／短影片</span>';
 }
 async function loadHomePhotos(){
   try{const res=await fetch(API_URL+"?action=homePhotos&_="+Date.now(),{cache:"no-store"});const data=await res.json();homePhotoItems=Array.isArray(data.data)?data.data.map(x=>({...x,name:x.name||x.alt||""})):[];renderHomePhotoPreview();}catch(e){console.warn("讀取首頁照片失敗",e);}
@@ -2741,12 +2701,12 @@ document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
   const name=String(nameInput?.value||"").trim()||"旅途短影片";homePhotoItems.push({type:"video",url,name,alt:name});if(input)input.value="";if(nameInput)nameInput.value="";renderHomePhotoPreview();
 });
 document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
-  const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="準備上傳…照片與影片會依序傳送；影片建議 10MB 內以縮短等待時間。";
+  const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="照片上傳中…";
   try{
-    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
+    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
     const videoFiles=[...(document.getElementById("homeVideoFiles")?.files||[])];
-    for(const file of videoFiles){if(status)status.textContent=`正在上傳影片：${file.name}（${(file.size/1024/1024).toFixed(1)} MB）…`;if(homePhotoItems.length>=6)throw new Error("首頁照片與短影片合計最多 6 個版位");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>12*1024*1024)throw new Error("單支影片不可超過 12MB；建議先壓縮成 720p MP4，或使用影片網址，會快很多。");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
-    const saveResult=await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent=(saveResult?.deleteFailures?.length?"已儲存，但有部分舊檔未能從 GitHub 刪除，請稍後重試。":"已儲存，首頁照片與短影片已更新；移除的 GitHub 舊檔已同步清理。");renderHomePhotoPreview();
+    for(const file of videoFiles){if(homePhotoItems.length>=6)throw new Error("首頁照片與短影片合計最多 6 個版位");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>8*1024*1024)throw new Error("單支影片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
+    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent="已儲存，首頁照片與短影片已更新。";renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });
 loadHomePhotos();

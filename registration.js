@@ -16,39 +16,6 @@ function renderSeatMap(occupied) {
   const root = document.getElementById("seatMap");
   if (!root) return;
   const normalizedStatus = x => String(x?.status || "").trim().toLowerCase();
-  const fleet = Array.isArray(selectedTrip?.vehicleConfigs) ? selectedTrip.vehicleConfigs : [];
-  if (fleet.length) {
-    const statuses = new Map((occupied || []).map(x=>[String(x.seatId),x]));
-    root.innerHTML = fleet.map((vehicle,index)=>{
-      const name=String(vehicle.name||`第${index+1}車`);
-      // 每台車固定顯示完整 43 格座位圖；乘客人數只限制可選數量，不縮小座位圖。
-      const visualCount=SEAT_IDS.length;
-      const cells=SEAT_IDS.slice(0,visualCount).map((displayId,n)=>{
-        const id=`V${index+1}-${n+1}`;const status=statuses.get(id);const st=normalizedStatus(status);
-        const staff=st==="staff"||st==="staff-only";const confirmed=["confirmed","paid","已付款","已結清"].includes(st);
-        const pending=["pending","held","reserved","unpaid","待付款","保留中"].includes(st);
-        const ownPending=pending&&status?.mine;const chosen=selectedSeatIds.includes(id)&&!(hasSubmittedOrder&&ownPending);
-        const disabled=!selectedTrip||staff||((confirmed||pending)&&!status?.mine);
-        const cls=["fleet-seat","seat-layout-button",staff?"staff-only":"",confirmed?"taken":"",pending&&!chosen?"pending":"",chosen?"selected":""].filter(Boolean).join(" ");
-        const label=staff?"工作人員位":confirmed?"已付款":pending?"保留中":displayId;
-        const [rowText,colText]=displayId.split("-");const row=Number(rowText),col=Number(colText);
-        let gridCol=col<=2?col:col===5?3:col===3?4:5;
-        let gridRow=col<=2?(row<=7?row:row+1):row+2;
-        if(displayId==="12-5"){gridCol=3;gridRow=14;}
-        return `<button type="button" data-seat="${id}" class="${cls}" style="grid-column:${gridCol};grid-row:${gridRow}" ${disabled?"disabled":""} title="${label}">${displayId}</button>`;
-      }).join("");
-      const doors='<div class="door front" style="grid-column:4 / span 2;grid-row:1 / span 2">前門</div><div class="door safety" style="grid-column:1 / span 2;grid-row:10 / span 2">安全門</div><div class="door middle" style="grid-column:4 / span 2;grid-row:8 / span 3">中門</div><div class="aisle" style="grid-column:3;grid-row:1 / span 13">走道</div>';
-      return `<section class="registration-fleet"><h4>${name} <small>${visualCount} 個座位</small></h4><div class="registration-fleet-grid seat-layout-grid">${doors}${cells}</div></section>`;
-    }).join("");
-    root.querySelectorAll('button[data-seat]').forEach(btn=>btn.addEventListener('click',()=>{
-      const id=btn.dataset.seat;if(btn.disabled)return;
-      if(selectedSeatIds.includes(id))selectedSeatIds=selectedSeatIds.filter(x=>x!==id);
-      else if(selectedSeatIds.length<Number(peopleCountSelect.value||1))selectedSeatIds=[...selectedSeatIds,id];
-      else selectedSeatIds=[...selectedSeatIds.slice(0,-1),id];
-      renderSeatMap(lastSeatStatus);saveRegistrationDraft();refreshSeatSelection();
-    }));
-    refreshSeatSelection();return;
-  }
   const visibleOccupied = (occupied || []).filter(x => {
     const ownPending = x?.mine && ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(normalizedStatus(x));
     return !ownPending || hasSubmittedOrder || selectedSeatIds.includes(String(x.seatId));
@@ -95,19 +62,54 @@ function renderSeatMap(occupied) {
   root.innerHTML = html + cells.join('');
   root.querySelectorAll('button[data-seat]').forEach(btn => btn.addEventListener('click', () => {
     const id = btn.dataset.seat;
-    if (btn.disabled) return;
     const wasSelected = selectedSeatIds.includes(id);
+    const previousSelection = [...selectedSeatIds];
+    const previousSeatStatus = [...lastSeatStatus];
+    let replacedSeatId = "";
+
     if (wasSelected) {
       selectedSeatIds = selectedSeatIds.filter(x => x !== id);
     } else if (selectedSeatIds.length < Number(peopleCountSelect.value || 1)) {
       selectedSeatIds = [...selectedSeatIds, id];
     } else {
+      // 已達報名人數時，直接以新座位取代最後一個座位；不建立雙選狀態。
+      replacedSeatId = selectedSeatIds[selectedSeatIds.length - 1] || "";
       selectedSeatIds = [...selectedSeatIds.slice(0, -1), id];
     }
-    // 不在點選時先占位；伺服器只在成功送出報名時，以 ScriptLock 決定先後。
+
+    // 本機畫面先完成替換：舊座位立即解除藍色／橘色狀態，新座位立即呈現橘色。
+    if (replacedSeatId) {
+      lastSeatStatus = lastSeatStatus.filter(x => String(x.seatId) !== replacedSeatId);
+    }
     renderSeatMap(lastSeatStatus);
     saveRegistrationDraft();
     refreshSeatSelection();
+
+    const nextSelection = [...selectedSeatIds];
+    const operationRevision = ++seatSelectionRevision;
+    const action = wasSelected ? "releaseSeatSelection" : (replacedSeatId ? "replaceSeatSelection" : "selectSeat");
+
+    // Apps Script 請求依點選順序排隊；畫面不等待網路回應，快速連續換位也不會互相覆蓋。
+    const runMutation = async () => {
+      try {
+        await postSeatAction(action, id, { oldSeatId: replacedSeatId });
+        // 只有最後一次點選的 API 完成後才讀回伺服器狀態；
+        // 中途的舊回應不可把已換掉的座位重新塗成藍色。
+        if (operationRevision === seatSelectionRevision) await loadSeatStatus();
+      } catch (error) {
+        // 只有目前畫面仍停留在這次操作結果時才回復，避免覆蓋使用者後續的新選擇。
+        if (JSON.stringify(selectedSeatIds) === JSON.stringify(nextSelection)) {
+          selectedSeatIds = previousSelection;
+          lastSeatStatus = previousSeatStatus;
+          renderSeatMap(lastSeatStatus);
+          saveRegistrationDraft();
+          refreshSeatSelection();
+        }
+        console.warn("座位同步失敗：", error);
+        alert(error.message || "座位同步失敗，請重新選擇");
+      }
+    };
+    seatMutationQueue = seatMutationQueue.then(runMutation, runMutation);
   }));
   refreshSeatSelection();
 }
@@ -322,8 +324,7 @@ function normalizeSelectedTrip(apiTrip) {
         roomTypes: apiTrip.roomTypes || apiTrip.rooms || [],
         meals: apiTrip.meals || apiTrip.mealSettings || [],
         image: apiTrip.image || "",
-        staffSeatIds: Array.isArray(apiTrip.staffSeatIds) ? apiTrip.staffSeatIds.map(String) : [],
-        vehicleConfigs: Array.isArray(apiTrip.vehicleConfigs) ? apiTrip.vehicleConfigs : []
+        staffSeatIds: Array.isArray(apiTrip.staffSeatIds) ? apiTrip.staffSeatIds.map(String) : []
     };
 }
 
@@ -667,11 +668,10 @@ function renderTravelers() {
         const mealFieldsHTML = mealDates.length ? `
           <div class="form-group traveler-meal-preference">
             <label for="travelerMeal${i}_whole_trip">飲食需求 <span class="required">*</span></label>
-            <div class="xili-choice-group xili-diet-choice meal-choice-buttons" data-select-id="travelerMeal${i}_whole_trip" role="group" aria-label="飲食需求">
-              <button type="button" class="xili-choice-btn meal-choice-btn is-selected is-active" data-meal-choice="葷食" aria-pressed="true">🍖 葷食</button>
-              <button type="button" class="xili-choice-btn meal-choice-btn" data-meal-choice="素食" aria-pressed="false">🥬 素食</button>
-            </div>
-            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required hidden aria-hidden="true" tabindex="-1"><option value="葷食" selected>葷食</option><option value="素食">素食</option></select>
+            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required>
+              <option value="葷食" selected>葷食</option>
+              <option value="素食">素食</option>
+            </select>
             <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外。</p>
             <div class="traveler-meal-exception-head">
               <strong>飲食例外（選填）</strong>
@@ -860,18 +860,6 @@ function renderTravelers() {
         `;
 
 
-        const mealSelectForButtons = travelerCard.querySelector("select[id^=\"travelerMeal\"][id$=\"_whole_trip\"]");
-        travelerCard.querySelectorAll(".meal-choice-btn").forEach(button => button.addEventListener("click", () => {
-          if (!mealSelectForButtons) return;
-          mealSelectForButtons.value = button.dataset.mealChoice || "葷食";
-          travelerCard.querySelectorAll(".meal-choice-btn").forEach(item => {
-            const active = item === button;
-            item.classList.toggle("is-active", active);
-            item.classList.toggle("is-selected", active);
-            item.setAttribute("aria-pressed", active ? "true" : "false");
-          });
-          mealSelectForButtons.dispatchEvent(new Event("change", {bubbles:true}));
-        }));
         const mealExceptionList = travelerCard.querySelector(".traveler-meal-exception-list");
         const mealExceptionAdd = travelerCard.querySelector(".traveler-meal-exception-add");
         if (mealExceptionList && mealExceptionAdd) {
@@ -1076,7 +1064,6 @@ function renderTravelers() {
                     <span>
                         （選填）
                     </span>
-                    <small class="boarding-second-hint">如不需要第二上車地點，請留空即可。</small>
 
                 </label>
 
@@ -1093,6 +1080,7 @@ function renderTravelers() {
 
                 </select>
                 <div class="xili-choice-group xili-boarding-choice" data-choice-group="boarding" data-select-id="boardingSecond${i}">
+                    <button type="button" class="xili-choice-btn" data-choice-value="">不需要</button>
                     ${boardingPoints.map(point => `<button type="button" class="xili-choice-btn" data-choice-value="${String(point).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(point).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
                     <button type="button" class="xili-choice-btn" data-choice-value="custom">自行輸入</button>
                 </div>
@@ -1107,6 +1095,13 @@ function renderTravelers() {
 
             </div>
 
+
+            <p class="boarding-hint">
+
+                💡 第二上車地點不需要選擇時，
+                請直接留空即可。
+
+            </p>
 
         `;
 
@@ -1399,11 +1394,12 @@ function renderBirthCalendar(index) {
     }
 
     panel.innerHTML = `
-        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
-            <div class="birth-calendar-era-switch" role="group" aria-label="選擇年份格式">
-              <button type="button" class="birth-era-btn ${era==="gregorian"?"is-active":""}" aria-pressed="${era==="gregorian"}" onclick="changeBirthCalendarEra(${index},'gregorian')">西元</button>
-              <button type="button" class="birth-era-btn ${era==="roc"?"is-active":""}" aria-pressed="${era==="roc"}" onclick="changeBirthCalendarEra(${index},'roc')">民國</button>
-            </div>
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">
+            <select aria-label="日期顯示曆法" onchange="changeBirthCalendarEra(${index},this.value)"
+                style="min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;color:#71334f;">
+                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元</option>
+                <option value="roc" ${era==="roc"?"selected":""}>民國</option>
+            </select>
             <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
                 value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
                 onchange="changeBirthCalendarYear(${index},this.value)"
@@ -1654,11 +1650,6 @@ registrationForm.addEventListener(
         }
 
         const peopleCount = Number(peopleCountSelect.value);
-        if (selectedSeatIds.length !== peopleCount) {
-            alert(`請為 ${peopleCount} 位旅客各選擇一個座位。`);
-            document.getElementById("seatMap")?.scrollIntoView({behavior:"smooth",block:"center"});
-            return;
-        }
         let travelers;
         try { travelers = collectTravelerData(); }
         catch (validationError) { alert(validationError.message); return; }
@@ -1670,11 +1661,7 @@ registrationForm.addEventListener(
 
         // 將目前表單資料轉成 Code.gs submitRegistration 所需格式
         const selectedPaymentMethod = document.getElementById("paymentMethod")?.value || "";
-        if (!selectedPaymentMethod) {
-            alert("請先選擇繳費方式，再送出報名資料。");
-            document.getElementById("paymentMethod")?.scrollIntoView({behavior:"smooth",block:"center"});
-            return;
-        }
+        if (!selectedPaymentMethod) throw new Error("請選擇繳費方式。");
 
         const payload = {
             action: hasSubmittedOrder && currentOrderId ? "updateRegistration" : "submitRegistration",
@@ -1709,27 +1696,19 @@ registrationForm.addEventListener(
         };
 
         const originalButtonText = submitButton ? submitButton.textContent : "";
-        const submitStatus = document.getElementById("submitStatus");
         if (submitButton) {
             submitButton.disabled = true;
             submitButton.textContent = "資料送出中…";
-            submitButton.setAttribute("aria-busy", "true");
         }
-        if (submitStatus) submitStatus.textContent = "正在安全寫入報名資料，請先不要關閉或重新整理頁面…";
 
         try {
-            const controller = new AbortController();
-            const submitTimeout = setTimeout(() => controller.abort(), 60000);
-            let response;
-            try {
-                response = await fetch(SUBMIT_API_URL, {
-                    method: "POST",
-                    headers: {"Content-Type": "text/plain;charset=utf-8"},
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
-            } finally { clearTimeout(submitTimeout); }
-            if (!response.ok) throw new Error(`伺服器回應異常（HTTP ${response.status}），請稍後再試。`);
+            const response = await fetch(SUBMIT_API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(payload)
+            });
 
             const result = await response.json();
 
@@ -1767,17 +1746,14 @@ registrationForm.addEventListener(
                 serverMessage: result.message || (result.data && result.data.message) || "報名資料已成功送出"
             };
 
-            if (submitStatus) submitStatus.textContent = "報名資料已成功儲存。";
             showRegistrationConfirmation(registrationData);
 
         } catch (error) {
-            if (submitStatus) submitStatus.textContent = error?.name === "AbortError" ? "送出逾時，尚未收到伺服器確認；請先聯絡阿冷確認是否已建立報名，避免重複送出。" : "送出未完成，請確認網路後再試一次。";
             console.error("報名送出錯誤：", error);
-            alert("報名資料送出失敗：\n" + (error?.name === "AbortError" ? "伺服器處理超過 60 秒，請先聯絡阿冷確認是否已收到報名，避免重複送出。" : (error.message || "請稍後再試，或聯絡阿冷確認。")));
+            alert("報名資料送出失敗：\n" + (error.message || "請稍後再試，或聯絡阿冷確認。"));
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
-                submitButton.removeAttribute("aria-busy");
                 submitButton.textContent = originalButtonText || "送出報名";
             }
         }
@@ -2196,7 +2172,7 @@ function startSeatStatusSync(){
   if(seatSyncTimer) clearInterval(seatSyncTimer);
   seatSyncTimer = setInterval(() => {
     if(document.visibilityState === "visible") loadSeatStatus();
-  }, 3500);
+  }, 2000);
 }
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible") loadSeatStatus();
