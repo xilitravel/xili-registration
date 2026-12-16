@@ -1074,13 +1074,6 @@ function renderTravelers() {
             </div>
 
 
-            <p class="boarding-hint">
-
-                💡 第二上車地點不需要選擇時，
-                請直接留空即可。
-
-            </p>
-
         `;
 
 
@@ -1374,8 +1367,8 @@ function renderBirthCalendar(index) {
     panel.innerHTML = `
         <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
             <div class="birth-calendar-era-switch" role="group" aria-label="選擇年份格式">
-              <button type="button" class="birth-era-btn ${era==="gregorian"?"is-active":""}" aria-pressed="${era==="gregorian"}" onclick="changeBirthCalendarEra(${index},'gregorian')">西元年</button>
-              <button type="button" class="birth-era-btn ${era==="roc"?"is-active":""}" aria-pressed="${era==="roc"}" onclick="changeBirthCalendarEra(${index},'roc')">民國年</button>
+              <button type="button" class="birth-era-btn ${era==="gregorian"?"is-active":""}" aria-pressed="${era==="gregorian"}" onclick="changeBirthCalendarEra(${index},'gregorian')">西元</button>
+              <button type="button" class="birth-era-btn ${era==="roc"?"is-active":""}" aria-pressed="${era==="roc"}" onclick="changeBirthCalendarEra(${index},'roc')">民國</button>
             </div>
             <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
                 value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
