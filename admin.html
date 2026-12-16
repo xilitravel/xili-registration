@@ -993,6 +993,28 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
 .admin-fleet-grid .admin-seat-option.seat-occupied-confirmed{background:#668f79;color:white}.admin-fleet-grid .admin-seat-option.seat-occupied-pending{background:#9dc9e9;color:#23445d}.admin-fleet-grid .admin-seat-option.seat-staff-selected{background:#777;color:white}
 @media(max-width:700px){.admin-fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+
+<style id="xili-v59-table-cleanup">
+/* V59：行程列表表頭完整貼齊表格，不再向右溢出造成白邊 */
+html body section#trips .trip-list-card{padding:0!important;overflow:hidden!important;background:#fff!important;border:1px solid #ead7df!important;border-radius:18px!important}
+html body section#trips .trip-list-card .trip-table-wrapper{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:auto!important;background:#fff!important;border-radius:17px!important}
+html body section#trips .trip-list-card .trip-admin-table{width:100%!important;min-width:100%!important;margin:0!important;border-collapse:separate!important;border-spacing:0!important}
+html body section#trips .trip-list-card .trip-admin-table thead th{background:#F1BFD0!important;background-image:none!important;border:0!important;color:#805064!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:first-child{border-top-left-radius:16px!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:16px!important}
+/* 報名資料列表外卡、表格本體與空資料列統一純白底 */
+html body section#registrations .admin-card:has(#registrationsTableBody),
+html body section#registrations .admin-table-wrapper,
+html body section#registrations .registration-list-table-wrapper,
+html body section#registrations .registration-detail-wrap,
+html body section#registrations .registration-group-table tbody,
+html body section#registrations .registration-group-table tbody td,
+html body section#registrations .registration-detail-table tbody,
+html body section#registrations .registration-detail-table tbody td{background:#fff!important;background-color:#fff!important;background-image:none!important}
+html body section#registrations .admin-card:has(#registrationsTableBody){border:1px solid #ead7df!important;border-radius:18px!important;box-shadow:0 5px 18px rgba(120,65,85,.07)!important;padding:16px!important}
+html body section#registrations .registration-list-table-wrapper{border-radius:12px!important;overflow:auto!important}
+</style>
+
 </head>
 
 <body class="admin-body">
@@ -1619,7 +1641,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v57"></script>
+  <script src="admin.js?v=20261216-v59"></script>
 
 
   <style id="registration-grouped-layout-v1">

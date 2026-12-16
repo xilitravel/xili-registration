@@ -419,3 +419,40 @@ body.xili-line-webview { min-height: 100vh; min-height: 100dvh; }
 body.xili-line-webview .navbar { position: relative; }
 body.xili-line-webview input, body.xili-line-webview select, body.xili-line-webview textarea { font-size: 16px !important; }
 body.xili-line-webview .privacy-modal-dialog { max-height: calc(100dvh - 24px); }
+
+
+/* ==========================================================
+   囍莉旅遊 V59｜首頁櫻花主視覺統一修正
+   依使用者提供的品牌主視覺：奶油粉底、酒紅標題、櫻花角飾、金色細線、相片紙卡。
+========================================================== */
+.home-page{background:#fff8f8!important;color:#713348!important}
+.home-page .site-header{background:rgba(255,249,248,.96)!important;border-bottom:1px solid #ead0d6!important;box-shadow:0 5px 18px rgba(125,55,76,.10)!important}
+.home-page .header-top{max-width:1500px!important;margin:auto!important}
+.home-page .nav-wrap{background:linear-gradient(180deg,#fff9f8,#f9e9ed)!important;border-top:1px solid rgba(224,180,194,.55)!important}
+.home-page .nav a{filter:none!important;opacity:1!important}
+.home-page .home-hero{position:relative!important;isolation:isolate!important;min-height:650px!important;padding:58px clamp(22px,5vw,82px) 72px!important;overflow:hidden!important;background:radial-gradient(ellipse at 82% 25%,rgba(255,255,255,.88) 0,rgba(255,255,255,0) 42%),radial-gradient(ellipse at 4% 4%,rgba(244,190,207,.55) 0,transparent 33%),linear-gradient(130deg,#fff7f6 0%,#fce9ed 48%,#f7dce5 100%)!important;border-bottom:0!important}
+.home-page .home-hero:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:radial-gradient(ellipse at 0% 0%,rgba(255,255,255,.25),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(255,255,255,.42),transparent 40%),repeating-linear-gradient(165deg,transparent 0 110px,rgba(202,151,113,.10) 111px,transparent 113px 230px)!important}
+.home-page .home-hero:after{content:"✿"!important;position:absolute!important;z-index:-1!important;right:2.5%!important;bottom:-110px!important;font-family:serif!important;font-size:clamp(180px,28vw,420px)!important;line-height:1!important;color:rgba(232,164,185,.20)!important;text-shadow:-42px -18px 0 rgba(255,255,255,.35),-95px 18px 0 rgba(226,168,185,.12)!important;pointer-events:none!important}
+.home-page .hero-layout{width:min(1500px,100%)!important;grid-template-columns:minmax(390px,.86fr) minmax(500px,1.14fr)!important;gap:clamp(28px,4vw,72px)!important}
+.home-page .hero-copy{position:relative!important;padding:38px 0 34px clamp(0px,2vw,26px)!important}
+.home-page .hero-eyebrow{color:#98516a!important;font:800 13px/1.5 Arial,sans-serif!important;letter-spacing:5px!important}
+.home-page .hero-copy h1{position:relative!important;margin:14px 0 18px!important;color:#7e233f!important;font-family:"Noto Serif TC","Songti TC",serif!important;font-size:clamp(54px,5.7vw,88px)!important;font-weight:900!important;letter-spacing:5px!important;text-shadow:0 2px 0 #fff4f2,0 5px 16px rgba(126,35,63,.10)!important}
+.home-page .hero-copy h1:after{content:""!important;display:block!important;width:min(430px,90%)!important;height:9px!important;margin:7px 0 0!important;border-bottom:3px solid #c79a64!important;border-radius:50%!important;transform:rotate(-2deg)!important}
+.home-page .hero-plane{color:#9c3c59!important;font-size:.48em!important;vertical-align:middle!important;white-space:nowrap!important}
+.home-page .hero-copy .hero-description{color:#7e4358!important;font-family:"Noto Serif TC","Songti TC",serif!important;font-size:clamp(19px,2vw,28px)!important;font-weight:800!important;letter-spacing:1px!important;line-height:1.8!important}
+.home-page .hero-cta{display:inline-flex!important;align-items:center!important;gap:18px!important;margin-top:16px!important;padding:15px 30px!important;border-radius:999px!important;background:linear-gradient(120deg,#d85e83,#a52f57)!important;color:#fff!important;box-shadow:0 8px 18px rgba(153,47,82,.23)!important;font-size:18px!important;font-weight:900!important;text-decoration:none!important}
+.home-page .hero-service-list{margin:26px 0 12px!important;max-width:540px!important;gap:12px!important}
+.home-page .hero-service-list>div{grid-template-columns:42px 1fr!important;min-height:66px!important;padding:11px 14px!important;border:1px solid #e5c8ce!important;border-radius:16px!important;background:rgba(255,255,255,.76)!important;box-shadow:0 6px 18px rgba(128,63,81,.08)!important}
+.home-page .hero-service-list span{color:#a64c69!important;font-family:serif!important;font-size:28px!important}
+.home-page .hero-service-list strong{color:#794256!important;font-family:"Noto Serif TC",serif!important;font-size:15px!important}
+.home-page .hero-service-list small{color:#987786!important;font-size:12px!important}
+.home-page .hero-bottom-note{color:#8c4b62!important;font-weight:800!important;letter-spacing:1px!important}
+.home-page .hero-memory-stage{gap:18px!important;padding:26px 14px 34px!important;perspective:1400px!important}
+.home-page .hero-memory-card{padding:10px 10px 0!important;border:1px solid #ebd1d5!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#fff8f7)!important;box-shadow:0 4px 9px rgba(93,44,56,.10),0 18px 34px rgba(113,49,70,.18),0 30px 50px rgba(113,49,70,.10)!important}
+.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(132px,14vw,194px)!important;border-radius:11px!important;background:#f7e7e9!important;object-fit:cover!important}
+.home-page .hero-memory-card figcaption{min-height:40px!important;padding:10px 4px!important;color:#7e3c55!important;font-family:"Noto Serif TC",serif!important;font-size:13px!important;font-weight:900!important}
+.home-page .home-footer{background:linear-gradient(110deg,#8e3855,#b65d78)!important;border-top:3px solid #d9b17c!important}
+@media(max-width:900px){.home-page .home-hero{min-height:auto!important;padding:36px 20px 46px!important}.home-page .hero-layout{grid-template-columns:1fr!important;gap:18px!important}.home-page .hero-copy{padding:12px 0!important;text-align:center!important}.home-page .hero-copy h1:after{margin-left:auto!important;margin-right:auto!important}.home-page .hero-service-list{margin:22px auto 10px!important}.home-page .hero-bottom-note{text-align:center!important}.home-page .hero-memory-stage{max-width:760px!important;margin:0 auto!important}}
+@media(max-width:520px){.home-page .home-hero{padding:28px 14px 34px!important}.home-page .hero-copy h1{font-size:clamp(40px,11vw,56px)!important;letter-spacing:2px!important}.home-page .hero-copy .hero-description{font-size:17px!important}.home-page .hero-service-list{gap:8px!important}.home-page .hero-service-list>div{min-height:60px!important;padding:8px!important;grid-template-columns:30px 1fr!important}.home-page .hero-service-list span{font-size:21px!important}.home-page .hero-service-list strong{font-size:12px!important}.home-page .hero-service-list small{font-size:10px!important}.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:12px 4px 18px!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:118px!important}.home-page .hero-memory-card:nth-child(n+5){display:none!important}}
+/* 影片預覽：預載第一幀，讓後台與首頁不再只出現空白播放框 */
+.home-photo-item video,.hero-memory-card video{background:#f2dce4!important;object-fit:cover!important}
