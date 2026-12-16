@@ -1225,7 +1225,10 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
     const isPassenger=!!status && status.status!=="staff";
     const isStaff=(status?.status==="staff")||configured.has(id);
     const isSelected=adminSelectedSeatIds.has(id);
-    const statusLabel=isPassenger?(status.status==="confirmed"?"已鎖定／已付款":"保留中"): (isStaff?"工作人員位":"");
+    const orderId=String(status?.orderId||"");
+    const isManualReservation=orderId.startsWith("ADMIN:") || status?.manual===true;
+    const isGuestSelection=isPassenger && !isManualReservation;
+    const statusLabel=isPassenger?(isGuestSelection?(status.status==="confirmed"?"客人已選・已付款":(orderId.startsWith("TEMP:")?"客人暫選":"客人已選・保留中")):(status.status==="confirmed"?"管理員已鎖定":"管理員保留中")): (isStaff?"工作人員位":"");
     const classes=["admin-seat-option",isPassenger?(status.status==="confirmed"?"seat-occupied-confirmed":"seat-occupied-pending"):"",isStaff?"seat-staff-selected":"",isSelected?"admin-seat-checked":"",adminSeatEditSourceId===id?"seat-admin-edit-source":""].filter(Boolean).join(" ");
     return `<div class="${classes}" data-seat-id="${id}" data-passenger-seat="${isPassenger}" style="grid-column:${column};grid-row:${row}" title="${escapeHTML(statusLabel?`${id}｜${statusLabel}`:id)}"><label class="admin-seat-name"><input type="checkbox" class="staff-seat-option admin-seat-select" value="${id}" ${isSelected?"checked":""}><b>${id}</b></label>${statusLabel?`<small class="admin-seat-occupancy">${statusLabel}</small>`:""}</div>`;
   }).join("");
@@ -2680,21 +2683,21 @@ document.getElementById("settingsForm")?.addEventListener("submit", async event 
 let homePhotoItems=[];
 function renderHomePhotoPreview(){
   const root=document.getElementById("homePhotoPreview");if(!root)return;
-  root.innerHTML=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item"><img src="${escapeHTML(item.url)}" alt="首頁旅遊照片 ${i+1}"><button type="button" data-remove-home-photo="${i}">移除此照片</button></div>`).join(""):'<span>目前尚未設定首頁照片</span>';
+  root.innerHTML=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item"><img src="${escapeHTML(item.url)}" alt="首頁旅遊照片 ${i+1}" draggable="false"><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入照片顯示名稱"><button type="button" data-remove-home-photo="${i}">移除此照片</button></div>`).join(""):'<span>目前尚未設定首頁照片</span>';
 }
 async function loadHomePhotos(){
-  try{const res=await fetch(API_URL+"?action=homePhotos&_="+Date.now(),{cache:"no-store"});const data=await res.json();homePhotoItems=Array.isArray(data.data)?data.data:[];renderHomePhotoPreview();}catch(e){console.warn("讀取首頁照片失敗",e);}
+  try{const res=await fetch(API_URL+"?action=homePhotos&_="+Date.now(),{cache:"no-store"});const data=await res.json();homePhotoItems=Array.isArray(data.data)?data.data.map(x=>({...x,name:x.name||x.alt||""})):[];renderHomePhotoPreview();}catch(e){console.warn("讀取首頁照片失敗",e);}
 }
+document.getElementById("homePhotoPreview")?.addEventListener("input",event=>{const input=event.target.closest("[data-home-photo-name]");if(!input)return;const item=homePhotoItems[Number(input.dataset.homePhotoName)];if(item)item.name=input.value;});
 document.getElementById("homePhotoPreview")?.addEventListener("click",event=>{const btn=event.target.closest("[data-remove-home-photo]");if(!btn)return;homePhotoItems.splice(Number(btn.dataset.removeHomePhoto),1);renderHomePhotoPreview();});
 document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
   const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="照片上傳中…";
   try{
-    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});homePhotoItems.push({url:uploaded.url,alt:file.name});}
-    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems});document.getElementById("homePhotoFiles").value="";if(status)status.textContent="已儲存，首頁照片已更新。";renderHomePhotoPreview();
+    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({url:uploaded.url,name:defaultName,alt:defaultName});}
+    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";if(status)status.textContent="已儲存，首頁照片與顯示名稱已更新。";renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });
 loadHomePhotos();
-
 
 // =====================================================
 // 登出
