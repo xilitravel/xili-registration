@@ -1641,7 +1641,7 @@ html body section#registrations .registration-list-table-wrapper{border-radius:1
   </main>
 
 
-  <script src="admin.js?v=20261216-v61"></script>
+  <script src="admin.js?v=20261216-v62"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4637,6 +4637,24 @@ html body .admin-main #settings>.home-photo-settings-card .admin-form-group{marg
 html body .admin-main #settings>.home-photo-settings-card .home-photo-preview{margin:8px 0!important;gap:8px!important}
 html body .admin-main #settings>.home-photo-settings-card .home-photo-actions{margin-top:6px!important}
 html body .admin-main #settings>.admin-card:last-child{margin-bottom:0!important;padding-bottom:16px!important}
+</style>
+
+<style id="xili-v62-admin-seat-layout">
+#tripStaffSeats.admin-fleet-seat-map{display:block!important;max-height:650px!important;overflow:auto!important;padding:8px!important}
+#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(14,42px)!important;grid-auto-rows:42px!important;gap:4px!important;min-width:0!important}
+#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid .admin-seat-option{min-width:0!important;min-height:42px!important;height:42px!important;padding:3px!important;border-radius:9px!important}
+#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid .admin-seat-door{display:flex!important;align-items:center!important;justify-content:center!important;background:#e8f1ff!important;border:1px solid #b9cce5!important;color:#23466c!important;font-weight:800!important;border-radius:5px!important}
+#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid .admin-seat-aisle{display:flex!important;align-items:center!important;justify-content:center!important;writing-mode:vertical-rl!important;letter-spacing:5px!important;background:#e8f1ff!important;border:1px solid #b9cce5!important;color:#45617f!important;font-weight:800!important;border-radius:5px!important}
+#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid .admin-seat-name b{font-size:13px!important;white-space:nowrap!important}
+#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid .admin-seat-name input{width:15px!important;height:15px!important}
+@media(max-width:700px){#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid{grid-template-rows:repeat(14,34px)!important}#tripStaffSeats .admin-fleet-grid.admin-seat-map-grid .admin-seat-option{height:34px!important;min-height:34px!important}}
+/* 行程表頭最後一欄完整貼齊容器，消除右側白縫 */
+html body section#trips .trip-list-card,html body section#trips .trip-list-card .trip-table-wrapper{width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+html body section#trips .trip-list-card .trip-admin-table{width:100%!important;min-width:100%!important;max-width:100%!important;table-layout:fixed!important;box-sizing:border-box!important}
+html body section#trips .trip-list-card .trip-admin-table thead{width:100%!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:16px!important}
+/* 報名資料列表統一白底 */
+html body section#registrations .admin-card:has(#registrationsTableBody),html body section#registrations .admin-card:has(#registrationsTableBody) .admin-table-wrapper,html body section#registrations .admin-card:has(#registrationsTableBody) table tbody,html body section#registrations .admin-card:has(#registrationsTableBody) table tbody td{background:#fff!important;background-image:none!important}
 </style>
 
 </body>

@@ -1216,8 +1216,24 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
   const fleet = Array.isArray(currentTrip?.vehicleConfigs) ? currentTrip.vehicleConfigs : [];
   if (fleet.length) {
     root.classList.add("admin-seat-map","admin-fleet-seat-map");
-    const allIds = fleet.flatMap((v,i)=>Array.from({length:Math.max(1,Number(v.seats)||45)},(_,n)=>`V${i+1}-${n+1}`));
-    root.innerHTML = fleet.map((v,i)=>`<section class="admin-fleet-block"><h4>${escapeHTML(v.name||`第${i+1}車`)}・${Number(v.seats)||45} 位</h4><div class="admin-fleet-grid">${Array.from({length:Math.max(1,Number(v.seats)||45)},(_,n)=>{const id=`V${i+1}-${n+1}`;const status=statusMap.get(id);const isPassenger=!!status&&status.status!=="staff";const isStaff=status?.status==="staff"||configured.has(id);const checked=adminSelectedSeatIds.has(id);const label=isPassenger?(status.status==="confirmed"?"客人已付款":"客人保留中"):(isStaff?"工作人員位":"");const cls=["admin-seat-option",isPassenger?(status.status==="confirmed"?"seat-occupied-confirmed":"seat-occupied-pending"):"",isStaff?"seat-staff-selected":"",checked?"admin-seat-checked":""].filter(Boolean).join(" ");return `<div class="${cls}" data-seat-id="${id}"><label class="admin-seat-name"><input type="checkbox" class="staff-seat-option admin-seat-select" value="${id}" ${checked?"checked":""}><b>${id}</b></label>${label?`<small class="admin-seat-occupancy">${label}</small>`:""}</div>`}).join("")}</div></section>`).join("");
+    const positions = {};
+    for (let row=1;row<=7;row++){positions[`${row}-1`]=[1,row];positions[`${row}-2`]=[2,row];}
+    for (let row=1;row<=5;row++){positions[`${row}-3`]=[4,row+2];positions[`${row}-4`]=[5,row+2];}
+    for (let row=8;row<=12;row++){positions[`${row}-1`]=[1,row+1];positions[`${row}-2`]=[2,row+1];}
+    for (let row=9;row<=11;row++){positions[`${row}-3`]=[4,row+2];positions[`${row}-4`]=[5,row+2];}
+    positions["12-3"]=[4,14];positions["12-4"]=[5,14];positions["12-5"]=[3,14];
+    root.innerHTML = fleet.map((v,i)=>{
+      const count=Math.min(Math.max(1,Number(v.seats)||43),ADMIN_SEAT_IDS.length);
+      const doors=`<div class="admin-seat-door front" style="grid-column:4 / span 2;grid-row:1 / span 2">前門</div><div class="admin-seat-door safety" style="grid-column:1 / span 2;grid-row:10 / span 2">安全門</div><div class="admin-seat-door middle" style="grid-column:4 / span 2;grid-row:8 / span 3">中門</div><div class="admin-seat-aisle" style="grid-column:3;grid-row:1 / span 13">走道</div>`;
+      const seats=ADMIN_SEAT_IDS.slice(0,count).map((displayId,n)=>{
+        const id=`V${i+1}-${n+1}`;const [column,row]=positions[displayId]||[1,1];const status=statusMap.get(id);
+        const isPassenger=!!status&&status.status!=="staff";const isStaff=status?.status==="staff"||configured.has(id);const checked=adminSelectedSeatIds.has(id);
+        const label=isPassenger?(status.status==="confirmed"?"客人已付款":"客人保留中"):(isStaff?"工作人員位":"");
+        const cls=["admin-seat-option",isPassenger?(status.status==="confirmed"?"seat-occupied-confirmed":"seat-occupied-pending"):"",isStaff?"seat-staff-selected":"",checked?"admin-seat-checked":""].filter(Boolean).join(" ");
+        return `<div class="${cls}" data-seat-id="${id}" style="grid-column:${column};grid-row:${row}"><label class="admin-seat-name"><input type="checkbox" class="staff-seat-option admin-seat-select" value="${id}" ${checked?"checked":""}><b>${displayId}</b></label>${label?`<small class="admin-seat-occupancy">${label}</small>`:""}</div>`;
+      }).join("");
+      return `<section class="admin-fleet-block"><h4>${escapeHTML(v.name||`第${i+1}車`)}・${count} 位</h4><div class="admin-fleet-grid admin-seat-map-grid">${doors}${seats}</div></section>`;
+    }).join("");
     return;
   }
   root.classList.remove("admin-fleet-seat-map");
@@ -1313,11 +1329,12 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
   const checkbox=card.querySelector("input.admin-seat-select");
   if(checkbox){checkbox.checked=!checkbox.checked;if(checkbox.checked)adminSelectedSeatIds.add(seatId);else adminSelectedSeatIds.delete(seatId);renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar();}
 });
-document.getElementById("tripSeatActionBar")?.addEventListener("click",async event=>{
-  const button=event.target.closest("button[data-seat-action]");if(!button)return;
+document.addEventListener("click",async event=>{
+  const button=event.target.closest("#tripSeatActionBar button[data-seat-action]");if(!button)return;
+  const bar=document.getElementById("tripSeatActionBar");
   const action=button.dataset.seatAction;const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"");
   if(action==="close"){adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);return;}
-  const ids=JSON.parse(event.currentTarget.dataset.seatIds||"[]"); if(!ids.length||!tripId)return;
+  let ids=[];try{ids=JSON.parse(bar?.dataset.seatIds||"[]");}catch(_){ids=[];} if(!ids.length||!tripId){if(action!=="close")alert("請先選擇座位，再選擇要套用的狀態。");return;}
   if(action==="move"){
     if(ids.length!==1)return; adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear();
     renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
@@ -1326,7 +1343,7 @@ document.getElementById("tripSeatActionBar")?.addEventListener("click",async eve
   const previous=new Map(tripEditorSeatStatusMap); button.disabled=true;
   try{
     const result = await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,action});
-    if (result && result.success === false) throw new Error(result.message || "伺服器未完成更新");
+    if (!result || result.success !== true) throw new Error(result?.message || "伺服器未確認完成更新");
     ids.forEach(seatId=>{
       if(action==="clear") tripEditorSeatStatusMap.delete(seatId);
       else if(action==="staff") tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
@@ -1724,9 +1741,13 @@ function renderTrips() {
   const tripSeen = new Set();
   const sourceTrips = sourceTripsRaw.filter(trip => {
     const id = String(trip.tripId || trip.id || "").trim();
-    const key = id ? `id:${id}` : `fallback:${String(trip.name || trip.title || "").trim()}|${String(trip.date || "").slice(0,10)}`;
-    if (tripSeen.has(key)) return false;
-    tripSeen.add(key); return true;
+    const name = String(trip.name || trip.title || trip.tripName || "").trim().replace(/\s+/g, " ").toLowerCase();
+    const date = String(trip.date || trip.departureDate || trip.tripDate || "").slice(0,10);
+    const type = String(trip.type || "").trim();
+    const departure = String(trip.departure || "").trim();
+    const keys = [id ? `id:${id}` : "", name && date ? `trip:${name}|${date}|${type}|${departure}` : ""].filter(Boolean);
+    if (keys.some(key => tripSeen.has(key))) return false;
+    keys.forEach(key => tripSeen.add(key)); return true;
   });
   const filtered = sourceTrips.filter(trip => {
     const name = String(trip.name || trip.title || "");

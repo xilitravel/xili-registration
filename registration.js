@@ -23,17 +23,23 @@ function renderSeatMap(occupied) {
       const configuredCount=Math.max(1,Math.min(100,Number(vehicle.seats)||45));
       const count=Math.max(SEAT_IDS.length,configuredCount);
       const name=String(vehicle.name||`第${index+1}車`);
-      const buttons=Array.from({length:count},(_,n)=>{
+      const visualCount=Math.min(count,SEAT_IDS.length);
+      const cells=SEAT_IDS.slice(0,visualCount).map((displayId,n)=>{
         const id=`V${index+1}-${n+1}`;const status=statuses.get(id);const st=normalizedStatus(status);
         const staff=st==="staff"||st==="staff-only";const confirmed=["confirmed","paid","已付款","已結清"].includes(st);
         const pending=["pending","held","reserved","unpaid","待付款","保留中"].includes(st);
         const ownPending=pending&&status?.mine;const chosen=selectedSeatIds.includes(id)&&!(hasSubmittedOrder&&ownPending);
         const disabled=!selectedTrip||staff||((confirmed||pending)&&!status?.mine);
-        const cls=["fleet-seat",staff?"staff-only":"",confirmed?"taken":"",pending&&!chosen?"pending":"",chosen?"selected":""].filter(Boolean).join(" ");
-        const label=staff?"工作人員位":confirmed?"已付款":pending?"保留中":id;
-        return `<button type="button" data-seat="${id}" class="${cls}" ${disabled?"disabled":""} title="${label}">${id}</button>`;
+        const cls=["fleet-seat","seat-layout-button",staff?"staff-only":"",confirmed?"taken":"",pending&&!chosen?"pending":"",chosen?"selected":""].filter(Boolean).join(" ");
+        const label=staff?"工作人員位":confirmed?"已付款":pending?"保留中":displayId;
+        const [rowText,colText]=displayId.split("-");const row=Number(rowText),col=Number(colText);
+        let gridCol=col<=2?col:col===5?3:col===3?4:5;
+        let gridRow=col<=2?(row<=7?row:row+1):row+2;
+        if(displayId==="12-5"){gridCol=3;gridRow=14;}
+        return `<button type="button" data-seat="${id}" class="${cls}" style="grid-column:${gridCol};grid-row:${gridRow}" ${disabled?"disabled":""} title="${label}">${displayId}</button>`;
       }).join("");
-      return `<section class="registration-fleet"><h4>${name} <small>${count} 個座位</small></h4><div class="registration-fleet-grid">${buttons}</div></section>`;
+      const doors='<div class="door front" style="grid-column:4 / span 2;grid-row:1 / span 2">前門</div><div class="door safety" style="grid-column:1 / span 2;grid-row:10 / span 2">安全門</div><div class="door middle" style="grid-column:4 / span 2;grid-row:8 / span 3">中門</div><div class="aisle" style="grid-column:3;grid-row:1 / span 13">走道</div>';
+      return `<section class="registration-fleet"><h4>${name} <small>${visualCount} 個座位</small></h4><div class="registration-fleet-grid seat-layout-grid">${doors}${cells}</div></section>`;
     }).join("");
     root.querySelectorAll('button[data-seat]').forEach(btn=>btn.addEventListener('click',()=>{
       const id=btn.dataset.seat;if(btn.disabled)return;
