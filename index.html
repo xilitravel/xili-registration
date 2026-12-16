@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261216-v53">
+  <link rel="stylesheet" href="style.css?v=20261216-v55">
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -68,7 +68,7 @@
 (function(){
   const esc = value => String(value || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
   const protect = root => {
-    root.querySelectorAll('img').forEach(img => { img.draggable=false; img.addEventListener('dragstart',e=>e.preventDefault()); img.addEventListener('contextmenu',e=>e.preventDefault()); });
+    root.querySelectorAll('img,video,iframe').forEach(media => { media.draggable=false; media.addEventListener('dragstart',e=>e.preventDefault()); media.addEventListener('contextmenu',e=>e.preventDefault()); });
   };
   (async function(){
     try{
@@ -76,7 +76,7 @@
       const j=await r.json(); const photos=Array.isArray(j.data)?j.data:[];
       const stage=document.getElementById("heroMemoryStage"); if(!stage)return;
       if(!photos.length){stage.closest('.hero-layout')?.classList.add('no-photos');return;}
-      stage.innerHTML=photos.slice(0,6).map((photo,i)=>`<figure class="hero-memory-card hero-memory-card-${i+1}"><img src="${esc(photo.url)}" alt="${esc(photo.name||photo.alt||'囍莉旅遊出遊照片')}" loading="lazy" draggable="false"><figcaption>${esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`)}</figcaption></figure>`).join("");
+      stage.innerHTML=photos.slice(0,6).map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
       stage.hidden=false; protect(stage);
     }catch(e){console.warn("首頁照片載入失敗",e);}
   })();

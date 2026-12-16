@@ -331,3 +331,9 @@ body.inner-page footer{background:#9e4963!important;color:#fff6f5!important;text
 @media(max-width:520px){.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-memory-card img{height:125px}.hero-memory-card:nth-child(n+5){display:none}}
 
 .hero-layout.no-photos{grid-template-columns:1fr!important;max-width:900px!important}.hero-layout.no-photos .hero-copy{grid-column:1;text-align:center}
+
+/* V55：首頁相框支援短影片，維持照片投影卡片比例 */
+.hero-memory-card video,.hero-memory-card iframe{display:block;width:100%;height:clamp(112px,12vw,170px);object-fit:cover;border:0;border-radius:8px;background:#f8e8ee;box-shadow:0 3px 9px rgba(60,25,40,.18)}
+.hero-memory-video{background:linear-gradient(145deg,#fff,#fff3f7)}
+@media(max-width:900px){.hero-memory-card video,.hero-memory-card iframe{height:clamp(105px,24vw,165px)}}
+@media(max-width:520px){.hero-memory-card video,.hero-memory-card iframe{height:125px}}

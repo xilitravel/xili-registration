@@ -1971,29 +1971,30 @@ async function deleteTrip(id) {
   });
 
   try {
-    await apiPost({
+    const deleteResult = await apiPost({
       action: "deleteTrip",
       token: adminToken,
       tripId: id
     });
 
-    // Refresh in the background after backend confirmation; if public
-    // JSON is momentarily stale, don't restore the deleted row locally.
+    // 後端回傳清理明細；只有確認刪除成功後才刷新前後台列表。
+    if (deleteResult && deleteResult.tripId && String(deleteResult.tripId) !== targetId) {
+      throw new Error("後端回傳的行程編號不一致，請勿重複刪除。");
+    }
     try {
-      const refreshed = await loadTrips();
-      if (Array.isArray(refreshed) && refreshed.length === 0 && previousCount > 0) {
-        // loadTrips commonly updates tripsData itself; keep optimistic result
-        // if it returned an empty/stale response during publication.
-        tripsData = tripsData.filter(item =>
-          String(item.tripId || item.id || "") !== targetId
-        );
-        renderTrips();
-        updateDashboard();
-        populateTripFilters();
-      }
+      await loadTrips();
+      // GitHub Pages／CDN 可能短暫回傳舊 JSON；刪除 API 已成功時，刷新結果仍強制排除該 ID。
+      tripsData = tripsData.filter(item =>
+        String(item.tripId || item.id || "") !== targetId
+      );
+      renderTrips();
+      updateDashboard();
+      populateTripFilters();
     } catch (refreshError) {
       console.warn("行程已刪除，列表背景刷新稍後重試", refreshError);
     }
+    const cleanupMessage = deleteResult?.message || "行程已刪除並同步清理。";
+    console.info(cleanupMessage, deleteResult || {});
   } catch (error) {
     // Revert only on a definite backend failure.
     tripsData = previousTrips;
@@ -2685,17 +2686,24 @@ document.getElementById("settingsForm")?.addEventListener("submit", async event 
 let homePhotoItems=[];
 function renderHomePhotoPreview(){
   const root=document.getElementById("homePhotoPreview");if(!root)return;
-  root.innerHTML=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item"><img src="${escapeHTML(item.url)}" alt="首頁旅遊照片 ${i+1}" draggable="false"><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入照片顯示名稱"><button type="button" data-remove-home-photo="${i}">移除此照片</button></div>`).join(""):'<span>目前尚未設定首頁照片</span>';
+  root.innerHTML=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item">${item.type==="video"?`<video src="${escapeHTML(item.url)}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`:`<img src="${escapeHTML(item.url)}" alt="首頁旅遊照片 ${i+1}" draggable="false">`}<small>${item.type==="video"?"短影片":"照片"}</small><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入顯示名稱"><button type="button" data-remove-home-photo="${i}">移除此項目</button></div>`).join(""):'<span>目前尚未設定首頁照片／短影片</span>';
 }
 async function loadHomePhotos(){
   try{const res=await fetch(API_URL+"?action=homePhotos&_="+Date.now(),{cache:"no-store"});const data=await res.json();homePhotoItems=Array.isArray(data.data)?data.data.map(x=>({...x,name:x.name||x.alt||""})):[];renderHomePhotoPreview();}catch(e){console.warn("讀取首頁照片失敗",e);}
 }
 document.getElementById("homePhotoPreview")?.addEventListener("input",event=>{const input=event.target.closest("[data-home-photo-name]");if(!input)return;const item=homePhotoItems[Number(input.dataset.homePhotoName)];if(item)item.name=input.value;});
 document.getElementById("homePhotoPreview")?.addEventListener("click",event=>{const btn=event.target.closest("[data-remove-home-photo]");if(!btn)return;homePhotoItems.splice(Number(btn.dataset.removeHomePhoto),1);renderHomePhotoPreview();});
+document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
+  const input=document.getElementById("homeVideoUrl"),nameInput=document.getElementById("homeVideoName"),url=String(input?.value||"").trim();
+  if(!/^https:\/\//i.test(url)){alert("請輸入 https:// 開頭的 MP4／WebM／YouTube／Vimeo 影片網址");return;}
+  if(homePhotoItems.length>=6){alert("首頁照片與短影片合計最多 6 個版位");return;}
+  if(!(/\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url)||/(youtube\.com|youtu\.be|vimeo\.com)/i.test(url))){alert("目前支援 MP4、WebM、Ogg、YouTube 或 Vimeo 影片網址");return;}
+  const name=String(nameInput?.value||"").trim()||"旅途短影片";homePhotoItems.push({type:"video",url,name,alt:name});if(input)input.value="";if(nameInput)nameInput.value="";renderHomePhotoPreview();
+});
 document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
   const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="照片上傳中…";
   try{
-    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({url:uploaded.url,name:defaultName,alt:defaultName});}
+    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
     await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";if(status)status.textContent="已儲存，首頁照片與顯示名稱已更新。";renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });

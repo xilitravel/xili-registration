@@ -1603,8 +1603,9 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
       
         <div class="admin-card home-photo-settings-card">
           <h3>首頁旅遊照片管理</h3>
-          <p class="home-photo-help">上傳旅客出遊照片，儲存後會顯示在網站首頁；最多保留 6 張。請先確認已取得照片使用同意。</p>
-          <div class="admin-form-group"><label for="homePhotoFiles">新增照片（JPG／PNG／WebP，單張 8MB 內）</label><input type="file" id="homePhotoFiles" accept="image/jpeg,image/png,image/webp" multiple><small class="home-photo-help">每張照片都可以自行輸入顯示名稱；首頁與旅遊相簿會使用這個名稱。</small></div>
+          <p class="home-photo-help">首頁右側採六格相框投影排版；照片與短影片可混合排列，合計最多 6 個版位。請先確認已取得照片／影片使用同意。</p>
+          <div class="admin-form-group"><label for="homePhotoFiles">新增照片（JPG／PNG／WebP，單張 8MB 內）</label><input type="file" id="homePhotoFiles" accept="image/jpeg,image/png,image/webp" multiple><small class="home-photo-help">照片上傳後可自行輸入顯示名稱。</small></div>
+          <div class="admin-form-group"><label for="homeVideoUrl">新增短影片網址</label><input type="url" id="homeVideoUrl" placeholder="https://... MP4／WebM／YouTube／Vimeo"><input type="text" id="homeVideoName" maxlength="60" placeholder="影片顯示名稱（可自行輸入）" style="margin-top:8px"><button type="button" class="admin-btn admin-btn-light" id="addHomeVideoBtn" style="margin-top:8px">加入短影片</button><small class="home-photo-help">影片請使用公開 HTTPS 連結；支援 MP4、WebM、Ogg、YouTube、Vimeo。影片網址不會上傳至 GitHub。</small></div>
           <div id="homePhotoPreview" class="home-photo-preview" aria-live="polite"><span>讀取首頁照片中…</span></div>
           <div class="home-photo-actions"><button type="button" class="admin-btn admin-btn-primary" id="saveHomePhotosBtn">儲存首頁照片</button><span id="homePhotoStatus" role="status"></span></div>
         </div>
@@ -1616,7 +1617,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v54"></script>
+  <script src="admin.js?v=20261216-v55"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4529,7 +4530,7 @@ html body section#registrations .registration-list-table-wrapper .registration-d
 #registrations .registration-list-table-wrapper table.registration-detail-table thead th{position:sticky!important;top:0!important;z-index:90!important;background:#CAD9F0!important;color:#2457A6!important}
 #registrations .registration-detail-wrap{overflow:auto!important;max-height:460px!important;position:relative!important}
 /* 首頁照片管理 */
-.home-photo-help{color:#806777;line-height:1.8}.home-photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}.home-photo-item{position:relative;border:1px solid #ead0db;border-radius:12px;overflow:hidden;background:#fff7fa}.home-photo-item img{width:100%;height:120px;object-fit:cover;display:block}.home-photo-item button{margin:8px;border:1px solid #dca5b9;background:#fff;color:#8b4265;border-radius:16px;padding:5px 10px;cursor:pointer}.home-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.home-photo-actions [role=status]{color:#638B70;font-weight:700}
+.home-photo-help{color:#806777;line-height:1.8}.home-photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}.home-photo-item{position:relative;border:1px solid #ead0db;border-radius:12px;overflow:hidden;background:#fff7fa}.home-photo-item img,.home-photo-item video{width:100%;height:120px;object-fit:cover;display:block}.home-photo-item button{margin:8px;border:1px solid #dca5b9;background:#fff;color:#8b4265;border-radius:16px;padding:5px 10px;cursor:pointer}.home-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.home-photo-actions [role=status]{color:#638B70;font-weight:700}
 /* 行程列表人數即時顯示 */
 #tripsTableBody .trip-people-chip{white-space:nowrap}
 </style>
