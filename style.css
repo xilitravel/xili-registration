@@ -337,3 +337,26 @@ body.inner-page footer{background:#9e4963!important;color:#fff6f5!important;text
 .hero-memory-video{background:linear-gradient(145deg,#fff,#fff3f7)}
 @media(max-width:900px){.hero-memory-card video,.hero-memory-card iframe{height:clamp(105px,24vw,165px)}}
 @media(max-width:520px){.hero-memory-card video,.hero-memory-card iframe{height:125px}}
+
+
+/* V66 repairs: seven compact navigation tiles, left-aligned home copy, and visible choice controls. */
+.nav-wrap{max-width:1500px!important;padding:8px 18px 12px!important}
+.nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;justify-content:center!important;align-items:center!important;gap:5px!important}
+.nav a{max-width:180px!important;margin:0 auto!important;width:100%!important}
+.nav img{width:100%!important;max-height:180px!important;object-fit:contain!important}
+@media(max-width:1100px){.nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}.nav a{max-width:170px!important}}
+@media(max-width:620px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nav a{max-width:160px!important}}
+.hero-layout.no-photos{grid-template-columns:minmax(0,1fr)!important;max-width:1500px!important}
+.hero-layout.no-photos .hero-copy{grid-column:1!important;text-align:left!important;max-width:760px!important;margin-left:clamp(0px,2vw,28px)!important}
+@media(max-width:900px){.hero-layout.no-photos .hero-copy{text-align:left!important;margin-left:0!important}.hero-layout.no-photos .hero-copy .hero-bottom-note{text-align:left!important}}
+/* 保留頁面主內容，只移除原本佔一整條的粉色頁首橫幅。 */
+body.inner-page .page-banner{display:none!important}
+/* 報名資料列表外層恢復純白底，避免後續舊版透明規則覆蓋。 */
+#registrations .admin-card:has(#registrationsTableBody){background:#fff!important;background-color:#fff!important;background-image:none!important;border:1px solid #ead9df!important;box-shadow:0 5px 18px rgba(110,55,75,.08)!important}
+#registrations .registration-list-table-wrapper,#registrations .registration-group-table{background:#fff!important}
+/* 行程管理操作欄：右側保留實際空間，避免刪除按鈕貼齊邊框。 */
+#trips .trip-table-wrapper{padding-right:10px!important;box-sizing:border-box!important}
+#trips .trip-table-wrapper table{width:calc(100% - 8px)!important;border-collapse:separate!important;border-spacing:0!important}
+#trips td.trip-actions-cell,#trips th:last-child{padding-right:30px!important}
+#trips .trip-actions-cell{padding-left:10px!important;padding-right:30px!important}
+#trips .trip-actions-cell .admin-btn{margin:0 5px!important}

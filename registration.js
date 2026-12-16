@@ -668,10 +668,14 @@ function renderTravelers() {
         const mealFieldsHTML = mealDates.length ? `
           <div class="form-group traveler-meal-preference">
             <label for="travelerMeal${i}_whole_trip">飲食需求 <span class="required">*</span></label>
-            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required>
+            <select class="xili-choice-source" id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required aria-label="飲食需求">
               <option value="葷食" selected>葷食</option>
               <option value="素食">素食</option>
             </select>
+            <div class="xili-diet-choice" role="group" aria-label="選擇葷食或素食">
+              <button type="button" class="xili-choice-btn is-selected" data-diet-value="葷食" aria-pressed="true">葷食</button>
+              <button type="button" class="xili-choice-btn" data-diet-value="素食" aria-pressed="false">素食</button>
+            </div>
             <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外。</p>
             <div class="traveler-meal-exception-head">
               <strong>飲食例外（選填）</strong>
@@ -859,6 +863,21 @@ function renderTravelers() {
 
         `;
 
+
+        const dietButtons = travelerCard.querySelector(".xili-diet-choice");
+        if (dietButtons) {
+            dietButtons.addEventListener("click", event => {
+                const button = event.target.closest("[data-diet-value]");
+                if (!button) return;
+                const source = travelerCard.querySelector(".xili-choice-source");
+                if (source) { source.value = button.dataset.dietValue; source.dispatchEvent(new Event("change", {bubbles:true})); }
+                dietButtons.querySelectorAll("[data-diet-value]").forEach(item => {
+                    const selected = item === button;
+                    item.classList.toggle("is-selected", selected);
+                    item.setAttribute("aria-pressed", selected ? "true" : "false");
+                });
+            });
+        }
 
         const mealExceptionList = travelerCard.querySelector(".traveler-meal-exception-list");
         const mealExceptionAdd = travelerCard.querySelector(".traveler-meal-exception-add");
@@ -1395,11 +1414,10 @@ function renderBirthCalendar(index) {
 
     panel.innerHTML = `
         <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">
-            <select aria-label="日期顯示曆法" onchange="changeBirthCalendarEra(${index},this.value)"
-                style="min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;color:#71334f;">
-                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元</option>
-                <option value="roc" ${era==="roc"?"selected":""}>民國</option>
-            </select>
+            <div class="birth-calendar-era-switch" role="group" aria-label="日期顯示曆法">
+              <button type="button" class="birth-era-btn ${era==="gregorian"?"is-active":""}" aria-pressed="${era==="gregorian"}" onclick="changeBirthCalendarEra(${index},'gregorian')">西元</button>
+              <button type="button" class="birth-era-btn ${era==="roc"?"is-active":""}" aria-pressed="${era==="roc"}" onclick="changeBirthCalendarEra(${index},'roc')">民國</button>
+            </div>
             <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
                 value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
                 onchange="changeBirthCalendarYear(${index},this.value)"
