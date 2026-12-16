@@ -405,3 +405,63 @@ body.inner-page .page-banner{display:none!important}
 .birth-calendar-era-switch .birth-era-btn{
   flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;
 }
+
+
+/* XILI v69｜首頁導覽整合至 Logo 右側留白，主視覺改用指定櫻花山景背景 */
+@media(min-width:1101px){
+  .header-top{display:grid!important;grid-template-columns:230px minmax(0,1fr) auto!important;gap:16px!important;align-items:center!important;min-height:128px!important;padding:10px clamp(18px,3.6vw,58px)!important}
+  .brand{width:225px!important;max-width:100%!important}
+  .header-top .nav-wrap{min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .header-top .nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important;align-items:center!important}
+  .header-top .nav a{width:100%!important;max-width:112px!important;margin:0 auto!important}
+  .header-top .nav img{width:100%!important;max-width:112px!important;max-height:112px!important;height:auto!important}
+  .header-top .actions{gap:9px!important}
+  .header-top .action{min-height:46px!important;padding:7px 12px!important;font-size:13px!important;gap:7px!important}
+}
+@media(min-width:621px) and (max-width:1100px){
+  .header-top{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important}
+  .header-top .nav-wrap{order:3!important;flex:1 0 100%!important;padding:2px 0 0!important}
+  .header-top .nav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}
+  .header-top .nav a,.header-top .nav img{max-width:100px!important;max-height:100px!important}
+}
+@media(max-width:620px){
+  .header-top{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important}
+  .header-top .nav-wrap{order:3!important;flex:1 0 100%!important;padding:4px 0 0!important}
+  .header-top .nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+  .header-top .nav a,.header-top .nav img{max-width:88px!important;max-height:88px!important}
+}
+.home-hero{
+  min-height:500px!important;
+  background-image:linear-gradient(90deg,rgba(255,246,247,.32),rgba(255,246,247,.12)),url("home-sakura-mountain-bg.webp")!important;
+  background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+  border-bottom:0!important;
+}
+.home-hero:before{background:linear-gradient(90deg,rgba(255,247,248,.78) 0%,rgba(255,247,248,.56) 38%,rgba(255,247,248,.10) 78%,rgba(255,247,248,.04) 100%)!important}
+.hero-layout{grid-template-columns:minmax(360px,.92fr) minmax(440px,1.08fr)!important;gap:clamp(24px,3.2vw,54px)!important}
+.hero-copy{padding:28px 26px 28px 30px!important;border-left:3px solid rgba(190,111,132,.62)!important;background:linear-gradient(110deg,rgba(255,250,249,.62),rgba(255,250,249,.12))!important;border-radius:0 22px 22px 0!important;backdrop-filter:blur(2px)}
+.hero-eyebrow{font-size:12px!important;letter-spacing:3px!important;color:#98506a!important;margin-bottom:13px!important}
+.home-hero h1{font-size:clamp(44px,4.1vw,68px)!important;letter-spacing:2px!important;text-shadow:0 2px 8px rgba(255,255,255,.7)!important}
+.hero-description{margin:13px 0 22px!important;font-size:clamp(18px,1.8vw,25px)!important;line-height:1.7!important;letter-spacing:1px!important;color:#74384e!important}
+.hero-description span{font-size:.72em!important;letter-spacing:3px!important;color:#a05b72!important}
+.hero-cta{padding:13px 26px!important;box-shadow:0 7px 18px rgba(139,48,78,.2)!important}
+.hero-service-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important;margin-top:20px!important;max-width:540px!important}
+.hero-service-list>div{padding:8px 11px!important;border:1px solid rgba(194,133,148,.32)!important;border-radius:12px!important;background:rgba(255,250,249,.58)!important;color:#784255!important}
+.hero-service-list small{display:block!important;margin:2px 0 0 21px!important;color:#875b68!important;font-size:11px!important}
+.hero-bottom-note{margin-top:20px!important;font-size:13px!important;letter-spacing:.5px!important}
+.hero-memory-stage{gap:12px!important;padding:16px 8px 22px!important}
+.hero-memory-card{padding:8px 8px 0!important;border:1px solid #d8b27e!important;border-radius:17px!important;background:linear-gradient(145deg,#fffefa 0%,#fff7f7 58%,#f7e5e7 100%)!important;box-shadow:0 0 0 3px rgba(255,255,255,.78),0 0 0 5px rgba(202,159,111,.36),0 12px 25px rgba(105,52,68,.19)!important}
+.hero-memory-card img,.hero-memory-card video,.hero-memory-card iframe{border-radius:10px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 4px 10px rgba(78,43,54,.17)!important}
+.hero-memory-card figcaption{color:#814357!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:12px!important;letter-spacing:.3px!important}
+@media(max-width:900px){
+ .home-hero{min-height:0!important;background-position:center top!important;padding:30px 16px 34px!important}
+ .home-hero:before{background:rgba(255,247,248,.52)!important}
+ .hero-layout{grid-template-columns:1fr!important;gap:20px!important}
+ .hero-copy{max-width:720px!important;margin:0 auto!important;padding:22px!important;border-left:0!important;border-top:2px solid rgba(190,111,132,.55)!important;border-radius:16px!important;text-align:left!important}
+ .hero-service-list{max-width:100%!important}
+ .hero-memory-stage{width:min(720px,100%)!important;margin:0 auto!important}
+}
+@media(max-width:520px){.hero-copy{padding:17px!important}.hero-service-list{grid-template-columns:1fr!important}.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* 出生日期曆法切換只占按鈕實際寬度，月份選單緊接年份欄位 */
+.birth-calendar-era-switch{width:auto!important;flex:0 0 auto!important;margin:0!important;gap:7px!important}
+.birth-calendar-era-switch .birth-era-btn{flex:0 0 56px!important;width:56px!important;min-width:56px!important}

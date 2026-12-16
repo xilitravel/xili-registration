@@ -1423,10 +1423,9 @@ function renderBirthCalendar(index) {
                 onchange="changeBirthCalendarYear(${index},this.value)"
                 onkeydown="if(event.key==='Enter'){changeBirthCalendarYear(${index},this.value)}"
                 style="width:105px;min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;">
-            <label style="font-size:13px;color:#71334f;">月份</label>
             <select aria-label="選擇月份"
                 onchange="changeBirthCalendarMonth(${index},this.value)"
-                style="flex:1;min-height:36px;padding:5px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;">
+                style="flex:0 0 86px;width:86px;min-width:86px;min-height:36px;padding:5px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;">
                 ${Array.from({length:12},(_,n)=>`<option value="${n+1}" ${month===n+1?"selected":""}>${n+1} 月</option>`).join("")}
             </select>
         </div>
