@@ -16,6 +16,33 @@ function renderSeatMap(occupied) {
   const root = document.getElementById("seatMap");
   if (!root) return;
   const normalizedStatus = x => String(x?.status || "").trim().toLowerCase();
+  const fleet = Array.isArray(selectedTrip?.vehicleConfigs) ? selectedTrip.vehicleConfigs : [];
+  if (fleet.length) {
+    const statuses = new Map((occupied || []).map(x=>[String(x.seatId),x]));
+    root.innerHTML = fleet.map((vehicle,index)=>{
+      const count=Math.max(1,Math.min(100,Number(vehicle.seats)||45));
+      const name=String(vehicle.name||`第${index+1}車`);
+      const buttons=Array.from({length:count},(_,n)=>{
+        const id=`V${index+1}-${n+1}`;const status=statuses.get(id);const st=normalizedStatus(status);
+        const staff=st==="staff"||st==="staff-only";const confirmed=["confirmed","paid","已付款","已結清"].includes(st);
+        const pending=["pending","held","reserved","unpaid","待付款","保留中"].includes(st);
+        const ownPending=pending&&status?.mine;const chosen=selectedSeatIds.includes(id)&&!(hasSubmittedOrder&&ownPending);
+        const disabled=!selectedTrip||staff||((confirmed||pending)&&!status?.mine);
+        const cls=["fleet-seat",staff?"staff-only":"",confirmed?"taken":"",pending&&!chosen?"pending":"",chosen?"selected":""].filter(Boolean).join(" ");
+        const label=staff?"工作人員位":confirmed?"已付款":pending?"保留中":id;
+        return `<button type="button" data-seat="${id}" class="${cls}" ${disabled?"disabled":""} title="${label}">${id}</button>`;
+      }).join("");
+      return `<section class="registration-fleet"><h4>${name} <small>${count} 個座位</small></h4><div class="registration-fleet-grid">${buttons}</div></section>`;
+    }).join("");
+    root.querySelectorAll('button[data-seat]').forEach(btn=>btn.addEventListener('click',()=>{
+      const id=btn.dataset.seat;if(btn.disabled)return;
+      if(selectedSeatIds.includes(id))selectedSeatIds=selectedSeatIds.filter(x=>x!==id);
+      else if(selectedSeatIds.length<Number(peopleCountSelect.value||1))selectedSeatIds=[...selectedSeatIds,id];
+      else selectedSeatIds=[...selectedSeatIds.slice(0,-1),id];
+      renderSeatMap(lastSeatStatus);saveRegistrationDraft();refreshSeatSelection();
+    }));
+    refreshSeatSelection();return;
+  }
   const visibleOccupied = (occupied || []).filter(x => {
     const ownPending = x?.mine && ["pending", "held", "reserved", "unpaid", "待付款", "保留中"].includes(normalizedStatus(x));
     return !ownPending || hasSubmittedOrder || selectedSeatIds.includes(String(x.seatId));
@@ -289,7 +316,8 @@ function normalizeSelectedTrip(apiTrip) {
         roomTypes: apiTrip.roomTypes || apiTrip.rooms || [],
         meals: apiTrip.meals || apiTrip.mealSettings || [],
         image: apiTrip.image || "",
-        staffSeatIds: Array.isArray(apiTrip.staffSeatIds) ? apiTrip.staffSeatIds.map(String) : []
+        staffSeatIds: Array.isArray(apiTrip.staffSeatIds) ? apiTrip.staffSeatIds.map(String) : [],
+        vehicleConfigs: Array.isArray(apiTrip.vehicleConfigs) ? apiTrip.vehicleConfigs : []
     };
 }
 
@@ -2153,7 +2181,7 @@ function startSeatStatusSync(){
   if(seatSyncTimer) clearInterval(seatSyncTimer);
   seatSyncTimer = setInterval(() => {
     if(document.visibilityState === "visible") loadSeatStatus();
-  }, 2000);
+  }, 3500);
 }
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible") loadSeatStatus();

@@ -985,6 +985,14 @@ html body section#trips .trip-type-chip,html body section#trips .trip-status-chi
 html body section#trips .trip-people-chip{padding:6px 11px!important}
 html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important}
 </style>
+<style>
+#tripStaffSeats.admin-fleet-seat-map{display:block!important;max-height:520px;overflow:auto;padding:8px!important}
+.admin-fleet-block{margin:10px 0 18px;padding:12px;border:1px solid #e5bdcc;border-radius:14px;background:#fff9fb}
+.admin-fleet-block h4{margin:0 0 10px;color:#87334f}.admin-fleet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.admin-fleet-grid .admin-seat-option{position:relative;min-height:46px;padding:5px;border-radius:9px;background:#fff;border:1px solid #dcb9c6;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.admin-fleet-grid .admin-seat-option.seat-occupied-confirmed{background:#668f79;color:white}.admin-fleet-grid .admin-seat-option.seat-occupied-pending{background:#9dc9e9;color:#23445d}.admin-fleet-grid .admin-seat-option.seat-staff-selected{background:#777;color:white}
+@media(max-width:700px){.admin-fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 
 <body class="admin-body">
@@ -1172,8 +1180,14 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
               </div>
 
               <div class="admin-form-group">
-                <label for="tripMaxPeople">最大報名人數</label>
+                <label for="tripMaxPeople">最大報名人數（本團所有車輛合計）</label>
                 <input type="number" id="tripMaxPeople" min="1">
+              </div>
+
+              <div class="admin-form-group full-width">
+                <label for="tripVehicleSeats">車輛座位配置（每台車一個數字，以逗號分隔）</label>
+                <input type="text" id="tripVehicleSeats" placeholder="例如：40, 32（代表第一車 40 位、第二車 32 位）">
+                <small class="admin-help">每團獨立設定；留空時沿用原本單車座位圖。儲存後，旅客選位與後台座位管理會依車次分開顯示。</small>
               </div>
 
               <div class="admin-form-group full-width">
@@ -1602,7 +1616,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v53"></script>
+  <script src="admin.js?v=20261216-v54"></script>
 
 
   <style id="registration-grouped-layout-v1">

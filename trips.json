@@ -1,1 +1,362 @@
-[]
+[
+  {
+    "tripId": "c7d117e9-ea8b-4668-8da8-97af5661915a",
+    "id": "c7d117e9-ea8b-4668-8da8-97af5661915a",
+    "name": "555",
+    "title": "555",
+    "date": "2026-12-15",
+    "dateText": "2026-12-15",
+    "type": "一日遊",
+    "price": 1000,
+    "priceText": "$1,000",
+    "deadline": "2026-12-22",
+    "maxPeople": 10,
+    "status": "報名中",
+    "sheetName": "2026-12-15 555",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 1,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "key": "day1_早餐",
+        "provided": false
+      },
+      {
+        "key": "day1_午餐",
+        "provided": false
+      },
+      {
+        "key": "day1_晚餐",
+        "provided": false
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "8bf97903-a119-492f-b8fd-9c5bc43201fe",
+    "id": "8bf97903-a119-492f-b8fd-9c5bc43201fe",
+    "name": "145",
+    "title": "145",
+    "date": "2026-12-18",
+    "dateText": "2026-12-18",
+    "type": "多日遊",
+    "price": 100,
+    "priceText": "$100",
+    "deadline": "2026-12-13",
+    "maxPeople": 5,
+    "status": "報名中",
+    "sheetName": "2026-12-18 145",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 2,
+    "lodging": true,
+    "roomTypes": [],
+    "meals": [
+      {
+        "key": "day1_早餐",
+        "provided": false
+      },
+      {
+        "key": "day1_午餐",
+        "provided": true
+      },
+      {
+        "key": "day1_晚餐",
+        "provided": false
+      },
+      {
+        "key": "day2_早餐",
+        "provided": false
+      },
+      {
+        "key": "day2_午餐",
+        "provided": false
+      },
+      {
+        "key": "day2_晚餐",
+        "provided": false
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "8c3c218b-dab3-4194-9ab0-eea84ed7c606",
+    "id": "8c3c218b-dab3-4194-9ab0-eea84ed7c606",
+    "name": "333",
+    "title": "333",
+    "date": "2026-12-21",
+    "dateText": "2026-12-21",
+    "type": "一日遊",
+    "price": 100,
+    "priceText": "$100",
+    "deadline": "2026-12-10",
+    "maxPeople": 2,
+    "status": "報名中",
+    "sheetName": "2026-12-21 333",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 1,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "key": "day1_早餐",
+        "provided": false
+      },
+      {
+        "key": "day1_午餐",
+        "provided": false
+      },
+      {
+        "key": "day1_晚餐",
+        "provided": false
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "cd1b8f45-7083-4801-9254-9c375cce72b4",
+    "id": "cd1b8f45-7083-4801-9254-9c375cce72b4",
+    "name": "1314",
+    "title": "1314",
+    "date": "2026-12-22",
+    "dateText": "2026-12-22",
+    "type": "一日遊",
+    "price": 123,
+    "priceText": "$123",
+    "deadline": "2026-12-20",
+    "maxPeople": 2,
+    "status": "報名中",
+    "sheetName": "2026-12-22 1314",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 1,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "kind": "defaults",
+        "diet": "葷食",
+        "provided": []
+      },
+      {
+        "kind": "exceptions",
+        "items": []
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "5f91ca8e-dd7d-4937-bc76-b04e9eb03815",
+    "id": "5f91ca8e-dd7d-4937-bc76-b04e9eb03815",
+    "name": "222",
+    "title": "222",
+    "date": "2026-12-30",
+    "dateText": "2026-12-30",
+    "type": "一日遊",
+    "price": 1000,
+    "priceText": "$1,000",
+    "deadline": "2026-12-14",
+    "maxPeople": 3,
+    "status": "報名中",
+    "sheetName": "2026-12-30 222",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 1,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "key": "day1_早餐",
+        "provided": false
+      },
+      {
+        "key": "day1_午餐",
+        "provided": false
+      },
+      {
+        "key": "day1_晚餐",
+        "provided": false
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "f14ddec1-a72b-4155-b508-10506e926af8",
+    "id": "f14ddec1-a72b-4155-b508-10506e926af8",
+    "name": "1212",
+    "title": "1212",
+    "date": "2026-12-30",
+    "dateText": "2026-12-30",
+    "type": "一日遊",
+    "price": 100,
+    "priceText": "$100",
+    "deadline": "2026-12-20",
+    "maxPeople": 3,
+    "status": "報名中",
+    "sheetName": "2026-12-30 1212",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 1,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "kind": "defaults",
+        "diet": "葷食",
+        "provided": []
+      },
+      {
+        "kind": "exceptions",
+        "items": []
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "90df162c-edba-4243-8dce-e054b630f0b8",
+    "id": "90df162c-edba-4243-8dce-e054b630f0b8",
+    "name": "333",
+    "title": "333",
+    "date": "2027-02-01",
+    "dateText": "2027-02-01",
+    "type": "多日遊",
+    "price": 1000,
+    "priceText": "$1,000",
+    "deadline": "2026-12-31",
+    "maxPeople": 2,
+    "status": "報名中",
+    "sheetName": "2027-02-01 333",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 2,
+    "lodging": true,
+    "roomTypes": [],
+    "meals": [
+      {
+        "key": "day1_早餐",
+        "provided": false
+      },
+      {
+        "key": "day1_午餐",
+        "provided": true
+      },
+      {
+        "key": "day1_晚餐",
+        "provided": true
+      },
+      {
+        "key": "day2_早餐",
+        "provided": false
+      },
+      {
+        "key": "day2_午餐",
+        "provided": true
+      },
+      {
+        "key": "day2_晚餐",
+        "provided": false
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  },
+  {
+    "tripId": "75e76a34-a8de-4727-92e4-43c34467adc6",
+    "id": "75e76a34-a8de-4727-92e4-43c34467adc6",
+    "name": "666",
+    "title": "666",
+    "date": "2027-02-18",
+    "dateText": "2027-02-18",
+    "type": "多日遊",
+    "price": 1000,
+    "priceText": "$1,000",
+    "deadline": "2027-01-07",
+    "maxPeople": 3,
+    "status": "報名中",
+    "sheetName": "2027-02-18 666",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "days": 4,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "kind": "schedule",
+        "day": 1,
+        "date": "2027-02-18",
+        "provided": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 2,
+        "date": "2027-02-19",
+        "provided": [
+          "午餐",
+          "晚餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 3,
+        "date": "2027-02-20",
+        "provided": [
+          "午餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 4,
+        "date": "2027-02-21",
+        "provided": [
+          "午餐"
+        ]
+      }
+    ],
+    "registeredPeople": 0,
+    "staffSeatIds": []
+  }
+]

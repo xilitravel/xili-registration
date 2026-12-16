@@ -1212,6 +1212,15 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
   if (!root) return;
   const configured = new Set((selected || []).map(String));
   const statusMap = occupancy instanceof Map ? occupancy : new Map();
+  const currentTrip = tripsData.find(t=>String(t.id||t.tripId)===String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId));
+  const fleet = Array.isArray(currentTrip?.vehicleConfigs) ? currentTrip.vehicleConfigs : [];
+  if (fleet.length) {
+    root.classList.add("admin-seat-map","admin-fleet-seat-map");
+    const allIds = fleet.flatMap((v,i)=>Array.from({length:Math.max(1,Number(v.seats)||45)},(_,n)=>`V${i+1}-${n+1}`));
+    root.innerHTML = fleet.map((v,i)=>`<section class="admin-fleet-block"><h4>${escapeHTML(v.name||`第${i+1}車`)}・${Number(v.seats)||45} 位</h4><div class="admin-fleet-grid">${Array.from({length:Math.max(1,Number(v.seats)||45)},(_,n)=>{const id=`V${i+1}-${n+1}`;const status=statusMap.get(id);const isPassenger=!!status&&status.status!=="staff";const isStaff=status?.status==="staff"||configured.has(id);const checked=adminSelectedSeatIds.has(id);const label=isPassenger?(status.status==="confirmed"?"客人已付款":"客人保留中"):(isStaff?"工作人員位":"");const cls=["admin-seat-option",isPassenger?(status.status==="confirmed"?"seat-occupied-confirmed":"seat-occupied-pending"):"",isStaff?"seat-staff-selected":"",checked?"admin-seat-checked":""].filter(Boolean).join(" ");return `<div class="${cls}" data-seat-id="${id}"><label class="admin-seat-name"><input type="checkbox" class="staff-seat-option admin-seat-select" value="${id}" ${checked?"checked":""}><b>${id}</b></label>${label?`<small class="admin-seat-occupancy">${label}</small>`:""}</div>`}).join("")}</div></section>`).join("");
+    return;
+  }
+  root.classList.remove("admin-fleet-seat-map");
   root.classList.add("admin-seat-map");
   const positions = {};
   for (let row = 1; row <= 7; row++) { positions[`${row}-1`] = [1,row]; positions[`${row}-2`] = [2,row]; }
@@ -1316,23 +1325,12 @@ document.getElementById("tripSeatActionBar")?.addEventListener("click",async eve
   }
   const previous=new Map(tripEditorSeatStatusMap); button.disabled=true;
   try{
-    for(const seatId of ids){
-      if(action==="staff"){
-        await apiPost({action:"adminSetTripStaffSeat",token:adminToken,tripId,seatId,enabled:true});
-        tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
-      }else if(action==="clear"){
-        const current=tripEditorSeatStatusMap.get(seatId);
-        if(current?.status==="staff") await apiPost({action:"adminSetTripStaffSeat",token:adminToken,tripId,seatId,enabled:false});
-        else if(current) await apiPost({action:"adminClearTripSeat",token:adminToken,tripId,seatId});
-        tripEditorSeatStatusMap.delete(seatId);
-      }else{
-        const current=tripEditorSeatStatusMap.get(seatId);
-        if(current?.status==="staff") await apiPost({action:"adminSetTripStaffSeat",token:adminToken,tripId,seatId,enabled:false});
-        const next=action==="confirmed"?"confirmed":"held";
-        await apiPost({action:"adminSetTripSeatStatus",token:adminToken,tripId,seatId,status:next});
-        tripEditorSeatStatusMap.set(seatId,{seatId,status:next==="confirmed"?"confirmed":"pending",manual:true});
-      }
-    }
+    await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,action});
+    ids.forEach(seatId=>{
+      if(action==="clear") tripEditorSeatStatusMap.delete(seatId);
+      else if(action==="staff") tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
+      else tripEditorSeatStatusMap.set(seatId,{seatId,status:action==="confirmed"?"confirmed":"pending",manual:true});
+    });
     adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
     await refreshTripEditorSeatOccupancy(tripId);
   }catch(error){tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("座位狀態更新失敗："+(error?.message||"請稍後再試"));}
@@ -1522,7 +1520,8 @@ tripForm.addEventListener("submit", async event => {
 
     image: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
     posterUrl: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
-    staffSeatIds: getStaffSeatIds()
+    staffSeatIds: getStaffSeatIds(),
+    vehicleConfigs: (document.getElementById("tripVehicleSeats")?.value || "").split(",").map((v,i)=>({name:`第${i+1}車`,seats:Number(v.trim())})).filter(v=>Number.isFinite(v.seats)&&v.seats>0)
 
   };
 
@@ -1885,6 +1884,9 @@ function editTrip(id) {
 
   document.getElementById("tripMaxPeople")
     .value = trip.maxPeople || "";
+  const vehicleConfigs = Array.isArray(trip.vehicleConfigs) ? trip.vehicleConfigs : [];
+  const vehicleInput = document.getElementById("tripVehicleSeats");
+  if (vehicleInput) vehicleInput.value = vehicleConfigs.map(v=>Number(v.seats)||45).join(", ");
 
 
   document.getElementById("tripDeadline")
