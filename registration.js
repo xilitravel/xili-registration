@@ -1042,6 +1042,7 @@ function renderTravelers() {
                     <span>
                         （選填）
                     </span>
+                    <small class="boarding-second-hint">如不需要第二上車地點，請留空即可。</small>
 
                 </label>
 
@@ -1058,7 +1059,6 @@ function renderTravelers() {
 
                 </select>
                 <div class="xili-choice-group xili-boarding-choice" data-choice-group="boarding" data-select-id="boardingSecond${i}">
-                    <button type="button" class="xili-choice-btn" data-choice-value="">不需要</button>
                     ${boardingPoints.map(point => `<button type="button" class="xili-choice-btn" data-choice-value="${String(point).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(point).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
                     <button type="button" class="xili-choice-btn" data-choice-value="custom">自行輸入</button>
                 </div>

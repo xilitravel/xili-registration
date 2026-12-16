@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261216-v51">
+<link rel="stylesheet" href="admin.css?v=20261216-v52">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1602,7 +1602,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v51"></script>
+  <script src="admin.js?v=20261216-v52"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4602,3 +4602,23 @@ html body .admin-main #settings>.admin-card:last-child{margin-bottom:0!important
 
 </body>
 </html>
+
+<style id="xili-v52-seat-checkbox-and-settings">
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name{gap:5px!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name input.admin-seat-select{width:17px!important;height:17px!important;accent-color:#b34d76!important;cursor:pointer!important;opacity:1!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option.admin-seat-checked{outline:3px solid #d46c91!important;outline-offset:1px!important;box-shadow:0 0 0 4px #f9dce7!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-confirmed{background:#668f79!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-pending{background:#9dc9e9!important}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-staff-selected{background:#777!important}
+.trip-seat-action-bar button:disabled{opacity:.45!important;cursor:not-allowed!important}
+@media(min-width:761px){html body .admin-main #settings{max-height:560px!important;overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:8px!important}html body .admin-main #settings>.admin-card:last-child{margin-bottom:0!important;padding-bottom:12px!important}}
+</style>
+
+<style id="xili-v52-registration-header-single-gradient">
+/* 報名資料列表表頭使用一條連續漸層，不讓每個欄位各自重複漸層。 */
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned>thead{position:sticky!important;top:0!important;z-index:150!important;background:linear-gradient(90deg,#F7C6D7 0%,#EFB9CB 52%,#E9ACC1 100%)!important}
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr{background:transparent!important}
+html body section#registrations .registration-list-table-wrapper>table.registration-table-aligned>thead>tr>th{position:static!important;background:transparent!important;background-image:none!important}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead{position:sticky!important;top:0!important;z-index:160!important;background:linear-gradient(90deg,#CAD9F0 0%,#D8E4F4 52%,#CAD9F0 100%)!important}
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap>table.registration-detail-table>thead>tr>th{position:static!important;background:transparent!important;background-image:none!important}
+</style>

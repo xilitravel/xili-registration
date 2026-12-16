@@ -8,7 +8,7 @@
 
     <title>旅遊行程｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261216-v51">
+    <link rel="stylesheet" href="style.css?v=20261216-v52">
 
     <style>
 
@@ -548,6 +548,25 @@
 
         }
 
+    
+        /* V52：旅遊行程頁標題改為精緻短版，保留完整導覽按鈕。 */
+        body.inner-page .page-banner{
+            position:relative; padding:24px 18px 26px!important; min-height:0!important;
+            background:linear-gradient(112deg,#f9e7ed 0%,#f4cbd8 48%,#faeceb 100%)!important;
+            border-bottom:3px solid #edc2d0!important; border-radius:0 0 22px 22px!important;
+            box-shadow:0 8px 22px rgba(142,59,81,.10)!important;
+        }
+        body.inner-page .page-banner:before{content:"✿";display:block;color:#c65b7e;font-size:25px;line-height:1;margin-bottom:5px;text-shadow:0 3px 8px #b85b7a33}
+        body.inner-page .page-banner h1{font-size:clamp(25px,3vw,32px)!important;letter-spacing:2px!important;margin:0 0 5px!important;text-shadow:0 2px 0 #fff8!important}
+        body.inner-page .page-banner p{font-size:14px!important;margin:0!important;color:#805264!important}
+        .trip-section{margin:22px auto!important;padding:14px 20px!important}
+        .month-section{margin-bottom:28px!important}
+        .month-title{font-size:24px!important;padding-bottom:9px!important;margin-bottom:18px!important}
+        .trip-category{margin-bottom:24px!important}
+        .category-title{font-size:21px!important;margin-bottom:13px!important}
+        .trip-list{gap:13px!important}
+        @media(max-width:620px){body.inner-page .page-banner{padding:18px 12px 20px!important}.trip-section{margin:12px auto!important;padding:10px 12px!important}.month-title{font-size:21px!important}}
+
     </style>
 
 </head>
@@ -577,6 +596,7 @@
     <nav class="nav-wrap" aria-label="網站主要導覽">
       <div class="nav">
         <a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a>
+        <a href="trips.html" aria-label="旅遊行程" aria-current="page"><img src="02-itinerary.webp" alt="旅遊行程"></a>
         <a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a>
         <a href="process.html" aria-label="報名流程"><img src="04-registration-flow.webp" alt="報名流程"></a>
         <a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a>

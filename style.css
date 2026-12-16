@@ -303,3 +303,10 @@ body.inner-page .home-footer{margin-top:38px}
 .home-memory-section{max-width:1450px;margin:8px auto 24px;padding:12px clamp(16px,4vw,58px) 20px}.memory-subtitle{color:#a36b7d;font-size:13px;font-weight:700}.home-memory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.home-memory-card{margin:0;padding:8px;background:#fffaf8;border:1px solid #ecd3db;border-radius:18px;box-shadow:0 7px 18px #8e3b5112;overflow:hidden}.home-memory-card img{width:100%;height:190px;object-fit:cover;display:block;border-radius:12px}.home-memory-card figcaption{text-align:center;padding:9px 4px 3px;color:#842b47;font-weight:800;font-size:13px}
 
 body.inner-page footer{background:#9e4963!important;color:#fff6f5!important;text-align:center!important;border-radius:0!important;box-shadow:none!important}
+
+/* V52：首頁多張旅遊照片採立體投影相框呈現。 */
+.home-memory-section{padding-top:22px!important;padding-bottom:34px!important}
+.home-memory-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;gap:24px!important;perspective:1200px}
+.home-memory-card{position:relative!important;padding:10px!important;border:1px solid #efd0dc!important;border-radius:18px!important;background:linear-gradient(145deg,#fff,#fff8fa)!important;box-shadow:0 5px 9px rgba(91,35,56,.08),0 18px 32px rgba(125,47,76,.18),0 28px 48px rgba(125,47,76,.08)!important;transform:translateY(0) rotateX(1deg)!important;transition:transform .25s ease,box-shadow .25s ease!important}
+.home-memory-card:hover{transform:translateY(-5px) rotateX(0)!important;box-shadow:0 9px 14px rgba(91,35,56,.10),0 24px 42px rgba(125,47,76,.22)!important}
+.home-memory-card img{height:clamp(175px,19vw,245px)!important;border-radius:12px!important;box-shadow:0 4px 12px rgba(60,25,40,.16)!important}
