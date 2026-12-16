@@ -1670,7 +1670,11 @@ registrationForm.addEventListener(
 
         // 將目前表單資料轉成 Code.gs submitRegistration 所需格式
         const selectedPaymentMethod = document.getElementById("paymentMethod")?.value || "";
-        if (!selectedPaymentMethod) throw new Error("請選擇繳費方式。");
+        if (!selectedPaymentMethod) {
+            alert("請先選擇繳費方式，再送出報名資料。");
+            document.getElementById("paymentMethod")?.scrollIntoView({behavior:"smooth",block:"center"});
+            return;
+        }
 
         const payload = {
             action: hasSubmittedOrder && currentOrderId ? "updateRegistration" : "submitRegistration",
@@ -1714,13 +1718,18 @@ registrationForm.addEventListener(
         if (submitStatus) submitStatus.textContent = "正在安全寫入報名資料，請先不要關閉或重新整理頁面…";
 
         try {
-            const response = await fetch(SUBMIT_API_URL, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "text/plain;charset=utf-8"
-                },
-                body: JSON.stringify(payload)
-            });
+            const controller = new AbortController();
+            const submitTimeout = setTimeout(() => controller.abort(), 60000);
+            let response;
+            try {
+                response = await fetch(SUBMIT_API_URL, {
+                    method: "POST",
+                    headers: {"Content-Type": "text/plain;charset=utf-8"},
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+            } finally { clearTimeout(submitTimeout); }
+            if (!response.ok) throw new Error(`伺服器回應異常（HTTP ${response.status}），請稍後再試。`);
 
             const result = await response.json();
 
@@ -1762,9 +1771,9 @@ registrationForm.addEventListener(
             showRegistrationConfirmation(registrationData);
 
         } catch (error) {
-            if (submitStatus) submitStatus.textContent = "送出未完成，請確認網路後再試一次。";
+            if (submitStatus) submitStatus.textContent = error?.name === "AbortError" ? "送出逾時，尚未收到伺服器確認；請先聯絡阿冷確認是否已建立報名，避免重複送出。" : "送出未完成，請確認網路後再試一次。";
             console.error("報名送出錯誤：", error);
-            alert("報名資料送出失敗：\n" + (error.message || "請稍後再試，或聯絡阿冷確認。"));
+            alert("報名資料送出失敗：\n" + (error?.name === "AbortError" ? "伺服器處理超過 60 秒，請先聯絡阿冷確認是否已收到報名，避免重複送出。" : (error.message || "請稍後再試，或聯絡阿冷確認。")));
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;

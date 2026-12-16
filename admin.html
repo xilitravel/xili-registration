@@ -4740,3 +4740,19 @@ html body section#registrations .registration-count-pill,html body section#regis
 #tripSeatActionBar{position:sticky;bottom:0;z-index:30;pointer-events:auto;background:#fffafc}
 #tripSeatActionBar button{position:relative;z-index:31;pointer-events:auto;cursor:pointer;min-height:42px;padding:9px 17px}
 </style>
+
+<style id="xili-v65-admin-layout-fixes">
+/* 刪除按鈕與卡片邊緣保留距離 */
+#trips .trip-list-card,#trips .admin-card,#trips .table-responsive{padding-right:18px!important;box-sizing:border-box!important;}
+#trips .trip-admin-table td:last-child,#trips .trip-admin-table th:last-child{padding-right:22px!important;}
+#trips .trip-admin-table td:last-child .btn,#trips .trip-admin-table td:last-child button{margin-right:4px!important;}
+/* 報名資料列表固定純白底，不透出頁面背景 */
+#registrations .admin-card,#registrations .registration-list-card,#registrations .table-wrap,#registrations .registration-table-wrap{background:#fff!important;background-color:#fff!important;opacity:1!important;}
+#registrations .registration-group-table,#registrations .registration-detail-table{background:#fff!important;}
+/* 繳費管理篩選列：標籤置於欄位左側，降低整個篩選框高度 */
+#payments .admin-filter{display:flex!important;align-items:center!important;gap:22px!important;padding:14px 18px!important;min-height:unset!important;}
+#payments .admin-filter .admin-form-group{display:flex!important;align-items:center!important;gap:12px!important;flex:0 1 490px!important;margin:0!important;min-width:0!important;}
+#payments .admin-filter .admin-form-group label{flex:0 0 auto!important;width:auto!important;margin:0!important;white-space:nowrap!important;}
+#payments .admin-filter .admin-form-group select{flex:1 1 auto!important;min-width:150px!important;height:42px!important;margin:0!important;}
+@media(max-width:760px){#payments .admin-filter{display:grid!important;gap:10px!important}#payments .admin-filter .admin-form-group{display:grid!important;grid-template-columns:88px minmax(0,1fr)!important;gap:8px!important}}
+</style>
