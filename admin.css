@@ -12476,3 +12476,64 @@ html body #registrations .registration-list-table-wrapper table.registration-det
 
 /* V49: avoid the settings panel's decorative lower edge extending below the sidebar character. */
 @media (min-width: 761px){html body .admin-main #settings{padding-bottom:22px!important;margin-bottom:0!important}html body .admin-main #settings>.admin-card:last-child{margin-bottom:0!important}}
+
+
+/* ==========================================================
+   囍莉旅遊 V58｜後台跨裝置適配
+========================================================== */
+.admin-body { min-width: 320px; overflow-x: clip; }
+.admin-container, .admin-main, .admin-section { min-width: 0; }
+.admin-table-wrap, .table-wrap, .admin-table-wrapper, .registration-list-table-wrapper,
+.registration-detail-wrap, .trip-table-wrapper, .boarding-table-scroll {
+  max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.admin-body button, .admin-body a, .admin-body input, .admin-body select, .admin-body textarea { touch-action: manipulation; }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .admin-container { grid-template-columns: 190px minmax(0,1fr); gap: 14px; padding-inline: 14px; }
+  .admin-sidebar { padding: 12px; }
+  .admin-nav-btn { padding: 11px 9px; font-size: 14px; }
+  .admin-card { padding: 18px; }
+}
+@media (max-width: 700px) {
+  .admin-body { min-height: 100vh; min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .admin-header { height: auto !important; min-height: 72px !important; padding: 12px 14px !important; }
+  .admin-header-inner { min-height: 48px; }
+  .admin-header-inner > div:first-child { visibility: visible !important; }
+  .admin-brand-title h1 { font-size: 20px !important; }
+  .admin-brand-tag { font-size: 11px !important; }
+  .admin-header-actions { position: static !important; width: auto !important; height: auto !important; display: flex !important; gap: 6px !important; pointer-events: auto !important; }
+  .admin-header-actions .admin-btn { opacity: 1 !important; pointer-events: auto !important; flex: 0 0 auto !important; width: auto !important; max-width: none !important; min-width: 0 !important; height: 36px !important; padding: 7px 10px !important; font-size: 12px !important; }
+  .admin-container { width: 100% !important; margin: 8px auto 20px !important; padding: 0 10px !important; grid-template-columns: minmax(0,1fr) !important; gap: 10px !important; }
+  .admin-sidebar { display: flex !important; flex-wrap: nowrap !important; gap: 5px !important; padding: 7px !important; overflow-x: auto !important; overflow-y: hidden !important; white-space: nowrap; scrollbar-width: thin; position: sticky; top: 0; z-index: 500; }
+  .admin-sidebar .admin-nav-btn { display: inline-flex !important; flex: 0 0 auto !important; align-items: center !important; justify-content: center !important; gap: 5px !important; min-height: 42px !important; width: auto !important; margin: 0 !important; padding: 7px 10px !important; border-radius: 11px !important; font-size: 12px !important; white-space: nowrap !important; }
+  .admin-sidebar .sidebar-icon-img { width: 21px !important; height: 21px !important; object-fit: contain; }
+  .admin-sidebar-character { display: none !important; }
+  .admin-main { width: 100% !important; min-width: 0 !important; }
+  .admin-card { padding: 14px !important; margin-bottom: 13px !important; border-radius: 15px !important; }
+  .admin-stats, .dashboard-stats { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+  .admin-stat-card { min-width: 0 !important; min-height: 92px !important; padding: 12px 9px !important; }
+  .admin-stat-title { font-size: 12px !important; }
+  .admin-stat-number { font-size: clamp(23px,7vw,32px) !important; }
+  .dashboard-heading { flex-wrap: wrap !important; gap: 8px !important; }
+  .admin-page-title { font-size: 21px !important; }
+  .admin-page-title-icon { width: 27px !important; height: 27px !important; }
+  .section-refresh-toolbar { width: 100%; flex-wrap: wrap; gap: 7px; }
+  .section-refresh-button { min-height: 40px; }
+  .dashboard-panels, .dashboard-panel-grid, .dashboard-quick-actions { grid-template-columns: minmax(0,1fr) !important; }
+  .admin-filter, .registration-filter-grid { grid-template-columns: minmax(0,1fr) !important; }
+  .admin-body input, .admin-body select, .admin-body textarea { min-height: 42px; font-size: 16px !important; }
+  .admin-body button, .admin-body .admin-btn { min-height: 40px; }
+  .admin-table, .registration-table-aligned, .registration-detail-table { min-width: 680px; }
+  .registration-list-table-wrapper { max-width: 100% !important; overflow: auto !important; }
+  .admin-fleet-grid, .admin-seat-grid { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+  .admin-section { overflow: visible; }
+}
+@media (max-width: 390px) {
+  .admin-header { padding-inline: 10px !important; }
+  .admin-brand-title h1 { font-size: 18px !important; }
+  .admin-header-actions .admin-btn { padding-inline: 7px !important; font-size: 11px !important; }
+  .admin-container { padding-inline: 7px !important; }
+  .admin-sidebar .admin-nav-btn { padding-inline: 8px !important; font-size: 11px !important; }
+  .admin-card { padding: 11px !important; }
+}
+body.xili-line-webview .admin-body { min-height: 100dvh; }

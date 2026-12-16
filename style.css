@@ -361,3 +361,61 @@ body.inner-page footer{background:#9e4963!important;color:#fff6f5!important;text
 .section-title,.page-title,.page-heading,.content-title,.trip-page-title{color:#85445e!important;background:linear-gradient(105deg,#f8e4eb 0%,#f4d8e2 48%,#f9eaf0 100%)!important;border:1px solid #e8c5d2!important;border-left:5px solid #c987a0!important;border-radius:14px!important;padding:16px 22px!important;box-shadow:0 5px 14px rgba(130,65,88,.08)!important}
 @media(max-width:900px){.hero-layout{grid-template-columns:1fr!important;gap:16px!important}.hero-copy{padding:10px 0!important;text-align:center!important}.hero-service-list{margin:20px auto 8px}.hero-memory-stage{max-width:720px;margin:0 auto}}
 @media(max-width:520px){.home-hero{padding:28px 14px 34px!important}.hero-service-list{gap:7px}.hero-service-list>div{padding:8px 7px;grid-template-columns:26px 1fr}.hero-service-list span{font-size:20px}.hero-service-list strong{font-size:12px}.hero-service-list small{font-size:10px}.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.hero-memory-card img,.hero-memory-card video,.hero-memory-card iframe{height:125px!important}}
+
+
+/* ==========================================================
+   囍莉旅遊 V58｜電腦・手機・LINE WebView 共用適配層
+   同一網址、同一資料來源；依可用螢幕寬度調整呈現。
+========================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; }
+img, video, iframe { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+:where(a,button,input,select,textarea,[role="button"]) { touch-action: manipulation; }
+@media (max-width: 900px) {
+  .container { width: 100%; margin: 24px auto; padding-inline: 16px; }
+  .card { padding: 24px; border-radius: 20px; }
+  .brand-header { flex-wrap: wrap; gap: 14px; }
+  .brand-slogan { white-space: normal; }
+  .header-actions { margin-left: auto; }
+  .recent-trips-section { padding-inline: 18px; }
+}
+@media (max-width: 680px) {
+  html, body { width: 100%; min-width: 320px; }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+  .site-header { padding: 16px 12px; }
+  .site-header h1 { font-size: 27px; letter-spacing: 4px; }
+  .site-header p { font-size: 14px; }
+  .brand-header { min-height: 0; padding: 12px 14px; gap: 10px; }
+  .brand-logo { gap: 7px; }
+  .brand-flower { font-size: 38px; }
+  .brand-name { font-size: 25px; letter-spacing: 1px; }
+  .brand-slogan { display: none; }
+  .header-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+  .line-button, .booking-button { min-height: 44px; padding: 10px 12px; font-size: 14px; }
+  .home-navbar { position: relative; }
+  .home-navbar .nav-container { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; padding: 7px; }
+  .home-navbar a { min-width: 0; padding: 6px 3px; font-size: 12px; text-align: center; }
+  .nav-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .nav { min-width: 0; }
+  .container { margin: 18px auto; padding-inline: 12px; }
+  .card { padding: 16px; margin-bottom: 16px; border-radius: 16px; }
+  .section-title, .page-title, .page-heading, .content-title, .trip-page-title { font-size: 19px !important; padding: 12px 14px !important; margin-bottom: 16px !important; }
+  .btn { width: 100%; min-height: 46px; padding: 12px 16px; font-size: 16px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .recent-trips-section { padding: 18px 12px; }
+  table { font-size: 13px; }
+  .table-wrapper, .table-responsive, .trip-table-wrapper { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  input, select, textarea { max-width: 100%; font-size: 16px !important; }
+  footer { padding: 24px 14px; margin-top: 28px; }
+}
+@media (max-width: 420px) {
+  .home-navbar .nav-container { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .home-navbar a { font-size: 11px; }
+  .card { padding: 13px; }
+}
+/* LINE 內建瀏覽器：沿用手機版，不另開一套頁面；處理動態視窗與安全區。 */
+body.xili-line-webview { min-height: 100vh; min-height: 100dvh; }
+body.xili-line-webview .navbar { position: relative; }
+body.xili-line-webview input, body.xili-line-webview select, body.xili-line-webview textarea { font-size: 16px !important; }
+body.xili-line-webview .privacy-modal-dialog { max-height: calc(100dvh - 24px); }
