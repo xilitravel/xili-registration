@@ -633,10 +633,11 @@ function renderTravelers() {
         const mealFieldsHTML = mealDates.length ? `
           <div class="form-group traveler-meal-preference">
             <label for="travelerMeal${i}_whole_trip">飲食需求 <span class="required">*</span></label>
-            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required>
-              <option value="葷食" selected>葷食</option>
-              <option value="素食">素食</option>
-            </select>
+            <div class="meal-choice-buttons" role="group" aria-label="飲食需求">
+              <button type="button" class="meal-choice-btn is-active" data-meal-choice="葷食" aria-pressed="true">🍖 葷食</button>
+              <button type="button" class="meal-choice-btn" data-meal-choice="素食" aria-pressed="false">🥬 素食</button>
+            </div>
+            <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required hidden aria-hidden="true" tabindex="-1"><option value="葷食" selected>葷食</option><option value="素食">素食</option></select>
             <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外。</p>
             <div class="traveler-meal-exception-head">
               <strong>飲食例外（選填）</strong>
@@ -825,6 +826,17 @@ function renderTravelers() {
         `;
 
 
+        const mealSelectForButtons = travelerCard.querySelector("select[id^=\"travelerMeal\"][id$=\"_whole_trip\"]");
+        travelerCard.querySelectorAll(".meal-choice-btn").forEach(button => button.addEventListener("click", () => {
+          if (!mealSelectForButtons) return;
+          mealSelectForButtons.value = button.dataset.mealChoice || "葷食";
+          travelerCard.querySelectorAll(".meal-choice-btn").forEach(item => {
+            const active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          mealSelectForButtons.dispatchEvent(new Event("change", {bubbles:true}));
+        }));
         const mealExceptionList = travelerCard.querySelector(".traveler-meal-exception-list");
         const mealExceptionAdd = travelerCard.querySelector(".traveler-meal-exception-add");
         if (mealExceptionList && mealExceptionAdd) {
@@ -1359,11 +1371,12 @@ function renderBirthCalendar(index) {
     }
 
     panel.innerHTML = `
-        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">
-            <select aria-label="日期顯示曆法" onchange="changeBirthCalendarEra(${index},this.value)"
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
+            <span style="font-size:12px;font-weight:800;color:#98627b;white-space:nowrap;">年份格式</span>
+            <select aria-label="切換西元／民國年份" onchange="changeBirthCalendarEra(${index},this.value)"
                 style="min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;color:#71334f;">
-                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元</option>
-                <option value="roc" ${era==="roc"?"selected":""}>民國</option>
+                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元年</option>
+                <option value="roc" ${era==="roc"?"selected":""}>民國年</option>
             </select>
             <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
                 value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
@@ -1615,8 +1628,8 @@ registrationForm.addEventListener(
         }
 
         const peopleCount = Number(peopleCountSelect.value);
-        if (selectedSeatIds.length !== 0 && selectedSeatIds.length !== peopleCount) {
-            alert(`若要選位，請為 ${peopleCount} 位旅客各選擇一個座位；也可以全部不選。`);
+        if (selectedSeatIds.length !== peopleCount) {
+            alert(`請為 ${peopleCount} 位旅客各選擇一個座位。`);
             document.getElementById("seatMap")?.scrollIntoView({behavior:"smooth",block:"center"});
             return;
         }

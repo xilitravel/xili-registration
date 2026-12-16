@@ -1312,7 +1312,9 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", async event
   const tripId = String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || "");
   if (!tripId || !seatId) return;
 
-  // checkbox 與座位格皆使用同一套即時操作；不再鎖住已選／已付款座位。
+  // 空位不可因為誤點座位格就變成工作人員專用；只有直接勾選方框才切換工作人員狀態。
+  // 旅客座位仍可直接選來源、移動到空位，或再次點來源取消座位。
+  if (!isPassenger && !adminSeatEditSourceId && !event.target.closest("input.staff-seat-option")) return;
   event.preventDefault();
   event.stopPropagation();
 
@@ -1364,7 +1366,7 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", async event
     return;
   }
 
-  // 沒有待移動旅客時，點空位直接切換工作人員專用設定。
+  // 沒有待移動旅客時，只有明確點擊核取方框才切換工作人員專用設定。
   const checkbox = card.querySelector("input.staff-seat-option");
   if (checkbox && !checkbox.disabled) {
     checkbox.checked = !checkbox.checked;
@@ -2867,4 +2869,6 @@ initializeAdminLock();
 // 行程人數自動同步：管理後台開啟時每 15 秒更新一次，不需手動按即時更新。
 setInterval(() => {
   if (document.visibilityState === "visible") refreshTripRegistrationCountsInBackground(true);
-}, 3000);
+}, 2000);
+window.addEventListener("focus", () => refreshTripRegistrationCountsInBackground(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshTripRegistrationCountsInBackground(true); });

@@ -12473,3 +12473,6 @@ html body #registrations .registration-list-table-wrapper table.registration-det
 @media(max-width:760px){
   html body #registrations .registration-list-table-wrapper .registration-detail-wrap{height:300px!important;max-height:300px!important}
 }
+
+/* V49: avoid the settings panel's decorative lower edge extending below the sidebar character. */
+@media (min-width: 761px){html body .admin-main #settings{padding-bottom:22px!important;margin-bottom:0!important}html body .admin-main #settings>.admin-card:last-child{margin-bottom:0!important}}
