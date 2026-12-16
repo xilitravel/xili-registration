@@ -514,3 +514,14 @@ body.xili-line-webview .privacy-modal-dialog { max-height: calc(100dvh - 24px); 
  .home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .home-page .hero-memory-card:nth-child(n+5){display:none!important}
 }
+
+/* V61：首頁頁首高度與內頁一致；首頁無正式照片時不留空白圖框 */
+.home-page .site-header{padding-block:10px!important;min-height:unset!important}
+.home-page .site-header .header-inner{min-height:unset!important;padding-block:8px!important}
+.home-page .site-header .logo img,.home-page .site-header .site-logo img{max-height:62px!important;width:auto!important}
+.home-page .site-header .main-nav a,.home-page .site-header nav a{min-height:38px!important;padding:7px 13px!important;font-size:14px!important}
+.home-page .home-hero{min-height:unset!important;padding-top:34px!important;padding-bottom:40px!important}
+.home-page .hero-layout.no-photos{grid-template-columns:minmax(0,760px)!important;justify-content:center!important;max-width:900px!important}
+.home-page .hero-layout.no-photos .hero-copy{grid-column:1!important;text-align:center!important;padding:24px 0!important;margin:auto!important}
+.home-page .hero-layout.no-photos .hero-copy h1:after{margin-left:auto!important;margin-right:auto!important}
+.home-page .hero-layout.no-photos .hero-service-list{margin-left:auto!important;margin-right:auto!important}

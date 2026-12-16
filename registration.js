@@ -19,11 +19,9 @@ function renderSeatMap(occupied) {
   const fleet = Array.isArray(selectedTrip?.vehicleConfigs) ? selectedTrip.vehicleConfigs : [];
   if (fleet.length) {
     const statuses = new Map((occupied || []).map(x=>[String(x.seatId),x]));
-    const firstCapacity=Math.max(1,Number(fleet[0]?.seats)||45);
-    const firstOccupied=(occupied||[]).filter(x=>/^V1-/.test(String(x.seatId)) && ["confirmed","paid","已付款","已結清","pending","held","reserved","unpaid","待付款","保留中"].includes(normalizedStatus(x))).length;
-    const visibleFleet=fleet.length>1 && firstOccupied<firstCapacity ? fleet.slice(0,1) : fleet;
-    root.innerHTML = visibleFleet.map((vehicle,index)=>{
-      const count=Math.max(1,Math.min(100,Number(vehicle.seats)||45));
+    root.innerHTML = fleet.map((vehicle,index)=>{
+      const configuredCount=Math.max(1,Math.min(100,Number(vehicle.seats)||45));
+      const count=Math.max(SEAT_IDS.length,configuredCount);
       const name=String(vehicle.name||`第${index+1}車`);
       const buttons=Array.from({length:count},(_,n)=>{
         const id=`V${index+1}-${n+1}`;const status=statuses.get(id);const st=normalizedStatus(status);

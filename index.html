@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261216-v60">
+  <link rel="stylesheet" href="style.css?v=20261216-v61">
 </head>
 <body class="home-page">
 <script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
@@ -67,25 +67,15 @@
       const j=await r.json(); const photos=Array.isArray(j.data)?j.data:[];
       const stage=document.getElementById("heroMemoryStage"); if(!stage)return;
       if(!photos.length){
-        const fallback=[
-          ["home-fallback-logo.webp","囍莉旅遊品牌"],
-          ["home-fallback-flower.webp","櫻花花藝"],
-          ["home-fallback-character.webp","囍莉旅遊角色"],
-          ["home-fallback-login.webp","旅遊報名服務"],
-          ["home-fallback-dashboard.webp","貼心管理服務"],
-          ["home-fallback-sakura.webp","櫻花旅遊氛圍"]
-        ];
-        stage.innerHTML=fallback.map((item,i)=>`<figure class="hero-memory-card hero-memory-card-${i+1} hero-fallback-card"><img src="${item[0]}" alt="${item[1]}" loading="eager" draggable="false"><figcaption>${item[1]}</figcaption></figure>`).join("");
-        stage.hidden=false;stage.classList.add("is-fallback");protect(stage);return;
+        stage.innerHTML=""; stage.hidden=true;
+        document.querySelector('.hero-layout')?.classList.add('no-photos');
+        return;
       }
       stage.innerHTML=photos.slice(0,6).map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
       stage.hidden=false; protect(stage);
     }catch(e){
-      console.warn("首頁照片載入失敗，改用品牌視覺",e);
-      const stage=document.getElementById("heroMemoryStage");if(stage){
-        const fallback=[["home-fallback-logo.webp","囍莉旅遊品牌"],["home-fallback-flower.webp","櫻花花藝"],["home-fallback-character.webp","囍莉旅遊角色"],["home-fallback-login.webp","旅遊報名服務"],["home-fallback-dashboard.webp","貼心管理服務"],["home-fallback-sakura.webp","櫻花旅遊氛圍"]];
-        stage.innerHTML=fallback.map((item,i)=>`<figure class="hero-memory-card hero-memory-card-${i+1} hero-fallback-card"><img src="${item[0]}" alt="${item[1]}" loading="eager" draggable="false"><figcaption>${item[1]}</figcaption></figure>`).join("");stage.hidden=false;stage.classList.add("is-fallback");protect(stage);
-      }
+      console.warn("首頁正式照片載入失敗；不顯示備援圖片",e);
+      const stage=document.getElementById("heroMemoryStage");if(stage){stage.innerHTML="";stage.hidden=true;document.querySelector('.hero-layout')?.classList.add('no-photos');}
     }
   })();
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.hero-memory-stage,.album-grid'))e.preventDefault();});

@@ -1301,7 +1301,7 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
       adminSeatEditSourceId="";adminSelectedSeatIds.clear();
       renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar("");
       apiPost({action:"adminMoveTripSeat",token:adminToken,tripId:String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||""),fromSeatId,toSeatId:seatId})
-        .then(()=>refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId))
+        .then(result=>{if(result && result.success===false)throw new Error(result.message||"伺服器未完成更新");return refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId);})
         .catch(error=>{tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("更動座位失敗："+(error?.message||"請稍後再試"));});
       return;
     }
@@ -1325,7 +1325,8 @@ document.getElementById("tripSeatActionBar")?.addEventListener("click",async eve
   }
   const previous=new Map(tripEditorSeatStatusMap); button.disabled=true;
   try{
-    await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,action});
+    const result = await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,action});
+    if (result && result.success === false) throw new Error(result.message || "伺服器未完成更新");
     ids.forEach(seatId=>{
       if(action==="clear") tripEditorSeatStatusMap.delete(seatId);
       else if(action==="staff") tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
@@ -1718,7 +1719,15 @@ function renderTrips() {
   const monthFilter = document.getElementById("tripMonthFilter")?.value || "";
   const sortMode = document.getElementById("tripSort")?.value || "asc";
 
-  const sourceTrips = Array.isArray(tripsData) ? tripsData : [];
+  const sourceTripsRaw = Array.isArray(tripsData) ? tripsData : [];
+  // 同一行程可能同時由舊資料與暫存資料回傳；以行程 ID 去重，無 ID 時用名稱+出發日。
+  const tripSeen = new Set();
+  const sourceTrips = sourceTripsRaw.filter(trip => {
+    const id = String(trip.tripId || trip.id || "").trim();
+    const key = id ? `id:${id}` : `fallback:${String(trip.name || trip.title || "").trim()}|${String(trip.date || "").slice(0,10)}`;
+    if (tripSeen.has(key)) return false;
+    tripSeen.add(key); return true;
+  });
   const filtered = sourceTrips.filter(trip => {
     const name = String(trip.name || trip.title || "");
     const id = String(trip.tripId || trip.id || "");

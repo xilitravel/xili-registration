@@ -1641,7 +1641,7 @@ html body section#registrations .registration-list-table-wrapper{border-radius:1
   </main>
 
 
-  <script src="admin.js?v=20261216-v59"></script>
+  <script src="admin.js?v=20261216-v61"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4678,4 +4678,17 @@ html body section#registrations .registration-count-pill,html body section#regis
 
 <style id="xili-v53-seat-legend">
 .admin-seat-legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:0 0 10px;color:#6f5963;font-size:12px;font-weight:800}.admin-seat-legend span{display:inline-flex;align-items:center;gap:5px}.admin-seat-legend span:before{content:"";width:11px;height:11px;border-radius:4px;display:inline-block}.admin-seat-legend .legend-customer:before{background:#668f79}.admin-seat-legend .legend-held:before{background:#9dc9e9}.admin-seat-legend .legend-staff:before{background:#777}.admin-seat-legend .legend-admin:before{background:#c18a32}
+</style>
+
+<style id="v61-admin-fixes">
+/* 行程列表表頭完整填滿容器，避免右側露出白邊 */
+#tripsTableBody{width:100%} #tripsTableBody table,#tripsTableBody{box-sizing:border-box}
+#trips .admin-table-wrapper{width:100%;max-width:100%;overflow-x:hidden}
+#trips .admin-table-wrapper table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+#trips .admin-table-wrapper thead,#trips .admin-table-wrapper thead tr{width:100%} #trips .admin-table-wrapper thead th:last-child{border-top-right-radius:14px}
+/* 報名資料列表與行程列表統一白底 */
+#registrations .registration-list-table-wrapper,#registrations .registration-list-table-wrapper table,#registrations .registration-list-table-wrapper tbody,#registrations .registration-list-table-wrapper tr,#registrations .registration-list-table-wrapper td{background:#fff!important}
+/* 座位狀態工具列確保可點擊，不被上層遮罩攔截 */
+#tripSeatActionBar{position:sticky;bottom:0;z-index:30;pointer-events:auto;background:#fffafc}
+#tripSeatActionBar button{position:relative;z-index:31;pointer-events:auto;cursor:pointer;min-height:42px;padding:9px 17px}
 </style>
