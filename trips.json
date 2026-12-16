@@ -357,6 +357,8 @@
       }
     ],
     "registeredPeople": 0,
-    "staffSeatIds": []
+    "staffSeatIds": [
+      "2-1"
+    ]
   }
 ]
