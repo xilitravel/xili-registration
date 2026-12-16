@@ -1955,7 +1955,7 @@ async function deleteTrip(id) {
   // Optimistic UI: remove the trip from the local list immediately,
   // before waiting for Apps Script / GitHub publishing.
   tripsData = tripsData.filter(item =>
-    String(item.tripId || item.id || "") !== targetId
+    ![item.tripId, item.id].some(value => String(value || "") === targetId)
   );
 
   renderTrips();
@@ -1985,7 +1985,7 @@ async function deleteTrip(id) {
       await loadTrips();
       // GitHub Pages／CDN 可能短暫回傳舊 JSON；刪除 API 已成功時，刷新結果仍強制排除該 ID。
       tripsData = tripsData.filter(item =>
-        String(item.tripId || item.id || "") !== targetId
+        ![item.tripId, item.id].some(value => String(value || "") === targetId)
       );
       renderTrips();
       updateDashboard();
@@ -1995,6 +1995,7 @@ async function deleteTrip(id) {
     }
     const cleanupMessage = deleteResult?.message || "行程已刪除並同步清理。";
     console.info(cleanupMessage, deleteResult || {});
+    if(deleteResult?.githubSyncPending) alert("Google Sheets 已清理，但 GitHub 同步暫時失敗：\n"+(deleteResult.githubError||"請稍後重試同步")+"\n系統已先隱藏此行程，避免前台 API 再顯示。");
   } catch (error) {
     // Revert only on a definite backend failure.
     tripsData = previousTrips;
@@ -2534,7 +2535,7 @@ function renderPayments() {
     const rows = visible.map(x => `<tr>
       <td><strong class="payment-rank">第 ${rankByOrderId.get(String(x.orderId))||"—"} 順位</strong><br><small>${escapeHTML(x.orderId)}</small><br><small>報名：${escapeHTML(formatAdminDate(x.createdAt))}</small></td>
       <td>${escapeHTML(x.mainName)}（${Number(x.travelerCount)||0}人）<br><small>${escapeHTML(x.registrationStatus||"正取")}<br>${escapeHTML(x.paymentMethod||"未填付款方式")}｜座位：${escapeHTML(x.seatIds||"未選")}<br>${x.couponCode?`優惠券：${escapeHTML(x.couponCode)}`:"優惠券：未使用"}</small></td>
-      <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}</td>
+      <td>應繳 $${Number(x.amountDue||0).toLocaleString()}<br>實收 $${Number(x.amountPaid||0).toLocaleString()}${x.assignedVehicle?`<br><small>${escapeHTML(x.assignedVehicle)}</small>`:""}${Number(x.refundDue||0)>0?`<br><strong class="refund-due-note">車上待退 $${Number(x.refundDue).toLocaleString()}</strong>`:""}</td>
       <td>${escapeHTML(displayPaymentStatus(x.paymentStatus))}<br><small>${escapeHTML(x.registrationStatus||"正取")}｜保留至：${escapeHTML(formatAdminDate(x.holdUntil))}</small></td>
       <td>${escapeHTML(formatAdminDate(x.paidAt))}</td>
       <td class="payment-actions">${x.paymentStatus!=="已結清"&&x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-primary" data-pay="${escapeHTML(x.orderId)}">標記已結清</button><button class="admin-btn admin-btn-light" data-extend="${escapeHTML(x.orderId)}">延長24小時</button>`:""}${x.paymentStatus!=="已取消"?`<button class="admin-btn admin-btn-light" data-cancel="${escapeHTML(x.orderId)}">取消</button>`:""}</td></tr>`).join("");
@@ -2703,10 +2704,10 @@ document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
 document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
   const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="照片上傳中…";
   try{
-    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
+    for(const file of files){if(homePhotoItems.length>=6)throw new Error("首頁最多放 6 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
     const videoFiles=[...(document.getElementById("homeVideoFiles")?.files||[])];
-    for(const file of videoFiles){if(homePhotoItems.length>=6)throw new Error("首頁照片與短影片合計最多 6 個版位");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>8*1024*1024)throw new Error("單支影片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
-    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent="已儲存，首頁照片與短影片已更新。";renderHomePhotoPreview();
+    for(const file of videoFiles){if(homePhotoItems.length>=6)throw new Error("首頁照片與短影片合計最多 6 個版位");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
+    const saveResult=await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent=(saveResult?.deleteFailures?.length?"已儲存，但有部分舊檔未能從 GitHub 刪除，請稍後重試。":"已儲存，首頁照片與短影片已更新；移除的 GitHub 舊檔已同步清理。");renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });
 loadHomePhotos();
