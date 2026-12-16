@@ -633,9 +633,9 @@ function renderTravelers() {
         const mealFieldsHTML = mealDates.length ? `
           <div class="form-group traveler-meal-preference">
             <label for="travelerMeal${i}_whole_trip">飲食需求 <span class="required">*</span></label>
-            <div class="meal-choice-buttons" role="group" aria-label="飲食需求">
-              <button type="button" class="meal-choice-btn is-active" data-meal-choice="葷食" aria-pressed="true">🍖 葷食</button>
-              <button type="button" class="meal-choice-btn" data-meal-choice="素食" aria-pressed="false">🥬 素食</button>
+            <div class="xili-choice-group xili-diet-choice meal-choice-buttons" data-select-id="travelerMeal${i}_whole_trip" role="group" aria-label="飲食需求">
+              <button type="button" class="xili-choice-btn meal-choice-btn is-selected is-active" data-meal-choice="葷食" aria-pressed="true">🍖 葷食</button>
+              <button type="button" class="xili-choice-btn meal-choice-btn" data-meal-choice="素食" aria-pressed="false">🥬 素食</button>
             </div>
             <select id="travelerMeal${i}_whole_trip" name="travelerMeal${i}_whole_trip" required hidden aria-hidden="true" tabindex="-1"><option value="葷食" selected>葷食</option><option value="素食">素食</option></select>
             <p class="meal-exception-help">若只有特定日期或餐次不同，請新增例外。</p>
@@ -833,6 +833,7 @@ function renderTravelers() {
           travelerCard.querySelectorAll(".meal-choice-btn").forEach(item => {
             const active = item === button;
             item.classList.toggle("is-active", active);
+            item.classList.toggle("is-selected", active);
             item.setAttribute("aria-pressed", active ? "true" : "false");
           });
           mealSelectForButtons.dispatchEvent(new Event("change", {bubbles:true}));
@@ -1372,12 +1373,10 @@ function renderBirthCalendar(index) {
 
     panel.innerHTML = `
         <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap;">
-            <span style="font-size:12px;font-weight:800;color:#98627b;white-space:nowrap;">年份格式</span>
-            <select aria-label="切換西元／民國年份" onchange="changeBirthCalendarEra(${index},this.value)"
-                style="min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;color:#71334f;">
-                <option value="gregorian" ${era==="gregorian"?"selected":""}>西元年</option>
-                <option value="roc" ${era==="roc"?"selected":""}>民國年</option>
-            </select>
+            <div class="birth-calendar-era-switch" role="group" aria-label="選擇年份格式">
+              <button type="button" class="birth-era-btn ${era==="gregorian"?"is-active":""}" aria-pressed="${era==="gregorian"}" onclick="changeBirthCalendarEra(${index},'gregorian')">西元年</button>
+              <button type="button" class="birth-era-btn ${era==="roc"?"is-active":""}" aria-pressed="${era==="roc"}" onclick="changeBirthCalendarEra(${index},'roc')">民國年</button>
+            </div>
             <input type="number" min="${era==="roc"?1:1912}" max="${era==="roc"?today.getFullYear()-1911:today.getFullYear()}" step="1"
                 value="${shownYear}" aria-label="輸入${era==="roc"?"民國":"西元"}年份"
                 onchange="changeBirthCalendarYear(${index},this.value)"

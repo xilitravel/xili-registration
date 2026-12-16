@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261216-v49">
+<link rel="stylesheet" href="admin.css?v=20261216-v50">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -1180,6 +1180,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
                 <label>遊覽車工作人員專用座位（每團獨立設定）</label>
                 <p class="admin-help">空位只有直接勾選方框才會設為工作人員專用，避免誤點座位格造成錯誤。要幫旅客改位：點一下旅客座位選取，再點空位完成移動；再次點同一個旅客座位可取消該座位。已付款與待付款都能調整，會保留原付款狀態並同步更新 Google 試算表與前台座位表。</p>
                 <div id="tripStaffSeats" class="admin-checkbox-group"></div>
+                <div id="tripSeatActionBar" class="trip-seat-action-bar" hidden aria-live="polite"></div>
               </div>
 
               <div class="admin-form-group">
@@ -1601,7 +1602,7 @@ html body section#trips .trip-actions-cell .admin-btn{padding:6px 12px!important
   </main>
 
 
-  <script src="admin.js?v=20261216-v49"></script>
+  <script src="admin.js?v=20261216-v50"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4517,6 +4518,27 @@ html body section#registrations .registration-list-table-wrapper .registration-d
 .home-photo-help{color:#806777;line-height:1.8}.home-photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}.home-photo-item{position:relative;border:1px solid #ead0db;border-radius:12px;overflow:hidden;background:#fff7fa}.home-photo-item img{width:100%;height:120px;object-fit:cover;display:block}.home-photo-item button{margin:8px;border:1px solid #dca5b9;background:#fff;color:#8b4265;border-radius:16px;padding:5px 10px;cursor:pointer}.home-photo-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.home-photo-actions [role=status]{color:#638B70;font-weight:700}
 /* 行程列表人數即時顯示 */
 #tripsTableBody .trip-people-chip{white-space:nowrap}
+</style>
+
+
+<style id="xili-v50-final-fixes">
+/* 報名明細藍色表頭：固定在實際捲動容器頂端，不再被舊版 static 規則覆蓋。 */
+html body #registrations .registration-list-table-wrapper{position:relative!important;overflow:auto!important;overscroll-behavior:contain!important}
+html body #registrations .registration-list-table-wrapper>table.registration-table-aligned>thead th{position:sticky!important;top:0!important;z-index:40!important;background:#CAD9F0!important;color:#2457A6!important;-webkit-text-fill-color:#2457A6!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-wrap{position:relative!important;overflow:auto!important;overscroll-behavior:contain!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-table>thead{position:static!important}
+html body #registrations .registration-list-table-wrapper .registration-detail-table>thead th{position:sticky!important;top:0!important;z-index:60!important;background:#CAD9F0!important;color:#2457A6!important;-webkit-text-fill-color:#2457A6!important}
+/* 座位管理操作列：明確提供取消、標記已選定、移位，不再把旅客座位當工作人員勾選。 */
+.trip-seat-action-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:12px 14px;border:1px solid #d8c4cf;border-radius:12px;background:#fff8fb;color:#70465a}
+.trip-seat-action-bar[hidden]{display:none!important}
+.trip-seat-action-bar strong{margin-right:4px}
+.trip-seat-action-bar button{border:1px solid #d7b5c4;border-radius:999px;padding:8px 15px;background:#fff;color:#8b4265;font-weight:800;cursor:pointer}
+.trip-seat-action-bar button.primary{background:#9f4f72;color:#fff;border-color:#9f4f72}
+.trip-seat-action-bar button.danger{background:#fff0f0;color:#a43e4a;border-color:#e6b8bd}
+#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-confirmed,#tripStaffSeats.admin-seat-map .admin-seat-option.seat-occupied-pending{cursor:pointer!important}
+/* 系統設定卡片收尾留在側欄人物腳線上方，避免頁面底線過長。 */
+#settings{padding-bottom:0!important;margin-bottom:0!important}
+#settings>.admin-card:last-of-type{margin-bottom:0!important}
 </style>
 
 </body>
