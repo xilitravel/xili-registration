@@ -360,3 +360,48 @@ body.inner-page .page-banner{display:none!important}
 #trips td.trip-actions-cell,#trips th:last-child{padding-right:30px!important}
 #trips .trip-actions-cell{padding-left:10px!important;padding-right:30px!important}
 #trips .trip-actions-cell .admin-btn{margin:0 5px!important}
+
+
+/* V67 visual corrections from 2026-12-17 screenshots */
+.nav-wrap{max-width:1320px!important;padding:6px 14px 10px!important}
+.nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,150px))!important;justify-content:center!important;align-items:center!important;gap:8px!important}
+.nav a{display:block!important;width:100%!important;max-width:150px!important;margin:0 auto!important}
+.nav img{display:block!important;width:100%!important;height:auto!important;max-height:150px!important;object-fit:contain!important}
+@media(max-width:1100px){.nav{grid-template-columns:repeat(4,minmax(0,145px))!important;gap:6px!important}.nav a{max-width:145px!important}.nav img{max-height:145px!important}}
+@media(max-width:620px){.nav{grid-template-columns:repeat(2,minmax(0,132px))!important;gap:5px 8px!important}.nav a{max-width:132px!important}.nav img{max-height:132px!important}}
+.birth-calendar-era-switch{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;width:auto!important;margin:0 0 10px!important}
+.birth-calendar-era-switch .birth-era-btn{display:inline-flex!important;flex:0 0 56px!important;width:56px!important;min-width:56px!important;min-height:42px!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;letter-spacing:2px!important}
+.home-hero h1{font-size:clamp(42px,4.5vw,68px)!important;letter-spacing:3px!important}
+.hero-description{font-size:clamp(19px,2vw,27px)!important;letter-spacing:1px!important}
+@media(max-width:900px){.home-hero h1{font-size:clamp(38px,8vw,56px)!important}.hero-description{font-size:clamp(18px,4vw,23px)!important}}
+
+
+/* XILI v68｜首頁導覽縮小、文字排版修正、年月切換橫向 */
+@media(min-width:621px){
+  .nav-wrap{padding-top:7px!important;padding-bottom:10px!important}
+  .nav{grid-template-columns:repeat(7,minmax(0,132px))!important;justify-content:center!important;gap:8px 12px!important}
+  .nav a{max-width:132px!important;width:100%!important}
+  .nav img{width:100%!important;max-width:132px!important;height:auto!important}
+}
+@media(max-width:1100px) and (min-width:621px){
+  .nav{grid-template-columns:repeat(4,minmax(0,120px))!important;justify-content:center!important;gap:6px 14px!important}
+  .nav a,.nav img{max-width:120px!important}
+}
+.home-page .hero-copy,.home-page .hero-copy *{
+  writing-mode:horizontal-tb!important;
+  text-orientation:mixed!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  line-break:auto!important;
+}
+.home-page .hero-copy{min-width:0!important;max-width:100%!important}
+.home-page .hero-copy h1,.home-page .hero-copy p,.home-page .hero-copy strong,.home-page .hero-copy small{
+  white-space:normal!important;letter-spacing:normal;
+}
+.birth-calendar-era-switch{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:stretch!important;gap:8px!important;width:100%!important;
+}
+.birth-calendar-era-switch .birth-era-btn{
+  flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;
+}
