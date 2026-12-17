@@ -465,3 +465,75 @@ body.inner-page .page-banner{display:none!important}
 /* 出生日期曆法切換只占按鈕實際寬度，月份選單緊接年份欄位 */
 .birth-calendar-era-switch{width:auto!important;flex:0 0 auto!important;margin:0!important;gap:7px!important}
 .birth-calendar-era-switch .birth-era-btn{flex:0 0 56px!important;width:56px!important;min-width:56px!important}
+
+
+/* XILI v70｜全站頁首統一單排、導覽縮小；首頁文案與相片牆重新整理 */
+@media(min-width:1101px){
+  header.site-header{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:clamp(10px,1.3vw,22px)!important;min-height:118px!important;
+    padding:8px clamp(18px,3.2vw,52px)!important;box-sizing:border-box!important;
+  }
+  header.site-header>.header-top{display:contents!important}
+  header.site-header>.header-top>a,
+  header.site-header>.header-top>a:first-child{order:1!important;flex:0 0 clamp(170px,13vw,205px)!important;min-width:0!important}
+  header.site-header>.header-top>.nav-wrap,
+  header.site-header>.nav-wrap{order:2!important;display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+  header.site-header>.header-top>.actions{order:3!important;flex:0 0 auto!important;margin-left:auto!important;gap:8px!important}
+  header.site-header .brand{width:100%!important;max-width:205px!important;height:auto!important}
+  header.site-header .nav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;align-items:center!important}
+  header.site-header .nav a{display:block!important;width:100%!important;max-width:100px!important;margin:0 auto!important}
+  header.site-header .nav img{display:block!important;width:100%!important;max-width:100px!important;max-height:100px!important;height:auto!important;object-fit:contain!important}
+  header.site-header .action{min-height:42px!important;padding:6px 10px!important;font-size:12px!important;gap:6px!important}
+  header.site-header .action-icon{width:23px!important;height:23px!important;flex-basis:23px!important}
+  header.site-header .line-icon{width:24px!important;height:24px!important;flex-basis:24px!important}
+  header.site-header .action-arrow{font-size:20px!important}
+}
+@media(min-width:621px) and (max-width:1100px){
+  header.site-header{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 14px!important;padding:10px 18px!important}
+  header.site-header>.header-top{display:contents!important}
+  header.site-header>.header-top>a{order:1!important;flex:0 0 180px!important}
+  header.site-header .actions{order:2!important;margin-left:auto!important}
+  header.site-header>.header-top>.nav-wrap,header.site-header>.nav-wrap{order:3!important;flex:1 0 100%!important;width:100%!important;max-width:none!important;padding:2px 0 4px!important}
+  header.site-header .nav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important}
+  header.site-header .nav a,header.site-header .nav img{max-width:92px!important;max-height:92px!important}
+}
+@media(max-width:620px){
+  header.site-header{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 8px!important;padding:8px 10px!important}
+  header.site-header>.header-top{display:contents!important}
+  header.site-header>.header-top>a{order:1!important;flex:0 0 132px!important}
+  header.site-header .brand{width:132px!important;max-width:100%!important}
+  header.site-header .actions{order:2!important;margin-left:auto!important;gap:5px!important}
+  header.site-header>.header-top>.nav-wrap,header.site-header>.nav-wrap{order:3!important;flex:1 0 100%!important;width:100%!important;max-width:none!important;padding:2px 0 4px!important}
+  header.site-header .nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px 6px!important}
+  header.site-header .nav a,header.site-header .nav img{max-width:76px!important;max-height:76px!important}
+}
+/* 首頁文字層次：品牌標題、出發理念、服務承諾分明，避免文字擠成一團 */
+.home-page .hero-copy{max-width:620px!important;padding:26px 28px 25px 30px!important}
+.home-page .hero-eyebrow{font-size:11px!important;letter-spacing:3.5px!important;margin-bottom:12px!important}
+.home-page .hero-copy h1{line-height:1.12!important;margin-bottom:8px!important;letter-spacing:1.5px!important}
+.home-page .hero-description{display:flex!important;flex-direction:column!important;gap:7px!important;margin:12px 0 20px!important;line-height:1.5!important;letter-spacing:1px!important}
+.home-page .hero-description span{font-size:13px!important;letter-spacing:2px!important;color:#a05b72!important;font-weight:800!important}
+.home-page .hero-description br{display:none!important}
+.home-page .hero-description{font-size:clamp(19px,1.75vw,25px)!important}
+.home-page .hero-cta{margin-top:2px!important}
+.home-page .hero-service-list{margin-top:18px!important;gap:7px 10px!important;max-width:560px!important}
+.home-page .hero-service-list>div{min-height:58px!important;padding:8px 10px!important;background:rgba(255,252,251,.76)!important;border-color:rgba(194,133,148,.38)!important}
+.home-page .hero-service-list strong{font-size:14px!important}
+.home-page .hero-service-list small{font-size:11px!important;line-height:1.45!important}
+.home-page .hero-bottom-note{margin-top:18px!important;font-size:12px!important;letter-spacing:.3px!important}
+/* 首頁右側相片牆：六張等高等寬、整齊三欄兩列，不再上下錯位 */
+.home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:1fr!important;align-items:stretch!important;gap:12px!important;padding:12px 8px 18px!important}
+.home-page .hero-memory-card,
+.home-page .hero-memory-card:nth-child(2n),
+.home-page .hero-memory-card:nth-child(3n){align-self:stretch!important;transform:none!important;margin:0!important;min-width:0!important;height:100%!important}
+.home-page .hero-memory-card img,
+.home-page .hero-memory-card video,
+.home-page .hero-memory-card iframe{width:100%!important;height:clamp(120px,11vw,158px)!important;object-fit:cover!important}
+.home-page .hero-memory-card figcaption{min-height:32px!important;padding:7px 3px!important}
+@media(max-width:900px){
+ .home-page .hero-copy{max-width:720px!important;padding:20px!important}
+ .home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important}
+ .home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(100px,22vw,150px)!important}
+}
+@media(max-width:520px){.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:125px!important}}
