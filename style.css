@@ -724,3 +724,122 @@ body.inner-page .page-banner{display:none!important}
 @media(max-width:1100px){.home-page .home-hero{min-height:0!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(120px,17vw,175px)!important}}
 @media(max-width:760px){.home-page .hero-layout{grid-template-columns:1fr!important}.home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:520px){.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:128px!important}}
+
+
+/* XILI v75｜全站頁首依最新示意圖重新排版：Logo、七個導覽鈕、聯絡按鈕同列 */
+@media (min-width:1101px){
+  header.site-header{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:clamp(8px,1vw,18px)!important;
+    width:100%!important;
+    min-height:174px!important;
+    padding:10px clamp(16px,2.2vw,38px)!important;
+    background:
+      radial-gradient(ellipse at 8% 0%,rgba(255,221,229,.42),transparent 28%),
+      radial-gradient(ellipse at 92% 0%,rgba(255,221,229,.38),transparent 28%),
+      linear-gradient(180deg,#fffaf7 0%,#fff8f5 82%,#f4dfd2 100%)!important;
+    border-bottom:2px solid transparent!important;
+    border-image:linear-gradient(90deg,#f2d8c5,#c99b68 28%,#f7e7d8 52%,#c99b68 75%,#f2d8c5) 1!important;
+  }
+  header.site-header>.header-top{display:contents!important}
+  header.site-header>.header-top>a,
+  header.site-header>.header-top>a:first-child{
+    order:1!important;
+    display:flex!important;
+    align-items:center!important;
+    flex:0 0 clamp(230px,22vw,360px)!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  header.site-header .brand{
+    display:block!important;
+    width:100%!important;
+    max-width:370px!important;
+    height:auto!important;
+    object-fit:contain!important;
+  }
+  header.site-header>.header-top>.nav-wrap,
+  header.site-header>.nav-wrap{
+    order:2!important;
+    display:block!important;
+    flex:1 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  header.site-header .nav{
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    align-items:center!important;
+    justify-items:center!important;
+    gap:clamp(3px,.45vw,8px)!important;
+    width:100%!important;
+    margin:0!important;
+  }
+  header.site-header .nav a{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    max-width:132px!important;
+    min-width:0!important;
+    margin:0 auto!important;
+  }
+  header.site-header .nav img{
+    display:block!important;
+    width:100%!important;
+    max-width:132px!important;
+    max-height:136px!important;
+    height:auto!important;
+    object-fit:contain!important;
+  }
+  header.site-header>.header-top>.actions{
+    order:3!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:clamp(6px,.65vw,12px)!important;
+    margin:0 0 0 clamp(2px,.5vw,9px)!important;
+    white-space:nowrap!important;
+  }
+  header.site-header .action{
+    min-height:46px!important;
+    padding:7px clamp(9px,.85vw,15px)!important;
+    gap:6px!important;
+    font-size:clamp(11px,.78vw,14px)!important;
+    border-radius:28px!important;
+  }
+  header.site-header .action-icon,
+  header.site-header .line-icon{
+    width:24px!important;height:24px!important;flex-basis:24px!important;
+  }
+}
+@media (min-width:621px) and (max-width:1100px){
+  header.site-header{
+    background:linear-gradient(180deg,#fffaf7,#fff7f4)!important;
+    border-bottom:2px solid #ead3c2!important;
+    row-gap:8px!important;
+  }
+  header.site-header>.header-top>a{flex-basis:clamp(180px,23vw,245px)!important}
+  header.site-header .brand{width:100%!important;max-width:245px!important}
+  header.site-header .nav-wrap{padding:4px 0 6px!important}
+  header.site-header .nav{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important}
+  header.site-header .nav a{max-width:104px!important}
+  header.site-header .nav img{max-width:104px!important;max-height:108px!important}
+  header.site-header .actions{gap:7px!important}
+  header.site-header .action{min-height:40px!important;padding:6px 10px!important;font-size:12px!important}
+}
+@media (max-width:620px){
+  header.site-header{
+    background:linear-gradient(180deg,#fffaf7,#fff7f4)!important;
+    border-bottom:1px solid #ead3c2!important;
+  }
+  header.site-header .nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
