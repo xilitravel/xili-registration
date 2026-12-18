@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261216-v58">
+<link rel="stylesheet" href="admin.css?v=20261218-v71">
 <meta name="xili-admin-build" content="v14-separated-hitboxes">
 
 
@@ -4818,6 +4818,42 @@ html body section#payments .admin-filter .admin-form-group select{flex:0 0 220px
  html body section#payments .admin-filter .admin-form-group{display:grid!important;grid-template-columns:82px minmax(0,1fr)!important;width:100%!important}
  html body section#payments .admin-filter .admin-form-group select{width:100%!important;max-width:100%!important}
 }
+</style>
+
+
+<style id="xili-v71-final-verified-fixes">
+/* 報名資料列表：白底套用到整個表格外框及下方空白，不讓頁面背景透出 */
+html body section#registrations .registration-list-table-wrapper,
+html body section#registrations .registration-list-table-wrapper::before,
+html body section#registrations .registration-list-table-wrapper::after,
+html body section#registrations .registration-list-table-wrapper > table,
+html body section#registrations .registration-list-table-wrapper > table > tbody,
+html body section#registrations .registration-list-table-wrapper > table > tbody > tr,
+html body section#registrations .registration-list-table-wrapper > table > tbody > tr > td,
+html body section#registrations .registration-list-table-wrapper > table.registration-group-table,
+html body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody,
+html body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr,
+html body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr > td {
+  background:#fff!important;background-color:#fff!important;background-image:none!important;opacity:1!important;
+}
+html body section#registrations .registration-list-table-wrapper{min-height:286px!important;border:1px solid #e6d7dd!important;border-radius:0 0 14px 14px!important;}
+/* 繳費管理：固定 label 與 select 為兩欄，框線不會壓住標題 */
+html body section#payments > .admin-filter{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:28px!important;flex-wrap:nowrap!important;padding:14px 20px!important;box-sizing:border-box!important;}
+html body section#payments > .admin-filter > .admin-form-group{display:grid!important;grid-template-columns:92px 300px!important;align-items:center!important;column-gap:12px!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;}
+html body section#payments > .admin-filter > .admin-form-group > label{display:block!important;width:92px!important;min-width:92px!important;margin:0!important;padding:0!important;white-space:nowrap!important;line-height:1.4!important;}
+html body section#payments > .admin-filter > .admin-form-group > select{display:block!important;width:300px!important;min-width:300px!important;max-width:300px!important;height:44px!important;box-sizing:border-box!important;margin:0!important;padding:0 34px 0 14px!important;text-indent:0!important;}
+@media(max-width:760px){html body section#payments > .admin-filter{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;flex-wrap:unset!important}html body section#payments > .admin-filter > .admin-form-group{grid-template-columns:88px minmax(0,1fr)!important;width:100%!important}html body section#payments > .admin-filter > .admin-form-group > label{width:88px!important;min-width:88px!important}html body section#payments > .admin-filter > .admin-form-group > select{width:100%!important;min-width:0!important;max-width:100%!important}}
+/* 行程列表：表格整體縮進，操作欄與刪除鍵不再貼右側邊線 */
+html body section#trips .trip-list-card .trip-table-wrapper,
+html body section#trips .trip-list-card .admin-table-wrapper,
+html body section#trips .trip-list-card .table-responsive{padding-right:28px!important;box-sizing:border-box!important;overflow-x:auto!important;}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table,
+html body section#trips .trip-list-card .admin-table-wrapper > table.trip-admin-table{width:calc(100% - 28px)!important;min-width:980px!important;margin-right:28px!important;table-layout:fixed!important;}
+html body section#trips table.trip-admin-table th:last-child,
+html body section#trips table.trip-admin-table td:last-child,
+html body section#trips td.trip-actions-cell{padding-right:34px!important;}
+html body section#trips td.trip-actions-cell .admin-btn,
+html body section#trips td.trip-actions-cell button{margin-left:4px!important;margin-right:14px!important;}
 </style>
 
 </body>
