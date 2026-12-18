@@ -8,7 +8,7 @@
 
     <title>旅遊行程｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261218-v71">
+    <link rel="stylesheet" href="style.css?v=20261218-v72">
 
     <style>
 
@@ -567,6 +567,27 @@
         .trip-list{gap:13px!important}
         @media(max-width:620px){body.inner-page .page-banner{padding:18px 12px 20px!important}.trip-section{margin:12px auto!important;padding:10px 12px!important}.month-title{font-size:21px!important}}
 
+        /* v72：精簡分類切換與分頁，避免大量團體形成超長頁面 */
+        .trip-browser{max-width:1280px;margin:0 auto}
+        .trip-type-switch{display:flex;justify-content:center;gap:14px;margin:8px auto 18px}
+        .trip-type-tab{min-width:180px;border:1px solid #e5b6c7;border-radius:999px;padding:12px 24px;background:linear-gradient(135deg,#fff,#fff0f5);color:#87445c;font-weight:800;font-size:17px;box-shadow:0 5px 14px #8b3d5510;cursor:pointer;transition:.2s}
+        .trip-type-tab span{display:inline-flex;min-width:24px;height:24px;align-items:center;justify-content:center;margin-left:7px;border-radius:50%;background:#f5d8e2;color:#8d4260;font-size:12px}
+        .trip-type-tab.is-active{background:linear-gradient(135deg,#c85c83,#a83b64);color:#fff;border-color:#c76b8c;box-shadow:0 7px 18px #a83b6430}
+        .trip-type-tab.is-active span{background:#fff;color:#a83b64}
+        .trip-browser-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:11px 16px;border:1px solid #efd9e0;border-radius:14px;background:#fffafc;color:#805264}
+        .trip-browser-tools p{margin:0;font-size:14px}
+        .trip-browser-tools label{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+        .trip-browser-tools select{min-width:150px;border:1px solid #dfb8c5;border-radius:10px;background:#fff;padding:9px 30px 9px 12px;color:#754454}
+        .trip-card-grid{display:flex;flex-direction:column;gap:14px}
+        .trip-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 28px;padding:12px 16px;border:1px solid #efd9e0;border-radius:14px;background:#fffafc;color:#805264}
+        .trip-page-actions{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
+        .trip-page-actions button{border:1px solid #dba9bb;border-radius:999px;background:#fff;color:#8d4260;padding:8px 16px;font-weight:700;cursor:pointer}
+        .trip-page-actions button:disabled{opacity:.38;cursor:not-allowed}
+        .empty-category{text-align:center;padding:42px 20px;border:1px dashed #e3bdcb;border-radius:18px;background:#fffafc;color:#805264}
+        .empty-category h3{margin:0 0 8px;color:#91435f}
+        .empty-category p{margin:0}
+        @media(max-width:620px){.trip-type-switch{gap:8px}.trip-type-tab{min-width:0;flex:1;padding:10px 8px;font-size:15px}.trip-browser-tools{flex-wrap:wrap}.trip-browser-tools p{width:100%}.trip-browser-tools label{margin-left:0}.trip-browser-tools select{flex:1;min-width:0}.trip-pagination{flex-direction:column;align-items:stretch}.trip-page-actions{justify-content:space-between}}
+
     </style>
 
 </head>
@@ -631,12 +652,20 @@
 
         <section class="trip-section">
 
-            <div id="tripContainer">
-
-                <div class="empty-trip">
-                    正在載入旅遊行程...
+            <div class="trip-browser" id="tripBrowser">
+                <div class="trip-type-switch" role="tablist" aria-label="選擇行程類型">
+                    <button type="button" class="trip-type-tab is-active" data-trip-type="一日遊" role="tab" aria-selected="true">☀️ 一日遊 <span id="oneDayCount">0</span></button>
+                    <button type="button" class="trip-type-tab" data-trip-type="多日遊" role="tab" aria-selected="false">🌙 多日遊 <span id="multiDayCount">0</span></button>
                 </div>
-
+                <div class="trip-browser-tools">
+                    <p id="tripBrowserHint">挑選喜歡的日期，輕鬆安排下一趟旅行。</p>
+                    <label for="tripMonthSelect">出發月份</label>
+                    <select id="tripMonthSelect"><option value="">全部月份</option></select>
+                </div>
+                <div id="tripContainer">
+                    <div class="empty-trip">正在載入旅遊行程...</div>
+                </div>
+                <div class="trip-pagination" id="tripPagination" aria-label="行程分頁"></div>
             </div>
 
 
@@ -941,189 +970,101 @@
 
 
         /* =========================
-           依月份分類
+           精簡行程瀏覽：類型切換、月份篩選、分頁
         ========================= */
+        let activeTripType = "一日遊";
+        let activeTripMonth = "";
+        let activeTripPage = 1;
+        const TRIPS_PER_PAGE = 6;
+        const tripMonthSelect = document.getElementById("tripMonthSelect");
+        const tripPagination = document.getElementById("tripPagination");
+
+        document.querySelectorAll(".trip-type-tab").forEach(button => {
+            button.addEventListener("click", () => {
+                activeTripType = button.dataset.tripType;
+                activeTripPage = 1;
+                document.querySelectorAll(".trip-type-tab").forEach(tab => {
+                    const selected = tab === button;
+                    tab.classList.toggle("is-active", selected);
+                    tab.setAttribute("aria-selected", selected ? "true" : "false");
+                });
+                renderTrips();
+            });
+        });
+        tripMonthSelect?.addEventListener("change", () => {
+            activeTripMonth = tripMonthSelect.value;
+            activeTripPage = 1;
+            renderTrips();
+        });
 
         function renderTrips() {
-
             tripContainer.innerHTML = "";
-
-
-            if (!tripsData || tripsData.length === 0) {
-
-                tripContainer.innerHTML = `
-                    <div class="empty-trip">
-
-                        <h2>🌸 目前沒有旅遊行程</h2>
-
-                        <p>精彩旅程即將推出，敬請期待！</p>
-
-                    </div>
-                `;
-
-                return;
-
+            const oneDayCount = tripsData.filter(t => t.type === "一日遊").length;
+            const multiDayCount = tripsData.filter(t => t.type === "多日遊").length;
+            document.getElementById("oneDayCount").textContent = oneDayCount;
+            document.getElementById("multiDayCount").textContent = multiDayCount;
+            if (activeTripType === "一日遊" && oneDayCount === 0 && multiDayCount > 0) {
+                activeTripType = "多日遊";
+                document.querySelectorAll(".trip-type-tab").forEach(tab => {
+                    const selected = tab.dataset.tripType === activeTripType;
+                    tab.classList.toggle("is-active", selected);
+                    tab.setAttribute("aria-selected", selected ? "true" : "false");
+                });
             }
 
+            const monthValues = [...new Set(tripsData.map(t => {
+                if (!t.date) return "";
+                const d = new Date(t.date);
+                return isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+            }).filter(Boolean))].sort();
+            const previousMonth = tripMonthSelect.value;
+            tripMonthSelect.innerHTML = '<option value="">全部月份</option>' + monthValues.map(v => {
+                const [y,m] = v.split("-"); return `<option value="${v}">${y} 年 ${Number(m)} 月</option>`;
+            }).join("");
+            if (monthValues.includes(activeTripMonth)) tripMonthSelect.value = activeTripMonth;
+            else { activeTripMonth = ""; tripMonthSelect.value = ""; }
 
-            /* 依月份分組 */
-
-            const monthGroups = {};
-
-
-            tripsData.forEach(function(trip) {
-
-                const month = getTripMonth(trip);
-
-                if (!monthGroups[month]) {
-
-                    monthGroups[month] = [];
-
-                }
-
-                monthGroups[month].push(trip);
-
+            let filtered = tripsData.filter(t => t.type === activeTripType);
+            if (activeTripMonth) filtered = filtered.filter(t => {
+                const d = new Date(t.date);
+                return !isNaN(d.getTime()) && `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}` === activeTripMonth;
+            });
+            filtered.sort((a,b) => {
+                const da = new Date(a.date || "2999-12-31").getTime();
+                const db = new Date(b.date || "2999-12-31").getTime();
+                return da - db;
             });
 
-
-            /* 排序月份 */
-
-            const sortedMonths = Object.keys(monthGroups).sort(function(a, b) {
-
-                if (a === "日期待設定") return 1;
-
-                if (b === "日期待設定") return -1;
-
-
-                const dateA = new Date(
-                    a.replace(" 年 ", "-").replace(" 月", "-01")
-                );
-
-                const dateB = new Date(
-                    b.replace(" 年 ", "-").replace(" 月", "-01")
-                );
-
-                return dateA - dateB;
-
-            });
-
-
-            /* 建立月份區塊 */
-
-            sortedMonths.forEach(function(month) {
-
-
-                const monthSection = document.createElement("section");
-
-                monthSection.className = "month-section";
-
-
-                monthSection.innerHTML = `
-
-                    <h2 class="month-title">
-                        ${month}
-                    </h2>
-
-                `;
-
-
-                const tripsInMonth = monthGroups[month];
-
-
-                /* =========================
-                   一日遊
-                ========================= */
-
-                const oneDayTrips = tripsInMonth.filter(function(trip) {
-
-                    return trip.type === "一日遊";
-
-                });
-
-
-                if (oneDayTrips.length > 0) {
-
-                    const category = document.createElement("div");
-
-                    category.className = "trip-category";
-
-
-                    category.innerHTML = `
-
-                        <h3 class="category-title">
-                            ☀️ 一日遊
-                        </h3>
-
-                        <div class="trip-list"></div>
-
-                    `;
-
-
-                    const list = category.querySelector(".trip-list");
-
-
-                    oneDayTrips.forEach(function(trip) {
-
-                        list.appendChild(createTripCard(trip));
-
-                    });
-
-
-                    monthSection.appendChild(category);
-
-                }
-
-
-                /* =========================
-                   多日遊
-                ========================= */
-
-                const multiDayTrips = tripsInMonth.filter(function(trip) {
-
-                    return trip.type === "多日遊";
-
-                });
-
-
-                if (multiDayTrips.length > 0) {
-
-                    const category = document.createElement("div");
-
-                    category.className = "trip-category";
-
-
-                    category.innerHTML = `
-
-                        <h3 class="category-title">
-                            🌙 多日遊
-                        </h3>
-
-                        <div class="trip-list"></div>
-
-                    `;
-
-
-                    const list = category.querySelector(".trip-list");
-
-
-                    multiDayTrips.forEach(function(trip) {
-
-                        list.appendChild(createTripCard(trip));
-
-                    });
-
-
-                    monthSection.appendChild(category);
-
-                }
-
-
-                tripContainer.appendChild(monthSection);
-
-
-            });
-
-
+            if (!tripsData.length) {
+                tripContainer.innerHTML = '<div class="empty-trip"><h2>🌸 目前沒有旅遊行程</h2><p>精彩旅程即將推出，敬請期待！</p></div>';
+                tripPagination.innerHTML = ""; return;
+            }
+            if (!filtered.length) {
+                tripContainer.innerHTML = `<div class="empty-category"><h3>目前沒有${activeTripType}行程</h3><p>可以切換另一種行程，或選擇其他月份。</p></div>`;
+                tripPagination.innerHTML = ""; return;
+            }
+
+            const pageCount = Math.ceil(filtered.length / TRIPS_PER_PAGE);
+            activeTripPage = Math.min(Math.max(1, activeTripPage), pageCount);
+            const start = (activeTripPage - 1) * TRIPS_PER_PAGE;
+            const pageTrips = filtered.slice(start, start + TRIPS_PER_PAGE);
+            const list = document.createElement("div");
+            list.className = "trip-list trip-card-grid";
+            pageTrips.forEach(trip => list.appendChild(createTripCard(trip)));
+            tripContainer.appendChild(list);
+
+            const first = start + 1, last = Math.min(start + TRIPS_PER_PAGE, filtered.length);
+            tripPagination.innerHTML = `
+                <span class="trip-page-summary">顯示 ${first}–${last} 筆，共 ${filtered.length} 團</span>
+                <div class="trip-page-actions">
+                    <button type="button" data-page="${activeTripPage-1}" ${activeTripPage===1?'disabled':''}>上一頁</button>
+                    <span>第 ${activeTripPage} / ${pageCount} 頁</span>
+                    <button type="button" data-page="${activeTripPage+1}" ${activeTripPage===pageCount?'disabled':''}>下一頁</button>
+                </div>`;
+            tripPagination.querySelectorAll("button[data-page]").forEach(button => button.addEventListener("click", () => {
+                activeTripPage = Number(button.dataset.page); renderTrips();
+                document.getElementById("tripBrowser").scrollIntoView({behavior:"smooth",block:"start"});
+            }));
         }
 
 

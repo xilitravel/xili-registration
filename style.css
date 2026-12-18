@@ -604,3 +604,29 @@ body.inner-page .page-banner{display:none!important}
 .home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{width:100%!important;height:clamp(118px,11vw,154px)!important;object-fit:cover!important;border-radius:10px!important}
 @media(max-width:900px){.home-page .hero-copy{max-width:720px!important}.home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:520px){.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* XILI v72｜首頁品牌文案與相片展示重新編排 */
+.home-page .hero-copy{max-width:610px!important;padding:30px 30px 28px 34px!important;background:linear-gradient(112deg,rgba(255,250,249,.88),rgba(255,250,249,.36))!important;border-left:3px solid #d7a1b3!important;border-radius:0 22px 22px 0!important;box-shadow:0 12px 34px rgba(133,62,85,.07)!important}
+.home-page .hero-eyebrow{font-size:10px!important;letter-spacing:4px!important;color:#a05b72!important;margin:0 0 12px!important}
+.home-page .hero-kicker{margin:0 0 4px!important;color:#a45e76!important;font-size:15px!important;font-weight:800!important;letter-spacing:2px!important}
+.home-page .hero-copy h1{font-size:clamp(44px,4.2vw,66px)!important;line-height:1.12!important;letter-spacing:2px!important;margin:0 0 12px!important;color:#872746!important}
+.home-page .hero-description{display:block!important;margin:0 0 8px!important;font-size:clamp(17px,1.65vw,23px)!important;line-height:1.65!important;letter-spacing:1px!important;color:#68404e!important;font-weight:700!important}
+.home-page .hero-promise{margin:0 0 22px!important;color:#9c526d!important;font-size:14px!important;letter-spacing:2px!important;font-weight:800!important}
+.home-page .hero-service-list{margin-top:22px!important;gap:9px 12px!important}
+.home-page .hero-service-list>div{min-height:60px!important;padding:9px 12px!important;border:1px solid rgba(190,133,150,.34)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,244,247,.76))!important;box-shadow:0 4px 12px rgba(128,60,82,.06)!important}
+.home-page .hero-bottom-note{margin-top:20px!important;color:#865064!important;font-size:12px!important;letter-spacing:1px!important}
+/* 六張旅途照片改成相簿拍立得感：保留三欄兩列，加入細緻錯落與立體相框 */
+.home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:16px 14px!important;padding:22px 18px 28px!important;align-items:center!important}
+.home-page .hero-memory-card{position:relative!important;padding:9px 9px 0!important;border:1px solid #d9b887!important;border-radius:18px!important;background:linear-gradient(145deg,#fffefa 0%,#fff7f8 70%,#f9e9ed 100%)!important;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 4px rgba(202,159,111,.38),0 12px 25px rgba(105,52,68,.17)!important;overflow:visible!important;transition:transform .22s ease,box-shadow .22s ease!important}
+.home-page .hero-memory-card:nth-child(1){transform:rotate(-1.2deg) translateY(5px)!important}
+.home-page .hero-memory-card:nth-child(2){transform:rotate(1deg) translateY(-7px)!important}
+.home-page .hero-memory-card:nth-child(3){transform:rotate(-.6deg) translateY(7px)!important}
+.home-page .hero-memory-card:nth-child(4){transform:rotate(.8deg) translateY(-5px)!important}
+.home-page .hero-memory-card:nth-child(5){transform:rotate(-1deg) translateY(8px)!important}
+.home-page .hero-memory-card:nth-child(6){transform:rotate(1.1deg) translateY(-4px)!important}
+.home-page .hero-memory-card:hover{z-index:3!important;transform:translateY(-8px) rotate(0) scale(1.025)!important;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(202,159,111,.48),0 18px 30px rgba(105,52,68,.22)!important}
+.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(126px,11.5vw,166px)!important;border-radius:11px!important;object-fit:cover!important}
+.home-page .hero-memory-card figcaption{min-height:36px!important;padding:8px 3px 9px!important;color:#814357!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:12px!important;letter-spacing:.25px!important}
+@media(max-width:900px){.home-page .hero-copy{max-width:720px!important}.home-page .hero-memory-stage{padding:12px 8px 20px!important;gap:12px!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(110px,22vw,150px)!important}}
+@media(max-width:520px){.home-page .hero-copy{padding:20px!important}.home-page .hero-kicker{font-size:13px!important}.home-page .hero-promise{font-size:12px!important;letter-spacing:1px!important}.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.home-page .hero-memory-card:nth-child(n){transform:none!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:122px!important}}
