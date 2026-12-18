@@ -11,7 +11,7 @@
   <title>管理後台｜囍莉旅遊</title>
   
 <link rel="stylesheet" href="admin.css?v=20261218-v72">
-<meta name="xili-admin-build" content="v14-separated-hitboxes">
+<meta name="xili-admin-build" content="v14-separated-hitboxes-v73">
 
 
   <!-- V14：以整組按鈕總寬度定位，兩個透明點擊區分開且對齊底圖 -->
@@ -4875,6 +4875,58 @@ html body section#trips td.trip-actions-cell .admin-btn,
 html body section#trips td.trip-actions-cell button{margin-left:4px!important;margin-right:14px!important;}
 </style>
 
+
+<style id="xili-v73-registration-white-and-trip-header-edge-fix">
+/* 報名資料列表：外層容器、表格、空白列與下方留白全數維持不透明純白 */
+html body section#registrations .registration-list-table-wrapper,
+html body section#registrations .registration-list-table-wrapper::before,
+html body section#registrations .registration-list-table-wrapper::after,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table>tbody,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table>tbody>tr,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table>tbody>tr>td{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;opacity:1!important;
+}
+html body section#registrations .registration-list-table-wrapper{
+  min-height:300px!important;background:#fff!important;border:1px solid #ead7df!important;
+  border-radius:16px!important;box-sizing:border-box!important;
+}
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table{
+  width:100%!important;min-width:100%!important;margin:0!important;box-sizing:border-box!important;
+}
+/* 行程列表：移除舊版 calc 寬度及右側 padding 造成的粉色表頭缺角 */
+html body section#trips .trip-list-card{
+  padding:0!important;overflow:hidden!important;background:#fff!important;box-sizing:border-box!important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper{
+  display:block!important;width:100%!important;max-width:100%!important;margin:0!important;
+  padding:0!important;overflow-x:auto!important;overflow-y:auto!important;box-sizing:border-box!important;
+  background:#f1bfd0!important;border-radius:16px!important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table{
+  display:table!important;width:100%!important;min-width:980px!important;max-width:none!important;
+  margin:0!important;padding:0!important;table-layout:fixed!important;
+  border-collapse:separate!important;border-spacing:0!important;box-sizing:border-box!important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead,
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr{
+  width:100%!important;background:#efb8cc!important;background-image:linear-gradient(100deg,#f4c5d5 0%,#e9a9c0 100%)!important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr>th{
+  background:#efb8cc!important;background-image:linear-gradient(100deg,#f4c5d5 0%,#e9a9c0 100%)!important;
+  color:#805064!important;border:0!important;box-sizing:border-box!important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr>th:last-child{
+  border-top-right-radius:15px!important;padding-right:30px!important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>tbody>tr>td:last-child{padding-right:30px!important}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>tbody>tr>td.trip-actions-cell{white-space:nowrap!important}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>tbody>tr>td.trip-actions-cell .admin-btn{margin-left:4px!important;margin-right:8px!important}
+@media(max-width:760px){
+ html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table{min-width:980px!important}
+}
+</style>
 </body>
 </html>
 

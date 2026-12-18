@@ -630,3 +630,74 @@ body.inner-page .page-banner{display:none!important}
 .home-page .hero-memory-card figcaption{min-height:36px!important;padding:8px 3px 9px!important;color:#814357!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:12px!important;letter-spacing:.25px!important}
 @media(max-width:900px){.home-page .hero-copy{max-width:720px!important}.home-page .hero-memory-stage{padding:12px 8px 20px!important;gap:12px!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(110px,22vw,150px)!important}}
 @media(max-width:520px){.home-page .hero-copy{padding:20px!important}.home-page .hero-kicker{font-size:13px!important}.home-page .hero-promise{font-size:12px!important;letter-spacing:1px!important}.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.home-page .hero-memory-card:nth-child(n){transform:none!important}.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:122px!important}}
+
+
+/* XILI v73｜首頁依最新示意圖重整：左側無邊線、右側六格相片牆 */
+.home-page .home-hero{
+  min-height:560px!important;
+  padding:42px clamp(20px,4.2vw,76px) 48px!important;
+  background-position:center center!important;
+}
+.home-page .hero-layout{
+  width:min(1640px,100%)!important;
+  grid-template-columns:minmax(390px,.82fr) minmax(560px,1.18fr)!important;
+  gap:clamp(24px,3.2vw,58px)!important;
+  align-items:center!important;
+}
+.home-page .hero-copy{
+  max-width:100%!important;
+  padding:24px 10px 24px 0!important;
+  border:0!important;
+  border-left:0!important;
+  border-top:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.home-page .hero-eyebrow{margin:0 0 18px!important;font-size:12px!important;letter-spacing:4px!important;color:#8d4a60!important}
+.home-page .hero-kicker{margin:0 0 8px!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:clamp(18px,1.7vw,25px)!important;letter-spacing:3px!important;color:#6e2e40!important}
+.home-page .hero-copy h1{margin:0 0 14px!important;font-size:clamp(54px,5.1vw,88px)!important;line-height:1.08!important;letter-spacing:4px!important;color:#8c183c!important;text-shadow:0 2px 0 rgba(255,255,255,.7)!important}
+.home-page .hero-description{margin:0 0 25px!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:clamp(20px,2vw,30px)!important;line-height:1.55!important;letter-spacing:2px!important;color:#633344!important}
+.home-page .hero-cta{min-width:250px!important;justify-content:center!important;padding:14px 28px!important;border:2px solid rgba(255,235,222,.95)!important;outline:1px solid #c98d69!important;outline-offset:2px!important;border-radius:40px!important;background:linear-gradient(120deg,#d95778,#a9274e)!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:20px!important;letter-spacing:2px!important}
+.home-page .hero-service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:610px!important;margin-top:28px!important;gap:10px!important}
+.home-page .hero-service-list>div{min-height:62px!important;padding:9px 12px!important;border:1px solid rgba(201,151,126,.35)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(255,245,244,.48))!important;box-shadow:0 4px 12px rgba(118,57,71,.05)!important}
+.home-page .hero-bottom-note{margin-top:22px!important;text-align:center!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:clamp(17px,1.6vw,23px)!important;letter-spacing:3px!important;color:#805039!important}
+.home-page .hero-memory-stage{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  align-items:stretch!important;
+  gap:14px!important;
+  padding:12px 8px 18px!important;
+  perspective:none!important;
+}
+.home-page .hero-memory-card{
+  min-width:0!important;min-height:0!important;margin:0!important;padding:7px!important;
+  border:2px solid rgba(255,255,255,.96)!important;border-radius:24px!important;
+  background:linear-gradient(145deg,#fff 0%,#fff9f7 100%)!important;
+  box-shadow:0 0 0 1px rgba(211,166,139,.42),0 8px 18px rgba(115,57,70,.16)!important;
+  transform:none!important;overflow:hidden!important;
+}
+.home-page .hero-memory-card:nth-child(n){transform:none!important}
+.home-page .hero-memory-card:hover{transform:translateY(-3px)!important;box-shadow:0 0 0 1px rgba(211,166,139,.55),0 12px 22px rgba(115,57,70,.19)!important}
+.home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{display:block!important;width:100%!important;height:clamp(150px,14vw,218px)!important;object-fit:cover!important;border-radius:17px!important;box-shadow:none!important}
+.home-page .hero-memory-card figcaption{display:none!important}
+@media(max-width:1100px){
+ .home-page .home-hero{min-height:0!important;padding:34px 22px 40px!important}
+ .home-page .hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:22px!important}
+ .home-page .hero-copy h1{font-size:clamp(44px,5.5vw,64px)!important}
+ .home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(125px,17vw,175px)!important}
+}
+@media(max-width:760px){
+ .home-page .hero-layout{grid-template-columns:1fr!important;gap:20px!important}
+ .home-page .hero-copy{max-width:680px!important;margin:0 auto!important;padding:18px 8px!important;text-align:left!important}
+ .home-page .hero-memory-stage{width:100%!important;max-width:760px!important;margin:0 auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:8px 2px 16px!important}
+ .home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:clamp(105px,22vw,160px)!important}
+}
+@media(max-width:520px){
+ .home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .home-page .hero-memory-card img,.home-page .hero-memory-card video,.home-page .hero-memory-card iframe{height:128px!important}
+ .home-page .hero-service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .home-page .hero-copy h1{font-size:48px!important}
+ .home-page .hero-description{font-size:18px!important}
+}
