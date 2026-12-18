@@ -11,7 +11,7 @@
   <title>管理後台｜囍莉旅遊</title>
   
 <link rel="stylesheet" href="admin.css?v=20261218-v72">
-<meta name="xili-admin-build" content="v14-separated-hitboxes-v73">
+<meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
   <!-- V14：以整組按鈕總寬度定位，兩個透明點擊區分開且對齊底圖 -->
@@ -4876,7 +4876,7 @@ html body section#trips td.trip-actions-cell button{margin-left:4px!important;ma
 </style>
 
 
-<style id="xili-v73-registration-white-and-trip-header-edge-fix">
+<style id="xili-v74-registration-white-and-trip-header-edge-fix">
 /* 報名資料列表：外層容器、表格、空白列與下方留白全數維持不透明純白 */
 html body section#registrations .registration-list-table-wrapper,
 html body section#registrations .registration-list-table-wrapper::before,
@@ -4926,6 +4926,48 @@ html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-tab
 @media(max-width:760px){
  html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table{min-width:980px!important}
 }
+</style>
+
+<style id="xili-v74-table-white-repair">
+/* 行程管理：整張表格恢復白底，表頭八欄完整連續粉色，不再出現粉色空白區或右上白缺角 */
+html body section#trips .trip-list-card,
+html body section#trips .trip-list-card .trip-table-wrapper,
+html body section#trips .trip-list-card .trip-admin-table,
+html body section#trips .trip-list-card .trip-admin-table tbody,
+html body section#trips .trip-list-card .trip-admin-table tbody tr,
+html body section#trips .trip-list-card .trip-admin-table tbody td{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+}
+html body section#trips .trip-list-card{padding:0!important;overflow:hidden!important;box-sizing:border-box!important}
+html body section#trips .trip-list-card .trip-table-wrapper{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;box-sizing:border-box!important}
+html body section#trips .trip-list-card .trip-admin-table{width:100%!important;min-width:980px!important;max-width:none!important;margin:0!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;box-sizing:border-box!important}
+html body section#trips .trip-list-card .trip-admin-table thead,
+html body section#trips .trip-list-card .trip-admin-table thead tr,
+html body section#trips .trip-list-card .trip-admin-table thead th{background:#efb8cc!important;background-image:linear-gradient(100deg,#f4c5d5 0%,#e9a9c0 100%)!important;color:#805064!important;border:0!important}
+html body section#trips .trip-list-card .trip-admin-table thead th{white-space:nowrap!important;background-clip:padding-box!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:first-child{border-top-left-radius:16px!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:16px!important;padding-right:22px!important}
+html body section#trips .trip-list-card .trip-admin-table tbody td{border-bottom:1px solid #f0e2e7!important}
+html body section#trips .trip-list-card .trip-admin-table tbody td:last-child{padding-right:30px!important}
+html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell{white-space:nowrap!important}
+html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn{margin-right:8px!important}
+/* 報名資料列表：欄位資料區、空白延伸區及外框全部純白；保留原本粉色表頭 */
+html body section#registrations .registration-list-table-wrapper,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table tbody,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table tbody tr,
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table tbody td,
+html body section#registrations .registration-list-table-wrapper .registration-detail-wrap,
+html body section#registrations .registration-list-table-wrapper .registration-detail-table,
+html body section#registrations .registration-list-table-wrapper .registration-detail-table tbody,
+html body section#registrations .registration-list-table-wrapper .registration-detail-table tbody tr,
+html body section#registrations .registration-list-table-wrapper .registration-detail-table tbody td{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;opacity:1!important;
+}
+html body section#registrations .registration-list-table-wrapper{border:1px solid #ead7df!important;border-radius:16px!important;overflow:auto!important}
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table{min-height:300px!important;height:300px!important}
+html body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th{background:linear-gradient(100deg,#f4c5d5 0%,#e9a9c0 100%)!important;color:#805064!important}
+@media(max-width:760px){html body section#trips .trip-list-card .trip-admin-table{min-width:980px!important}html body section#registrations .registration-list-table-wrapper>table.registration-group-table{min-height:260px!important;height:260px!important}}
 </style>
 </body>
 </html>
