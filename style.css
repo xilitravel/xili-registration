@@ -704,7 +704,7 @@ body.inner-page .page-banner{display:none!important}
 
 /* XILI v74｜首頁背景改用確認的櫻花金線粉彩底圖；避免舊山景圖路徑失效 */
 .home-page .home-hero{
-  background-image:url("home-sakura-gold-sakura-bg.webp")!important;
+  background-image:url("xili-background-final.webp")!important;
   background-size:cover!important;
   background-position:center top!important;
   background-repeat:no-repeat!important;
@@ -845,7 +845,7 @@ body.inner-page .page-banner{display:none!important}
 }
 
 /* XILI v76｜首頁整體版面依使用者最新示意圖：頁首與主視覺共用同一張純背景 */
-body.home-page{min-height:100vh!important;background-image:url("home-sakura-gold-sakura-bg.webp")!important;background-repeat:no-repeat!important;background-position:center top!important;background-size:cover!important;background-attachment:fixed!important;background-color:#fff0f2!important}
+body.home-page{min-height:100vh!important;background-image:url("xili-background-final.webp")!important;background-repeat:no-repeat!important;background-position:center top!important;background-size:cover!important;background-attachment:fixed!important;background-color:#fff0f2!important}
 body.home-page header.site-header{position:relative!important;z-index:5!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,1vw,18px)!important;width:100%!important;min-height:clamp(150px,10vw,184px)!important;padding:12px clamp(24px,3.8vw,70px)!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 body.home-page header.site-header>.header-top{display:contents!important}
 body.home-page header.site-header>.header-top>a,body.home-page header.site-header>.header-top>a:first-child{order:1!important;display:flex!important;align-items:center!important;flex:0 0 clamp(250px,22vw,390px)!important;width:auto!important;min-width:0!important;margin:0!important}
@@ -889,7 +889,7 @@ html:has(body.home-page), body.home-page{
 body.home-page{
   min-height:100vh!important;
   background-color:#fff0f2!important;
-  background-image:url("home-sakura-gold-sakura-bg.webp")!important;
+  background-image:url("xili-background-final.webp")!important;
   background-repeat:no-repeat!important;
   background-position:center top!important;
   background-size:100% auto!important;
