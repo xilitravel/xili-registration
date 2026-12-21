@@ -435,7 +435,7 @@ async function loadTrips() {
     "name", "title", "date", "type", "price", "maxPeople", "deadline",
     "formationConfirmDate", "confirmationDate", "status", "departure",
     "description", "days", "lodging", "roomTypes", "meals", "highlights",
-    "boardingPoints", "notes", "image", "staffSeatIds"
+    "boardingPoints", "notes", "image", "staffSeatIds", "vehicleConfigs"
   ];
   const sameTripContent = (serverTrip, pendingTrip) =>
     tripSyncKeys.every(key =>
@@ -1206,6 +1206,8 @@ let tripEditorSeatStatusTripId = "";
 let tripEditorSeatStatusMap = new Map();
 let adminSeatEditSourceId = "";
 let adminSelectedSeatIds = new Set();
+// 工作人員專用座位獨立保存，避免即時座位輪詢或重新渲染時遺失原本設定。
+let adminConfiguredStaffSeatIds = new Set();
 
 function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusMap) {
   const root = document.getElementById("tripStaffSeats");
@@ -1271,9 +1273,12 @@ function startTripEditorSeatSync(tripId) {
   }, 1500);
 }
 function getStaffSeatIds() {
-  return Array.from(tripEditorSeatStatusMap.entries())
-    .filter(([, item]) => item && item.status === "staff")
-    .map(([seatId]) => String(seatId));
+  const ids = new Set(adminConfiguredStaffSeatIds);
+  tripEditorSeatStatusMap.forEach((item, seatId) => {
+    if (item && item.status === "staff") ids.add(String(seatId));
+    else if (item && item.status !== "staff") ids.delete(String(seatId));
+  });
+  return Array.from(ids);
 }
 function renderTripSeatActionBar(seatId="") {
   const bar=document.getElementById("tripSeatActionBar"); if(!bar)return;
@@ -1313,14 +1318,14 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
   const checkbox=card.querySelector("input.admin-seat-select");
   if(checkbox){checkbox.checked=!checkbox.checked;if(checkbox.checked)adminSelectedSeatIds.add(seatId);else adminSelectedSeatIds.delete(seatId);renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar();}
 });
-const tripSeatActionBar = document.getElementById("tripSeatActionBar");
-tripSeatActionBar?.addEventListener("click", async event => {
+// 使用 document 委派事件，確保座位操作列在重新渲染／切換行程後，按鈕仍能正常觸發。
+document.addEventListener("click", async event => {
   const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
-  const button = target?.closest?.("button[data-seat-action]") || null;
-  if (!button || button.disabled) return;
+  const button = target?.closest?.("#tripSeatActionBar button[data-seat-action]") || null;
+  const bar = button?.closest?.("#tripSeatActionBar") || null;
+  if (!button || !bar || button.disabled) return;
   event.preventDefault();
   event.stopPropagation();
-  const bar = event.currentTarget;
   const action = String(button.dataset.seatAction || "");
   const tripId = String(document.getElementById("tripId")?.value || tripEditorSeatStatusTripId || "");
   if (action === "close") {
@@ -1347,9 +1352,16 @@ tripSeatActionBar?.addEventListener("click", async event => {
   try {
     await apiPost({ action: "adminBatchSeatAction", token: adminToken, tripId, seatIds: ids, action });
     ids.forEach(seatId => {
-      if (action === "clear") tripEditorSeatStatusMap.delete(seatId);
-      else if (action === "staff") tripEditorSeatStatusMap.set(seatId, { seatId, status: "staff" });
-      else tripEditorSeatStatusMap.set(seatId, { seatId, status: action === "confirmed" ? "confirmed" : "pending", manual: true });
+      if (action === "clear") {
+        tripEditorSeatStatusMap.delete(seatId);
+        adminConfiguredStaffSeatIds.delete(String(seatId));
+      } else if (action === "staff") {
+        tripEditorSeatStatusMap.set(seatId, { seatId, status: "staff" });
+        adminConfiguredStaffSeatIds.add(String(seatId));
+      } else {
+        tripEditorSeatStatusMap.set(seatId, { seatId, status: action === "confirmed" ? "confirmed" : "pending", manual: true });
+        adminConfiguredStaffSeatIds.delete(String(seatId));
+      }
     });
     adminSelectedSeatIds.clear(); adminSeatEditSourceId = "";
     renderTripSeatActionBar(""); renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
@@ -1384,6 +1396,7 @@ document.getElementById("addTripBtn")
     tripEditorSeatStatusMap = new Map();
     adminSeatEditSourceId = "";
     adminSelectedSeatIds.clear();
+    adminConfiguredStaffSeatIds = new Set();
     renderStaffSeatOptions([], new Map());
 
     document.getElementById("tripDays").value = 1;
@@ -1948,6 +1961,7 @@ function editTrip(id) {
 
 
   adminSeatEditSourceId = "";
+  adminConfiguredStaffSeatIds = new Set((trip.staffSeatIds || []).map(String));
   renderTripSeatActionBar("");
   renderStaffSeatOptions(trip.staffSeatIds || [], new Map());
   startTripEditorSeatSync(id);
