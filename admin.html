@@ -5059,3 +5059,42 @@ html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-t
   border-right: 0 !important;
 }
 </style>
+
+<style id="xili-v82-trip-table-and-seat-actions">
+/* 行程列表表頭維持單一連續漸層，不顯示欄位間直線。 */
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(n) {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+/* 編輯、刪除按鈕與操作欄右側外框保留距離。 */
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > tbody > tr > td.trip-actions-cell {
+  padding-right: 30px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > tbody > tr > td.trip-actions-cell .admin-btn {
+  margin-right: 7px !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > tbody > tr > td.trip-actions-cell .admin-btn:last-child {
+  margin-right: 0 !important;
+}
+/* 座位狀態選項列提高層級並確保每個選項都可直接點選。 */
+html body #tripSeatActionBar {
+  position: relative !important;
+  z-index: 1000 !important;
+  isolation: isolate !important;
+  pointer-events: auto !important;
+}
+html body #tripSeatActionBar button[data-seat-action] {
+  position: relative !important;
+  z-index: 1001 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  cursor: pointer !important;
+}
+html body #tripSeatActionBar button[data-seat-action]:disabled {
+  cursor: wait !important;
+}
+</style>
