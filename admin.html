@@ -5033,22 +5033,29 @@ html body section#payments .admin-filter .admin-form-group select{flex:0 1 290px
 </style>
 
 
-<style id="xili-v80-trip-header-single-gradient">
-/* 行程列表：整條表頭共用一條連續漸層，欄位本身透明，不各自重複漸層。 */
-html body section#trips .trip-list-card .trip-admin-table > thead {
-  background: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
-  background-color: #EFB9CB !important;
+<style id="xili-v81-trip-header-one-continuous-band">
+/* 行程列表表頭：漸層只畫在整張表格的表頭高度上，所有 th 完全透明，避免每欄重複漸層。 */
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table {
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-repeat: no-repeat !important;
+  background-position: left top !important;
+  background-size: 100% 58px !important;
 }
-html body section#trips .trip-list-card .trip-admin-table > thead > tr {
-  background: transparent !important;
-  background-color: transparent !important;
-}
-html body section#trips .trip-list-card .trip-admin-table > thead > tr > th {
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead,
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr,
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(n) {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th {
   color: #805064 !important;
   -webkit-text-fill-color: #805064 !important;
-  border-color: rgba(128,80,100,.12) !important;
+  border-right: 1px solid rgba(128,80,100,.12) !important;
+  border-bottom: 0 !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th:last-child {
+  border-right: 0 !important;
 }
 </style>
