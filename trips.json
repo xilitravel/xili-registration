@@ -79,7 +79,11 @@
       }
     ],
     "registeredPeople": 0,
-    "staffSeatIds": []
+    "vehicleConfigs": [],
+    "staffSeatIds": [
+      "2-1",
+      "2-2"
+    ]
   },
   {
     "tripId": "1e17a524-06bb-4535-9a45-6a0474d41840",
