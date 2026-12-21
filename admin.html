@@ -4945,6 +4945,36 @@ html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-tab
 html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr>th:last-child{border-top-right-radius:16px!important;padding-right:22px!important}
 </style>
 
+
+<style id="xili-v83-registration-density-and-seat-refresh">
+html body #tripSeatActionBar { position: relative !important; z-index: 20 !important; pointer-events: auto !important; }
+html body #tripSeatActionBar button { position: relative !important; z-index: 21 !important; pointer-events: auto !important; }
+/* 報名名單列高縮小，並讓新增的座位欄維持一致的緊湊間距 */
+html body #registrations .registration-group-table tbody tr.registration-trip-summary > td {
+  height: 54px !important;
+  padding: 7px 10px !important;
+}
+html body #registrations .registration-detail-wrap > table.registration-detail-table {
+  min-width: 1260px !important;
+}
+html body #registrations .registration-detail-wrap > table.registration-detail-table > tbody > tr > td {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+html body #registrations .reg-seat-pill {
+  display: inline-flex !important;
+  min-width: 58px !important;
+  justify-content: center !important;
+  color: #8b4265 !important;
+  background: #fff0f5 !important;
+  border: 1px solid #edc8d7 !important;
+  border-radius: 999px !important;
+  padding: 4px 9px !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+}
+</style>
+
 </body>
 </html>
 

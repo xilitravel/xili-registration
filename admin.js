@@ -1315,7 +1315,8 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
 });
 const tripSeatActionBar = document.getElementById("tripSeatActionBar");
 tripSeatActionBar?.addEventListener("click", async event => {
-  const button = event.target instanceof Element ? event.target.closest("button[data-seat-action]") : null;
+  const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
+  const button = target?.closest?.("button[data-seat-action]") || null;
   if (!button || button.disabled) return;
   event.preventDefault();
   event.stopPropagation();
@@ -1353,6 +1354,8 @@ tripSeatActionBar?.addEventListener("click", async event => {
     adminSelectedSeatIds.clear(); adminSeatEditSourceId = "";
     renderTripSeatActionBar(""); renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
     await refreshTripEditorSeatOccupancy(tripId);
+    // 座位狀態可能同步更新訂單 seatIds；重新讀取報名及繳費資料，讓名單立即反映最新座位。
+    await Promise.allSettled([loadPayments(), loadRegistrations()]);
   } catch (error) {
     tripEditorSeatStatusMap = previous;
     renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
@@ -2438,7 +2441,14 @@ function renderRegistrations() {
     const paySummary = paid || pending || hasOrderStatus
       ? `已付款 ${paid} 人${pending ? `／待處理 ${pending} 人` : ""}`
       : "尚無繳費狀態";
-    const details = group.items.map(item => `
+    const details = group.items.map(item => {
+      const relatedOrder = (Array.isArray(paymentData) ? paymentData : []).find(order =>
+        (item.orderId && String(order.orderId || "") === String(item.orderId)) ||
+        (item.registrationId && String(order.registrationId || "") === String(item.registrationId))
+      );
+      const rawSeatIds = item.seatIds ?? item.seatId ?? relatedOrder?.seatIds ?? relatedOrder?.seatId ?? "";
+      const seatText = Array.isArray(rawSeatIds) ? rawSeatIds.join("、") : String(rawSeatIds || "").trim();
+      return `
       <tr>
         <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
         <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
@@ -2449,7 +2459,9 @@ function renderRegistrations() {
         <td><span class="reg-field-pill reg-consent-pill">${escapeHTML(item.photoConsent)}</span></td>
         <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
         <td class="registration-meal-cell"><span class="reg-field-pill reg-meal-pill">${escapeHTML(formatRegistrationMealText(item.meals || item.meal || "")).replace(/\n/g, "<br>")}</span></td>
-      </tr>`).join("");
+        <td><span class="reg-field-pill reg-seat-pill">${escapeHTML(seatText || "未選位")}</span></td>
+      </tr>`;
+    }).join("");
     return `
       <tr class="registration-trip-summary">
         <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
@@ -2461,8 +2473,8 @@ function renderRegistrations() {
         <td colspan="4"><div class="registration-detail-wrap">
           <div class="registration-detail-label">👥 報名名單｜${escapeHTML(group.name)}</div>
           <table class="registration-detail-table">
-            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
-            <tbody>${details || '<tr><td colspan="9" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
+            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th><th>座位</th></tr></thead>
+            <tbody>${details || '<tr><td colspan="10" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
           </table>
         </div></td>
       </tr>`;
