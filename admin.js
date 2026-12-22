@@ -2253,10 +2253,19 @@ boardingTripSelect?.addEventListener("change", () => {
   renderBoardingLocations();
 });
 
+// XILI REAL FIX: ensure the trip selector is populated whenever the boarding section is opened.
+let xiliBoardingSelectRefreshBound = false;
 // 後台切換至上車地點管理時，確保行程選項已依目前資料重建。
-document.querySelectorAll('.admin-nav-btn[data-section="boarding"]').forEach(button => {
-  button.addEventListener("click", () => renderBoardingTripOptions(true));
-});
+if (!xiliBoardingSelectRefreshBound) {
+  document.addEventListener("click", event => {
+    const button = event.target.closest('.admin-nav-btn[data-section="boarding"]');
+    if (button) {
+      // Wait one frame-equivalent task so section visibility and fetched data are current.
+      Promise.resolve().then(() => renderBoardingTripOptions(true));
+    }
+  });
+  xiliBoardingSelectRefreshBound = true;
+}
 boardingCancelEditBtn?.addEventListener("click", resetBoardingEditor);
 
 boardingForm?.addEventListener("submit", async event => {

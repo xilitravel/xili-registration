@@ -12613,3 +12613,58 @@ html body #boarding .xili-trip-boarding-layout .boarding-admin-table td:last-chi
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* XILI REAL FIX 2026-12-23: selectors in the actual nested DOM */
+html body.admin-body section#boarding .section-refresh-head > h2.admin-page-title {
+  display:flex !important; align-items:center !important; gap:12px !important;
+  visibility:visible !important; opacity:1 !important;
+}
+html body.admin-body section#boarding .section-refresh-head > h2.admin-page-title > img.admin-page-title-icon {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:static !important; float:none !important; transform:none !important;
+  flex:0 0 42px !important; width:42px !important; height:42px !important;
+  min-width:42px !important; max-width:42px !important;
+  object-fit:contain !important; object-position:center !important;
+}
+html body.admin-body section#boarding #boardingTripSelectGroup {
+  display:flex !important; flex-direction:column !important; gap:6px !important;
+  visibility:visible !important; opacity:1 !important;
+  width:100% !important; min-width:0 !important; grid-column:1 / -1 !important;
+  margin:0 0 12px !important;
+}
+html body.admin-body section#boarding #boardingTripSelectGroup label {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+}
+html body.admin-body section#boarding select#boardingTripSelect {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:relative !important; width:100% !important; min-width:0 !important;
+  height:46px !important; min-height:46px !important;
+  padding:8px 38px 8px 12px !important; border:1px solid #e8d5de !important;
+  border-radius:12px !important; background:#fff !important; color:#63414f !important;
+  appearance:auto !important; -webkit-appearance:menulist !important;
+}
+html body.admin-body section#trips .trip-list-card {
+  display:block !important; height:auto !important; min-height:0 !important;
+  max-height:none !important; overflow:visible !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  display:block !important; position:relative !important; width:100% !important;
+  height:min(420px, 52vh) !important; min-height:220px !important;
+  max-height:52vh !important; overflow-x:auto !important; overflow-y:scroll !important;
+  overscroll-behavior:contain !important; -webkit-overflow-scrolling:touch !important;
+  scrollbar-gutter:stable !important; box-sizing:border-box !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table {
+  display:table !important; width:100% !important; min-width:980px !important;
+  height:auto !important; table-layout:fixed !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th {
+  position:sticky !important; top:0 !important; z-index:20 !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar { width:12px !important; height:10px !important; }
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb { background:#d9a9b9 !important; border:2px solid #fbedf1 !important; border-radius:10px !important; }
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track { background:#fbedf1 !important; }
+@media (max-width:760px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper { height:340px !important; max-height:55vh !important; }
+}
