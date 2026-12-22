@@ -90,16 +90,7 @@
       "4-2",
       "4-1"
     ],
-    "seatStatusPresets": [
-      {
-        "seatId": "4-2",
-        "status": "staff"
-      },
-      {
-        "seatId": "4-1",
-        "status": "staff"
-      }
-    ]
+    "seatStatusPresets": []
   },
   {
     "tripId": "e24d4225-b12c-4676-b3ed-ed6ee44ff062",
