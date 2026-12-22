@@ -10,6 +10,7 @@
     "price": 100,
     "priceText": "$100",
     "deadline": "2026-12-25",
+    "confirmDate": "2026-12-25",
     "maxPeople": 2,
     "status": "報名中",
     "sheetName": "2027-01-22 111",
@@ -30,8 +31,8 @@
       "123456786",
       "123456"
     ],
-    "image": "",
-    "posterUrl": "",
+    "image": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/37f987d9-1269-4b0a-a63f-4d10d8dce3c0_unnamed.png",
+    "posterUrl": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/37f987d9-1269-4b0a-a63f-4d10d8dce3c0_unnamed.png",
     "days": 1,
     "lodging": false,
     "roomTypes": [],
