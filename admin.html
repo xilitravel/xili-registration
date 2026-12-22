@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261223-scroll-fix">
+<link rel="stylesheet" href="admin.css?v=20261223-finalfix3">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1741,7 +1741,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261222-v101"></script>
+  <script src="admin.js?v=20261223-finalfix3"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5018,59 +5018,46 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:la
 
 
 
-<style id="xili-20261223-final-admin-fix">
-/* 上車地點標題：直接使用專案內的正式圖示素材。 */
-html body #boarding .section-refresh-head > h2.admin-page-title {
-  display:flex !important; align-items:center !important; gap:12px !important;
-  visibility:visible !important; opacity:1 !important;
-}
-html body #boarding .section-refresh-head > h2.admin-page-title > img.boarding-title-inline-icon {
-  display:block !important; visibility:visible !important; opacity:1 !important;
-  position:static !important; width:46px !important; height:46px !important;
-  min-width:46px !important; max-width:46px !important; flex:0 0 46px !important;
-  object-fit:contain !important; margin:0 !important; padding:0 !important;
-}
-html body #boarding .section-refresh-head > h2.admin-page-title > span {
-  display:inline-block !important; visibility:visible !important;
-}
 
-/* 行程列表：固定可視高度，強制顯示垂直捲軸；只捲動表格，不推動整個後台。 */
-html body #trips .trip-list-card {
-  display:block !important; height:360px !important; min-height:360px !important;
-  max-height:360px !important; overflow:hidden !important;
+
+
+<style id="xili-20261223-finalfix3-last-override">
+/* 最終覆蓋：此區塊必須位於所有舊版樣式之後，避免舊規則再次關閉圖示及垂直捲動。 */
+html body.admin-body section#boarding .section-refresh-head > h2.admin-page-title > img.admin-page-title-icon.boarding-title-inline-icon {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  width:46px !important; height:46px !important; min-width:46px !important; max-width:46px !important;
+  flex:0 0 46px !important; object-fit:contain !important; position:static !important;
 }
-html body #trips .trip-list-card > .trip-table-wrapper {
-  display:block !important; position:relative !important; width:100% !important;
-  height:360px !important; min-height:0 !important; max-height:360px !important;
-  margin:0 !important; padding:0 !important;
+html body.admin-body section#boarding .section-refresh-head > h2.admin-page-title {
+  display:flex !important; align-items:center !important; gap:12px !important;
+}
+html body.admin-body section#trips .trip-list-card {
+  display:block !important; height:auto !important; min-height:0 !important; max-height:none !important;
+  overflow:visible !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper {
+  display:block !important; width:100% !important; max-width:100% !important;
+  height: min(58vh, 460px) !important; min-height:260px !important; max-height:460px !important;
   overflow-x:auto !important; overflow-y:scroll !important;
   overscroll-behavior:contain !important; -webkit-overflow-scrolling:touch !important;
-  scrollbar-gutter:stable !important; box-sizing:border-box !important;
-  background:#fff !important;
+  scrollbar-width:thin !important; scrollbar-color:#d9a9b9 #fbedf1 !important;
+  box-sizing:border-box !important;
 }
-html body #trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table {
-  display:table !important; width:100% !important; min-width:980px !important;
-  height:auto !important; margin:0 !important; border-collapse:separate !important;
-  border-spacing:0 !important; table-layout:fixed !important;
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper > table.trip-admin-table {
+  display:table !important; width:100% !important; min-width:980px !important; height:auto !important;
+  table-layout:fixed !important; border-collapse:separate !important;
 }
-html body #trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th {
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper > table.trip-admin-table > thead th {
   position:sticky !important; top:0 !important; z-index:20 !important;
 }
-html body #trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar {
-  width:14px !important; height:12px !important; display:block !important;
-}
-html body #trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb {
-  background:#cf829f !important; border:2px solid #fbedf1 !important; border-radius:12px !important;
-}
-html body #trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track {
-  background:#fbedf1 !important; border-radius:12px !important;
-}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper::-webkit-scrollbar { width:12px !important; height:10px !important; }
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper::-webkit-scrollbar-thumb { background:#d9a9b9 !important; border:2px solid #fbedf1 !important; border-radius:10px !important; }
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper::-webkit-scrollbar-track { background:#fbedf1 !important; }
 @media(max-width:760px) {
-  html body #trips .trip-list-card, html body #trips .trip-list-card > .trip-table-wrapper {
-    height:320px !important; min-height:320px !important; max-height:320px !important;
-  }
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper.admin-table-wrapper { height:min(55vh,380px) !important; min-height:220px !important; max-height:380px !important; }
 }
 </style>
+
 </body>
 </html>
 
