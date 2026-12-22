@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261222-v96">
+<link rel="stylesheet" href="admin.css?v=20261222-v97">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1742,7 +1742,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261222-v96"></script>
+  <script src="admin.js?v=20261222-v97"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4991,6 +4991,27 @@ html body.admin-body section#trips .trip-list-card .trip-table-wrapper > table.t
 html body.admin-body .admin-main #settings .admin-card.home-photo-settings-card > h3 {
   color: #315F91 !important;
   -webkit-text-fill-color: #315F91 !important;
+}
+</style>
+
+
+<style id="xili-v97-trip-action-safe-inset">
+/* 行程管理操作欄：將編輯／刪除按鈕整組往左收，與卡片右外框保留明確空間 */
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell {
+  box-sizing: border-box !important;
+  padding-right: 42px !important;
+  padding-left: 8px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn {
+  position: relative !important;
+  left: -12px !important;
+  margin-right: 8px !important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child {
+  box-sizing: border-box !important;
+  padding-right: 42px !important;
 }
 </style>
 
