@@ -917,7 +917,7 @@
                         <div class="trip-info-item">
                             👥
                             <strong>報名人數：</strong>
-                            ${trip.registeredPeople || 0}
+                            ${Number(trip.paidPeople || 0)}
                             /
                             ${trip.maxPeople || "不限"}
                         </div>
