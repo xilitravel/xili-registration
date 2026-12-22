@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261222-v86">
+<link rel="stylesheet" href="admin.css?v=20261222-v87">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1721,7 +1721,7 @@ html body section#registrations .registration-list-table-wrapper>table.registrat
   </main>
 
 
-  <script src="admin.js?v=20261222-v86"></script>
+  <script src="admin.js?v=20261222-v87"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5153,5 +5153,15 @@ html body #tripSeatActionBar button[data-seat-action] {
 }
 html body #tripSeatActionBar button[data-seat-action]:disabled {
   cursor: wait !important;
+}
+</style>
+
+<style id="xili-v87-trip-header-fill-operation-gap">
+/* 操作欄右側原本露出的白色空隙，延續表頭同一條粉色漸層；不改動資料列與按鈕位置。 */
+html body section#trips .trip-list-card .trip-table-wrapper {
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-repeat: no-repeat !important;
+  background-position: left top !important;
+  background-size: 100% 58px !important;
 }
 </style>

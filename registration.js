@@ -2195,7 +2195,7 @@ function startSeatStatusSync(){
   if(seatSyncTimer) clearInterval(seatSyncTimer);
   seatSyncTimer = setInterval(() => {
     if(document.visibilityState === "visible") loadSeatStatus();
-  }, 1500);
+  }, 1000);
 }
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible") loadSeatStatus();
