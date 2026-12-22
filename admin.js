@@ -1333,27 +1333,40 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
   if(checkbox){checkbox.checked=!checkbox.checked;if(checkbox.checked)adminSelectedSeatIds.add(seatId);else adminSelectedSeatIds.delete(seatId);renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar();}
 });
 document.getElementById("tripSeatActionBar")?.addEventListener("click",async event=>{
-  const button=event.target.closest("button[data-seat-action]");if(!button)return;
-  const action=button.dataset.seatAction;const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"");
-  if(action==="close"){adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);return;}
-  const ids=JSON.parse(event.currentTarget.dataset.seatIds||"[]"); if(!ids.length||!tripId)return;
-  if(action==="move"){
-    if(ids.length!==1)return; adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear();
-    renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
-    const bar=document.getElementById("tripSeatActionBar");if(bar){bar.hidden=false;bar.dataset.seatIds="[]";bar.innerHTML=`<strong>正在移動座位 ${escapeHTML(adminSeatEditSourceId)}</strong><span>請直接勾選一個空位，系統會立即完成移位。</span><button type="button" data-seat-action="close">取消移位</button>`;}return;
+  const button=event.target.closest("button[data-seat-action]");
+  if(!button)return;
+  const action=String(button.dataset.seatAction||"");
+  const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"").trim();
+  if(action==="close"){
+    adminSelectedSeatIds.clear();adminSeatEditSourceId="";
+    renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);return;
   }
-  const previous=new Map(tripEditorSeatStatusMap); button.disabled=true;
+  let ids=[];
+  try{ids=JSON.parse(event.currentTarget.dataset.seatIds||"[]");}catch(_){ids=[];}
+  ids=Array.isArray(ids)?ids.map(x=>String(x).trim()).filter(Boolean):[];
+  if(!ids.length){alert("沒有讀取到已勾選的座位，請重新勾選座位後再試。");return;}
+  if(!tripId){alert("缺少行程 ID，請先重新開啟該行程再操作。");return;}
+  if(action==="move"){
+    if(ids.length!==1){alert("一次只能移動一個座位。");return;}
+    adminSeatEditSourceId=ids[0];adminSelectedSeatIds.clear();
+    renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    const bar=document.getElementById("tripSeatActionBar");
+    if(bar){bar.hidden=false;bar.dataset.seatIds="[]";bar.innerHTML=`<strong>正在移動座位 ${escapeHTML(adminSeatEditSourceId)}</strong><span>請直接勾選一個空位，系統會立即完成移位。</span><button type="button" data-seat-action="close">取消移位</button>`;}
+    return;
+  }
+  if(!["confirmed","pending","staff","clear"].includes(action)){alert("不支援的座位狀態："+action);return;}
+  const previous=new Map(tripEditorSeatStatusMap);button.disabled=true;
   try{
-    await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,seatAction:action});
-    ids.forEach(seatId=>{
-      if(action==="clear") tripEditorSeatStatusMap.delete(seatId);
-      else if(action==="staff") tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
-      else tripEditorSeatStatusMap.set(seatId,{seatId,status:action==="confirmed"?"confirmed":"pending",manual:true});
-    });
-    adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    const result=await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,seatAction:action});
+    if(!result || result.success===false)throw new Error(result?.message||"後端未確認更新成功");
     await refreshTripEditorSeatOccupancy(tripId);
-  }catch(error){tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("座位狀態更新失敗："+(error?.message||"請稍後再試"));}
-  finally{button.disabled=false;}
+    adminSelectedSeatIds.clear();adminSeatEditSourceId="";
+    renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    alert(`座位狀態已更新：${ids.join("、")}（${action}）`);
+  }catch(error){
+    tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    alert("座位狀態更新失敗："+(error?.message||"請稍後再試"));
+  }finally{button.disabled=false;}
 });
 // =====================================================
 // 新增行程
