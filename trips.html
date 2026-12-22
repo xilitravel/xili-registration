@@ -600,6 +600,21 @@
         .empty-category p{margin:0}
         @media(max-width:760px){.trip-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.trip-content{padding:16px!important}.trip-title{font-size:21px!important}.trip-info{grid-template-columns:1fr!important;padding:13px!important}.trip-buttons{gap:8px;flex-wrap:wrap}.trip-button{flex:1 1 140px;text-align:center}}
         @media(max-width:620px){.trip-type-switch{gap:8px}.trip-type-tab{min-width:0;flex:1;padding:10px 8px;font-size:15px}.trip-browser-tools{flex-wrap:wrap}.trip-browser-tools p{width:100%}.trip-browser-tools label{margin-left:0}.trip-browser-tools select{flex:1;min-width:0}.trip-pagination{flex-direction:column;align-items:stretch}.trip-page-actions{justify-content:space-between}}
+        /* v20261222：縮短行程卡片高度，避免照片被內容撐成長條 */
+        .trip-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important}
+        .trip-card-grid .trip-card{grid-template-columns:minmax(145px,34%) minmax(0,1fr)!important;align-items:start!important;min-height:0!important;height:auto!important}
+        .trip-card-grid .trip-photo{height:205px!important;min-height:205px!important;align-self:start!important;overflow:hidden}
+        .trip-card-grid .trip-photo img{width:100%;height:100%;object-fit:cover}
+        .trip-card-grid .trip-content{padding:16px!important;gap:0;overflow-wrap:normal!important;word-break:normal!important}
+        .trip-card-grid .trip-title{font-size:22px!important;margin:8px 0 12px!important;line-height:1.35!important}
+        .trip-card-grid .trip-info{padding:12px!important;gap:7px 12px!important;margin-bottom:12px!important}
+        .trip-card-grid .trip-info-item{font-size:14px!important;line-height:1.55!important;overflow-wrap:anywhere}
+        .trip-card-grid .trip-buttons{display:flex!important;flex-direction:row!important;gap:8px!important;flex-wrap:wrap!important;margin-top:8px!important}
+        .trip-card-grid .trip-button{flex:1 1 120px!important;width:auto!important;min-width:0!important;white-space:nowrap!important;overflow-wrap:normal!important;text-align:center!important;padding:9px 10px!important;font-size:14px!important}
+        @media(max-width:900px){.trip-card-grid{grid-template-columns:minmax(0,1fr)!important}}
+        @media(max-width:620px){.trip-card-grid .trip-card{grid-template-columns:116px minmax(0,1fr)!important}.trip-card-grid .trip-photo{height:170px!important;min-height:170px!important}.trip-card-grid .trip-content{padding:12px!important}.trip-card-grid .trip-title{font-size:19px!important}.trip-card-grid .trip-info{grid-template-columns:minmax(0,1fr)!important}.trip-card-grid .trip-buttons{flex-direction:column!important}.trip-card-grid .trip-button{width:100%!important;flex:1 1 auto!important}}
+        @media(max-width:390px){.trip-card-grid .trip-card{grid-template-columns:1fr!important}.trip-card-grid .trip-photo{height:150px!important;min-height:150px!important}}
+
 
     </style>
 
@@ -910,8 +925,8 @@
 
                         <div class="trip-info-item">
                             ⏰
-                            <strong>報名截止：</strong>
-                            ${trip.deadline || "待設定"}
+                            <strong>成團確定日：</strong>
+                            ${trip.confirmDate || trip.deadline || "待設定"}
                         </div>
 
 
