@@ -978,7 +978,7 @@ header.site-header .nav a[aria-current="page"]:after{content:"";position:absolut
 
 /* 囍莉旅遊｜2026-12-23 首頁指定背景：使用使用者提供的淡粉櫻花金色流光圖 */
 body.home-page .home-stage {
-  background-image: url("淡粉櫻花金色流光背景.webp") !important;
+  background-image: url("homepage-bg.webp") !important;
   background-position: center top !important;
   /* 背景依視窗寬度等比例顯示，避免被首頁整體高度拉大 */
   background-size: 100% auto !important;
@@ -992,4 +992,18 @@ body.home-page .home-stage .home-hero {
 }
 body.home-page .home-stage .home-hero::before {
   background: linear-gradient(90deg, rgba(255,248,248,.16) 0%, rgba(255,248,248,.05) 55%, rgba(255,248,248,.02) 100%) !important;
+}
+
+
+/* XILI 2026-12-23｜首頁背景縮小：避免 cover 放大裁切，背景置中並保留完整構圖 */
+body.home-page .home-stage{
+  background-color:#fff3f6!important;
+  background-image:url("homepage-bg.webp")!important;
+  background-position:center top!important;
+  background-size:90% auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+}
+@media(max-width:760px){
+  body.home-page .home-stage{background-size:100% auto!important;}
 }
