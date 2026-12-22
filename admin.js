@@ -1332,14 +1332,11 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
   const checkbox=card.querySelector("input.admin-seat-select");
   if(checkbox){checkbox.checked=!checkbox.checked;if(checkbox.checked)adminSelectedSeatIds.add(seatId);else adminSelectedSeatIds.delete(seatId);renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar();}
 });
-document.addEventListener("click",async event=>{
-  // 使用 document 委派，避免座位操作列被重繪後遺失 click listener。
-  const actionBar = event.target.closest?.("#tripSeatActionBar");
-  if(!actionBar) return;
+document.getElementById("tripSeatActionBar")?.addEventListener("click",async event=>{
   const button=event.target.closest("button[data-seat-action]");if(!button)return;
   const action=button.dataset.seatAction;const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"");
   if(action==="close"){adminSelectedSeatIds.clear();adminSeatEditSourceId="";renderTripSeatActionBar("");renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);return;}
-  const ids=JSON.parse(actionBar.dataset.seatIds||"[]"); if(!ids.length||!tripId)return;
+  const ids=JSON.parse(event.currentTarget.dataset.seatIds||"[]"); if(!ids.length||!tripId)return;
   if(action==="move"){
     if(ids.length!==1)return; adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear();
     renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
