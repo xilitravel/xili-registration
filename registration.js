@@ -340,26 +340,53 @@ function showSelectedTrip(apiTrip) {
     return true;
 }
 
-function syncSelectedTripBoardingPoints_() {
-    // 報名頁只使用目前這一團自己的上車地點，不讀取全站共用地點清單。
-    const tripPoints = Array.isArray(selectedTrip?.boardingPoints)
-        ? selectedTrip.boardingPoints
-        : [];
-    boardingPointsList = [...new Set(
-        tripPoints
-            .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
-            .filter(Boolean)
-    )];
-    boardingPointsReady = true;
-
-    // 行程 API 可能在旅客人數已選好後才回來；更新資料時同步重畫選項。
-    if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) {
-        renderTravelers();
+let sharedBoardingPointsPromise = null;
+async function getSharedBoardingPoints_() {
+    if (!sharedBoardingPointsPromise) {
+        sharedBoardingPointsPromise = new Promise(resolve => {
+            const callbackName = "__xiliBoardingPoints_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+            const script = document.createElement("script");
+            const url = new URL(SUBMIT_API_URL);
+            let finished = false;
+            const cleanup = () => {
+                if (finished) return;
+                finished = true;
+                clearTimeout(timeoutId);
+                script.remove();
+                try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+            };
+            const timeoutId = setTimeout(() => { cleanup(); resolve([]); }, 12000);
+            window[callbackName] = payload => {
+                cleanup();
+                resolve(payload?.success === true && Array.isArray(payload.data) ? payload.data : []);
+            };
+            url.searchParams.set("action", "boardingPoints");
+            url.searchParams.set("callback", callbackName);
+            url.searchParams.set("_refresh", String(Date.now()));
+            script.async = true;
+            script.src = url.toString();
+            script.onerror = () => { cleanup(); resolve([]); };
+            document.head.appendChild(script);
+        }).catch(error => {
+            console.warn("共用上車地點讀取失敗，先顯示本團特殊地點：", error);
+            return [];
+        });
     }
+    return sharedBoardingPointsPromise;
+}
+
+async function syncSelectedTripBoardingPoints_() {
+    const shared = await getSharedBoardingPoints_();
+    const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
+    boardingPointsList = [...new Set([...shared, ...tripPoints]
+        .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
+        .filter(Boolean))];
+    boardingPointsReady = true;
+    if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) renderTravelers();
 }
 
 function loadBoardingPointsInBackground() {
-    // 保留舊函式入口，避免影響既有載入流程；地點改由 selectedTrip.boardingPoints 提供。
+    // 共用上車點自動套用所有行程，再合併本團額外新增的特殊地點。
     syncSelectedTripBoardingPoints_();
 }
 

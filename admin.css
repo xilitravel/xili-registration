@@ -12668,3 +12668,34 @@ html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webki
 @media (max-width:760px) {
   html body.admin-body section#trips .trip-list-card > .trip-table-wrapper { height:340px !important; max-height:55vh !important; }
 }
+
+
+/* 囍莉旅遊｜共用上車點＋單團特殊地點 */
+html body.admin-body section#boarding .boarding-source-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:76px; padding:5px 12px; border-radius:999px;
+  font-size:13px; font-weight:800; white-space:nowrap;
+}
+html body.admin-body section#boarding .boarding-source-badge.is-shared {
+  color:#397b68; background:#e8f4ee; border:1px solid #cfe7da;
+}
+html body.admin-body section#boarding .boarding-source-badge.is-custom {
+  color:#9a5871; background:#fbeaf0; border:1px solid #f0cbd8;
+}
+html body.admin-body section#boarding .boarding-shared-note {
+  color:#71877d; font-size:13px; font-weight:600;
+}
+html body.admin-body section#boarding .boarding-admin-table th,
+html body.admin-body section#boarding .boarding-admin-table td { vertical-align:middle; }
+html body.admin-body section#boarding .boarding-admin-table td.boarding-row-actions { white-space:nowrap; }
+html body.admin-body section#boarding .boarding-editor-hint { color:#71877d; }
+/* 行程清單高度固定在約六列，超出的行程只在表格內捲動。 */
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  height:430px !important; min-height:430px !important;
+  max-height:430px !important; overflow-y:auto !important;
+}
+@media(max-width:760px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+    height:390px !important; min-height:390px !important; max-height:55vh !important;
+  }
+}
