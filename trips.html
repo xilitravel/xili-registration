@@ -578,11 +578,19 @@
         .trip-browser-tools p{margin:0;font-size:14px}
         .trip-browser-tools label{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
         .trip-browser-tools select{min-width:150px;border:1px solid #dfb8c5;border-radius:10px;background:#fff;padding:9px 30px 9px 12px;color:#754454}
-        .trip-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:stretch;gap:18px}
-        .trip-card-grid .trip-card{height:100%;min-width:0}
-        .trip-card-grid .trip-content{display:flex;flex-direction:column;min-width:0}
+        /* 桌機兩欄、平板與手機單欄；每張卡片內部保留圖片＋完整內容寬度 */
+        .trip-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+        .trip-card-grid .trip-card{display:grid;grid-template-columns:minmax(150px,36%) minmax(0,1fr);height:100%;min-width:0}
+        .trip-card-grid .trip-photo{min-width:0;min-height:220px;height:100%}
+        .trip-card-grid .trip-content{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+        .trip-card-grid .trip-title{overflow-wrap:anywhere}
+        .trip-card-grid .trip-info{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+        .trip-card-grid .trip-info-item{min-width:0;overflow-wrap:anywhere}
         .trip-card-grid .trip-buttons{margin-top:auto;flex-wrap:wrap}
-        .trip-paid-count{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px;border-radius:999px;background:#eaf5ed;color:#39734c;font-size:13px;font-weight:800;white-space:nowrap}
+        .trip-card-grid .trip-button{white-space:normal;overflow-wrap:anywhere}
+        @media(max-width:1050px){.trip-card-grid{grid-template-columns:minmax(0,1fr)}}
+        @media(max-width:700px){.trip-card-grid{grid-template-columns:minmax(0,1fr);gap:13px}.trip-card-grid .trip-card{grid-template-columns:minmax(0,1fr)}.trip-card-grid .trip-photo{height:190px;min-height:190px}.trip-card-grid .trip-content{padding:16px!important}.trip-card-grid .trip-title{font-size:21px!important}.trip-card-grid .trip-info{grid-template-columns:minmax(0,1fr)!important;padding:13px!important}.trip-card-grid .trip-buttons{gap:8px;flex-wrap:wrap}.trip-card-grid .trip-button{flex:1 1 140px;text-align:center;width:auto}}
+        @media(max-width:620px){.trip-card-grid .trip-buttons{flex-direction:column}.trip-card-grid .trip-button{width:100%}}
         .trip-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 28px;padding:12px 16px;border:1px solid #efd9e0;border-radius:14px;background:#fffafc;color:#805264}
         .trip-page-actions{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
         .trip-page-actions button{border:1px solid #dba9bb;border-radius:999px;background:#fff;color:#8d4260;padding:8px 16px;font-weight:700;cursor:pointer}
@@ -897,7 +905,6 @@
                             ${trip.registeredPeople || 0}
                             /
                             ${trip.maxPeople || "不限"}
-                            <span class="trip-paid-count">已繳費 ${Number(trip.paidPeople || 0)} 人</span>
                         </div>
 
 

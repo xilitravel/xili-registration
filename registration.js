@@ -871,8 +871,12 @@ function renderTravelers() {
             dietButtons.addEventListener("click", event => {
                 const button = event.target.closest("[data-diet-value]");
                 if (!button) return;
-                const source = travelerCard.querySelector(".xili-choice-source");
-                if (source) { source.value = button.dataset.dietValue; source.dispatchEvent(new Event("change", {bubbles:true})); }
+                // 明確指定飲食需求的 select，避免誤抓到前面的房型 select。
+                const source = travelerCard.querySelector(`#travelerMeal${i}_whole_trip`);
+                if (source) {
+                    source.value = button.dataset.dietValue;
+                    source.dispatchEvent(new Event("change", {bubbles:true}));
+                }
                 dietButtons.querySelectorAll("[data-diet-value]").forEach(item => {
                     const selected = item === button;
                     item.classList.toggle("is-selected", selected);
@@ -1427,7 +1431,7 @@ function renderBirthCalendar(index) {
                 style="width:105px;min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;">
             <select aria-label="選擇月份"
                 onchange="changeBirthCalendarMonth(${index},this.value)"
-                style="flex:0 0 86px;width:86px;min-width:86px;min-height:36px;padding:5px 18px 5px 5px;border:0;border-radius:7px;background:transparent;color:#71334f;outline:none;box-shadow:none;">
+                style="flex:0 0 86px;width:86px;min-width:86px;min-height:36px;padding:5px 8px;border:1px solid #e7a1bd;border-radius:9px;background:#fff;color:#71334f;outline:none;box-shadow:none;">
                 ${Array.from({length:12},(_,n)=>`<option value="${n+1}" ${month===n+1?"selected":""}>${n+1} 月</option>`).join("")}
             </select>
         </div>
@@ -1870,17 +1874,13 @@ function showRegistrationConfirmation(data) {
                 }
 
 
-                ${Object.entries(traveler.meals || {})
-                    .map(function([meal, choice]) {
-
-                        return `
-                            <p>
-                                <strong>${meal}：</strong>
-                                ${choice || "未選擇"}
-                            </p>
-                        `;
-
-                    })
+                ${traveler.meals && traveler.meals.whole_trip
+                    ? `<p><strong>全程餐食：</strong>${traveler.meals.whole_trip}</p>`
+                    : ""
+                }
+                ${(Array.isArray(traveler.meals?.exceptions) ? traveler.meals.exceptions : [])
+                    .filter(item => item && item.date && item.meal && item.diet)
+                    .map(item => `<p><strong>餐食調整：</strong>${item.date} ${item.meal}改為${item.diet}</p>`)
                     .join("")
                 }
 
