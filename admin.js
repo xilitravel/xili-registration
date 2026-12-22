@@ -1205,6 +1205,7 @@ let tripEditorSeatStatusTimer = null;
 let tripEditorSeatStatusTripId = "";
 let tripEditorSeatStatusMap = new Map();
 let tripEditorSeatStatusLoading = false;
+let tripSeatMutationInFlight = false;
 let adminSeatEditSourceId = "";
 let adminSelectedSeatIds = new Set();
 
@@ -1246,7 +1247,7 @@ function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusM
 }
 
 async function refreshTripEditorSeatOccupancy(tripId) {
-  if (!tripId || !adminToken || tripEditorSeatStatusLoading) return;
+  if (!tripId || !adminToken || tripEditorSeatStatusLoading || tripSeatMutationInFlight) return;
   tripEditorSeatStatusLoading = true;
   try {
     const result = await apiPost({action:"adminGetTripSeatStatus", token:adminToken, tripId:String(tripId)});
@@ -1297,13 +1298,30 @@ document.getElementById("tripStaffSeats")?.addEventListener("click", event => {
       if(tripEditorSeatStatusMap.has(seatId)){event.target.checked=false;alert("新位置必須是空位，請重新選擇。");return;}
       const previous=new Map(tripEditorSeatStatusMap);
       const source=previous.get(fromSeatId);
+      const tripId=String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||"");
+      if(!source || !tripId){event.target.checked=false;alert("讀取原座位資料中，請稍後再試。");return;}
+      tripSeatMutationInFlight=true;
       tripEditorSeatStatusMap.delete(fromSeatId);
-      tripEditorSeatStatusMap.set(seatId,{...(source||{}),seatId});
+      tripEditorSeatStatusMap.set(seatId,{...source,seatId});
       adminSeatEditSourceId="";adminSelectedSeatIds.clear();
       renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);renderTripSeatActionBar("");
-      apiPost({action:"adminMoveTripSeat",token:adminToken,tripId:String(document.getElementById("tripId")?.value||tripEditorSeatStatusTripId||""),fromSeatId,toSeatId:seatId})
-        .then(()=>refreshTripEditorSeatOccupancy(tripEditorSeatStatusTripId))
-        .catch(error=>{tripEditorSeatStatusMap=previous;renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);alert("更動座位失敗："+(error?.message||"請稍後再試"));});
+      (async()=>{
+        try{
+          await apiPost({action:"adminMoveTripSeat",token:adminToken,tripId,fromSeatId,toSeatId:seatId});
+          tripSeatMutationInFlight=false;
+          // 移位成功後同步重讀座位、報名及繳費資料，三個畫面共用同一筆最新座位。
+          try{
+            await Promise.all([refreshTripEditorSeatOccupancy(tripId),loadRegistrations(),loadPayments()]);
+          }catch(refreshError){
+            console.warn("座位已更動，但部分管理列表刷新失敗",refreshError);
+            alert("座位已成功更動；部分列表未能即時刷新，請按該頁的即時更新按鈕。");
+          }
+        }catch(error){
+          tripEditorSeatStatusMap=previous;
+          renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+          alert("更動座位失敗："+(error?.message||"請稍後再試"));
+        }finally{tripSeatMutationInFlight=false;}
+      })();
       return;
     }
     if(event.target.checked) adminSelectedSeatIds.add(seatId); else adminSelectedSeatIds.delete(seatId);
