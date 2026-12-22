@@ -974,3 +974,21 @@ body.home-page .home-stage .hero-title-glow{mix-blend-mode:screen!important;poin
 header.site-header .nav a{position:relative;border-radius:18px;transition:transform .18s ease,filter .18s ease}
 header.site-header .nav a[aria-current="page"]{filter:drop-shadow(0 4px 5px rgba(163,48,83,.28));transform:translateY(-4px) scale(1.035)}
 header.site-header .nav a[aria-current="page"]:after{content:"";position:absolute;left:18%;right:18%;bottom:-5px;height:4px;border-radius:9px;background:linear-gradient(90deg,#d86a91,#f4c17c)}
+
+
+/* 囍莉旅遊｜2026-12-23 首頁指定背景：使用使用者提供的淡粉櫻花金色流光圖 */
+body.home-page .home-stage {
+  background-image: url("淡粉櫻花金色流光背景.webp") !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+body.home-page .home-stage .home-hero {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+}
+body.home-page .home-stage .home-hero::before {
+  background: linear-gradient(90deg, rgba(255,248,248,.16) 0%, rgba(255,248,248,.05) 55%, rgba(255,248,248,.02) 100%) !important;
+}

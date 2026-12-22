@@ -1212,7 +1212,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
       </button>
 
       <button class="admin-nav-btn" data-section="boarding">
-        <img class="sidebar-icon-img" src="sidebar-icon-boarding.png" alt="" aria-hidden="true" width="56" height="56"><span>上車地點管理</span>
+        <img class="sidebar-icon-img" src="sidebar-icon-boarding.webp" alt="" aria-hidden="true" width="56" height="56"><span>上車地點管理</span>
       </button>
 
       <button class="admin-nav-btn" data-section="settings">
@@ -1666,32 +1666,48 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
       <!-- 上車地點管理 -->
       <section class="admin-section" id="boarding">
 
-        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true" width="56" height="56"><span>上車地點管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="boarding">
+        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-boarding.webp" alt="" aria-hidden="true" width="56" height="56"><span>上車地點管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="boarding">
 <span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-boarding" aria-live="polite">載入中…</time></span></span>
 <button type="button" class="section-refresh-button" id="refreshDataBtn-boarding" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
-        <p class="admin-help" style="margin:8px 0 14px 4px;">常用上車地點會自動提供給所有行程；只有特殊集合點才需要選擇行程後額外新增，不必每團重複設定。</p>
+        <p class="admin-help" style="margin:8px 0 14px 4px;">常用上車地點只需在「全站共用」新增一次，所有行程自動提供；只有特殊集合點才切換到「單團特殊地點」設定，不必每團重建。</p>
 
         <div class="boarding-manager-layout xili-trip-boarding-layout">
           <div class="admin-card boarding-editor-card">
             <div class="boarding-editor-heading">
-              <h3 id="boardingFormTitle">新增特殊上車地點</h3>
-              <span class="boarding-editor-hint">僅此行程使用</span>
+              <h3 id="boardingFormTitle">新增共用上車地點</h3>
+              <span class="boarding-editor-hint" id="boardingEditorHint">所有行程自動提供</span>
             </div>
             <form id="boardingForm">
               <div class="admin-form-grid boarding-form-grid">
-                <div class="admin-form-group full-width" id="boardingTripSelectGroup">
+                <div class="admin-form-group full-width">
+                  <label for="boardingScopeSelect">地點適用範圍</label>
+                  <select id="boardingScopeSelect">
+                    <option value="shared" selected>全站共用（所有行程都能使用）</option>
+                    <option value="special">單團特殊地點（只有指定行程使用）</option>
+                  </select>
+                </div>
+                <div class="admin-form-group full-width" id="boardingTripSelectGroup" hidden>
                   <label for="boardingTripSelect">選擇行程 *</label>
-                  <select id="boardingTripSelect" required>
-                    <option value="">請先選擇行程</option>
+                  <select id="boardingTripSelect">
+                    <option value="">請選擇需要新增特殊地點的行程</option>
                   </select>
                 </div>
                 <div class="admin-form-group full-width">
                   <label for="boardingName">上車地點名稱 *</label>
                   <input type="text" id="boardingName" required maxlength="80" placeholder="例如：虎尾寮文聖公園">
                 </div>
+                <div class="admin-form-group full-width" id="boardingAddressGroup">
+                  <label for="boardingAddress">詳細地址</label>
+                  <input type="text" id="boardingAddress" maxlength="200" placeholder="可填寫地址或地標">
+                </div>
+                <div class="admin-form-group full-width" id="boardingDescriptionGroup">
+                  <label for="boardingDescription">地點說明</label>
+                  <input type="text" id="boardingDescription" maxlength="200" placeholder="例如：公園正門口、便利商店旁">
+                </div>
+                <input type="hidden" id="boardingOriginalName" value="">
               </div>
               <div class="boarding-form-actions">
-                <button type="submit" class="admin-btn admin-btn-primary" id="boardingSubmitBtn">新增地點</button>
+                <button type="submit" class="admin-btn admin-btn-primary" id="boardingSubmitBtn">新增共用地點</button>
                 <button type="button" class="admin-btn admin-btn-light" id="boardingCancelEditBtn" hidden>取消編輯</button>
               </div>
             </form>
@@ -1699,13 +1715,13 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
 
           <div class="admin-card boarding-list-card">
             <div class="boarding-list-heading">
-              <h3 class="boarding-list-title" id="boardingListTitle">本團上車地點列表</h3>
-              <span id="boardingLocationCount" class="boarding-count">0 個地點</span>
+              <h3 class="boarding-list-title" id="boardingListTitle">全站共用上車地點</h3>
+              <span id="boardingLocationCount" class="boarding-count">0 個共用地點</span>
             </div>
             <div class="admin-table-wrapper boarding-table-scroll">
               <table class="admin-table boarding-admin-table">
-                <thead><tr><th>地點名稱</th><th>來源</th><th>操作</th></tr></thead>
-                <tbody id="boardingTableBody"><tr><td colspan="3" class="empty-data">請先選擇行程</td></tr></tbody>
+                <thead><tr><th>地點名稱</th><th>詳細地址</th><th>地點說明</th><th>適用範圍／操作</th></tr></thead>
+                <tbody id="boardingTableBody"><tr><td colspan="4" class="empty-data">載入共用上車地點中…</td></tr></tbody>
               </table>
             </div>
           </div>
@@ -5116,7 +5132,7 @@ html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-
 </style>
 
 <style id="xili-20261223-real-fix-v2">
-/* 上車地點標題：使用內嵌 SVG，不再依賴可能缺檔的 sidebar-icon-boarding.png。 */
+/* 上車地點標題：使用內嵌 SVG，不再依賴可能缺檔的 sidebar-icon-boarding.webp。 */
 html body section#boarding .section-refresh-head > h2.admin-page-title{display:flex!important;align-items:center!important;gap:12px!important;visibility:visible!important}
 html body section#boarding .section-refresh-head > h2.admin-page-title > .boarding-title-inline-icon{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;overflow:visible!important}
 html body section#boarding .section-refresh-head > h2.admin-page-title > span{display:inline!important;visibility:visible!important}
@@ -5191,5 +5207,45 @@ html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webki
   html body.admin-body section#trips .trip-list-card > .trip-table-wrapper { height:340px !important; max-height:55vh !important; }
 }
 </style>
+
+<style id="xili-20261223-user-final-trip-height-and-boarding-scope">
+/* 行程列表：表頭＋前五列（到 666 那列附近）固定可視，其餘只在表格內捲動。 */
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  height:370px !important;
+  min-height:370px !important;
+  max-height:370px !important;
+  overflow-y:auto !important;
+  overflow-x:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+  scrollbar-gutter:stable !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th {
+  position:sticky !important; top:0 !important; z-index:30 !important;
+}
+@media (max-width:760px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+    height:340px !important; min-height:340px !important; max-height:340px !important;
+  }
+}
+/* 共用／特殊模式切換：隱藏欄位必須真的收起，不受舊版 display 規則干擾。 */
+html body.admin-body section#boarding #boardingTripSelectGroup[hidden],
+html body.admin-body section#boarding #boardingAddressGroup[hidden],
+html body.admin-body section#boarding #boardingDescriptionGroup[hidden] {
+  display:none !important;
+}
+html body.admin-body section#boarding #boardingScopeSelect,
+html body.admin-body section#boarding #boardingTripSelect {
+  display:block !important; width:100% !important; min-height:46px !important;
+  height:46px !important; padding:8px 38px 8px 12px !important;
+  border:1px solid #e8d5de !important; border-radius:12px !important;
+  background:#fff !important; color:#63414f !important;
+}
+html body.admin-body section#boarding .boarding-admin-table th,
+html body.admin-body section#boarding .boarding-admin-table td { vertical-align:middle !important; }
+html body.admin-body section#boarding .boarding-row-actions { white-space:nowrap !important; }
+html body.admin-body section#boarding .boarding-row-actions button { margin-left:5px !important; }
+</style>
+
 </body>
 </html>

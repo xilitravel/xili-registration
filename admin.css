@@ -12699,3 +12699,19 @@ html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
     height:390px !important; min-height:390px !important; max-height:55vh !important;
   }
 }
+
+
+/* 囍莉旅遊｜共用上車地點管理表格 */
+html body.admin-body section#boarding .boarding-admin-table {
+  width:100% !important; min-width:760px !important; table-layout:fixed !important;
+}
+html body.admin-body section#boarding .boarding-admin-table th:nth-child(1),
+html body.admin-body section#boarding .boarding-admin-table td:nth-child(1) { width:23% !important; }
+html body.admin-body section#boarding .boarding-admin-table th:nth-child(2),
+html body.admin-body section#boarding .boarding-admin-table td:nth-child(2) { width:25% !important; }
+html body.admin-body section#boarding .boarding-admin-table th:nth-child(3),
+html body.admin-body section#boarding .boarding-admin-table td:nth-child(3) { width:24% !important; }
+html body.admin-body section#boarding .boarding-admin-table th:nth-child(4),
+html body.admin-body section#boarding .boarding-admin-table td:nth-child(4) { width:28% !important; }
+html body.admin-body section#boarding .boarding-row-actions { white-space:nowrap !important; }
+html body.admin-body section#boarding .boarding-row-actions button { margin:3px 2px !important; }

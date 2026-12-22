@@ -2138,11 +2138,12 @@ async function loadBoardingLocations() {
 // =====================================================
 const boardingForm = document.getElementById("boardingForm");
 const boardingTripSelect = document.getElementById("boardingTripSelect");
+const boardingScopeSelect = document.getElementById("boardingScopeSelect");
 const boardingOriginalName = document.getElementById("boardingOriginalName");
 const boardingFormTitle = document.getElementById("boardingFormTitle");
+const boardingEditorHint = document.getElementById("boardingEditorHint");
 const boardingSubmitBtn = document.getElementById("boardingSubmitBtn");
 const boardingCancelEditBtn = document.getElementById("boardingCancelEditBtn");
-
 let editingTripBoardingPoint = "";
 
 function getUniqueBoardingTrips() {
@@ -2154,7 +2155,6 @@ function getUniqueBoardingTrips() {
     return true;
   });
 }
-
 function getSelectedBoardingTrip() {
   const id = String(boardingTripSelect?.value || "");
   if (!id) return null;
@@ -2162,12 +2162,11 @@ function getSelectedBoardingTrip() {
     String(trip.tripId || trip.id || "") === id
   ) || null;
 }
-
 function renderBoardingTripOptions(keepSelection = true) {
   if (!boardingTripSelect) return;
   const previous = keepSelection ? boardingTripSelect.value : "";
   const uniqueTrips = getUniqueBoardingTrips();
-  boardingTripSelect.innerHTML = '<option value="">請先選擇行程</option>' + uniqueTrips.map(trip => {
+  boardingTripSelect.innerHTML = '<option value="">請選擇需要新增特殊地點的行程</option>' + uniqueTrips.map(trip => {
     const id = String(trip.tripId || trip.id || "");
     const name = String(trip.name || trip.title || "未命名行程");
     const date = String(trip.date || "日期未設定");
@@ -2175,57 +2174,108 @@ function renderBoardingTripOptions(keepSelection = true) {
   }).join("");
   if (previous && uniqueTrips.some(trip => String(trip.tripId || trip.id || "") === previous)) {
     boardingTripSelect.value = previous;
-  } else if (uniqueTrips.length === 1) {
-    boardingTripSelect.value = String(uniqueTrips[0].tripId || uniqueTrips[0].id || "");
   }
   renderBoardingLocations();
 }
-
+function currentBoardingScope() {
+  return boardingScopeSelect?.value === "special" ? "special" : "shared";
+}
 function resetBoardingEditor() {
   editingTripBoardingPoint = "";
   boardingForm?.reset();
-  if (boardingFormTitle) boardingFormTitle.textContent = "新增特殊上車地點";
-  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增地點";
+  if (boardingOriginalName) boardingOriginalName.value = "";
+  if (boardingScopeSelect) boardingScopeSelect.value = "shared";
+  if (boardingTripSelect) boardingTripSelect.value = "";
+  updateBoardingScopeUI();
+  if (boardingFormTitle) boardingFormTitle.textContent = "新增共用上車地點";
+  if (boardingEditorHint) boardingEditorHint.textContent = "所有行程自動提供";
+  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增共用地點";
   if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = true;
 }
-
+function updateBoardingScopeUI() {
+  const special = currentBoardingScope() === "special";
+  const group = document.getElementById("boardingTripSelectGroup");
+  const addressGroup = document.getElementById("boardingAddressGroup");
+  const descriptionGroup = document.getElementById("boardingDescriptionGroup");
+  if (group) group.hidden = !special;
+  if (boardingTripSelect) boardingTripSelect.required = special;
+  if (addressGroup) addressGroup.hidden = special;
+  if (descriptionGroup) descriptionGroup.hidden = special;
+  if (!boardingOriginalName?.value) {
+    if (boardingFormTitle) boardingFormTitle.textContent = special ? "新增單團特殊上車地點" : "新增共用上車地點";
+    if (boardingEditorHint) boardingEditorHint.textContent = special ? "僅指定行程使用" : "所有行程自動提供";
+    if (boardingSubmitBtn) boardingSubmitBtn.textContent = special ? "新增特殊地點" : "新增共用地點";
+  }
+  renderBoardingLocations();
+}
 function renderBoardingLocations() {
   const tbody = document.getElementById("boardingTableBody");
   const count = document.getElementById("boardingLocationCount");
   const title = document.getElementById("boardingListTitle");
   if (!tbody) return;
-  const trip = getSelectedBoardingTrip();
-  if (!trip) {
-    if (count) count.textContent = `${boardingData.length} 個共用地點`;
-    if (title) title.textContent = "共用上車地點＋本團特殊地點";
-    const sharedRows = boardingData.map(point => `<tr><td><strong>${escapeHTML(point.name || point.id || "")}</strong></td><td><span class="boarding-source-badge is-shared">共用</span></td><td>由共用地點資料管理</td></tr>`).join("");
-    tbody.innerHTML = sharedRows || '<tr><td colspan="3" class="empty-data">目前沒有共用上車地點</td></tr>';
+  const scope = currentBoardingScope();
+  const shared = Array.isArray(boardingData) ? boardingData : [];
+  if (scope === "shared") {
+    if (count) count.textContent = `${shared.length} 個共用地點`;
+    if (title) title.textContent = "全站共用上車地點";
+    if (!shared.length) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-data">目前沒有共用地點，請從左側新增；新增後所有行程都能使用。</td></tr>';
+      return;
+    }
+    tbody.innerHTML = shared.map(location => {
+      const name = String(location.name || location.location || location.id || "");
+      const id = String(location.id || name);
+      return `<tr>
+        <td><strong>${escapeHTML(name)}</strong></td>
+        <td>${escapeHTML(location.address || "—")}</td>
+        <td>${escapeHTML(location.description || "—")}</td>
+        <td class="boarding-row-actions">
+          <span class="boarding-source-badge is-shared">所有行程共用</span>
+          <button type="button" class="admin-btn admin-btn-light" data-boarding-edit="${escapeHTML(id)}">編輯</button>
+          <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(id)}">刪除</button>
+        </td></tr>`;
+    }).join("");
     return;
   }
-  const tripName = String(trip.name || trip.title || "未命名行程");
-  const customPoints = Array.isArray(trip.boardingPoints) ? trip.boardingPoints : [];
-  const sharedNames = new Set(boardingData.map(point => String(point.name || point.id || "").trim()).filter(Boolean));
-  const customOnly = customPoints.filter(point => !sharedNames.has(String(point).trim()));
-  const allCount = sharedNames.size + customOnly.length;
-  if (count) count.textContent = `${allCount} 個可用地點`;
-  if (title) title.textContent = `${tripName}｜可用上車地點`;
-  const sharedRows = boardingData.map(point => {
-    const name = String(point.name || point.id || "").trim();
-    return `<tr><td><strong>${escapeHTML(name)}</strong></td><td><span class="boarding-source-badge is-shared">共用</span></td><td><span class="boarding-shared-note">所有行程自動提供</span></td></tr>`;
-  }).join("");
-  const customRows = customOnly.map(point => {
-    const index = customPoints.findIndex(item => String(item).trim() === String(point).trim());
-    return `<tr><td><strong>${escapeHTML(point)}</strong></td><td><span class="boarding-source-badge is-custom">本團新增</span></td><td class="boarding-row-actions"><button type="button" class="admin-btn admin-btn-light" data-trip-boarding-edit="${index}">編輯</button><button type="button" class="admin-btn admin-btn-danger" data-trip-boarding-delete="${index}">刪除</button></td></tr>`;
-  }).join("");
-  tbody.innerHTML = sharedRows + customRows || '<tr><td colspan="3" class="empty-data">目前沒有可用上車地點；可先使用共用地點，或新增本團特殊地點。</td></tr>';
-}
 
+  const trip = getSelectedBoardingTrip();
+  if (!trip) {
+    if (count) count.textContent = `${shared.length} 個共用地點`;
+    if (title) title.textContent = "共用地點＋單團特殊地點";
+    const rows = shared.map(location => `<tr>
+      <td><strong>${escapeHTML(location.name || location.location || location.id || "")}</strong></td>
+      <td>${escapeHTML(location.address || "—")}</td>
+      <td>${escapeHTML(location.description || "—")}</td>
+      <td><span class="boarding-source-badge is-shared">所有行程共用</span></td></tr>`).join("");
+    tbody.innerHTML = rows || '<tr><td colspan="4" class="empty-data">請選擇行程，查看該團可用的共用地點與特殊地點。</td></tr>';
+    return;
+  }
+  const custom = Array.isArray(trip.boardingPoints) ? trip.boardingPoints : [];
+  const sharedNames = new Set(shared.map(p => String(p.name || p.location || p.id || "").trim()).filter(Boolean));
+  const customOnly = custom.filter(point => !sharedNames.has(String(point).trim()));
+  if (count) count.textContent = `${shared.length + customOnly.length} 個可用地點`;
+  if (title) title.textContent = `${trip.name || trip.title || "未命名行程"}｜可用上車地點`;
+  const sharedRows = shared.map(location => `<tr>
+    <td><strong>${escapeHTML(location.name || location.location || location.id || "")}</strong></td>
+    <td>${escapeHTML(location.address || "—")}</td>
+    <td>${escapeHTML(location.description || "—")}</td>
+    <td><span class="boarding-source-badge is-shared">所有行程共用</span></td></tr>`).join("");
+  const customRows = customOnly.map(point => {
+    const index = custom.findIndex(item => String(item).trim() === String(point).trim());
+    return `<tr>
+      <td><strong>${escapeHTML(point)}</strong></td><td>—</td><td>—</td>
+      <td class="boarding-row-actions"><span class="boarding-source-badge is-custom">僅此行程</span>
+        <button type="button" class="admin-btn admin-btn-light" data-trip-boarding-edit="${index}">編輯</button>
+        <button type="button" class="admin-btn admin-btn-danger" data-trip-boarding-delete="${index}">刪除</button>
+      </td></tr>`;
+  }).join("");
+  tbody.innerHTML = sharedRows + customRows || '<tr><td colspan="4" class="empty-data">目前沒有可用上車地點；可先切回全站共用新增常用地點。</td></tr>';
+}
 async function persistSelectedTripBoardingPoints(nextPoints) {
   const selected = getSelectedBoardingTrip();
   if (!selected) throw new Error("請先選擇行程");
   if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入後再修改。");
   const group = getTripDuplicateGroup(selected);
-  // 相同團的舊重複 ID 同步寫入相同上車點，避免不同報名連結看到不同清單。
   for (const trip of group) {
     const updatedTrip = { ...trip, boardingPoints: [...nextPoints] };
     await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
@@ -2238,96 +2288,147 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   await loadTrips();
   renderBoardingTripOptions(true);
 }
-
-function editBoardingLocation(index) {
-  const trip = getSelectedBoardingTrip();
-  const points = Array.isArray(trip?.boardingPoints) ? trip.boardingPoints : [];
-  if (!trip || !Number.isInteger(index) || !points[index]) return;
-  editingTripBoardingPoint = String(index);
-  document.getElementById("boardingName").value = points[index];
-  if (boardingFormTitle) boardingFormTitle.textContent = "修改本團上車地點";
-  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "儲存修改";
-  if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = false;
+function editSharedBoardingLocation(id) {
+  const location = boardingData.find(item => String(item.id || item.name) === String(id));
+  if (!location) return;
+  boardingScopeSelect.value = "shared";
+  updateBoardingScopeUI();
+  document.getElementById("boardingName").value = location.name || "";
+  document.getElementById("boardingAddress").value = location.address || "";
+  document.getElementById("boardingDescription").value = location.description || "";
+  boardingOriginalName.value = location.name || "";
+  boardingFormTitle.textContent = "編輯全站共用上車地點";
+  boardingEditorHint.textContent = "修改後同步更新既有使用資料";
+  boardingSubmitBtn.textContent = "儲存共用地點";
+  boardingCancelEditBtn.hidden = false;
   document.getElementById("boardingName")?.focus();
 }
-
-boardingTripSelect?.addEventListener("change", () => {
-  resetBoardingEditor();
-  renderBoardingLocations();
-});
-
-// XILI REAL FIX: ensure the trip selector is populated whenever the boarding section is opened.
-let xiliBoardingSelectRefreshBound = false;
-// 後台切換至上車地點管理時，確保行程選項已依目前資料重建。
-if (!xiliBoardingSelectRefreshBound) {
-  document.addEventListener("click", event => {
-    const button = event.target.closest('.admin-nav-btn[data-section="boarding"]');
-    if (button) {
-      // Wait one frame-equivalent task so section visibility and fetched data are current.
-      Promise.resolve().then(() => renderBoardingTripOptions(true));
-    }
-  });
-  xiliBoardingSelectRefreshBound = true;
+function editTripBoardingLocation(index) {
+  const trip = getSelectedBoardingTrip();
+  const points = Array.isArray(trip?.boardingPoints) ? trip.boardingPoints : [];
+  if (!trip || !Number.isInteger(index) || points[index] === undefined) return;
+  boardingScopeSelect.value = "special";
+  updateBoardingScopeUI();
+  editingTripBoardingPoint = String(index);
+  document.getElementById("boardingName").value = points[index];
+  boardingFormTitle.textContent = "修改單團特殊上車地點";
+  boardingEditorHint.textContent = "僅此行程使用";
+  boardingSubmitBtn.textContent = "儲存特殊地點";
+  boardingCancelEditBtn.hidden = false;
+  document.getElementById("boardingName")?.focus();
 }
+boardingScopeSelect?.addEventListener("change", () => {
+  const nextScope = boardingScopeSelect.value === "special" ? "special" : "shared";
+  editingTripBoardingPoint = "";
+  boardingOriginalName.value = "";
+  boardingForm.reset();
+  boardingScopeSelect.value = nextScope;
+  updateBoardingScopeUI();
+});
+boardingTripSelect?.addEventListener("change", () => {
+  const selectedId = boardingTripSelect.value;
+  editingTripBoardingPoint = "";
+  boardingOriginalName.value = "";
+  boardingForm.reset();
+  boardingScopeSelect.value = "special";
+  boardingTripSelect.value = selectedId;
+  updateBoardingScopeUI();
+});
+document.addEventListener("click", event => {
+  const button = event.target.closest('.admin-nav-btn[data-section="boarding"]');
+  if (button) Promise.resolve().then(() => { renderBoardingTripOptions(true); renderBoardingLocations(); });
+});
 boardingCancelEditBtn?.addEventListener("click", resetBoardingEditor);
-
 boardingForm?.addEventListener("submit", async event => {
   event.preventDefault();
-  const trip = getSelectedBoardingTrip();
   const name = document.getElementById("boardingName").value.replace(/\s+/g, " ").trim();
-  if (!trip) { alert("請先選擇行程"); return; }
   if (!name) { alert("請輸入上車地點名稱"); return; }
-  const oldIndex = editingTripBoardingPoint === "" ? -1 : Number(editingTripBoardingPoint);
-  const points = Array.isArray(trip.boardingPoints) ? [...trip.boardingPoints] : [];
-  if (oldIndex >= 0) {
-    if (points.some((point, index) => index !== oldIndex && String(point).trim() === name)) {
-      alert("這個上車地點已經存在於本團，請勿重複新增。"); return;
-    }
-    points[oldIndex] = name;
-  } else {
-    if (points.some(point => String(point).trim() === name)) {
-      alert("這個上車地點已經存在於本團。"); return;
-    }
-    if (boardingData.some(point => String(point.name || point.id || "").trim() === name)) {
-      alert("這個地點已經是所有行程都能使用的共用上車點，不需要再新增一次。"); return;
-    }
-    points.push(name);
-  }
   boardingSubmitBtn.disabled = true;
   try {
-    await persistSelectedTripBoardingPoints(points);
-    resetBoardingEditor();
+    if (currentBoardingScope() === "shared") {
+      const location = {
+        name,
+        address: document.getElementById("boardingAddress").value.trim(),
+        description: document.getElementById("boardingDescription").value.trim()
+      };
+      const oldName = boardingOriginalName?.value.trim() || "";
+      if (oldName) {
+        const result = await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
+        await Promise.all([loadBoardingLocations(), loadRegistrations(), loadTrips()]);
+        syncRegistrationFilterOptions();
+        renderRegistrations();
+        alert(`共用上車地點已更新，既有旅客資料同步 ${Number(result?.updatedTravelerRows || 0)} 筆。`);
+      } else {
+        if (boardingData.some(item => String(item.name || item.id || "").trim() === name)) {
+          alert("這個共用上車地點已存在。"); return;
+        }
+        await apiPost({ action: "addBoardingPoint", boardingPoint: location });
+        await loadBoardingLocations();
+        alert("共用上車地點已新增，所有行程都能使用。");
+      }
+      populateTripFilters();
+      resetBoardingEditor();
+    } else {
+      const trip = getSelectedBoardingTrip();
+      if (!trip) { alert("請先選擇需要新增特殊地點的行程"); return; }
+      const oldIndex = editingTripBoardingPoint === "" ? -1 : Number(editingTripBoardingPoint);
+      const points = Array.isArray(trip.boardingPoints) ? [...trip.boardingPoints] : [];
+      if (points.some((point, index) => index !== oldIndex && String(point).trim() === name)) {
+        alert("這個特殊上車地點已存在於本團。"); return;
+      }
+      if (boardingData.some(point => String(point.name || point.id || "").trim() === name)) {
+        alert("這個地點已經是全站共用上車點，不需要再新增一次。"); return;
+      }
+      if (oldIndex >= 0) points[oldIndex] = name; else points.push(name);
+      await persistSelectedTripBoardingPoints(points);
+      resetBoardingEditor();
+    }
   } catch (error) {
     console.error(error);
-    alert("儲存本團上車地點失敗：\n\n" + (error?.message || error));
+    alert("上車地點儲存失敗：\n\n" + (error?.message || error));
   } finally {
     boardingSubmitBtn.disabled = false;
   }
 });
-
 document.getElementById("boardingTableBody")?.addEventListener("click", async event => {
-  const edit = event.target.closest("[data-trip-boarding-edit]");
-  const del = event.target.closest("[data-trip-boarding-delete]");
-  if (edit) {
-    editBoardingLocation(Number(edit.dataset.tripBoardingEdit));
+  const sharedEdit = event.target.closest("[data-boarding-edit]");
+  const sharedDelete = event.target.closest("[data-boarding-delete]");
+  const specialEdit = event.target.closest("[data-trip-boarding-edit]");
+  const specialDelete = event.target.closest("[data-trip-boarding-delete]");
+  if (sharedEdit) { editSharedBoardingLocation(sharedEdit.dataset.boardingEdit); return; }
+  if (sharedDelete) {
+    const location = boardingData.find(item => String(item.id || item.name) === String(sharedDelete.dataset.boardingDelete));
+    const name = location?.name || sharedDelete.dataset.boardingDelete;
+    if (!confirm(`確定刪除全站共用上車地點「${name}」？\\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
+    try {
+      await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
+      await loadBoardingLocations();
+      populateTripFilters();
+      resetBoardingEditor();
+    } catch (error) {
+      console.error(error);
+      alert("刪除共用上車地點失敗：\n\n" + (error?.message || error));
+    }
     return;
   }
-  if (del) {
-    const index = Number(del.dataset.tripBoardingDelete);
+  if (specialEdit) { editTripBoardingLocation(Number(specialEdit.dataset.tripBoardingEdit)); return; }
+  if (specialDelete) {
+    const index = Number(specialDelete.dataset.tripBoardingDelete);
     const trip = getSelectedBoardingTrip();
     const points = Array.isArray(trip?.boardingPoints) ? [...trip.boardingPoints] : [];
     const name = points[index];
-    if (!trip || !name) return;
-    if (!confirm(`確定要從「${trip.name || trip.title}」移除「${name}」嗎？\\n其他行程不會受到影響。`)) return;
+    if (!trip || name === undefined) return;
+    if (!confirm(`確定從「${trip.name || trip.title}」移除特殊上車地點「${name}」嗎？\\n其他行程不會受到影響。`)) return;
     try {
       await persistSelectedTripBoardingPoints(points.filter((_, i) => i !== index));
-      if (editingTripBoardingPoint === String(index)) resetBoardingEditor();
+      resetBoardingEditor();
     } catch (error) {
       console.error(error);
-      alert("刪除本團上車地點失敗：\n\n" + (error?.message || error));
+      alert("刪除特殊上車地點失敗：\n\n" + (error?.message || error));
     }
   }
 });
+updateBoardingScopeUI();
 
 // =====================================================
 // 報名管理
