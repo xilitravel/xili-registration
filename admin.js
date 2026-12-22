@@ -302,6 +302,8 @@ async function loadAllData() {
         loadRegistrations(),
         loadPayments()
       ]);
+      // 行程資料完成後再次填入上車地點管理的選團下拉選單，避免初次載入時序造成空白。
+      renderBoardingTripOptions(true);
       await refreshTripRegistrationCountsInBackground(true);
       updateDashboard();
       populateTripFilters();
@@ -2249,6 +2251,11 @@ function editBoardingLocation(index) {
 boardingTripSelect?.addEventListener("change", () => {
   resetBoardingEditor();
   renderBoardingLocations();
+});
+
+// 後台切換至上車地點管理時，確保行程選項已依目前資料重建。
+document.querySelectorAll('.admin-nav-btn[data-section="boarding"]').forEach(button => {
+  button.addEventListener("click", () => renderBoardingTripOptions(true));
 });
 boardingCancelEditBtn?.addEventListener("click", resetBoardingEditor);
 

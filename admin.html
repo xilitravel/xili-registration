@@ -1679,7 +1679,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
             </div>
             <form id="boardingForm">
               <div class="admin-form-grid boarding-form-grid">
-                <div class="admin-form-group full-width">
+                <div class="admin-form-group full-width" id="boardingTripSelectGroup">
                   <label for="boardingTripSelect">選擇行程 *</label>
                   <select id="boardingTripSelect" required>
                     <option value="">請先選擇行程</option>
@@ -5132,4 +5132,64 @@ html body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar
 html body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb{background:#d9a9b9!important;border:2px solid #fbedf1!important;border-radius:10px!important}
 html body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track{background:#fbedf1!important}
 @media(max-width:760px){html body section#trips .trip-list-card > .trip-table-wrapper{height:min(55vh,340px)!important;min-height:200px!important;max-height:340px!important}}
+</style>
+
+
+<style id="xili-20261223-final-visible-boarding-and-trip-scroll">
+/* 標題沿用網站原有 PNG；只修顯示，不新增或轉換圖片。 */
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title {
+  display:flex !important; align-items:center !important; gap:12px !important; visibility:visible !important;
+}
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title img.admin-page-title-icon {
+  display:inline-block !important; visibility:visible !important; opacity:1 !important;
+  position:static !important; float:none !important; flex:0 0 56px !important;
+  width:56px !important; height:56px !important; min-width:56px !important;
+  max-width:56px !important; object-fit:contain !important;
+}
+/* 選團欄位必須顯示在新增地點欄位之前。 */
+html body.admin-body section#boarding #boardingTripSelectGroup {
+  display:flex !important; flex-direction:column !important; visibility:visible !important;
+  opacity:1 !important; width:100% !important; min-width:0 !important;
+  grid-column:1 / -1 !important; margin:0 0 12px !important;
+}
+html body.admin-body section#boarding #boardingTripSelectGroup label {
+  display:block !important; visibility:visible !important; margin-bottom:6px !important;
+}
+html body.admin-body section#boarding select#boardingTripSelect {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:relative !important; width:100% !important; min-height:46px !important;
+  height:46px !important; padding:8px 38px 8px 12px !important;
+  border:1px solid #e8d5de !important; border-radius:12px !important;
+  background-color:#fff !important; color:#63414f !important;
+  appearance:auto !important; -webkit-appearance:menulist !important;
+}
+/* 行程表格的垂直捲動設定放在所有舊規則之後，避免再次被 overflow:hidden 覆蓋。 */
+html body.admin-body section#trips .trip-list-card {
+  display:block !important; height:auto !important; min-height:0 !important;
+  max-height:none !important; overflow:visible !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  display:block !important; width:100% !important; max-width:100% !important;
+  height:380px !important; min-height:220px !important; max-height:52vh !important;
+  margin:0 !important; padding:0 !important; overflow-x:auto !important;
+  overflow-y:scroll !important; overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important; scrollbar-gutter:stable !important;
+  box-sizing:border-box !important; background:#fff !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table {
+  display:table !important; width:100% !important; min-width:980px !important;
+  height:auto !important; margin:0 !important; table-layout:fixed !important;
+  border-collapse:separate !important; border-spacing:0 !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th {
+  position:sticky !important; top:0 !important; z-index:20 !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar { width:12px !important; height:10px !important; }
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb {
+  background:#d9a9b9 !important; border:2px solid #fbedf1 !important; border-radius:10px !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track { background:#fbedf1 !important; }
+@media(max-width:760px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper { height:340px !important; max-height:55vh !important; }
+}
 </style>
