@@ -980,7 +980,8 @@ header.site-header .nav a[aria-current="page"]:after{content:"";position:absolut
 body.home-page .home-stage {
   background-image: url("淡粉櫻花金色流光背景.webp") !important;
   background-position: center top !important;
-  background-size: cover !important;
+  /* 背景依視窗寬度等比例顯示，避免被首頁整體高度拉大 */
+  background-size: 100% auto !important;
   background-repeat: no-repeat !important;
   background-attachment: scroll !important;
 }
