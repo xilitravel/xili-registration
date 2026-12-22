@@ -161,9 +161,7 @@ async function loadSeatStatus(){
     if (requestRevision !== seatStatusRequestRevision) return;
     console.warn("座位狀態同步失敗：", error);
     if (selectedTrip) renderSeatMap(lastSeatStatus);
-  } finally {
-    seatStatusRequestInFlight = false;
-  }
+  } finally { seatStatusRequestInFlight = false; }
 }
 
 const TRIPS_JSON_URL = "https://xilitravel.github.io/xili-registration/trips.json";
@@ -335,12 +333,10 @@ function normalizeSelectedTrip(apiTrip) {
 function showSelectedTrip(apiTrip) {
     if (!apiTrip) return false;
     selectedTrip = normalizeSelectedTrip(apiTrip);
-    // 行程本身已發布的工作人員專用座位先直接顯示，不必等待座位 API 回應。
-    lastSeatStatus = (Array.isArray(selectedTrip.staffSeatIds) ? selectedTrip.staffSeatIds : [])
-      .map(seatId => ({ seatId: String(seatId), status: "staff", holdUntil: "", mine: false }));
     registrationForm.style.display = "";
     renderSelectedTrip();
-    // 先呈現可選座位與已設定的鎖定位置，再由背景 API 補齊客人保留／已付款座位。
+    // 行程已載入即先開放可選座位；座位狀態 API 若暫時失敗，
+    // 不可讓初始 renderSeatMap([]) 留下整張 disabled 的座位表。
     renderSeatMap(lastSeatStatus);
     return true;
 }
@@ -2195,7 +2191,7 @@ function startSeatStatusSync(){
   if(seatSyncTimer) clearInterval(seatSyncTimer);
   seatSyncTimer = setInterval(() => {
     if(document.visibilityState === "visible") loadSeatStatus();
-  }, 1000);
+  }, 800);
 }
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible") loadSeatStatus();
