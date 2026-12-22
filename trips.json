@@ -1,42 +1,5 @@
 [
   {
-    "tripId": "842c3aa1-a6d8-4b9c-80b0-769a84b1f16a",
-    "id": "842c3aa1-a6d8-4b9c-80b0-769a84b1f16a",
-    "name": "123",
-    "title": "123",
-    "date": "2027-01-07",
-    "dateText": "2027-01-07",
-    "type": "一日遊",
-    "price": 100,
-    "priceText": "$100",
-    "deadline": "2026-12-20",
-    "maxPeople": 3,
-    "status": "報名中",
-    "sheetName": "2027-01-07 123",
-    "departure": "台南",
-    "description": "",
-    "highlights": [],
-    "boardingPoints": [],
-    "notes": [],
-    "image": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/ae36e26b-0ac4-4f9f-af4d-b8c79c718c0b_S__45580536.png",
-    "posterUrl": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/ae36e26b-0ac4-4f9f-af4d-b8c79c718c0b_S__45580536.png",
-    "days": 1,
-    "lodging": false,
-    "roomTypes": [],
-    "meals": [
-      {
-        "kind": "schedule",
-        "day": 1,
-        "date": "2027-01-07",
-        "provided": [
-          "午餐"
-        ]
-      }
-    ],
-    "registeredPeople": 0,
-    "staffSeatIds": []
-  },
-  {
     "tripId": "494b46a6-fa75-46b9-a6c6-61e86373a462",
     "id": "494b46a6-fa75-46b9-a6c6-61e86373a462",
     "name": "555",
