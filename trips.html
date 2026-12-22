@@ -616,6 +616,28 @@
         @media(max-width:390px){.trip-card-grid .trip-card{grid-template-columns:1fr!important}.trip-card-grid .trip-photo{height:150px!important;min-height:150px!important}}
 
 
+        /* v20261223：一日遊／多日遊切換區依確認截圖固定橫向並列 */
+        #tripBrowser .trip-type-switch{
+            display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
+            justify-content:center!important; align-items:center!important;
+            width:max-content; max-width:100%; gap:14px!important; margin:8px auto 18px!important;
+        }
+        #tripBrowser .trip-type-tab{
+            display:inline-flex!important; flex:0 1 190px!important; min-width:0!important;
+            min-height:54px; align-items:center; justify-content:center; white-space:nowrap;
+            padding:12px 22px!important; border-radius:999px!important;
+            font-size:17px!important; line-height:1.2;
+        }
+        #tripBrowser .trip-type-tab span{flex:0 0 24px; margin-left:8px!important;}
+        @media(max-width:620px){
+            #tripBrowser .trip-type-switch{width:100%; max-width:390px; gap:9px!important;}
+            #tripBrowser .trip-type-tab{flex:1 1 0!important; min-height:48px; padding:10px 8px!important; font-size:15px!important;}
+        }
+        @media(max-width:360px){
+            #tripBrowser .trip-type-switch{gap:6px!important;}
+            #tripBrowser .trip-type-tab{font-size:14px!important; padding:9px 5px!important;}
+            #tripBrowser .trip-type-tab span{min-width:21px; height:21px; flex-basis:21px; margin-left:5px!important;}
+        }
     </style>
 
 </head>
