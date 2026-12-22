@@ -1007,3 +1007,30 @@ body.home-page .home-stage{
 @media(max-width:760px){
   body.home-page .home-stage{background-size:100% auto!important;}
 }
+
+/* XILI 2026-12-23｜首頁新版背景滿版＋主視覺整體上移 */
+html body.home-page .home-stage{
+  background-color:#fce9ed!important;
+  background-image:url("homepage-bg.webp")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+}
+@media (min-width:1101px){
+  html body.home-page .home-stage{
+    min-height:100vh!important;
+  }
+  html body.home-page .home-stage .home-hero{
+    padding-top:clamp(28px,4.2vw,80px)!important;
+  }
+}
+@media (max-width:1100px){
+  html body.home-page .home-stage{
+    background-size:cover!important;
+    background-position:center top!important;
+  }
+  html body.home-page .home-stage .home-hero{
+    padding-top:clamp(20px,3vw,42px)!important;
+  }
+}
