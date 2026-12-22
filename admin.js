@@ -2672,17 +2672,8 @@ document.getElementById("exportRegistrationBtn")
 
 
 // =====================================================
-// 系統設定
+// 首頁照片／影片管理
 // =====================================================
-
-document.getElementById("settingsForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
-  try {
-    const payload={action:"adminSaveSiteSettings",token:adminToken,siteName:document.getElementById("siteName")?.value||"",siteSlogan:document.getElementById("siteSlogan")?.value||"",contactName:document.getElementById("contactName")?.value||"",contactPhone:document.getElementById("contactPhone")?.value||""};
-    await apiPost(payload);
-    alert("網站基本資料已儲存。");
-  } catch(error) { alert("儲存失敗："+(error?.message||"請稍後再試")); }
-});
 
 let homePhotoItems=[];
 function renderHomePhotoPreview(){
