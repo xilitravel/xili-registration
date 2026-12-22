@@ -12581,66 +12581,35 @@ html body section#trips .trip-list-card .trip-table-wrapper::-webkit-scrollbar-t
 html body section#trips .trip-list-card .trip-table-wrapper::-webkit-scrollbar-track { background: #fbedf1 !important; }
 
 
-/* XILI FIX5: 最後層修正；不修改圖檔本身。 */
-html body.admin-body section#boarding .section-refresh-head h2.admin-page-title {
-  display:flex !important;
-  align-items:center !important;
-  gap:12px !important;
+/* 囍莉旅遊 2026-12-23：本團上車地點管理 */
+html body #boarding .xili-trip-boarding-layout {
+  display: grid !important;
+  grid-template-columns: minmax(280px, .78fr) minmax(0, 1.5fr) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
 }
-html body.admin-body section#boarding .section-refresh-head h2.admin-page-title > img.boarding-heading-icon {
-  display:inline-block !important;
-  visibility:visible !important;
-  opacity:1 !important;
-  width:46px !important;
-  height:46px !important;
-  min-width:46px !important;
-  max-width:46px !important;
-  flex:0 0 46px !important;
-  object-fit:contain !important;
-  position:static !important;
+html body #boarding .xili-trip-boarding-layout .boarding-form-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
 }
-html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
-  display:block !important;
-  width:100% !important;
-  height:min(52vh, 400px) !important;
-  min-height:240px !important;
-  max-height:400px !important;
-  overflow-x:auto !important;
-  overflow-y:scroll !important;
-  overscroll-behavior:contain !important;
-  -webkit-overflow-scrolling:touch !important;
-  scrollbar-width:auto !important;
-  scrollbar-color:#cf8fa6 #fbedf1 !important;
-  box-sizing:border-box !important;
+html body #boarding .xili-trip-boarding-layout .boarding-form-grid .full-width {
+  grid-column: 1 / -1 !important;
 }
-html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table {
-  display:table !important;
-  width:100% !important;
-  min-width:980px !important;
-  height:auto !important;
+html body #boarding .xili-trip-boarding-layout #boardingTripSelect {
+  width: 100% !important;
+  min-height: 46px !important;
 }
-html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th {
-  position:sticky !important;
-  top:0 !important;
-  z-index:20 !important;
+html body #boarding .xili-trip-boarding-layout .boarding-table-scroll {
+  max-height: 460px !important;
+  overflow: auto !important;
 }
-html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar {
-  width:14px !important;
-  height:10px !important;
-  display:block !important;
+html body #boarding .xili-trip-boarding-layout .boarding-admin-table th:last-child,
+html body #boarding .xili-trip-boarding-layout .boarding-admin-table td:last-child {
+  width: 180px !important;
+  white-space: nowrap !important;
 }
-html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb {
-  background:#cf8fa6 !important;
-  border:3px solid #fbedf1 !important;
-  border-radius:12px !important;
-}
-html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track {
-  background:#fbedf1 !important;
-}
-@media(max-width:760px) {
-  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
-    height:min(52vh,360px) !important;
-    min-height:210px !important;
-    max-height:360px !important;
+@media (max-width: 1050px) {
+  html body #boarding .xili-trip-boarding-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }

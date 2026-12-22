@@ -458,6 +458,7 @@ async function loadTrips() {
     return false;
   });
   renderTrips();
+  renderBoardingTripOptions(true);
   // 行程資料先到就先顯示左側清單，不必等報名／繳費 API 全部完成。
   renderDashboardTripList();
   renderDashboardRecentTrips();
@@ -1736,14 +1737,30 @@ function refreshTripRegistrationCountsInBackground(force = false) {
   return tripCountRefreshPromise;
 }
 
+function getTripDuplicateKey(trip) {
+  const clean = value => String(value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  return [
+    clean(trip?.name || trip?.title),
+    clean(trip?.date),
+    clean(trip?.departure || "台南"),
+    clean(trip?.type),
+    clean(trip?.sheetName)
+  ].join("|");
+}
+
+function getTripDuplicateGroup(trip) {
+  const key = getTripDuplicateKey(trip);
+  return (Array.isArray(tripsData) ? tripsData : []).filter(item => getTripDuplicateKey(item) === key);
+}
+
 function getTripRegisteredCount(trip) {
-  const id = String(trip.tripId || trip.id || "");
+  const group = getTripDuplicateGroup(trip);
+  const ids = new Set(group.map(item => String(item.tripId || item.id || "")).filter(Boolean));
   const name = String(trip.name || trip.title || "未命名行程").trim();
 
   if (tripRegistrationCountOverrides) {
-    if (id && Object.prototype.hasOwnProperty.call(tripRegistrationCountOverrides, id)) {
-      return Number(tripRegistrationCountOverrides[id]) || 0;
-    }
+    const overrideKeys = [...ids].filter(id => Object.prototype.hasOwnProperty.call(tripRegistrationCountOverrides, id));
+    if (overrideKeys.length) return overrideKeys.reduce((sum, id) => sum + (Number(tripRegistrationCountOverrides[id]) || 0), 0);
     if (Object.prototype.hasOwnProperty.call(tripRegistrationCountOverrides, name)) {
       return Number(tripRegistrationCountOverrides[name]) || 0;
     }
@@ -1751,9 +1768,8 @@ function getTripRegisteredCount(trip) {
 
   const registrations = Array.isArray(registrationData) ? registrationData : [];
   return registrations.filter(item =>
-    (id && String(item.tripId || "") === id) ||
-    (id && !item.tripId && String(item.tripName || "").trim() === name) ||
-    (!id && String(item.tripName || "").trim() === name)
+    (item.tripId && ids.has(String(item.tripId))) ||
+    (!item.tripId && String(item.tripName || "").trim() === name)
   ).length;
 }
 
@@ -1788,6 +1804,18 @@ function renderTrips() {
       && peopleMatches
       && (!monthFilter || date.slice(5, 7) === monthFilter);
   });
+  // 同一團若因舊資料重複建立不同 ID，只顯示一列；底層兩個 ID 暫時保留，
+  // 避免既有報名資料因直接刪除其中一筆而失去對應。
+  const uniqueFiltered = [];
+  const seenTripKeys = new Set();
+  filtered.forEach(trip => {
+    const key = getTripDuplicateKey(trip);
+    if (seenTripKeys.has(key)) return;
+    seenTripKeys.add(key);
+    uniqueFiltered.push(trip);
+  });
+  filtered.splice(0, filtered.length, ...uniqueFiltered);
+
 
   filtered.sort((a, b) => {
     const da = String(a.date || "9999-99-99");
@@ -2107,115 +2135,177 @@ async function loadBoardingLocations() {
 // 新增／編輯上車地點
 // =====================================================
 const boardingForm = document.getElementById("boardingForm");
+const boardingTripSelect = document.getElementById("boardingTripSelect");
 const boardingOriginalName = document.getElementById("boardingOriginalName");
 const boardingFormTitle = document.getElementById("boardingFormTitle");
 const boardingSubmitBtn = document.getElementById("boardingSubmitBtn");
 const boardingCancelEditBtn = document.getElementById("boardingCancelEditBtn");
 
+let editingTripBoardingPoint = "";
+
+function getUniqueBoardingTrips() {
+  const seen = new Set();
+  return (Array.isArray(tripsData) ? tripsData : []).filter(trip => {
+    const key = getTripDuplicateKey(trip);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+function getSelectedBoardingTrip() {
+  const id = String(boardingTripSelect?.value || "");
+  if (!id) return null;
+  return (Array.isArray(tripsData) ? tripsData : []).find(trip =>
+    String(trip.tripId || trip.id || "") === id
+  ) || null;
+}
+
+function renderBoardingTripOptions(keepSelection = true) {
+  if (!boardingTripSelect) return;
+  const previous = keepSelection ? boardingTripSelect.value : "";
+  const uniqueTrips = getUniqueBoardingTrips();
+  boardingTripSelect.innerHTML = '<option value="">請先選擇行程</option>' + uniqueTrips.map(trip => {
+    const id = String(trip.tripId || trip.id || "");
+    const name = String(trip.name || trip.title || "未命名行程");
+    const date = String(trip.date || "日期未設定");
+    return `<option value="${escapeHTML(id)}">${escapeHTML(name)}｜${escapeHTML(date)}</option>`;
+  }).join("");
+  if (previous && uniqueTrips.some(trip => String(trip.tripId || trip.id || "") === previous)) {
+    boardingTripSelect.value = previous;
+  } else if (uniqueTrips.length === 1) {
+    boardingTripSelect.value = String(uniqueTrips[0].tripId || uniqueTrips[0].id || "");
+  }
+  renderBoardingLocations();
+}
+
 function resetBoardingEditor() {
+  editingTripBoardingPoint = "";
   boardingForm?.reset();
-  if (boardingOriginalName) boardingOriginalName.value = "";
-  if (boardingFormTitle) boardingFormTitle.textContent = "新增上車地點";
+  if (boardingFormTitle) boardingFormTitle.textContent = "新增本團上車地點";
   if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增地點";
   if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = true;
 }
 
-function editBoardingLocation(id) {
-  const location = boardingData.find(item => String(item.id || item.name) === String(id));
-  if (!location) return;
-  document.getElementById("boardingName").value = location.name || "";
-  document.getElementById("boardingAddress").value = location.address || "";
-  document.getElementById("boardingDescription").value = location.description || "";
-  boardingOriginalName.value = location.name || "";
-  boardingFormTitle.textContent = "編輯上車地點";
-  boardingSubmitBtn.textContent = "儲存修改";
-  boardingCancelEditBtn.hidden = false;
+function renderBoardingLocations() {
+  const tbody = document.getElementById("boardingTableBody");
+  const count = document.getElementById("boardingLocationCount");
+  const title = document.getElementById("boardingListTitle");
+  if (!tbody) return;
+  const trip = getSelectedBoardingTrip();
+  if (!trip) {
+    if (count) count.textContent = "0 個地點";
+    if (title) title.textContent = "本團上車地點列表";
+    tbody.innerHTML = '<tr><td colspan="2" class="empty-data">請先選擇行程</td></tr>';
+    return;
+  }
+  const tripName = String(trip.name || trip.title || "未命名行程");
+  const points = Array.isArray(trip.boardingPoints) ? trip.boardingPoints : [];
+  if (count) count.textContent = `${points.length} 個地點`;
+  if (title) title.textContent = `${tripName}｜上車地點列表`;
+  if (!points.length) {
+    tbody.innerHTML = '<tr><td colspan="2" class="empty-data">這團尚未設定上車地點，請從左側新增。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = points.map((point, index) => `<tr>
+    <td><strong>${escapeHTML(point)}</strong></td>
+    <td class="boarding-row-actions">
+      <button type="button" class="admin-btn admin-btn-light" data-trip-boarding-edit="${index}">編輯</button>
+      <button type="button" class="admin-btn admin-btn-danger" data-trip-boarding-delete="${index}">刪除</button>
+    </td></tr>`).join("");
+}
+
+async function persistSelectedTripBoardingPoints(nextPoints) {
+  const selected = getSelectedBoardingTrip();
+  if (!selected) throw new Error("請先選擇行程");
+  if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入後再修改。");
+  const group = getTripDuplicateGroup(selected);
+  // 相同團的舊重複 ID 同步寫入相同上車點，避免不同報名連結看到不同清單。
+  for (const trip of group) {
+    const updatedTrip = { ...trip, boardingPoints: [...nextPoints] };
+    await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
+    const id = String(trip.tripId || trip.id || "");
+    const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === id);
+    if (index >= 0) tripsData[index] = updatedTrip;
+  }
+  renderTrips();
+  renderBoardingLocations();
+  await loadTrips();
+  renderBoardingTripOptions(true);
+}
+
+function editBoardingLocation(index) {
+  const trip = getSelectedBoardingTrip();
+  const points = Array.isArray(trip?.boardingPoints) ? trip.boardingPoints : [];
+  if (!trip || !Number.isInteger(index) || !points[index]) return;
+  editingTripBoardingPoint = String(index);
+  document.getElementById("boardingName").value = points[index];
+  if (boardingFormTitle) boardingFormTitle.textContent = "修改本團上車地點";
+  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "儲存修改";
+  if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = false;
   document.getElementById("boardingName")?.focus();
 }
+
+boardingTripSelect?.addEventListener("change", () => {
+  resetBoardingEditor();
+  renderBoardingLocations();
+});
 boardingCancelEditBtn?.addEventListener("click", resetBoardingEditor);
 
 boardingForm?.addEventListener("submit", async event => {
   event.preventDefault();
-  const location = {
-    name: document.getElementById("boardingName").value.trim(),
-    address: document.getElementById("boardingAddress").value.trim(),
-    description: document.getElementById("boardingDescription").value.trim()
-  };
-  if (!location.name) { alert("請輸入上車地點名稱"); return; }
-  const oldName = boardingOriginalName?.value.trim() || "";
-  const submitText = boardingSubmitBtn.textContent;
+  const trip = getSelectedBoardingTrip();
+  const name = document.getElementById("boardingName").value.replace(/\s+/g, " ").trim();
+  if (!trip) { alert("請先選擇行程"); return; }
+  if (!name) { alert("請輸入上車地點名稱"); return; }
+  const oldIndex = editingTripBoardingPoint === "" ? -1 : Number(editingTripBoardingPoint);
+  const points = Array.isArray(trip.boardingPoints) ? [...trip.boardingPoints] : [];
+  if (oldIndex >= 0) {
+    if (points.some((point, index) => index !== oldIndex && String(point).trim() === name)) {
+      alert("這個上車地點已經存在於本團，請勿重複新增。"); return;
+    }
+    points[oldIndex] = name;
+  } else {
+    if (points.some(point => String(point).trim() === name)) {
+      alert("這個上車地點已經存在於本團。"); return;
+    }
+    points.push(name);
+  }
   boardingSubmitBtn.disabled = true;
   try {
-    if (oldName) {
-      const renameResult = await apiPost({ action: "updateBoardingPoint", originalName: oldName, boardingPoint: location });
-      // 重新讀取同一份 Google Sheets 報名資料與 GitHub 行程資料，讓篩選器和展開名單同時更新。
-      await Promise.all([loadBoardingLocations(), loadRegistrations(), loadTrips()]);
-      syncRegistrationFilterOptions();
-      renderRegistrations();
-      alert(`上車地點已更新！\\nGoogle Sheets 既有旅客資料同步 ${Number(renameResult?.updatedTravelerRows || 0)} 筆。`);
-    } else {
-      await apiPost({ action: "addBoardingPoint", boardingPoint: location });
-      alert("上車地點已成功新增！");
-    }
+    await persistSelectedTripBoardingPoints(points);
     resetBoardingEditor();
-    await loadBoardingLocations();
-    populateTripFilters();
   } catch (error) {
     console.error(error);
-    alert((oldName ? "修改" : "新增") + "上車地點失敗：\n\n" + error.message);
+    alert("儲存本團上車地點失敗：\n\n" + (error?.message || error));
   } finally {
     boardingSubmitBtn.disabled = false;
-    if (submitText && !boardingOriginalName?.value) boardingSubmitBtn.textContent = "新增地點";
   }
 });
 
-function renderBoardingLocations() {
-  const tbody = document.getElementById("boardingTableBody");
-  const count = document.getElementById("boardingLocationCount");
-  if (!tbody) return;
-  const list = Array.isArray(boardingData) ? boardingData : [];
-  if (count) count.textContent = `${list.length} 個地點`;
-  if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="4" class="empty-data">尚無上車地點資料</td></tr>';
+document.getElementById("boardingTableBody")?.addEventListener("click", async event => {
+  const edit = event.target.closest("[data-trip-boarding-edit]");
+  const del = event.target.closest("[data-trip-boarding-delete]");
+  if (edit) {
+    editBoardingLocation(Number(edit.dataset.tripBoardingEdit));
     return;
   }
-  tbody.innerHTML = list.map(location => {
-    const name = typeof location === "string" ? location : (location.name || location.location || "");
-    const address = typeof location === "string" ? "" : (location.address || "");
-    const description = typeof location === "string" ? "" : (location.description || "");
-    const id = typeof location === "string" ? location : (location.id || name);
-    return `<tr>
-      <td><strong>${escapeHTML(name)}</strong></td>
-      <td>${escapeHTML(address || "—")}</td>
-      <td>${escapeHTML(description || "—")}</td>
-      <td class="boarding-row-actions">
-        <button type="button" class="admin-btn admin-btn-light" data-boarding-edit="${escapeHTML(id)}">編輯</button>
-        <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(id)}">刪除</button>
-      </td></tr>`;
-  }).join("");
-}
-
-document.getElementById("boardingTableBody")?.addEventListener("click", event => {
-  const edit = event.target.closest("[data-boarding-edit]");
-  const del = event.target.closest("[data-boarding-delete]");
-  if (edit) editBoardingLocation(edit.dataset.boardingEdit);
-  if (del) deleteBoardingLocation(del.dataset.boardingDelete);
-});
-
-async function deleteBoardingLocation(id) {
-  const location = boardingData.find(item => String(item.id || item.name) === String(id));
-  const name = location?.name || id;
-  if (!confirm(`確定要刪除「${name}」嗎？\n若此地點已被行程使用，建議優先停用或修改，避免影響既有資料。`)) return;
-  try {
-    await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
-    await loadBoardingLocations();
-    populateTripFilters();
-    if (boardingOriginalName?.value === name) resetBoardingEditor();
-  } catch (error) {
-    console.error(error);
-    alert("刪除上車地點失敗：\n\n" + error.message);
+  if (del) {
+    const index = Number(del.dataset.tripBoardingDelete);
+    const trip = getSelectedBoardingTrip();
+    const points = Array.isArray(trip?.boardingPoints) ? [...trip.boardingPoints] : [];
+    const name = points[index];
+    if (!trip || !name) return;
+    if (!confirm(`確定要從「${trip.name || trip.title}」移除「${name}」嗎？\\n其他行程不會受到影響。`)) return;
+    try {
+      await persistSelectedTripBoardingPoints(points.filter((_, i) => i !== index));
+      if (editingTripBoardingPoint === String(index)) resetBoardingEditor();
+    } catch (error) {
+      console.error(error);
+      alert("刪除本團上車地點失敗：\n\n" + (error?.message || error));
+    }
   }
-}
+});
 
 // =====================================================
 // 報名管理

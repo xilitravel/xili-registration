@@ -10,7 +10,6 @@
     "price": 100,
     "priceText": "$100",
     "deadline": "2026-12-25",
-    "confirmDate": "2026-12-25",
     "maxPeople": 2,
     "status": "報名中",
     "sheetName": "2027-01-22 111",
@@ -31,8 +30,8 @@
       "123456786",
       "123456"
     ],
-    "image": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/37f987d9-1269-4b0a-a63f-4d10d8dce3c0_unnamed.png",
-    "posterUrl": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/37f987d9-1269-4b0a-a63f-4d10d8dce3c0_unnamed.png",
+    "image": "",
+    "posterUrl": "",
     "days": 1,
     "lodging": false,
     "roomTypes": [],
@@ -387,6 +386,51 @@
     "notes": [],
     "image": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/3b58e240-35c5-490e-b509-def9e1436506_LINE_NOTE_261119_1.jpg",
     "posterUrl": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/3b58e240-35c5-490e-b509-def9e1436506_LINE_NOTE_261119_1.jpg",
+    "days": 2,
+    "lodging": true,
+    "roomTypes": [],
+    "meals": [
+      {
+        "kind": "schedule",
+        "day": 1,
+        "date": "2027-01-31",
+        "provided": [
+          "午餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 2,
+        "date": "2027-02-01",
+        "provided": []
+      }
+    ],
+    "registeredPeople": 0,
+    "vehicleConfigs": [],
+    "staffSeatIds": [],
+    "seatStatusPresets": []
+  },
+  {
+    "tripId": "4bd53ada-5c06-4fd5-93d9-96511a2c8833",
+    "id": "4bd53ada-5c06-4fd5-93d9-96511a2c8833",
+    "name": "88",
+    "title": "88",
+    "date": "2027-01-31",
+    "dateText": "2027-01-31",
+    "type": "多日遊",
+    "price": 100,
+    "priceText": "$100",
+    "deadline": "2027-01-01",
+    "maxPeople": 2,
+    "status": "報名中",
+    "sheetName": "2027-01-31 88",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/5ccb0b61-e8ac-4b42-a13d-4a3340f31eb6_LINE_NOTE_261119_1.jpg",
+    "posterUrl": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/5ccb0b61-e8ac-4b42-a13d-4a3340f31eb6_LINE_NOTE_261119_1.jpg",
     "days": 2,
     "lodging": true,
     "roomTypes": [],
