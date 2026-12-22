@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261222-v95">
+<link rel="stylesheet" href="admin.css?v=20261222-v96">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1742,7 +1742,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261222-v95"></script>
+  <script src="admin.js?v=20261222-v96"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -4964,6 +4964,34 @@ html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-tab
 html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead,html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr{background:linear-gradient(100deg,#f4c5d5 0%,#e9a9c0 100%)!important}
 html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr>th{background:linear-gradient(100deg,#f4c5d5 0%,#e9a9c0 100%)!important;background-color:#efb8cc!important;border:0!important;background-clip:padding-box!important}
 html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table>thead>tr>th:last-child{border-top-right-radius:16px!important;padding-right:22px!important}
+</style>
+
+
+<style id="xili-v96-final-visual-correction">
+/* 行程管理：表頭只顯示一條連續漸層，不要每個欄位各自重複漸層 */
+html body.admin-body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead,
+html body.admin-body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr {
+  background: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+  background-color: #EFB9CB !important;
+  background-image: linear-gradient(90deg, #F7C6D7 0%, #EFB9CB 52%, #E9ACC1 100%) !important;
+}
+html body.admin-body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
+html body.admin-body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(n) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #805064 !important;
+  -webkit-text-fill-color: #805064 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+}
+
+/* 首頁旅遊照片管理標題：恢復寶藍色 */
+html body.admin-body .admin-main #settings .admin-card.home-photo-settings-card > h3 {
+  color: #315F91 !important;
+  -webkit-text-fill-color: #315F91 !important;
+}
 </style>
 
 </body>
