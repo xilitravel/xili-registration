@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261218-v72">
+<link rel="stylesheet" href="admin.css?v=20261222-v86">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1721,7 +1721,7 @@ html body section#registrations .registration-list-table-wrapper>table.registrat
   </main>
 
 
-  <script src="admin.js?v=20261221-v80"></script>
+  <script src="admin.js?v=20261222-v86"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5113,8 +5113,21 @@ html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-t
   box-shadow: none !important;
 }
 /* 編輯、刪除按鈕與操作欄右側外框保留距離。 */
+html body section#trips .trip-list-card .trip-table-wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 18px 0 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+}
 html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table > tbody > tr > td.trip-actions-cell {
-  padding-right: 30px !important;
+  padding-right: 32px !important;
   box-sizing: border-box !important;
   white-space: nowrap !important;
 }

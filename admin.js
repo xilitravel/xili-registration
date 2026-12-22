@@ -1208,6 +1208,8 @@ let adminSeatEditSourceId = "";
 let adminSelectedSeatIds = new Set();
 // 工作人員專用座位獨立保存，避免即時座位輪詢或重新渲染時遺失原本設定。
 let adminConfiguredStaffSeatIds = new Set();
+// 新增行程尚未取得正式 ID 時，先暫存已鎖定／保留／工作人員位設定。
+let tripEditorPendingSeatActions = new Map();
 
 function renderStaffSeatOptions(selected = [], occupancy = tripEditorSeatStatusMap) {
   const root = document.getElementById("tripStaffSeats");
@@ -1335,7 +1337,29 @@ document.addEventListener("click", async event => {
   }
   let ids = [];
   try { ids = JSON.parse(bar.dataset.seatIds || "[]"); } catch (_) { ids = []; }
-  if (!ids.length || !tripId) return;
+  if (!ids.length) return;
+  // 新增行程尚未有 tripId，先在本機暫存狀態；儲存行程成功後再批次同步至後端。
+  if (!tripId) {
+    if (action === "move") return;
+    if (!["confirmed", "pending", "staff", "clear"].includes(action)) return;
+    ids.forEach(seatId => {
+      const id = String(seatId);
+      if (action === "clear") {
+        tripEditorSeatStatusMap.delete(id);
+        adminConfiguredStaffSeatIds.delete(id);
+        tripEditorPendingSeatActions.delete(id);
+      } else {
+        const status = action === "confirmed" ? "confirmed" : action === "pending" ? "pending" : "staff";
+        tripEditorSeatStatusMap.set(id, { seatId: id, status, manual: true });
+        if (action === "staff") adminConfiguredStaffSeatIds.add(id);
+        else adminConfiguredStaffSeatIds.delete(id);
+        tripEditorPendingSeatActions.set(id, action);
+      }
+    });
+    adminSelectedSeatIds.clear(); adminSeatEditSourceId = "";
+    renderTripSeatActionBar(""); renderStaffSeatOptions(getStaffSeatIds(), tripEditorSeatStatusMap);
+    return;
+  }
   if (action === "move") {
     if (ids.length !== 1) return;
     adminSeatEditSourceId = String(ids[0]); adminSelectedSeatIds.clear();
@@ -1397,6 +1421,7 @@ document.getElementById("addTripBtn")
     adminSeatEditSourceId = "";
     adminSelectedSeatIds.clear();
     adminConfiguredStaffSeatIds = new Set();
+    tripEditorPendingSeatActions.clear();
     renderStaffSeatOptions([], new Map());
 
     document.getElementById("tripDays").value = 1;
@@ -1428,6 +1453,7 @@ document.getElementById("addTripBtn")
 
 function cancelTripEditing() {
   tripForm.reset();
+  tripEditorPendingSeatActions.clear();
   document.getElementById("tripId").value = "";
   tripFormCard.style.display = "none";
 }
@@ -1623,6 +1649,19 @@ tripForm.addEventListener("submit", async event => {
       ? (savedResult.trip && typeof savedResult.trip === "object" ? savedResult.trip : savedResult)
       : {};
     const returnedId = String(returnedTrip.tripId || returnedTrip.id || tripId || localTripId);
+    // 新增行程時預先設定的座位狀態，於取得正式行程 ID 後批次寫入。
+    if (tripEditorPendingSeatActions.size) {
+      const staged = new Map(tripEditorPendingSeatActions);
+      const groups = new Map();
+      staged.forEach((seatAction, seatId) => {
+        if (!groups.has(seatAction)) groups.set(seatAction, []);
+        groups.get(seatAction).push(seatId);
+      });
+      for (const [seatAction, seatIds] of groups) {
+        await apiPost({ action: "adminBatchSeatAction", token: adminToken, tripId: returnedId, seatIds, action: seatAction });
+      }
+      tripEditorPendingSeatActions.clear();
+    }
     const committedTrip = {
       ...optimisticTrip,
       ...returnedTrip,
