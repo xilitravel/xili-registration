@@ -1555,10 +1555,12 @@ tripForm.addEventListener("submit", async event => {
         .map(item => item.trim())
         .filter(Boolean),
 
+    // 每團獨立設定；欄位留白代表清空本團上車地點，不沿用舊資料或其他團資料。
     boardingPoints:
-      (document.getElementById("tripBoardingPoints").value.trim()
-        ? document.getElementById("tripBoardingPoints").value.split("\n").map(item => item.trim()).filter(Boolean)
-        : (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.boardingPoints || [])),
+      document.getElementById("tripBoardingPoints").value
+        .split("\n")
+        .map(item => item.trim())
+        .filter(Boolean),
 
     notes:
       document.getElementById("tripNotes")

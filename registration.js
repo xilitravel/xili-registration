@@ -166,8 +166,6 @@ async function loadSeatStatus(){
 
 const TRIPS_JSON_URL = "https://xilitravel.github.io/xili-registration/trips.json";
 
-const BOARDING_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=boardingPoints";
-
 const SUBMIT_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
 
 let boardingPointsList = [];
@@ -333,6 +331,7 @@ function normalizeSelectedTrip(apiTrip) {
 function showSelectedTrip(apiTrip) {
     if (!apiTrip) return false;
     selectedTrip = normalizeSelectedTrip(apiTrip);
+    syncSelectedTripBoardingPoints_();
     registrationForm.style.display = "";
     renderSelectedTrip();
     // 行程已載入即先開放可選座位；座位狀態 API 若暫時失敗，
@@ -341,35 +340,27 @@ function showSelectedTrip(apiTrip) {
     return true;
 }
 
-async function loadBoardingPointsInBackground() {
-    let lastError = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-            const url = new URL(BOARDING_API_URL);
-            url.searchParams.set("_refresh", String(Date.now() + attempt));
-            const response = await fetch(url.toString(), { cache: "no-store" });
-            if (!response.ok) throw new Error("HTTP " + response.status);
-            const result = await response.json();
-            const raw = Array.isArray(result?.data) ? result.data :
-                (Array.isArray(result?.boardingPoints) ? result.boardingPoints : null);
-            if (!result?.success || !raw) throw new Error(result?.message || "上車地點資料格式錯誤");
-            boardingPointsList = [...new Set(raw.map(x => String(typeof x === "object" ? (x.name || x.id || "") : x).replace(/\\s+/g, " ").trim()).filter(Boolean))];
-            if (!boardingPointsList.length) throw new Error("目前沒有可用的上車地點");
-            lastError = null;
-            break;
-        } catch (error) {
-            lastError = error;
-            await new Promise(resolve => setTimeout(resolve, 350 * (attempt + 1)));
-        }
-    }
-    if (lastError) {
-        console.warn("上車地點 API 暫時無法讀取，改用行程內已設定的地點：", lastError);
-        const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
-        boardingPointsList = [...new Set(tripPoints.map(x => String(x).trim()).filter(Boolean))];
-    }
+function syncSelectedTripBoardingPoints_() {
+    // 報名頁只使用目前這一團自己的上車地點，不讀取全站共用地點清單。
+    const tripPoints = Array.isArray(selectedTrip?.boardingPoints)
+        ? selectedTrip.boardingPoints
+        : [];
+    boardingPointsList = [...new Set(
+        tripPoints
+            .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
+            .filter(Boolean)
+    )];
     boardingPointsReady = true;
-    if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) renderTravelers();
-    restoreRegistrationDraft();
+
+    // 行程 API 可能在旅客人數已選好後才回來；更新資料時同步重畫選項。
+    if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) {
+        renderTravelers();
+    }
+}
+
+function loadBoardingPointsInBackground() {
+    // 保留舊函式入口，避免影響既有載入流程；地點改由 selectedTrip.boardingPoints 提供。
+    syncSelectedTripBoardingPoints_();
 }
 
 function loadRegistrationTripsJsonp() {
