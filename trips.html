@@ -182,7 +182,9 @@
                 #f8bbd0
             );
 
-            min-height: 220px;
+            min-height: 0;
+            aspect-ratio: 3 / 4;
+            max-height: 420px;
 
             display: flex;
 
@@ -200,7 +202,8 @@
 
             height: 100%;
 
-            object-fit: cover;
+            object-fit: contain;
+            background: #fff7fa;
         }
 
 
@@ -521,9 +524,11 @@
             }
 
             .trip-photo {
-                height: 200px;
-
-                min-height: auto;
+                width: min(100%, 320px);
+                aspect-ratio: 3 / 4;
+                height: auto;
+                min-height: 0;
+                margin: 0 auto;
             }
 
             .trip-content {
@@ -569,7 +574,7 @@
 
         /* v72：精簡分類切換與分頁，避免大量團體形成超長頁面 */
         .trip-browser{max-width:1280px;margin:0 auto}
-        .trip-type-switch{display:flex;justify-content:center;gap:14px;margin:8px auto 18px;flex-wrap:wrap}
+        .trip-type-switch{display:flex;justify-content:center;gap:14px;margin:8px auto 18px}
         .trip-type-tab{min-width:180px;border:1px solid #e5b6c7;border-radius:999px;padding:12px 24px;background:linear-gradient(135deg,#fff,#fff0f5);color:#87445c;font-weight:800;font-size:17px;box-shadow:0 5px 14px #8b3d5510;cursor:pointer;transition:.2s}
         .trip-type-tab span{display:inline-flex;min-width:24px;height:24px;align-items:center;justify-content:center;margin-left:7px;border-radius:50%;background:#f5d8e2;color:#8d4260;font-size:12px}
         .trip-type-tab.is-active{background:linear-gradient(135deg,#c85c83,#a83b64);color:#fff;border-color:#c76b8c;box-shadow:0 7px 18px #a83b6430}
@@ -578,19 +583,7 @@
         .trip-browser-tools p{margin:0;font-size:14px}
         .trip-browser-tools label{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
         .trip-browser-tools select{min-width:150px;border:1px solid #dfb8c5;border-radius:10px;background:#fff;padding:9px 30px 9px 12px;color:#754454}
-        /* 桌機兩欄、平板與手機單欄；每張卡片內部保留圖片＋完整內容寬度 */
-        .trip-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
-        .trip-card-grid .trip-card{display:grid;grid-template-columns:minmax(150px,36%) minmax(0,1fr);height:100%;min-width:0}
-        .trip-card-grid .trip-photo{min-width:0;min-height:220px;height:100%}
-        .trip-card-grid .trip-content{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
-        .trip-card-grid .trip-title{overflow-wrap:anywhere}
-        .trip-card-grid .trip-info{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
-        .trip-card-grid .trip-info-item{min-width:0;overflow-wrap:anywhere}
-        .trip-card-grid .trip-buttons{margin-top:auto;flex-wrap:wrap}
-        .trip-card-grid .trip-button{white-space:normal;overflow-wrap:anywhere}
-        @media(max-width:1050px){.trip-card-grid{grid-template-columns:minmax(0,1fr)}}
-        @media(max-width:700px){.trip-card-grid{grid-template-columns:minmax(0,1fr);gap:13px}.trip-card-grid .trip-card{grid-template-columns:minmax(0,1fr)}.trip-card-grid .trip-photo{height:190px;min-height:190px}.trip-card-grid .trip-content{padding:16px!important}.trip-card-grid .trip-title{font-size:21px!important}.trip-card-grid .trip-info{grid-template-columns:minmax(0,1fr)!important;padding:13px!important}.trip-card-grid .trip-buttons{gap:8px;flex-wrap:wrap}.trip-card-grid .trip-button{flex:1 1 140px;text-align:center;width:auto}}
-        @media(max-width:620px){.trip-card-grid .trip-buttons{flex-direction:column}.trip-card-grid .trip-button{width:100%}}
+        .trip-card-grid{display:flex;flex-direction:column;gap:14px}
         .trip-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 28px;padding:12px 16px;border:1px solid #efd9e0;border-radius:14px;background:#fffafc;color:#805264}
         .trip-page-actions{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
         .trip-page-actions button{border:1px solid #dba9bb;border-radius:999px;background:#fff;color:#8d4260;padding:8px 16px;font-weight:700;cursor:pointer}
@@ -598,46 +591,8 @@
         .empty-category{text-align:center;padding:42px 20px;border:1px dashed #e3bdcb;border-radius:18px;background:#fffafc;color:#805264}
         .empty-category h3{margin:0 0 8px;color:#91435f}
         .empty-category p{margin:0}
-        @media(max-width:760px){.trip-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.trip-content{padding:16px!important}.trip-title{font-size:21px!important}.trip-info{grid-template-columns:1fr!important;padding:13px!important}.trip-buttons{gap:8px;flex-wrap:wrap}.trip-button{flex:1 1 140px;text-align:center}}
         @media(max-width:620px){.trip-type-switch{gap:8px}.trip-type-tab{min-width:0;flex:1;padding:10px 8px;font-size:15px}.trip-browser-tools{flex-wrap:wrap}.trip-browser-tools p{width:100%}.trip-browser-tools label{margin-left:0}.trip-browser-tools select{flex:1;min-width:0}.trip-pagination{flex-direction:column;align-items:stretch}.trip-page-actions{justify-content:space-between}}
-        /* v20261222：縮短行程卡片高度，避免照片被內容撐成長條 */
-        .trip-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important}
-        .trip-card-grid .trip-card{grid-template-columns:minmax(145px,34%) minmax(0,1fr)!important;align-items:start!important;min-height:0!important;height:auto!important}
-        .trip-card-grid .trip-photo{height:205px!important;min-height:205px!important;align-self:start!important;overflow:hidden}
-        .trip-card-grid .trip-photo img{width:100%;height:100%;object-fit:cover}
-        .trip-card-grid .trip-content{padding:16px!important;gap:0;overflow-wrap:normal!important;word-break:normal!important}
-        .trip-card-grid .trip-title{font-size:22px!important;margin:8px 0 12px!important;line-height:1.35!important}
-        .trip-card-grid .trip-info{padding:12px!important;gap:7px 12px!important;margin-bottom:12px!important}
-        .trip-card-grid .trip-info-item{font-size:14px!important;line-height:1.55!important;overflow-wrap:anywhere}
-        .trip-card-grid .trip-buttons{display:flex!important;flex-direction:row!important;gap:8px!important;flex-wrap:wrap!important;margin-top:8px!important}
-        .trip-card-grid .trip-button{flex:1 1 120px!important;width:auto!important;min-width:0!important;white-space:nowrap!important;overflow-wrap:normal!important;text-align:center!important;padding:9px 10px!important;font-size:14px!important}
-        @media(max-width:900px){.trip-card-grid{grid-template-columns:minmax(0,1fr)!important}}
-        @media(max-width:620px){.trip-card-grid .trip-card{grid-template-columns:116px minmax(0,1fr)!important}.trip-card-grid .trip-photo{height:170px!important;min-height:170px!important}.trip-card-grid .trip-content{padding:12px!important}.trip-card-grid .trip-title{font-size:19px!important}.trip-card-grid .trip-info{grid-template-columns:minmax(0,1fr)!important}.trip-card-grid .trip-buttons{flex-direction:column!important}.trip-card-grid .trip-button{width:100%!important;flex:1 1 auto!important}}
-        @media(max-width:390px){.trip-card-grid .trip-card{grid-template-columns:1fr!important}.trip-card-grid .trip-photo{height:150px!important;min-height:150px!important}}
 
-
-        /* v20261223：一日遊／多日遊切換區依確認截圖固定橫向並列 */
-        #tripBrowser .trip-type-switch{
-            display:flex!important; flex-direction:row!important; flex-wrap:nowrap!important;
-            justify-content:center!important; align-items:center!important;
-            width:max-content; max-width:100%; gap:14px!important; margin:8px auto 18px!important;
-        }
-        #tripBrowser .trip-type-tab{
-            display:inline-flex!important; flex:0 1 190px!important; min-width:0!important;
-            min-height:54px; align-items:center; justify-content:center; white-space:nowrap;
-            padding:12px 22px!important; border-radius:999px!important;
-            font-size:17px!important; line-height:1.2;
-        }
-        #tripBrowser .trip-type-tab span{flex:0 0 24px; margin-left:8px!important;}
-        @media(max-width:620px){
-            #tripBrowser .trip-type-switch{width:100%; max-width:390px; gap:9px!important;}
-            #tripBrowser .trip-type-tab{flex:1 1 0!important; min-height:48px; padding:10px 8px!important; font-size:15px!important;}
-        }
-        @media(max-width:360px){
-            #tripBrowser .trip-type-switch{gap:6px!important;}
-            #tripBrowser .trip-type-tab{font-size:14px!important; padding:9px 5px!important;}
-            #tripBrowser .trip-type-tab span{min-width:21px; height:21px; flex-basis:21px; margin-left:5px!important;}
-        }
     </style>
 
 </head>
@@ -910,7 +865,7 @@
 
 
                     <span class="trip-tag ${statusClass}">
-                        ${(["已成團尚可報名", "已額滿"].includes(String(trip.status || "")) ? trip.status : "報名中")}
+                        ${trip.status || "報名中"}
                     </span>
 
 
@@ -939,7 +894,7 @@
                         <div class="trip-info-item">
                             👥
                             <strong>報名人數：</strong>
-                            ${Number(trip.paidPeople || 0)}
+                            ${trip.registeredPeople || 0}
                             /
                             ${trip.maxPeople || "不限"}
                         </div>
@@ -948,7 +903,7 @@
                         <div class="trip-info-item">
                             ⏰
                             <strong>成團確定日：</strong>
-                            ${trip.confirmDate || trip.deadline || "待設定"}
+                            ${trip.deadline || "待設定"}
                         </div>
 
 

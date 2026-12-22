@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261222-v97">
+<link rel="stylesheet" href="admin.css?v=20261223-scroll-fix">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1372,8 +1372,12 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
 
                 <select id="tripStatus">
                   <option value="報名中">報名中</option>
-                  <option value="已成團尚可報名">已成團尚可報名</option>
+                  <option value="即將成團">即將成團</option>
+                  <option value="已成團">已成團</option>
                   <option value="已額滿">已額滿</option>
+                  <option value="已截止">已截止</option>
+                  <option value="已取消">已取消</option>
+                  <option value="籌備中">籌備中</option>
                 </select>
 
               </div>
@@ -1738,7 +1742,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261222-postlaunchseat-sync2"></script>
+  <script src="admin.js?v=20261222-v101"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5105,17 +5109,4 @@ html body section#trips .trip-list-card .trip-admin-table thead th:last-child{ba
 html body section#trips .trip-list-card .trip-admin-table{margin-right:0!important}
 html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell{padding-right:24px!important}
 html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn{margin-right:7px!important}
-</style>
-
-
-<style id="xili-20261222-requested-final-tweaks">
-/* 首頁旅遊照片管理：標題加粗 */
-html body .home-photo-settings-card h3{font-weight:900!important;}
-/* 行程列表：表格內容區與延伸底色固定純白，僅表頭保留原本櫻花粉 */
-html body section#trips .trip-list-card,
-html body section#trips .trip-list-card .trip-table-wrapper,
-html body section#trips .trip-list-card .trip-admin-table,
-html body section#trips .trip-list-card .trip-admin-table tbody,
-html body section#trips .trip-list-card .trip-admin-table tbody tr,
-html body section#trips .trip-list-card .trip-admin-table tbody td{background:#fff!important;background-color:#fff!important;background-image:none!important;}
 </style>

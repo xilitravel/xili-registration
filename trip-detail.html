@@ -140,7 +140,11 @@
 
         .detail-image {
 
-            height: 350px;
+            width: min(100%, 560px);
+            aspect-ratio: 3 / 4;
+            height: auto;
+            max-height: 760px;
+            margin: 0 auto;
 
             background: linear-gradient(
                 135deg,
@@ -166,7 +170,8 @@
 
             height: 100%;
 
-            object-fit: cover;
+            object-fit: contain;
+            background: #fff7fa;
 
         }
 
@@ -578,11 +583,11 @@
             }
 
             .detail-image {
-
-                height: 220px;
-
+                width: min(100%, 420px);
+                aspect-ratio: 3 / 4;
+                height: auto;
+                max-height: 620px;
                 font-size: 70px;
-
             }
 
             .detail-content {
@@ -820,53 +825,6 @@
 
 
             /* =========================
-               行程時間表
-            ========================= */
-
-            let itineraryHTML = "";
-
-            if (trip.itinerary && trip.itinerary.length > 0) {
-
-                trip.itinerary.forEach(function(item) {
-
-                    itineraryHTML += `
-
-                        <div class="itinerary-item">
-
-                            <div class="itinerary-time">
-
-                                ${item.time}
-
-                            </div>
-
-                            <div class="itinerary-location">
-
-                                ${item.location}
-
-                            </div>
-
-                        </div>
-
-                    `;
-
-                });
-
-            } else {
-
-                itineraryHTML = `
-
-                    <div class="empty-category">
-
-                        詳細行程即將公布，敬請期待！
-
-                    </div>
-
-                `;
-
-            }
-
-
-            /* =========================
                上車地點
             ========================= */
 
@@ -1011,9 +969,9 @@
                     <div class="detail-image">
 
                         ${
-                            trip.image
+                            (trip.image || trip.posterUrl || trip.poster || trip.imageUrl)
                             ?
-                            `<img src="${trip.image}" alt="${trip.title}">`
+                            `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${String(trip.title || "行程海報").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" loading="lazy">`
                             :
                             "🌸"
                         }
@@ -1090,7 +1048,7 @@
 
                                 ⏰
 
-                                <strong>報名截止：</strong>
+                                <strong>成團確定日：</strong>
 
                                 ${trip.deadline || "待設定"}
 
@@ -1170,24 +1128,7 @@
                             :
                             ""
                         }
-
-
-                        <!-- 詳細行程 -->
-
-                        <div class="detail-section">
-
-                            <h2>🗓️ 詳細行程</h2>
-
-                            <div class="itinerary-list">
-
-                                ${itineraryHTML}
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- 上車地點 -->
+<!-- 上車地點 -->
 
                         <div class="detail-section">
 
@@ -1256,6 +1197,25 @@
            從 trips.json 載入指定行程
         ========================= */
 
+        const BOARDING_API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=boardingPoints";
+
+        async function loadConfiguredBoardingPoints() {
+            try {
+                const url = new URL(BOARDING_API_URL);
+                url.searchParams.set("_refresh", String(Date.now()));
+                const response = await fetch(url.toString(), { cache: "no-store" });
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const result = await response.json();
+                const raw = Array.isArray(result?.data) ? result.data :
+                    (Array.isArray(result?.boardingPoints) ? result.boardingPoints : null);
+                if (!result?.success || !raw) throw new Error(result?.message || "上車地點資料格式錯誤");
+                return [...new Set(raw.map(x => String(typeof x === "object" ? (x.name || x.id || "") : x).trim()).filter(Boolean))];
+            } catch (error) {
+                console.warn("讀取系統上車地點失敗，改用行程內設定：", error);
+                return Array.isArray(trip?.boardingPoints) ? trip.boardingPoints.map(x => String(x).trim()).filter(Boolean) : [];
+            }
+        }
+
         async function loadTripDetail() {
             try {
                 if (!tripId) throw new Error("網址缺少行程編號");
@@ -1264,6 +1224,9 @@
                 const trips = await response.json();
                 if (!Array.isArray(trips)) throw new Error("trips.json 格式錯誤");
                 trip = trips.find(function(item) { return String(item.id) === String(tripId); }) || null;
+                if (trip) {
+                    trip.boardingPoints = await loadConfiguredBoardingPoints();
+                }
                 renderTripDetail();
             } catch (error) {
                 console.error("載入詳細行程失敗：", error);

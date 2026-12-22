@@ -12550,3 +12550,32 @@ html body section#trips .trip-list-card .trip-table-wrapper table.trip-admin-tab
   white-space: nowrap !important;
 }
 .trip-list-poster-thumb { display: none !important; }
+
+
+/* XILI 2026-12-23｜行程列表超過可視列數時，固定表頭並在表格內垂直捲動 */
+html body section#trips .trip-list-card {
+  height: 340px !important;
+  min-height: 0 !important;
+  max-height: 340px !important;
+  overflow: hidden !important;
+}
+html body section#trips .trip-list-card > .trip-table-wrapper,
+html body section#trips .trip-list-card .trip-table-wrapper {
+  display: block !important;
+  position: relative !important;
+  height: 340px !important;
+  min-height: 0 !important;
+  max-height: 340px !important;
+  overflow-x: auto !important;
+  overflow-y: scroll !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-gutter: stable !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper > table.trip-admin-table {
+  height: auto !important;
+  min-height: 0 !important;
+}
+html body section#trips .trip-list-card .trip-table-wrapper::-webkit-scrollbar { width: 10px !important; height: 10px !important; }
+html body section#trips .trip-list-card .trip-table-wrapper::-webkit-scrollbar-thumb { background: #d9a9b9 !important; border-radius: 10px !important; }
+html body section#trips .trip-list-card .trip-table-wrapper::-webkit-scrollbar-track { background: #fbedf1 !important; }
