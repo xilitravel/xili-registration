@@ -569,7 +569,7 @@
 
         /* v72：精簡分類切換與分頁，避免大量團體形成超長頁面 */
         .trip-browser{max-width:1280px;margin:0 auto}
-        .trip-type-switch{display:flex;justify-content:center;gap:14px;margin:8px auto 18px}
+        .trip-type-switch{display:flex;justify-content:center;gap:14px;margin:8px auto 18px;flex-wrap:wrap}
         .trip-type-tab{min-width:180px;border:1px solid #e5b6c7;border-radius:999px;padding:12px 24px;background:linear-gradient(135deg,#fff,#fff0f5);color:#87445c;font-weight:800;font-size:17px;box-shadow:0 5px 14px #8b3d5510;cursor:pointer;transition:.2s}
         .trip-type-tab span{display:inline-flex;min-width:24px;height:24px;align-items:center;justify-content:center;margin-left:7px;border-radius:50%;background:#f5d8e2;color:#8d4260;font-size:12px}
         .trip-type-tab.is-active{background:linear-gradient(135deg,#c85c83,#a83b64);color:#fff;border-color:#c76b8c;box-shadow:0 7px 18px #a83b6430}
@@ -578,7 +578,11 @@
         .trip-browser-tools p{margin:0;font-size:14px}
         .trip-browser-tools label{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
         .trip-browser-tools select{min-width:150px;border:1px solid #dfb8c5;border-radius:10px;background:#fff;padding:9px 30px 9px 12px;color:#754454}
-        .trip-card-grid{display:flex;flex-direction:column;gap:14px}
+        .trip-card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:stretch;gap:18px}
+        .trip-card-grid .trip-card{height:100%;min-width:0}
+        .trip-card-grid .trip-content{display:flex;flex-direction:column;min-width:0}
+        .trip-card-grid .trip-buttons{margin-top:auto;flex-wrap:wrap}
+        .trip-paid-count{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px;border-radius:999px;background:#eaf5ed;color:#39734c;font-size:13px;font-weight:800;white-space:nowrap}
         .trip-pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 28px;padding:12px 16px;border:1px solid #efd9e0;border-radius:14px;background:#fffafc;color:#805264}
         .trip-page-actions{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
         .trip-page-actions button{border:1px solid #dba9bb;border-radius:999px;background:#fff;color:#8d4260;padding:8px 16px;font-weight:700;cursor:pointer}
@@ -586,6 +590,7 @@
         .empty-category{text-align:center;padding:42px 20px;border:1px dashed #e3bdcb;border-radius:18px;background:#fffafc;color:#805264}
         .empty-category h3{margin:0 0 8px;color:#91435f}
         .empty-category p{margin:0}
+        @media(max-width:760px){.trip-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.trip-content{padding:16px!important}.trip-title{font-size:21px!important}.trip-info{grid-template-columns:1fr!important;padding:13px!important}.trip-buttons{gap:8px;flex-wrap:wrap}.trip-button{flex:1 1 140px;text-align:center}}
         @media(max-width:620px){.trip-type-switch{gap:8px}.trip-type-tab{min-width:0;flex:1;padding:10px 8px;font-size:15px}.trip-browser-tools{flex-wrap:wrap}.trip-browser-tools p{width:100%}.trip-browser-tools label{margin-left:0}.trip-browser-tools select{flex:1;min-width:0}.trip-pagination{flex-direction:column;align-items:stretch}.trip-page-actions{justify-content:space-between}}
 
     </style>
@@ -860,7 +865,7 @@
 
 
                     <span class="trip-tag ${statusClass}">
-                        ${trip.status || "報名中"}
+                        ${(["已成團尚可報名", "已額滿"].includes(String(trip.status || "")) ? trip.status : "報名中")}
                     </span>
 
 
@@ -892,6 +897,7 @@
                             ${trip.registeredPeople || 0}
                             /
                             ${trip.maxPeople || "不限"}
+                            <span class="trip-paid-count">已繳費 ${Number(trip.paidPeople || 0)} 人</span>
                         </div>
 
 

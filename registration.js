@@ -1427,7 +1427,7 @@ function renderBirthCalendar(index) {
                 style="width:105px;min-height:36px;padding:5px 7px;border:1px solid #e7a1bd;border-radius:7px;">
             <select aria-label="選擇月份"
                 onchange="changeBirthCalendarMonth(${index},this.value)"
-                style="flex:0 0 86px;width:86px;min-width:86px;min-height:36px;padding:5px;border:1px solid #e7a1bd;border-radius:7px;background:#fff;">
+                style="flex:0 0 86px;width:86px;min-width:86px;min-height:36px;padding:5px 18px 5px 5px;border:0;border-radius:7px;background:transparent;color:#71334f;outline:none;box-shadow:none;">
                 ${Array.from({length:12},(_,n)=>`<option value="${n+1}" ${month===n+1?"selected":""}>${n+1} 月</option>`).join("")}
             </select>
         </div>
