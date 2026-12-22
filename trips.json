@@ -14,10 +14,22 @@
     "status": "報名中",
     "sheetName": "2027-01-22 111",
     "departure": "台南",
-    "description": "",
-    "highlights": [],
-    "boardingPoints": [],
-    "notes": [],
+    "description": "123456789",
+    "highlights": [
+      "123456",
+      "1234567",
+      "123456789",
+      "123456789",
+      "123456"
+    ],
+    "boardingPoints": [
+      "123",
+      "123456"
+    ],
+    "notes": [
+      "123456786",
+      "123456"
+    ],
     "image": "",
     "posterUrl": "",
     "days": 1,
