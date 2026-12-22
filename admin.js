@@ -1204,6 +1204,8 @@ const ADMIN_SEAT_IDS = ["1-1","1-2","1-3","1-4","2-1","2-2","2-3","2-4","3-1","3
 let tripEditorSeatStatusTimer = null;
 let tripEditorSeatStatusTripId = "";
 let tripEditorSeatStatusMap = new Map();
+// 新增行程尚未取得正式 ID 時，先將預設座位狀態保存在表單記憶體；儲存行程時再由後端套用。
+let tripEditorDraftSeatPresets = new Map();
 let tripEditorSeatStatusLoading = false;
 let tripSeatMutationInFlight = false;
 let adminSeatEditSourceId = "";
@@ -1347,7 +1349,23 @@ document.getElementById("tripSeatActionBar")?.addEventListener("click",async eve
   let ids=[];
   try { ids=JSON.parse(event.currentTarget.dataset.seatIds||"[]"); } catch (_) { ids=[]; }
   if(!ids.length)return;
-  if(!tripId){ alert("目前沒有取得正在編輯的行程 ID。請關閉行程編輯視窗，從行程列表重新點選「編輯」後再操作。"); return; }
+  if(!tripId){
+    // 新增中的行程尚無正式 ID：允許先設定預設座位，避免要求先上架才能安排工作人員／預先鎖位。
+    if(action==="move") { alert("新行程尚未儲存，請先儲存行程後再使用更動位置。"); return; }
+    ids.forEach(seatId=>{
+      if(action==="clear") { tripEditorDraftSeatPresets.delete(String(seatId)); tripEditorSeatStatusMap.delete(String(seatId)); }
+      else {
+        const status=action==="staff"?"staff":(action==="confirmed"?"confirmed":"held");
+        const item={seatId:String(seatId),status,manual:true,orderId:"ADMIN:"+action};
+        tripEditorDraftSeatPresets.set(String(seatId),item);
+        tripEditorSeatStatusMap.set(String(seatId),item);
+      }
+    });
+    adminSelectedSeatIds.clear();
+    renderTripSeatActionBar("");
+    renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
+    return;
+  }
   if(action==="move"){
     if(ids.length!==1)return; adminSeatEditSourceId=String(ids[0]); adminSelectedSeatIds.clear();
     renderStaffSeatOptions(getStaffSeatIds(),tripEditorSeatStatusMap);
@@ -1385,6 +1403,7 @@ document.getElementById("addTripBtn")
     tripEditorSeatStatusTimer = null;
     tripEditorSeatStatusTripId = "";
     tripEditorSeatStatusMap = new Map();
+    tripEditorDraftSeatPresets = new Map();
     adminSeatEditSourceId = "";
     adminSelectedSeatIds.clear();
     renderStaffSeatOptions([], new Map());
@@ -1551,6 +1570,7 @@ tripForm.addEventListener("submit", async event => {
     image: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
     posterUrl: posterUrl || document.getElementById("tripPosterUrl")?.value || (tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.image || tripsData.find(item => String(item.tripId || item.id || "") === String(tripId))?.posterUrl || ""),
     staffSeatIds: getStaffSeatIds(),
+    seatStatusPresets: Array.from(tripEditorDraftSeatPresets.values()).map(item => ({seatId:String(item.seatId),status:String(item.status)})),
     vehicleConfigs: (document.getElementById("tripVehicleSeats")?.value || "").split(",").map((v,i)=>{const parts=v.trim().split(":");return {name:`第${i+1}車`,seats:Number(parts[0]),price:Math.max(0,Number(parts[1])||0)}}).filter(v=>Number.isFinite(v.seats)&&v.seats>0)
 
   };
@@ -1878,6 +1898,7 @@ function editTrip(id) {
   const canonicalTripId = String(trip.tripId || trip.id || id || "").trim();
   document.getElementById("tripId").value = canonicalTripId;
   tripEditorSeatStatusTripId = canonicalTripId;
+  tripEditorDraftSeatPresets = new Map();
 
 
   document.getElementById("tripTitle")
