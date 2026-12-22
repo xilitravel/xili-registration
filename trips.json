@@ -101,6 +101,65 @@
     ]
   },
   {
+    "tripId": "e24d4225-b12c-4676-b3ed-ed6ee44ff062",
+    "id": "e24d4225-b12c-4676-b3ed-ed6ee44ff062",
+    "name": "777",
+    "title": "777",
+    "date": "2027-01-24",
+    "dateText": "2027-01-24",
+    "type": "多日遊",
+    "price": 100,
+    "priceText": "$100",
+    "deadline": "2026-12-31",
+    "maxPeople": 2,
+    "status": "報名中",
+    "sheetName": "2027-01-24 777",
+    "departure": "高雄",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "posterUrl": "",
+    "days": 2,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "kind": "schedule",
+        "day": 1,
+        "date": "2027-01-24",
+        "provided": [
+          "午餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 2,
+        "date": "2027-01-25",
+        "provided": [
+          "午餐"
+        ]
+      }
+    ],
+    "registeredPeople": 0,
+    "vehicleConfigs": [],
+    "staffSeatIds": [
+      "6-2",
+      "6-1"
+    ],
+    "seatStatusPresets": [
+      {
+        "seatId": "6-2",
+        "status": "staff"
+      },
+      {
+        "seatId": "6-1",
+        "status": "staff"
+      }
+    ]
+  },
+  {
     "tripId": "8841ba21-8966-4132-b931-db71c1d0c313",
     "id": "8841ba21-8966-4132-b931-db71c1d0c313",
     "name": "555",
