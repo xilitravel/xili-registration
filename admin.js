@@ -1344,7 +1344,7 @@ document.getElementById("tripSeatActionBar")?.addEventListener("click",async eve
   }
   const previous=new Map(tripEditorSeatStatusMap); button.disabled=true;
   try{
-    await apiPost({action:"adminBatchSeatAction",token:adminToken,tripId,seatIds:ids,seatAction:action});
+    await apiPost({action,token:adminToken,tripId,seatIds:ids});
     ids.forEach(seatId=>{
       if(action==="clear") tripEditorSeatStatusMap.delete(seatId);
       else if(action==="staff") tripEditorSeatStatusMap.set(seatId,{seatId,status:"staff"});
