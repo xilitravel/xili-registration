@@ -101,6 +101,73 @@
     ]
   },
   {
+    "tripId": "8841ba21-8966-4132-b931-db71c1d0c313",
+    "id": "8841ba21-8966-4132-b931-db71c1d0c313",
+    "name": "555",
+    "title": "555",
+    "date": "2027-01-28",
+    "dateText": "2027-01-28",
+    "type": "多日遊",
+    "price": 100,
+    "priceText": "$100",
+    "deadline": "2027-01-26",
+    "maxPeople": 2,
+    "status": "報名中",
+    "sheetName": "2027-01-28 555",
+    "departure": "台南",
+    "description": "",
+    "highlights": [],
+    "boardingPoints": [],
+    "notes": [],
+    "image": "",
+    "posterUrl": "",
+    "days": 3,
+    "lodging": false,
+    "roomTypes": [],
+    "meals": [
+      {
+        "kind": "schedule",
+        "day": 1,
+        "date": "2027-01-28",
+        "provided": [
+          "午餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 2,
+        "date": "2027-01-29",
+        "provided": [
+          "午餐"
+        ]
+      },
+      {
+        "kind": "schedule",
+        "day": 3,
+        "date": "2027-01-30",
+        "provided": [
+          "午餐"
+        ]
+      }
+    ],
+    "registeredPeople": 0,
+    "vehicleConfigs": [],
+    "staffSeatIds": [
+      "9-3",
+      "9-4"
+    ],
+    "seatStatusPresets": [
+      {
+        "seatId": "9-3",
+        "status": "staff"
+      },
+      {
+        "seatId": "9-4",
+        "status": "staff"
+      }
+    ]
+  },
+  {
     "tripId": "2a3d5886-ec8b-4575-bfdd-bac69a91ea58",
     "id": "2a3d5886-ec8b-4575-bfdd-bac69a91ea58",
     "name": "333",
