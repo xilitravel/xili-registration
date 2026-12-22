@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261222-v93">
+<link rel="stylesheet" href="admin.css?v=20261222-v95">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1131,6 +1131,32 @@ html body section#registrations .registration-list-table-wrapper>table.registrat
 @media(max-width:760px){html body section#trips .trip-list-card .trip-admin-table{min-width:980px!important}html body section#registrations .registration-list-table-wrapper{min-height:260px!important}html body section#registrations .registration-list-table-wrapper>table.registration-group-table{min-height:260px!important;height:260px!important}}
 </style>
 
+
+<style id="xili-v95-heading-and-trip-header-fix">
+/* v95：行程管理表頭統一櫻花粉，取消每欄深淺分格及任何白色覆蓋 */
+html body #trips .trip-list-card .trip-admin-table thead,
+html body #trips .trip-list-card .trip-admin-table thead tr,
+html body #trips .trip-list-card .trip-admin-table thead th,
+html body #trips .trip-list-card .trip-admin-table thead th:nth-child(n),
+html body #trips .trip-list-card .trip-admin-table thead th::before,
+html body #trips .trip-list-card .trip-admin-table thead th::after {
+  background: #F1BFD0 !important;
+  background-color: #F1BFD0 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+html body #trips .trip-list-card .trip-admin-table thead th {
+  color: #805064 !important;
+  -webkit-text-fill-color: #805064 !important;
+  border-color: #EAB2C5 !important;
+}
+/* 首頁照片管理標題與系統其他區塊一致，取消寶藍色 */
+html body .admin-main #settings .home-photo-settings-card > h3 {
+  color: #8B4265 !important;
+  -webkit-text-fill-color: #8B4265 !important;
+}
+</style>
+
 </head>
 
 <body class="admin-body">
@@ -1716,7 +1742,7 @@ html body section#registrations .registration-list-table-wrapper>table.registrat
   </main>
 
 
-  <script src="admin.js?v=20261222-v94"></script>
+  <script src="admin.js?v=20261222-v95"></script>
 
 
   <style id="registration-grouped-layout-v1">
