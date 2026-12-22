@@ -38,15 +38,6 @@
     "staffSeatIds": [
       "4-3"
     ],
-    "seatStatusPresets": [
-      {
-        "seatId": "4-3",
-        "status": "staff"
-      },
-      {
-        "seatId": "4-4",
-        "status": "held"
-      }
-    ]
+    "seatStatusPresets": []
   }
 ]
