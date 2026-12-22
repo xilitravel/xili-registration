@@ -1839,11 +1839,9 @@ function renderTrips() {
     const countClass = people >= 40 ? "count-purple" : people >= 30 ? "count-blue" : people >= 20 ? "count-green" : "count-red";
     const countText = capacity > 0 ? `${people} / ${capacity} 人` : `${people} 人`;
     const registrationStatusText =
-      status === "已取消" ? "已取消" :
-      status === "已截止" ? "已截止" :
-      status === "籌備中" ? "籌備中" :
       status === "已額滿" || (capacity > 0 && people >= capacity) ? "已額滿" :
-      "可報名";
+      status === "已成團尚可報名" || status === "已成團" ? "已成團尚可報名" :
+      "報名中";
     const dateParts = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     const dateDisplay = dateParts ? `${dateParts[2]}/${dateParts[3]}` : date;
     const safeId = escapeHTML(id);
@@ -1945,8 +1943,11 @@ function editTrip(id) {
     .value = getTripFormationConfirmDate(trip);
 
 
-  document.getElementById("tripStatus")
-    .value = trip.status || "報名中";
+  const statusValue = trip.status || "報名中";
+  document.getElementById("tripStatus").value =
+    statusValue === "已成團" ? "已成團尚可報名" :
+    ["即將成團", "已截止", "已取消", "籌備中"].includes(statusValue) ? "報名中" :
+    statusValue;
 
 
   document.getElementById("tripDeparture")
