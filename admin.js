@@ -2224,14 +2224,14 @@ function renderBoardingLocations() {
     }
     tbody.innerHTML = shared.map(location => {
       const name = String(location.name || location.location || location.id || "");
-      const id = String(location.id || name);
+      const index = boardingData.indexOf(location);
       return `<tr>
         <td><strong>${escapeHTML(name)}</strong></td>
         <td>${escapeHTML(location.address || "—")}</td>
         <td>${escapeHTML(location.description || "—")}</td>
         <td class="boarding-row-actions">
           <span class="boarding-source-badge is-shared">所有行程共用</span>
-          <button type="button" class="admin-btn admin-btn-light" data-boarding-edit="${escapeHTML(id)}">編輯</button>
+          <button type="button" class="admin-btn admin-btn-light" data-boarding-edit-index="${index}">編輯</button>
           <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(id)}">刪除</button>
         </td></tr>`;
     }).join("");
@@ -2395,14 +2395,20 @@ boardingForm?.addEventListener("submit", async event => {
 document.addEventListener("click", async event => {
   const target = event.target instanceof Element ? event.target : event.target?.parentElement;
   if (!target) return;
-  const sharedEdit = target.closest("#boarding [data-boarding-edit]");
+  const sharedEdit = target.closest("#boarding [data-boarding-edit-index]");
   const sharedDelete = target.closest("#boarding [data-boarding-delete]");
   const specialEdit = target.closest("#boarding [data-trip-boarding-edit]");
   const specialDelete = target.closest("#boarding [data-trip-boarding-delete]");
   if (!sharedEdit && !sharedDelete && !specialEdit && !specialDelete) return;
   event.preventDefault();
   event.stopPropagation();
-  if (sharedEdit) { editSharedBoardingLocation(sharedEdit.dataset.boardingEdit); return; }
+  if (sharedEdit) {
+    const index = Number(sharedEdit.dataset.boardingEditIndex);
+    const location = Number.isInteger(index) ? boardingData[index] : null;
+    if (!location) { alert("找不到這筆上車地點資料，請先按即時更新再試一次。"); return; }
+    editSharedBoardingLocation(String(location.id || location.name || location.location || ""));
+    return;
+  }
   if (sharedDelete) {
     const key = String(sharedDelete.dataset.boardingDelete || "").replace(/\s+/g, " ").trim();
     const location = boardingData.find(item => [item.id, item.name, item.location].some(value => String(value || "").replace(/\s+/g, " ").trim() === key));

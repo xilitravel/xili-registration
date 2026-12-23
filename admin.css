@@ -12791,3 +12791,16 @@ html body.admin-body .admin-section-header h2.admin-page-title > img.admin-page-
  width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
  min-height:42px!important;max-height:42px!important;object-fit:contain!important;flex:0 0 42px!important;
 }
+
+
+/* XILI verified patch 2026-12-23: stable trip list viewport, action gutter, boarding controls */
+html body.admin-body section#trips .trip-list-card{height:340px!important;min-height:340px!important;max-height:340px!important;overflow:hidden!important;box-sizing:border-box!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{height:340px!important;min-height:0!important;max-height:340px!important;overflow:auto!important;padding-right:18px!important;scrollbar-gutter:stable!important;box-sizing:border-box!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{width:calc(100% - 12px)!important;min-width:980px!important;table-layout:fixed!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table th:last-child,html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{padding-right:30px!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{white-space:nowrap!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{margin-inline:4px!important}
+html body.admin-body section#boarding .boarding-row-actions{position:relative!important;z-index:20!important;pointer-events:auto!important;white-space:nowrap!important}
+html body.admin-body section#boarding .boarding-row-actions button{position:relative!important;z-index:21!important;pointer-events:auto!important;cursor:pointer!important}
+html body.admin-body section#boarding .section-refresh-head>.admin-page-title>img.admin-page-title-icon,html body.admin-body section#boarding .section-refresh-head>.admin-page-title .boarding-title-inline-icon,html body.admin-body .admin-sidebar .sidebar-icon-img{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;flex:0 0 42px!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card{height:320px!important;max-height:320px!important}html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{height:320px!important;max-height:320px!important}}
