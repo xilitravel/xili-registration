@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261223-scroll-fix">
+<link rel="stylesheet" href="admin.css?v=20261223-real-fix4">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1440,7 +1440,8 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
               </div>
 
               <div class="admin-form-group full-width">
-                <label for="tripBoardingPoints">上車地點</label>
+                <label for="tripBoardingPoints">本團上車地點（僅此行程使用）</label>
+                <p class="admin-help">每個地點請分行輸入；不同團可設定不同上車地點，留白代表本團不提供選項。此設定只會套用到目前這個行程。</p>
                 <textarea
                   id="tripBoardingPoints"
                   rows="3"
@@ -1665,37 +1666,48 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
       <!-- 上車地點管理 -->
       <section class="admin-section" id="boarding">
 
-        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true"><span>上車地點管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="boarding">
+        <div class="section-refresh-head"><h2 class="admin-page-title"><img class="admin-page-title-icon boarding-title-inline-icon" src="sidebar-icon-boarding.png" alt="" aria-hidden="true" width="56" height="56"><span>上車地點管理</span></h2><div class="section-refresh-toolbar" data-refresh-section="boarding">
 <span class="section-refresh-updated"><svg class="section-refresh-calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18"/></svg><span>資料更新：<time id="refreshTimestamp-boarding" aria-live="polite">載入中…</time></span></span>
 <button type="button" class="section-refresh-button" id="refreshDataBtn-boarding" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
+        <p class="admin-help" style="margin:8px 0 14px 4px;">常用上車地點只需在「全站共用」新增一次，所有行程自動提供；只有特殊集合點才切換到「單團特殊地點」設定，不必每團重建。</p>
 
-        
-
-
-        <div class="boarding-manager-layout">
+        <div class="boarding-manager-layout xili-trip-boarding-layout">
           <div class="admin-card boarding-editor-card">
             <div class="boarding-editor-heading">
-              <h3 id="boardingFormTitle">新增上車地點</h3>
-              <span class="boarding-editor-hint">新增或修改既有地點</span>
+              <h3 id="boardingFormTitle">新增共用上車地點</h3>
+              <span class="boarding-editor-hint" id="boardingEditorHint">所有行程自動提供</span>
             </div>
             <form id="boardingForm">
-              <input type="hidden" id="boardingOriginalName" value="">
               <div class="admin-form-grid boarding-form-grid">
-                <div class="admin-form-group">
-                  <label for="boardingName">上車地點名稱 *</label>
-                  <input type="text" id="boardingName" required maxlength="80">
+                <div class="admin-form-group full-width">
+                  <label for="boardingScopeSelect">地點適用範圍</label>
+                  <select id="boardingScopeSelect">
+                    <option value="shared" selected>全站共用（所有行程都能使用）</option>
+                    <option value="special">單團特殊地點（只有指定行程使用）</option>
+                  </select>
                 </div>
-                <div class="admin-form-group">
-                  <label for="boardingAddress">詳細地址</label>
-                  <input type="text" id="boardingAddress" maxlength="200">
+                <div class="admin-form-group full-width" id="boardingTripSelectGroup" hidden>
+                  <label for="boardingTripSelect">選擇行程 *</label>
+                  <select id="boardingTripSelect">
+                    <option value="">請選擇需要新增特殊地點的行程</option>
+                  </select>
                 </div>
                 <div class="admin-form-group full-width">
-                  <label for="boardingDescription">地點說明</label>
-                  <input type="text" id="boardingDescription" maxlength="200">
+                  <label for="boardingName">上車地點名稱 *</label>
+                  <input type="text" id="boardingName" required maxlength="80" placeholder="例如：虎尾寮文聖公園">
                 </div>
+                <div class="admin-form-group full-width" id="boardingAddressGroup">
+                  <label for="boardingAddress">詳細地址</label>
+                  <input type="text" id="boardingAddress" maxlength="200" placeholder="可填寫地址或地標">
+                </div>
+                <div class="admin-form-group full-width" id="boardingDescriptionGroup">
+                  <label for="boardingDescription">地點說明</label>
+                  <input type="text" id="boardingDescription" maxlength="200" placeholder="例如：公園正門口、便利商店旁">
+                </div>
+                <input type="hidden" id="boardingOriginalName" value="">
               </div>
               <div class="boarding-form-actions">
-                <button type="submit" class="admin-btn admin-btn-primary" id="boardingSubmitBtn">新增地點</button>
+                <button type="submit" class="admin-btn admin-btn-primary" id="boardingSubmitBtn">新增共用地點</button>
                 <button type="button" class="admin-btn admin-btn-light" id="boardingCancelEditBtn" hidden>取消編輯</button>
               </div>
             </form>
@@ -1703,13 +1715,13 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
 
           <div class="admin-card boarding-list-card">
             <div class="boarding-list-heading">
-              <h3 class="boarding-list-title">上車地點列表</h3>
-              <span id="boardingLocationCount" class="boarding-count">0 個地點</span>
+              <h3 class="boarding-list-title" id="boardingListTitle">全站共用上車地點</h3>
+              <span id="boardingLocationCount" class="boarding-count">0 個共用地點</span>
             </div>
             <div class="admin-table-wrapper boarding-table-scroll">
               <table class="admin-table boarding-admin-table">
-                <thead><tr><th>地點名稱</th><th>地址</th><th>說明</th><th>操作</th></tr></thead>
-                <tbody id="boardingTableBody"><tr><td colspan="4" class="empty-data">尚無上車地點資料</td></tr></tbody>
+                <thead><tr><th>地點名稱</th><th>詳細地址</th><th>地點說明</th><th>適用範圍／操作</th></tr></thead>
+                <tbody id="boardingTableBody"><tr><td colspan="4" class="empty-data">載入共用上車地點中…</td></tr></tbody>
               </table>
             </div>
           </div>
@@ -1742,7 +1754,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261222-v101"></script>
+  <script src="admin.js?v=20261223-real-fix4"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5015,8 +5027,16 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:la
 }
 </style>
 
-</body>
-</html>
+
+
+
+\n<style id="xili-20261223-trip-boarding-final">
+html body section#boarding .section-refresh-head > h2.admin-page-title{display:flex!important;align-items:center!important;gap:12px!important}
+html body section#boarding .section-refresh-head > h2.admin-page-title > img.admin-page-title-icon{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 56px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important;object-fit:contain!important}
+html body #boarding .xili-trip-boarding-layout .boarding-editor-card{min-width:260px}
+html body #boarding .xili-trip-boarding-layout .boarding-list-card{min-width:0}
+html body #boarding .xili-trip-boarding-layout .boarding-form-grid{grid-template-columns:1fr}
+</style>
 
 <style id="xili-v52-seat-checkbox-and-settings">
 #tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name{gap:5px!important}
@@ -5110,3 +5130,203 @@ html body section#trips .trip-list-card .trip-admin-table{margin-right:0!importa
 html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell{padding-right:24px!important}
 html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn{margin-right:7px!important}
 </style>
+
+<style id="xili-20261223-real-fix-v2">
+/* 上車地點標題：使用內嵌 SVG，不再依賴可能缺檔的 sidebar-icon-boarding.webp。 */
+html body section#boarding .section-refresh-head > h2.admin-page-title{display:flex!important;align-items:center!important;gap:12px!important;visibility:visible!important}
+html body section#boarding .section-refresh-head > h2.admin-page-title > .boarding-title-inline-icon{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;overflow:visible!important}
+html body section#boarding .section-refresh-head > h2.admin-page-title > span{display:inline!important;visibility:visible!important}
+
+/* 行程列表：固定表格視窗高度，捲動發生在表格外框，不依賴父層 flex 高度計算。 */
+html body section#trips .trip-list-card{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;box-sizing:border-box!important}
+html body section#trips .trip-list-card > .trip-table-wrapper{display:block!important;width:100%!important;max-width:100%!important;height:min(52vh,380px)!important;min-height:220px!important;max-height:380px!important;margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-gutter:stable!important;box-sizing:border-box!important;background:#fff!important}
+html body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{display:table!important;width:100%!important;min-width:980px!important;height:auto!important;margin:0!important;border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important}
+html body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead th{position:sticky!important;top:0!important;z-index:10!important}
+html body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar{width:12px!important;height:10px!important}
+html body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb{background:#d9a9b9!important;border:2px solid #fbedf1!important;border-radius:10px!important}
+html body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track{background:#fbedf1!important}
+@media(max-width:760px){html body section#trips .trip-list-card > .trip-table-wrapper{height:min(55vh,340px)!important;min-height:200px!important;max-height:340px!important}}
+</style>
+
+
+<style id="xili-20261223-final-visible-boarding-and-trip-scroll">
+/* 標題沿用網站原有 PNG；只修顯示，不新增或轉換圖片。 */
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title {
+  display:flex !important; align-items:center !important; gap:12px !important; visibility:visible !important;
+}
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title img.admin-page-title-icon {
+  display:inline-block !important; visibility:visible !important; opacity:1 !important;
+  position:static !important; float:none !important; flex:0 0 56px !important;
+  width:56px !important; height:56px !important; min-width:56px !important;
+  max-width:56px !important; object-fit:contain !important;
+}
+/* 選團欄位必須顯示在新增地點欄位之前。 */
+html body.admin-body section#boarding #boardingTripSelectGroup {
+  display:flex !important; flex-direction:column !important; visibility:visible !important;
+  opacity:1 !important; width:100% !important; min-width:0 !important;
+  grid-column:1 / -1 !important; margin:0 0 12px !important;
+}
+html body.admin-body section#boarding #boardingTripSelectGroup label {
+  display:block !important; visibility:visible !important; margin-bottom:6px !important;
+}
+html body.admin-body section#boarding select#boardingTripSelect {
+  display:block !important; visibility:visible !important; opacity:1 !important;
+  position:relative !important; width:100% !important; min-height:46px !important;
+  height:46px !important; padding:8px 38px 8px 12px !important;
+  border:1px solid #e8d5de !important; border-radius:12px !important;
+  background-color:#fff !important; color:#63414f !important;
+  appearance:auto !important; -webkit-appearance:menulist !important;
+}
+/* 行程表格的垂直捲動設定放在所有舊規則之後，避免再次被 overflow:hidden 覆蓋。 */
+html body.admin-body section#trips .trip-list-card {
+  display:block !important; height:auto !important; min-height:0 !important;
+  max-height:none !important; overflow:visible !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  display:block !important; width:100% !important; max-width:100% !important;
+  height:430px !important; min-height:220px !important; max-height:52vh !important;
+  margin:0 !important; padding:0 !important; overflow-x:auto !important;
+  overflow-y:scroll !important; overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important; scrollbar-gutter:stable !important;
+  box-sizing:border-box !important; background:#fff !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table {
+  display:table !important; width:100% !important; min-width:980px !important;
+  height:auto !important; margin:0 !important; table-layout:fixed !important;
+  border-collapse:separate !important; border-spacing:0 !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th {
+  position:sticky !important; top:0 !important; z-index:20 !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar { width:12px !important; height:10px !important; }
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb {
+  background:#d9a9b9 !important; border:2px solid #fbedf1 !important; border-radius:10px !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track { background:#fbedf1 !important; }
+@media(max-width:760px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper { height:340px !important; max-height:55vh !important; }
+}
+</style>
+
+<style id="xili-20261223-user-final-trip-height-and-boarding-scope">
+/* 行程列表：表頭＋前五列（到 666 那列附近）固定可視，其餘只在表格內捲動。 */
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  height:370px !important;
+  min-height:370px !important;
+  max-height:370px !important;
+  overflow-y:auto !important;
+  overflow-x:auto !important;
+  overscroll-behavior:contain !important;
+  -webkit-overflow-scrolling:touch !important;
+  scrollbar-gutter:stable !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th {
+  position:sticky !important; top:0 !important; z-index:30 !important;
+}
+@media (max-width:760px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+    height:340px !important; min-height:340px !important; max-height:340px !important;
+  }
+}
+/* 共用／特殊模式切換：隱藏欄位必須真的收起，不受舊版 display 規則干擾。 */
+html body.admin-body section#boarding #boardingTripSelectGroup[hidden],
+html body.admin-body section#boarding #boardingAddressGroup[hidden],
+html body.admin-body section#boarding #boardingDescriptionGroup[hidden] {
+  display:none !important;
+}
+html body.admin-body section#boarding #boardingScopeSelect,
+html body.admin-body section#boarding #boardingTripSelect {
+  display:block !important; width:100% !important; min-height:46px !important;
+  height:46px !important; padding:8px 38px 8px 12px !important;
+  border:1px solid #e8d5de !important; border-radius:12px !important;
+  background:#fff !important; color:#63414f !important;
+}
+html body.admin-body section#boarding .boarding-admin-table th,
+html body.admin-body section#boarding .boarding-admin-table td { vertical-align:middle !important; }
+html body.admin-body section#boarding .boarding-row-actions { white-space:nowrap !important; }
+html body.admin-body section#boarding .boarding-row-actions button { margin-left:5px !important; }
+</style>
+
+
+<style id="xili-20261223-final-corrections">
+/* 行程列表可視高度止於側邊人物腳部附近，超出內容只在表格內捲動。 */
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{
+  height:400px!important;min-height:0!important;max-height:400px!important;
+  overflow-y:auto!important;overflow-x:auto!important;padding-right:14px!important;
+  box-sizing:border-box!important;scrollbar-gutter:stable!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell{
+  padding-right:34px!important;white-space:nowrap!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn{
+  margin-left:4px!important;margin-right:7px!important;
+}
+/* 上車地點標題與側欄圖示統一盒型尺寸。 */
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title img.admin-page-title-icon,
+html body.admin-body .admin-sidebar img.sidebar-icon-img{
+  display:block!important;width:42px!important;height:42px!important;
+  min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important;
+  object-fit:contain!important;flex:0 0 42px!important;
+}
+html body.admin-body section#boarding .boarding-row-actions{position:relative!important;z-index:20!important;pointer-events:auto!important}
+html body.admin-body section#boarding .boarding-row-actions button{position:relative!important;z-index:21!important;pointer-events:auto!important;cursor:pointer!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:340px!important;max-height:340px!important}}
+</style>
+
+
+<style id="xili-20261223-real-fix4-final">
+/* 行程管理：可視高度收在左側人物腳部附近，超出筆數在表格內捲動。 */
+html body.admin-body section#trips{min-height:0!important;overflow:visible!important}
+html body.admin-body section#trips .trip-list-card{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{display:block!important;height:370px!important;min-height:0!important;max-height:370px!important;overflow-y:auto!important;overflow-x:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-gutter:stable!important;padding-right:12px!important;box-sizing:border-box!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{height:auto!important;margin:0!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th{position:sticky!important;top:0!important;z-index:30!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table th:last-child,html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{padding-right:30px!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{white-space:nowrap!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{margin-left:4px!important;margin-right:7px!important}
+/* 上車地點標題圖示與側欄圖示統一為 42px，保留原圖比例。 */
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title img.admin-page-title-icon,html body.admin-body .admin-sidebar img.sidebar-icon-img{display:block!important;width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;min-height:42px!important;max-height:42px!important;object-fit:contain!important;flex:0 0 42px!important}
+html body.admin-body section#boarding .section-refresh-head h2.admin-page-title{display:flex!important;align-items:center!important;gap:12px!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:320px!important;max-height:320px!important}}
+</style>
+
+
+<style id="xili-20261223-trip-row-actions-layout-final">
+/* 行程列表：縮小每列高度，操作欄獨立保留足夠寬度，兩顆按鈕完整顯示。 */
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{
+  width:100%!important; max-width:100%!important; padding:0 8px 0 0!important;
+  overflow-x:auto!important; overflow-y:auto!important; box-sizing:border-box!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{
+  width:100%!important; min-width:1120px!important; table-layout:fixed!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th{
+  height:46px!important; padding:7px 8px!important; box-sizing:border-box!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td{
+  height:48px!important; padding:4px 7px!important; line-height:1.15!important;
+  box-sizing:border-box!important; vertical-align:middle!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table th:last-child,
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{
+  width:178px!important; min-width:178px!important; max-width:178px!important;
+  padding-left:6px!important; padding-right:12px!important; text-align:center!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{
+  display:table-cell!important; white-space:nowrap!important; overflow:visible!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  width:70px!important; min-width:70px!important; height:34px!important;
+  min-height:34px!important; padding:3px 7px!important; margin:0 3px!important;
+  box-sizing:border-box!important; white-space:nowrap!important;
+}
+@media(max-width:760px){
+ html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td{height:44px!important;padding:3px 5px!important}
+ html body.admin-body section#trips .trip-list-card .trip-admin-table th:last-child,
+ html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{width:164px!important;min-width:164px!important;max-width:164px!important}
+ html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{width:66px!important;min-width:66px!important}
+}
+</style>
+</body>
+</html>
