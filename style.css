@@ -1045,12 +1045,12 @@ body.home-page .home-stage .hero-memory-card iframe{
 }
 
 
-/* XILI HOMEPAGE｜2026-12-23 使用最新粉彩櫻花山湖背景
-   以視窗寬度等比例縮放，不拉伸、不裁切、不另行放大 */
+/* XILI HOMEPAGE｜最新指定背景：夢幻櫻花湖畔春景
+   保留原圖比例，依首頁寬度等比例縮放，不拉伸 */
 html body.home-page .home-stage,
 body.home-page .home-stage {
-  background-color: #fcebf1 !important;
-  background-image: url("./home-pastel-sakura-lake.webp") !important;
+  background-color: #fcecf2 !important;
+  background-image: url("./home-dreamy-sakura-lakeside.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
