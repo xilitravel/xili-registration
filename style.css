@@ -1090,3 +1090,23 @@ html body.home-page .home-stage .hero-title{
 @media(min-width:761px){
   html body.home-page .home-stage .home-hero{padding-top:8px!important}
 }
+
+
+/* XILI 2026-12-23｜首頁背景與頁尾無縫銜接：消除兩區塊交界露白 */
+html body.home-page .home-stage{
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+  border-bottom:0!important;
+}
+html body.home-page footer.home-footer{
+  display:block!important;
+  position:relative!important;
+  z-index:2!important;
+  margin:0!important;
+  margin-top:-10px!important;
+  padding:28px 15px!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:#9e4963!important;
+}
