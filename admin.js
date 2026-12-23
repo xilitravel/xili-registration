@@ -2289,7 +2289,8 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   renderBoardingTripOptions(true);
 }
 function editSharedBoardingLocation(id) {
-  const location = boardingData.find(item => String(item.id || item.name) === String(id));
+  const key = String(id || "").replace(/\s+/g, " ").trim();
+  const location = boardingData.find(item => [item.id, item.name, item.location].some(value => String(value || "").replace(/\s+/g, " ").trim() === key));
   if (!location) return;
   boardingScopeSelect.value = "shared";
   updateBoardingScopeUI();
@@ -2390,11 +2391,13 @@ boardingForm?.addEventListener("submit", async event => {
     boardingSubmitBtn.disabled = false;
   }
 });
-document.getElementById("boardingTableBody")?.addEventListener("click", async event => {
-  const sharedEdit = event.target.closest("[data-boarding-edit]");
-  const sharedDelete = event.target.closest("[data-boarding-delete]");
-  const specialEdit = event.target.closest("[data-trip-boarding-edit]");
-  const specialDelete = event.target.closest("[data-trip-boarding-delete]");
+document.getElementById("boarding")?.addEventListener("click", async event => {
+  const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+  if (!target) return;
+  const sharedEdit = target.closest("[data-boarding-edit]");
+  const sharedDelete = target.closest("[data-boarding-delete]");
+  const specialEdit = target.closest("[data-trip-boarding-edit]");
+  const specialDelete = target.closest("[data-trip-boarding-delete]");
   if (sharedEdit) { editSharedBoardingLocation(sharedEdit.dataset.boardingEdit); return; }
   if (sharedDelete) {
     const location = boardingData.find(item => String(item.id || item.name) === String(sharedDelete.dataset.boardingDelete));

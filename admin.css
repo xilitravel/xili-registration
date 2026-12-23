@@ -12747,3 +12747,47 @@ html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table
   html body.admin-body section#trips .trip-list-card{height:360px!important;max-height:360px!important}
   html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:360px!important;max-height:360px!important;padding-right:10px!important}
 }
+
+/* XILI 2026-12-23｜行程表高度控制、操作欄留白與上車地點編輯可點擊 */
+html body.admin-body section#trips .trip-list-card{
+  height:350px!important;min-height:350px!important;max-height:350px!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{
+  height:350px!important;min-height:350px!important;max-height:350px!important;
+  overflow-y:auto!important;overflow-x:auto!important;padding-right:20px!important;
+  scrollbar-gutter:stable!important;box-sizing:border-box!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{
+  width:calc(100% - 14px)!important;min-width:980px!important;table-layout:fixed!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child,
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell{
+  padding-right:32px!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn{
+  margin-left:4px!important;margin-right:5px!important;
+}
+html body.admin-body section#boarding .boarding-row-actions{position:relative!important;z-index:5!important;pointer-events:auto!important}
+html body.admin-body section#boarding .boarding-row-actions button{
+  position:relative!important;z-index:6!important;pointer-events:auto!important;cursor:pointer!important;
+}
+html body.admin-body section#boarding .section-refresh-head > h2.admin-page-title > img.admin-page-title-icon,
+html body.admin-body .admin-sidebar .sidebar-icon-img{
+  width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
+  min-height:42px!important;max-height:42px!important;object-fit:contain!important;flex:0 0 42px!important;
+}
+html body.admin-body section#boarding .section-refresh-head > h2.admin-page-title{
+  display:flex!important;align-items:center!important;gap:12px!important;
+}
+@media(max-width:760px){
+ html body.admin-body section#trips .trip-list-card{height:320px!important;min-height:320px!important;max-height:320px!important}
+ html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:320px!important;min-height:320px!important;max-height:320px!important}
+}
+
+/* XILI 2026-12-23｜後台各區標題圖示統一尺寸 */
+html body.admin-body .admin-section h2.admin-page-title > img.admin-page-title-icon,
+html body.admin-body .admin-section-header h2.admin-page-title > img.admin-page-title-icon{
+ width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important;
+ min-height:42px!important;max-height:42px!important;object-fit:contain!important;flex:0 0 42px!important;
+}

@@ -1272,3 +1272,10 @@ html body.home-page footer.home-footer .footer-copyright{font-size:11px!importan
   html body.home-page footer.home-footer{padding:12px 10px!important}
   html body.home-page footer.home-footer .footer-brand-line{font-size:14px!important;gap:5px!important;flex-wrap:wrap!important}
 }
+
+/* XILI 2026-12-23｜首頁頁首接縫與右側按鈕微調 */
+html body.home-page .home-stage{margin:0!important;padding:0!important;border:0!important}
+html body.home-page .site-header{margin:0!important;border:0!important;outline:0!important;box-shadow:none!important}
+html body.home-page .site-header .header-top .actions{transform:translateY(7px)!important}
+html body.home-page .home-stage .home-hero{margin-top:0!important;border-top:0!important}
+html body.home-page footer.home-footer{margin-top:0!important}
