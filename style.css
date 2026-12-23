@@ -1050,7 +1050,7 @@ body.home-page .home-stage .hero-memory-card iframe{
 html body.home-page .home-stage,
 body.home-page .home-stage {
   background-color: #fcecf2 !important;
-  background-image: url("./home-background.webp") !important;
+  background-image: url("./home-dreamy-sakura-lakeside.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
@@ -1060,7 +1060,7 @@ body.home-page .home-stage {
 /* XILI 2026-12-23 final homepage correction: no duplicated brand title, no oversized blank gap, full background image */
 html body.home-page .home-stage{
   background-color:#fcecf2!important;
-  background-image:url("./home-background.webp")!important;
+  background-image:url("./home-dreamy-sakura-lakeside.webp")!important;
   background-repeat:no-repeat!important;
   background-position:center top!important;
   background-size:100% auto!important;
@@ -1116,7 +1116,7 @@ html body.home-page footer.home-footer{
 html body.home-page .home-stage,
 body.home-page .home-stage {
   background-color: #fff2f5 !important;
-  background-image: url("./home-background.webp") !important;
+  background-image: url("./home-sakura-lake.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
@@ -1142,7 +1142,7 @@ html body.home-page footer.home-footer small { color: #87445b !important; }
 /* XILI｜最新指定背景與縮短酒紅頁尾 */
 html body.home-page .home-stage {
  background-color:#fff2f5!important;
- background-image:url("./home-background.webp")!important;
+ background-image:url("./home-sakura-lake.webp")!important;
  background-repeat:no-repeat!important;
  background-position:center top!important;
  background-size:100% auto!important;
@@ -1289,22 +1289,104 @@ html body.home-page .home-stage .home-hero{margin-top:0!important;padding-top:0!
 html body.home-page .site-header,.html body.home-page .home-stage{background-position:center top!important}
 
 
-/* XILI 2026-12-23: use the supplied spring lake artwork as the actual page background. */
-html, body.home-page {
-  min-height: 100%;
-  margin: 0 !important;
-  background-color: #fff2f5 !important;
-  background-image: url("./home-background.webp") !important;
-  background-repeat: no-repeat !important;
-  background-position: center top !important;
-  background-size: 100% auto !important;
+/* XILI 2026-12-23｜頁首酒紅底、右上行動鈕對齊與不規則相簿 */
+html body.home-page .site-header,
+html body.inner-page .site-header{
+  background:#9e4963!important;
+  background-image:linear-gradient(115deg,#873b55 0%,#a64f6b 52%,#91445f 100%)!important;
+  border:0!important;box-shadow:0 5px 18px rgba(91,35,54,.14)!important;
 }
-html body.home-page .home-stage { background: transparent !important; }
-html body.home-page footer.home-footer {
-  margin-top: 0 !important;
-  background: transparent !important;
-  color: #87445b !important;
+html body.home-page .site-header .header-top,
+html body.inner-page .site-header .header-top{background:transparent!important}
+@media(min-width:901px){
+  html body.home-page .site-header .header-top .actions,
+  html body.inner-page .site-header .header-top .actions{
+    height:112px!important;min-height:112px!important;max-height:112px!important;
+    transform:none!important;gap:7px!important;align-self:center!important;
+    box-sizing:border-box!important;
+  }
+  html body.home-page .site-header .header-top .actions .action,
+  html body.inner-page .site-header .header-top .actions .action{
+    flex:1 1 0!important;height:auto!important;min-height:0!important;max-height:none!important;
+    box-sizing:border-box!important;
+  }
 }
-html body.home-page footer.home-footer strong,
-html body.home-page footer.home-footer p,
-html body.home-page footer.home-footer small { color: #87445b !important; }
+/* 相簿採錯落拼貼，不再是整齊的六宮格；名稱固定顯示在照片下方。 */
+html body.album-page .album-grid{
+  width:min(1320px,94%)!important;margin:0 auto 64px!important;
+  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-auto-rows:clamp(34px,4.1vw,58px)!important;gap:18px!important;
+  align-items:stretch!important;
+}
+html body.album-page .album-grid figure{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  min-width:0!important;overflow:hidden!important;border:1px solid rgba(220,177,157,.7)!important;
+  border-radius:24px 24px 18px 18px!important;
+  background:linear-gradient(145deg,#fff 0%,#fff5f6 100%)!important;
+  box-shadow:0 12px 30px rgba(125,61,83,.14),inset 0 1px 0 #fff!important;
+  padding:7px!important;transform:rotate(var(--tilt,0deg))!important;
+}
+html body.album-page .album-grid figure:nth-child(6n+1){grid-column:span 5;grid-row:span 5;--tilt:-1deg}
+html body.album-page .album-grid figure:nth-child(6n+2){grid-column:span 4;grid-row:span 4;margin-top:18px;--tilt:1.2deg}
+html body.album-page .album-grid figure:nth-child(6n+3){grid-column:span 3;grid-row:span 5;margin-top:4px;--tilt:-.7deg}
+html body.album-page .album-grid figure:nth-child(6n+4){grid-column:span 3;grid-row:span 4;margin-top:-12px;--tilt:1deg}
+html body.album-page .album-grid figure:nth-child(6n+5){grid-column:span 5;grid-row:span 5;margin-top:8px;--tilt:-.8deg}
+html body.album-page .album-grid figure:nth-child(6n){grid-column:span 4;grid-row:span 4;margin-top:-5px;--tilt:1deg}
+html body.album-page .album-grid figure:hover{z-index:2;transform:translateY(-5px) rotate(0)!important;box-shadow:0 18px 36px rgba(125,61,83,.2)!important}
+html body.album-page .album-grid img{width:100%!important;height:calc(100% - 42px)!important;min-height:0!important;flex:1 1 auto!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:17px!important}
+html body.album-page .album-grid figcaption{
+  flex:0 0 auto!important;min-height:36px!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;padding:8px 10px 4px!important;text-align:center!important;
+  color:#87445b!important;font-size:14px!important;font-weight:750!important;line-height:1.35!important;
+}
+@media(max-width:760px){
+ html body.album-page .album-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:42px!important;gap:12px!important}
+ html body.album-page .album-grid figure:nth-child(6n+1){grid-column:span 4;grid-row:span 4}
+ html body.album-page .album-grid figure:nth-child(6n+2){grid-column:span 2;grid-row:span 3;margin-top:10px}
+ html body.album-page .album-grid figure:nth-child(6n+3){grid-column:span 3;grid-row:span 4}
+ html body.album-page .album-grid figure:nth-child(6n+4){grid-column:span 3;grid-row:span 3;margin-top:-5px}
+ html body.album-page .album-grid figure:nth-child(6n+5){grid-column:span 3;grid-row:span 4}
+ html body.album-page .album-grid figure:nth-child(6n){grid-column:span 3;grid-row:span 3;margin-top:8px}
+ html body.album-page .album-grid figure{padding:5px!important;border-radius:17px!important}
+ html body.album-page .album-grid figcaption{font-size:12px!important;min-height:32px!important;padding:6px 4px 2px!important}
+}
+
+/* 首頁六張照片同樣採錯落拼貼，沿用資料中的照片名稱 */
+html body.home-page .home-stage .hero-memory-stage{
+  display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  grid-auto-rows:clamp(20px,2.35vw,34px)!important;gap:12px!important;padding:8px 8px 14px!important;
+}
+html body.home-page .home-stage .hero-memory-card{
+  display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important;
+  padding:7px!important;border:1px solid rgba(220,177,157,.7)!important;
+  border-radius:23px 23px 17px 17px!important;
+  background:linear-gradient(145deg,#fff 0%,#fff5f6 100%)!important;
+  box-shadow:0 12px 28px rgba(125,61,83,.15),inset 0 1px 0 #fff!important;
+  transform:rotate(var(--tilt,0deg))!important;
+}
+html body.home-page .home-stage .hero-memory-card-1{grid-column:span 5;grid-row:span 5;--tilt:-1deg}
+html body.home-page .home-stage .hero-memory-card-2{grid-column:span 4;grid-row:span 4;margin-top:15px;--tilt:1.1deg}
+html body.home-page .home-stage .hero-memory-card-3{grid-column:span 3;grid-row:span 5;margin-top:3px;--tilt:-.8deg}
+html body.home-page .home-stage .hero-memory-card-4{grid-column:span 3;grid-row:span 4;margin-top:-9px;--tilt:1deg}
+html body.home-page .home-stage .hero-memory-card-5{grid-column:span 5;grid-row:span 5;margin-top:8px;--tilt:-.8deg}
+html body.home-page .home-stage .hero-memory-card-6{grid-column:span 4;grid-row:span 4;margin-top:-4px;--tilt:1deg}
+html body.home-page .home-stage .hero-memory-card img,
+html body.home-page .home-stage .hero-memory-card video,
+html body.home-page .home-stage .hero-memory-card iframe{
+  width:100%!important;height:calc(100% - 40px)!important;min-height:0!important;flex:1 1 auto!important;
+  aspect-ratio:auto!important;object-fit:cover!important;border-radius:16px!important;
+}
+html body.home-page .home-stage .hero-memory-card figcaption{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;min-height:34px!important;padding:7px 6px 2px!important;
+  color:#87445b!important;font-size:13px!important;font-weight:750!important;text-align:center!important;
+}
+@media(max-width:760px){
+ html body.home-page .home-stage .hero-memory-stage{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:34px!important;gap:10px!important}
+ html body.home-page .home-stage .hero-memory-card-1{grid-column:span 4;grid-row:span 4}
+ html body.home-page .home-stage .hero-memory-card-2{grid-column:span 2;grid-row:span 3;margin-top:8px}
+ html body.home-page .home-stage .hero-memory-card-3{grid-column:span 3;grid-row:span 4}
+ html body.home-page .home-stage .hero-memory-card-4{grid-column:span 3;grid-row:span 3;margin-top:-5px}
+ html body.home-page .home-stage .hero-memory-card-5{grid-column:span 3;grid-row:span 4}
+ html body.home-page .home-stage .hero-memory-card-6{grid-column:span 3;grid-row:span 3;margin-top:7px}
+}
