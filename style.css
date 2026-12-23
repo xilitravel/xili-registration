@@ -1138,3 +1138,21 @@ html body.home-page footer.home-footer {
 html body.home-page footer.home-footer strong,
 html body.home-page footer.home-footer p,
 html body.home-page footer.home-footer small { color: #87445b !important; }
+
+/* XILI｜最新指定背景與縮短酒紅頁尾 */
+html body.home-page .home-stage {
+ background-color:#fff2f5!important;
+ background-image:url("./home-sakura-lake.webp")!important;
+ background-repeat:no-repeat!important;
+ background-position:center top!important;
+ background-size:100% auto!important;
+}
+html body.home-page footer.home-footer {
+ display:block!important; position:relative!important; z-index:2!important;
+ margin:0!important; padding:8px 15px 9px!important; min-height:0!important;
+ border:0!important; outline:0!important; box-shadow:none!important;
+ background:#9e4963!important; color:#fff6f5!important;
+}
+html body.home-page footer.home-footer strong {font-size:18px!important;line-height:1.2!important}
+html body.home-page footer.home-footer strong small {font-size:8px!important;line-height:1.2!important;color:#fff6f5!important}
+html body.home-page footer.home-footer p {margin:2px 0!important;font-size:10px!important;line-height:1.25!important;color:#fff6f5!important}
