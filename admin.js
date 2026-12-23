@@ -2188,8 +2188,8 @@ function resetBoardingEditor() {
   if (boardingTripSelect) boardingTripSelect.value = "";
   updateBoardingScopeUI();
   if (boardingFormTitle) boardingFormTitle.textContent = "新增固定上車地點";
-  if (boardingEditorHint) boardingEditorHint.textContent = "所有行程自動提供";
-  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增共用地點";
+  if (boardingEditorHint) boardingEditorHint.textContent = "所有行程固定提供";
+  if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增固定地點";
   if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = true;
 }
 function updateBoardingScopeUI() {
@@ -2203,8 +2203,8 @@ function updateBoardingScopeUI() {
   if (descriptionGroup) descriptionGroup.hidden = special;
   if (!boardingOriginalName?.value) {
     if (boardingFormTitle) boardingFormTitle.textContent = special ? "新增單團特殊上車地點" : "新增固定上車地點";
-    if (boardingEditorHint) boardingEditorHint.textContent = special ? "僅指定行程使用" : "所有行程自動提供";
-    if (boardingSubmitBtn) boardingSubmitBtn.textContent = special ? "新增特殊地點" : "新增共用地點";
+    if (boardingEditorHint) boardingEditorHint.textContent = special ? "僅指定行程使用" : "所有行程固定提供";
+    if (boardingSubmitBtn) boardingSubmitBtn.textContent = special ? "新增特殊地點" : "新增固定地點";
   }
   renderBoardingLocations();
 }
