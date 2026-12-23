@@ -2225,6 +2225,7 @@ function renderBoardingLocations() {
     tbody.innerHTML = shared.map(location => {
       const name = String(location.name || location.location || location.id || "");
       const index = boardingData.indexOf(location);
+      const boardingPointKey = String(location.id || location.name || location.location || name);
       return `<tr>
         <td><strong>${escapeHTML(name)}</strong></td>
         <td>${escapeHTML(location.address || "—")}</td>
@@ -2232,7 +2233,7 @@ function renderBoardingLocations() {
         <td class="boarding-row-actions">
           <span class="boarding-source-badge is-shared">所有行程共用</span>
           <button type="button" class="admin-btn admin-btn-light" data-boarding-edit-index="${index}">編輯</button>
-          <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(id)}">刪除</button>
+          <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(boardingPointKey)}">刪除</button>
         </td></tr>`;
     }).join("");
     return;
@@ -2288,10 +2289,10 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   await loadTrips();
   renderBoardingTripOptions(true);
 }
-function editSharedBoardingLocation(id) {
-  const key = String(id || "").replace(/\s+/g, " ").trim();
-  const location = boardingData.find(item => [item.id, item.name, item.location].some(value => String(value || "").replace(/\s+/g, " ").trim() === key));
-  if (!location) return;
+function editSharedBoardingLocation(idOrLocation) {
+  const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();
+  const location = typeof idOrLocation === "object" && idOrLocation ? idOrLocation : boardingData.find(item => [item.id, item.name, item.location].some(value => String(value || "").replace(/\s+/g, " ").trim() === key));
+  if (!location) { alert("找不到這筆上車地點資料，請重新整理上車地點列表。"); return; }
   boardingScopeSelect.value = "shared";
   updateBoardingScopeUI();
   document.getElementById("boardingName").value = location.name || "";
@@ -2406,7 +2407,7 @@ document.addEventListener("click", async event => {
     const index = Number(sharedEdit.dataset.boardingEditIndex);
     const location = Number.isInteger(index) ? boardingData[index] : null;
     if (!location) { alert("找不到這筆上車地點資料，請先按即時更新再試一次。"); return; }
-    editSharedBoardingLocation(String(location.id || location.name || location.location || ""));
+    editSharedBoardingLocation(location);
     return;
   }
   if (sharedDelete) {
@@ -2772,7 +2773,7 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", asy
   span.textContent = fullId;
   button.textContent = "遮蔽";
   button.dataset.revealed = "true";
-});
+}, true);
 
 // =====================================================
 // 繳費管理

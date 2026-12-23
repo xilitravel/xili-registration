@@ -1276,6 +1276,14 @@ html body.home-page footer.home-footer .footer-copyright{font-size:11px!importan
 /* XILI 2026-12-23｜首頁頁首接縫與右側按鈕微調 */
 html body.home-page .home-stage{margin:0!important;padding:0!important;border:0!important}
 html body.home-page .site-header{margin:0!important;border:0!important;outline:0!important;box-shadow:none!important}
-html body.home-page .site-header .header-top .actions{transform:translateY(7px)!important}
+html body.home-page .site-header .header-top .actions{transform:translateY(12px)!important}
 html body.home-page .home-stage .home-hero{margin-top:0!important;border-top:0!important}
 html body.home-page footer.home-footer{margin-top:0!important}
+
+
+/* XILI 2026-12-23｜首頁頁首與主視覺接縫修正（最後覆蓋） */
+html body.home-page .site-header{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important;line-height:0!important}
+html body.home-page .site-header .header-top{margin-bottom:0!important}
+html body.home-page .home-stage{margin-top:-1px!important;padding-top:0!important;border-top:0!important;transform:translateY(-1px)}
+html body.home-page .home-stage .home-hero{margin-top:0!important;padding-top:0!important;border-top:0!important}
+html body.home-page .site-header,.html body.home-page .home-stage{background-position:center top!important}
