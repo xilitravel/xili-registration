@@ -1043,3 +1043,13 @@ body.home-page .home-stage .hero-memory-card iframe{
  body.home-page .home-stage .hero-description{font-size:16px!important}
  body.home-page .home-stage .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:4px!important}
 }
+
+
+/* XILI FINAL｜首頁實際背景指定為本次上傳的粉櫻遠山圖 */
+html body.home-page .home-stage {
+  background-image: url("home-sakura-gold-sakura-bg.webp") !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  background-color: #fbe5ed !important;
+}
