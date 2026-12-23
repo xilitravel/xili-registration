@@ -5030,7 +5030,8 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:la
 
 
 
-\n<style id="xili-20261223-trip-boarding-final">
+
+<style id="xili-20261223-trip-boarding-final">
 html body section#boarding .section-refresh-head > h2.admin-page-title{display:flex!important;align-items:center!important;gap:12px!important}
 html body section#boarding .section-refresh-head > h2.admin-page-title > img.admin-page-title-icon{display:block!important;visibility:visible!important;opacity:1!important;position:static!important;flex:0 0 56px!important;width:56px!important;height:56px!important;min-width:56px!important;max-width:56px!important;object-fit:contain!important}
 html body #boarding .xili-trip-boarding-layout .boarding-editor-card{min-width:260px}
@@ -5328,5 +5329,22 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-act
  html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{width:66px!important;min-width:66px!important}
 }
 </style>
+
+<style id="xili-20261223-compact-trip-table-clean-actions">
+/* 行程列表：高度收在人物腳部上方，超出的資料只在表格內捲動。 */
+html body.admin-body section#trips .trip-list-card{display:block!important;height:auto!important;max-height:none!important;overflow:hidden!important;background:#fff!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{display:block!important;width:100%!important;height:326px!important;min-height:326px!important;max-height:326px!important;margin:0!important;padding:0!important;overflow-y:auto!important;overflow-x:auto!important;scrollbar-gutter:auto!important;box-sizing:border-box!important;background:#fff!important;border-radius:0 0 16px 16px!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{width:100%!important;min-width:980px!important;table-layout:fixed!important;margin:0!important;border-collapse:separate!important;border-spacing:0!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th{height:44px!important;padding:6px 7px!important;box-sizing:border-box!important;position:sticky!important;top:0!important;z-index:30!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td{height:40px!important;padding:3px 6px!important;line-height:1.1!important;box-sizing:border-box!important;vertical-align:middle!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table th:last-child,html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{width:170px!important;min-width:170px!important;max-width:170px!important;padding:3px 10px!important;text-align:center!important;white-space:nowrap!important;background:#fff!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{display:inline-flex!important;width:66px!important;min-width:66px!important;height:30px!important;min-height:30px!important;margin:0 3px!important;padding:2px 5px!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;white-space:nowrap!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar{width:10px!important;height:9px!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-track{background:#fff!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper::-webkit-scrollbar-thumb{background:#e4c4ce!important;border:2px solid #fff!important;border-radius:8px!important}
+html body.admin-body section#trips .trip-list-card{background:#fff!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:300px!important;min-height:300px!important;max-height:300px!important}html body.admin-body section#trips .trip-list-card .trip-admin-table tbody td{height:38px!important}html body.admin-body section#trips .trip-list-card .trip-admin-table th:last-child,html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell{width:156px!important;min-width:156px!important;max-width:156px!important}html body.admin-body section#trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{width:62px!important;min-width:62px!important}}
+</style>
+
 </body>
 </html>
