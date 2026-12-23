@@ -2391,18 +2391,23 @@ boardingForm?.addEventListener("submit", async event => {
     boardingSubmitBtn.disabled = false;
   }
 });
-document.getElementById("boarding")?.addEventListener("click", async event => {
+// 使用 document capture 階段接收表格操作，避免表格捲動容器或其他區塊攔截點擊。
+document.addEventListener("click", async event => {
   const target = event.target instanceof Element ? event.target : event.target?.parentElement;
   if (!target) return;
-  const sharedEdit = target.closest("[data-boarding-edit]");
-  const sharedDelete = target.closest("[data-boarding-delete]");
-  const specialEdit = target.closest("[data-trip-boarding-edit]");
-  const specialDelete = target.closest("[data-trip-boarding-delete]");
+  const sharedEdit = target.closest("#boarding [data-boarding-edit]");
+  const sharedDelete = target.closest("#boarding [data-boarding-delete]");
+  const specialEdit = target.closest("#boarding [data-trip-boarding-edit]");
+  const specialDelete = target.closest("#boarding [data-trip-boarding-delete]");
+  if (!sharedEdit && !sharedDelete && !specialEdit && !specialDelete) return;
+  event.preventDefault();
+  event.stopPropagation();
   if (sharedEdit) { editSharedBoardingLocation(sharedEdit.dataset.boardingEdit); return; }
   if (sharedDelete) {
-    const location = boardingData.find(item => String(item.id || item.name) === String(sharedDelete.dataset.boardingDelete));
-    const name = location?.name || sharedDelete.dataset.boardingDelete;
-    if (!confirm(`確定刪除全站共用上車地點「${name}」？\\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
+    const key = String(sharedDelete.dataset.boardingDelete || "").replace(/\s+/g, " ").trim();
+    const location = boardingData.find(item => [item.id, item.name, item.location].some(value => String(value || "").replace(/\s+/g, " ").trim() === key));
+    const name = location?.name || key;
+    if (!confirm(`確定刪除全站共用上車地點「${name}」？\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
     try {
       await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
       await loadBoardingLocations();
@@ -2421,7 +2426,7 @@ document.getElementById("boarding")?.addEventListener("click", async event => {
     const points = Array.isArray(trip?.boardingPoints) ? [...trip.boardingPoints] : [];
     const name = points[index];
     if (!trip || name === undefined) return;
-    if (!confirm(`確定從「${trip.name || trip.title}」移除特殊上車地點「${name}」嗎？\\n其他行程不會受到影響。`)) return;
+    if (!confirm(`確定從「${trip.name || trip.title}」移除特殊上車地點「${name}」嗎？\n其他行程不會受到影響。`)) return;
     try {
       await persistSelectedTripBoardingPoints(points.filter((_, i) => i !== index));
       resetBoardingEditor();
@@ -2430,7 +2435,7 @@ document.getElementById("boarding")?.addEventListener("click", async event => {
       alert("刪除特殊上車地點失敗：\n\n" + (error?.message || error));
     }
   }
-});
+}, true);
 updateBoardingScopeUI();
 
 // =====================================================
