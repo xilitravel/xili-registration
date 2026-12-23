@@ -1045,11 +1045,22 @@ body.home-page .home-stage .hero-memory-card iframe{
 }
 
 
-/* XILI FINAL｜首頁實際背景指定為本次上傳的粉櫻遠山圖 */
-html body.home-page .home-stage {
-  background-image: url("home-sakura-gold-sakura-bg.webp") !important;
+/* XILI FIX｜首頁整個 home-stage 強制使用最新上傳的春日櫻花與霧色山景 */
+html body.home-page .home-stage,
+body.home-page .home-stage {
+  background: #fbe8ee url("./home-sakura-gold-sakura-bg.webp") center top / 100% 100% no-repeat !important;
+  background-image: url("./home-sakura-gold-sakura-bg.webp") !important;
   background-position: center top !important;
-  background-repeat: no-repeat !important;
   background-size: 100% 100% !important;
-  background-color: #fbe5ed !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width: 760px) {
+  html body.home-page .home-stage,
+  body.home-page .home-stage {
+    background: #fbe8ee url("./home-sakura-gold-sakura-bg.webp") center top / 100% 100% no-repeat !important;
+    background-image: url("./home-sakura-gold-sakura-bg.webp") !important;
+    background-position: center top !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+  }
 }
