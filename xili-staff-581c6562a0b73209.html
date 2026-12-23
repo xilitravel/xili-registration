@@ -1157,6 +1157,45 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
 }
 </style>
 
+
+<style id="xili-boarding-table-alignment-final">
+html body.admin-body section#boarding .boarding-table-scroll{
+  width:100%!important; max-width:100%!important; overflow-x:auto!important;
+  box-sizing:border-box!important; padding-right:2px!important;
+}
+html body.admin-body section#boarding table.boarding-admin-table{
+  width:100%!important; min-width:760px!important; table-layout:fixed!important;
+  border-collapse:separate!important; border-spacing:0!important;
+}
+html body.admin-body section#boarding table.boarding-admin-table th:nth-child(1),
+html body.admin-body section#boarding table.boarding-admin-table td:nth-child(1){width:23%!important}
+html body.admin-body section#boarding table.boarding-admin-table th:nth-child(2),
+html body.admin-body section#boarding table.boarding-admin-table td:nth-child(2){width:20%!important}
+html body.admin-body section#boarding table.boarding-admin-table th:nth-child(3),
+html body.admin-body section#boarding table.boarding-admin-table td:nth-child(3){width:22%!important}
+html body.admin-body section#boarding table.boarding-admin-table th:nth-child(4),
+html body.admin-body section#boarding table.boarding-admin-table td:nth-child(4){width:35%!important}
+html body.admin-body section#boarding table.boarding-admin-table th,
+html body.admin-body section#boarding table.boarding-admin-table td{
+  text-align:center!important; vertical-align:middle!important; box-sizing:border-box!important;
+}
+html body.admin-body section#boarding table.boarding-admin-table td.boarding-row-actions{
+  text-align:center!important; padding:12px 14px!important; white-space:nowrap!important;
+}
+html body.admin-body section#boarding .boarding-row-actions-inner{
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  gap:12px!important; width:100%!important; min-width:0!important;
+}
+html body.admin-body section#boarding .boarding-row-actions-inner .boarding-source-badge{
+  flex:0 0 auto!important; margin:0!important;
+}
+html body.admin-body section#boarding .boarding-row-actions-inner button{
+  flex:0 0 auto!important; margin:0!important;
+}
+@media(max-width:900px){
+ html body.admin-body section#boarding table.boarding-admin-table{min-width:760px!important}
+}
+</style>
 </head>
 
 <body class="admin-body">
@@ -5268,7 +5307,7 @@ html body.admin-body .admin-sidebar img.sidebar-icon-img{
   object-fit:contain!important;flex:0 0 42px!important;
 }
 html body.admin-body section#boarding .boarding-row-actions{position:relative!important;z-index:20!important;pointer-events:auto!important}
-html body.admin-body section#boarding .boarding-row-actions button{position:relative!important;z-index:21!important;pointer-events:auto!important;cursor:pointer!important}
+html body.admin-body section#boarding .boarding-row-actions-inner button{position:relative!important;z-index:21!important;pointer-events:auto!important;cursor:pointer!important}
 @media(max-width:760px){html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:340px!important;max-height:340px!important}}
 </style>
 

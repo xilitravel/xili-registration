@@ -2230,11 +2230,11 @@ function renderBoardingLocations() {
         <td><strong>${escapeHTML(name)}</strong></td>
         <td>${escapeHTML(location.address || "—")}</td>
         <td>${escapeHTML(location.description || "—")}</td>
-        <td class="boarding-row-actions">
+        <td class="boarding-row-actions"><div class="boarding-row-actions-inner">
           <span class="boarding-source-badge is-shared">所有行程固定提供</span>
           <button type="button" class="admin-btn admin-btn-light" data-boarding-edit-index="${index}">編輯</button>
           <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(boardingPointKey)}">刪除</button>
-        </td></tr>`;
+        </div></td></tr>`;
     }).join("");
     return;
   }
