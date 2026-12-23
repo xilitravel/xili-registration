@@ -1390,3 +1390,69 @@ html body.home-page .home-stage .hero-memory-card figcaption{
  html body.home-page .home-stage .hero-memory-card-5{grid-column:span 3;grid-row:span 4}
  html body.home-page .home-stage .hero-memory-card-6{grid-column:span 3;grid-row:span 3;margin-top:7px}
 }
+
+/* XILI｜本次修正：頁首維持原粉色、頁尾酒紅、接縫歸零 */
+html body.home-page .site-header,
+html body.inner-page .site-header{
+  background:rgba(255,246,248,.94)!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+}
+html body.home-page .site-header .header-top,
+html body.inner-page .site-header .header-top{background:transparent!important}
+html body.home-page footer.home-footer{
+  background:linear-gradient(115deg,#873b55 0%,#a64f6b 52%,#91445f 100%)!important;
+  margin:0!important;
+  padding:18px 15px 20px!important;
+  border:0!important;
+}
+html body.home-page .home-stage{margin-bottom:0!important;padding-bottom:0!important}
+html body.home-page .home-stage main,
+html body.home-page .home-stage .home-hero{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
+html body.home-page footer.home-footer{position:relative!important;top:-1px!important}
+@media(min-width:901px){
+  html body.home-page .site-header .header-top .actions{
+    width:clamp(148px,11vw,178px)!important;
+    height:112px!important;min-height:112px!important;max-height:112px!important;
+    display:flex!important;flex-direction:column!important;gap:6px!important;
+    justify-content:center!important;align-items:stretch!important;
+    transform:translate(-16px,0)!important;
+    margin:0!important;box-sizing:border-box!important;
+  }
+  html body.home-page .site-header .header-top .actions .action{
+    height:53px!important;min-height:53px!important;max-height:53px!important;
+    flex:0 0 53px!important;box-sizing:border-box!important;
+  }
+}
+/* 相片框改為輕薄霧面相紙感，取消厚重立體邊框與明顯旋轉。 */
+html body.home-page .home-stage .hero-memory-card,
+html body.album-page .album-grid figure{
+  background:rgba(255,255,255,.72)!important;
+  border:1px solid rgba(255,255,255,.95)!important;
+  border-radius:17px!important;
+  padding:5px!important;
+  box-shadow:0 5px 16px rgba(125,61,83,.10)!important;
+  transform:none!important;
+}
+html body.home-page .home-stage .hero-memory-card:nth-child(n),
+html body.album-page .album-grid figure:nth-child(n){transform:none!important}
+html body.home-page .home-stage .hero-memory-card img,
+html body.home-page .home-stage .hero-memory-card video,
+html body.home-page .home-stage .hero-memory-card iframe,
+html body.album-page .album-grid img{
+  border-radius:12px!important;
+}
+html body.home-page .home-stage .hero-memory-card figcaption,
+html body.album-page .album-grid figcaption{
+  color:#805064!important;
+  font-size:13px!important;
+  font-weight:650!important;
+  letter-spacing:.04em!important;
+  min-height:31px!important;
+}
+html body.home-page .home-stage .hero-memory-card:hover,
+html body.album-page .album-grid figure:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 22px rgba(125,61,83,.15)!important;
+}
