@@ -1045,22 +1045,11 @@ body.home-page .home-stage .hero-memory-card iframe{
 }
 
 
-/* XILI FIX｜首頁整個 home-stage 強制使用最新上傳的春日櫻花與霧色山景 */
-html body.home-page .home-stage,
+/* XILI FIX｜使用原始櫻花背景素材，維持原圖比例，不使用首頁截圖 */
 body.home-page .home-stage {
-  background: #fbe8ee url("./home-sakura-gold-sakura-bg.webp") center top / 100% 100% no-repeat !important;
+  background-color: #fbe8ee !important;
   background-image: url("./home-sakura-gold-sakura-bg.webp") !important;
   background-position: center top !important;
-  background-size: 100% 100% !important;
+  background-size: 100% auto !important;
   background-repeat: no-repeat !important;
-}
-@media (max-width: 760px) {
-  html body.home-page .home-stage,
-  body.home-page .home-stage {
-    background: #fbe8ee url("./home-sakura-gold-sakura-bg.webp") center top / 100% 100% no-repeat !important;
-    background-image: url("./home-sakura-gold-sakura-bg.webp") !important;
-    background-position: center top !important;
-    background-size: 100% 100% !important;
-    background-repeat: no-repeat !important;
-  }
 }
