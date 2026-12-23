@@ -1045,11 +1045,13 @@ body.home-page .home-stage .hero-memory-card iframe{
 }
 
 
-/* XILI FIX｜使用原始櫻花背景素材，維持原圖比例，不使用首頁截圖 */
+/* XILI HOMEPAGE｜2026-12-23 使用最新粉彩櫻花山湖背景
+   以視窗寬度等比例縮放，不拉伸、不裁切、不另行放大 */
+html body.home-page .home-stage,
 body.home-page .home-stage {
-  background-color: #fbe8ee !important;
-  background-image: url("./home-sakura-gold-sakura-bg.webp") !important;
+  background-color: #fcebf1 !important;
+  background-image: url("./home-pastel-sakura-lake.webp") !important;
+  background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
-  background-repeat: no-repeat !important;
 }
