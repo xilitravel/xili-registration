@@ -1110,3 +1110,31 @@ html body.home-page footer.home-footer{
   box-shadow:none!important;
   background:#9e4963!important;
 }
+
+
+/* XILI｜使用本次指定的櫻花山湖背景：完整比例顯示，不裁切、不放大 */
+html body.home-page .home-stage,
+body.home-page .home-stage {
+  background-color: #fff2f5 !important;
+  background-image: url("./home-sakura-lake.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: 100% auto !important;
+}
+
+/* 頁尾不再露出突兀的酒紅色條帶，與背景底色柔和銜接 */
+html body.home-page footer.home-footer {
+  display: block !important;
+  position: relative !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  padding: 24px 15px !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #f8e9ee !important;
+  color: #87445b !important;
+}
+html body.home-page footer.home-footer strong,
+html body.home-page footer.home-footer p,
+html body.home-page footer.home-footer small { color: #87445b !important; }
