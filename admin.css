@@ -12804,3 +12804,15 @@ html body.admin-body section#boarding .boarding-row-actions{position:relative!im
 html body.admin-body section#boarding .boarding-row-actions button{position:relative!important;z-index:21!important;pointer-events:auto!important;cursor:pointer!important}
 html body.admin-body section#boarding .section-refresh-head>.admin-page-title>img.admin-page-title-icon,html body.admin-body section#boarding .section-refresh-head>.admin-page-title .boarding-title-inline-icon,html body.admin-body .admin-sidebar .sidebar-icon-img{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;object-fit:contain!important;flex:0 0 42px!important}
 @media(max-width:760px){html body.admin-body section#trips .trip-list-card{height:320px!important;max-height:320px!important}html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{height:320px!important;max-height:320px!important}}
+
+
+/* XILI 2026-12-23｜固定上車地點列表留白與欄位整理 */
+html body.admin-body section#boarding .boarding-editor-hint{display:none!important}
+html body.admin-body section#boarding .boarding-list-heading{padding-right:18px!important}
+html body.admin-body section#boarding .boarding-table-scroll{padding-right:16px!important;box-sizing:border-box!important;overflow-x:auto!important}
+html body.admin-body section#boarding .boarding-admin-table{width:calc(100% - 10px)!important;min-width:700px!important;table-layout:fixed!important}
+html body.admin-body section#boarding .boarding-admin-table th:last-child,
+html body.admin-body section#boarding .boarding-admin-table td.boarding-row-actions{padding-right:26px!important;box-sizing:border-box!important}
+html body.admin-body section#boarding .boarding-row-actions{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding-left:8px!important}
+html body.admin-body section#boarding .boarding-row-actions .boarding-source-badge{margin-right:3px!important}
+html body.admin-body section#boarding .boarding-row-actions button{flex:0 0 auto!important;margin:2px 0!important}

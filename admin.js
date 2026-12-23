@@ -2187,7 +2187,7 @@ function resetBoardingEditor() {
   if (boardingScopeSelect) boardingScopeSelect.value = "shared";
   if (boardingTripSelect) boardingTripSelect.value = "";
   updateBoardingScopeUI();
-  if (boardingFormTitle) boardingFormTitle.textContent = "新增共用上車地點";
+  if (boardingFormTitle) boardingFormTitle.textContent = "新增固定上車地點";
   if (boardingEditorHint) boardingEditorHint.textContent = "所有行程自動提供";
   if (boardingSubmitBtn) boardingSubmitBtn.textContent = "新增共用地點";
   if (boardingCancelEditBtn) boardingCancelEditBtn.hidden = true;
@@ -2202,7 +2202,7 @@ function updateBoardingScopeUI() {
   if (addressGroup) addressGroup.hidden = special;
   if (descriptionGroup) descriptionGroup.hidden = special;
   if (!boardingOriginalName?.value) {
-    if (boardingFormTitle) boardingFormTitle.textContent = special ? "新增單團特殊上車地點" : "新增共用上車地點";
+    if (boardingFormTitle) boardingFormTitle.textContent = special ? "新增單團特殊上車地點" : "新增固定上車地點";
     if (boardingEditorHint) boardingEditorHint.textContent = special ? "僅指定行程使用" : "所有行程自動提供";
     if (boardingSubmitBtn) boardingSubmitBtn.textContent = special ? "新增特殊地點" : "新增共用地點";
   }
@@ -2217,7 +2217,7 @@ function renderBoardingLocations() {
   const shared = Array.isArray(boardingData) ? boardingData : [];
   if (scope === "shared") {
     if (count) count.textContent = `${shared.length} 個共用地點`;
-    if (title) title.textContent = "全站共用上車地點";
+    if (title) title.textContent = "固定上車地點";
     if (!shared.length) {
       tbody.innerHTML = '<tr><td colspan="4" class="empty-data">目前沒有共用地點，請從左側新增；新增後所有行程都能使用。</td></tr>';
       return;
@@ -2231,7 +2231,7 @@ function renderBoardingLocations() {
         <td>${escapeHTML(location.address || "—")}</td>
         <td>${escapeHTML(location.description || "—")}</td>
         <td class="boarding-row-actions">
-          <span class="boarding-source-badge is-shared">所有行程共用</span>
+          <span class="boarding-source-badge is-shared">所有行程固定提供</span>
           <button type="button" class="admin-btn admin-btn-light" data-boarding-edit-index="${index}">編輯</button>
           <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(boardingPointKey)}">刪除</button>
         </td></tr>`;
@@ -2247,7 +2247,7 @@ function renderBoardingLocations() {
       <td><strong>${escapeHTML(location.name || location.location || location.id || "")}</strong></td>
       <td>${escapeHTML(location.address || "—")}</td>
       <td>${escapeHTML(location.description || "—")}</td>
-      <td><span class="boarding-source-badge is-shared">所有行程共用</span></td></tr>`).join("");
+      <td><span class="boarding-source-badge is-shared">所有行程固定提供</span></td></tr>`).join("");
     tbody.innerHTML = rows || '<tr><td colspan="4" class="empty-data">請選擇行程，查看該團可用的共用地點與特殊地點。</td></tr>';
     return;
   }
@@ -2260,7 +2260,7 @@ function renderBoardingLocations() {
     <td><strong>${escapeHTML(location.name || location.location || location.id || "")}</strong></td>
     <td>${escapeHTML(location.address || "—")}</td>
     <td>${escapeHTML(location.description || "—")}</td>
-    <td><span class="boarding-source-badge is-shared">所有行程共用</span></td></tr>`).join("");
+    <td><span class="boarding-source-badge is-shared">所有行程固定提供</span></td></tr>`).join("");
   const customRows = customOnly.map(point => {
     const index = custom.findIndex(item => String(item).trim() === String(point).trim());
     return `<tr>
@@ -2270,7 +2270,7 @@ function renderBoardingLocations() {
         <button type="button" class="admin-btn admin-btn-danger" data-trip-boarding-delete="${index}">刪除</button>
       </td></tr>`;
   }).join("");
-  tbody.innerHTML = sharedRows + customRows || '<tr><td colspan="4" class="empty-data">目前沒有可用上車地點；可先切回全站共用新增常用地點。</td></tr>';
+  tbody.innerHTML = sharedRows + customRows || '<tr><td colspan="4" class="empty-data">目前沒有可用上車地點；可先切回固定上車地點新增常用地點。</td></tr>';
 }
 async function persistSelectedTripBoardingPoints(nextPoints) {
   const selected = getSelectedBoardingTrip();
@@ -2299,7 +2299,7 @@ function editSharedBoardingLocation(idOrLocation) {
   document.getElementById("boardingAddress").value = location.address || "";
   document.getElementById("boardingDescription").value = location.description || "";
   boardingOriginalName.value = location.name || "";
-  boardingFormTitle.textContent = "編輯全站共用上車地點";
+  boardingFormTitle.textContent = "編輯固定上車地點";
   boardingEditorHint.textContent = "修改後同步更新既有使用資料";
   boardingSubmitBtn.textContent = "儲存共用地點";
   boardingCancelEditBtn.hidden = false;
@@ -2379,7 +2379,7 @@ boardingForm?.addEventListener("submit", async event => {
         alert("這個特殊上車地點已存在於本團。"); return;
       }
       if (boardingData.some(point => String(point.name || point.id || "").trim() === name)) {
-        alert("這個地點已經是全站共用上車點，不需要再新增一次。"); return;
+        alert("這個地點已經是固定上車點，不需要再新增一次。"); return;
       }
       if (oldIndex >= 0) points[oldIndex] = name; else points.push(name);
       await persistSelectedTripBoardingPoints(points);
@@ -2414,7 +2414,7 @@ document.addEventListener("click", async event => {
     const key = String(sharedDelete.dataset.boardingDelete || "").replace(/\s+/g, " ").trim();
     const location = boardingData.find(item => [item.id, item.name, item.location].some(value => String(value || "").replace(/\s+/g, " ").trim() === key));
     const name = location?.name || key;
-    if (!confirm(`確定刪除全站共用上車地點「${name}」？\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
+    if (!confirm(`確定刪除固定上車地點「${name}」？\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
     try {
       await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
       await loadBoardingLocations();
