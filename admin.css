@@ -12715,3 +12715,35 @@ html body.admin-body section#boarding .boarding-admin-table th:nth-child(4),
 html body.admin-body section#boarding .boarding-admin-table td:nth-child(4) { width:28% !important; }
 html body.admin-body section#boarding .boarding-row-actions { white-space:nowrap !important; }
 html body.admin-body section#boarding .boarding-row-actions button { margin:3px 2px !important; }
+
+
+/* XILI 2026-12-23｜行程管理列表：底部停在人物腳部上方，刪除鈕不貼右邊 */
+html body.admin-body section#trips .trip-list-card{
+  height:390px!important;min-height:0!important;max-height:390px!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{
+  display:block!important;position:relative!important;
+  height:390px!important;min-height:0!important;max-height:390px!important;
+  overflow-y:auto!important;overflow-x:auto!important;
+  box-sizing:border-box!important;padding-right:16px!important;
+  scrollbar-gutter:stable!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{
+  width:calc(100% - 12px)!important;min-width:980px!important;
+  box-sizing:border-box!important;table-layout:fixed!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table thead th:last-child{
+  padding-right:28px!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table tbody td.trip-actions-cell{
+  padding-left:8px!important;padding-right:28px!important;
+  white-space:nowrap!important;box-sizing:border-box!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table tbody td.trip-actions-cell .admin-btn{
+  margin-left:3px!important;margin-right:3px!important;
+}
+@media(max-width:760px){
+  html body.admin-body section#trips .trip-list-card{height:360px!important;max-height:360px!important}
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:360px!important;max-height:360px!important;padding-right:10px!important}
+}
