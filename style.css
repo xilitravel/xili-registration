@@ -1050,7 +1050,7 @@ body.home-page .home-stage .hero-memory-card iframe{
 html body.home-page .home-stage,
 body.home-page .home-stage {
   background-color: #fcecf2 !important;
-  background-image: url("./home-dreamy-sakura-lakeside.webp") !important;
+  background-image: url("./home-background.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
@@ -1060,7 +1060,7 @@ body.home-page .home-stage {
 /* XILI 2026-12-23 final homepage correction: no duplicated brand title, no oversized blank gap, full background image */
 html body.home-page .home-stage{
   background-color:#fcecf2!important;
-  background-image:url("./home-dreamy-sakura-lakeside.webp")!important;
+  background-image:url("./home-background.webp")!important;
   background-repeat:no-repeat!important;
   background-position:center top!important;
   background-size:100% auto!important;
@@ -1116,7 +1116,7 @@ html body.home-page footer.home-footer{
 html body.home-page .home-stage,
 body.home-page .home-stage {
   background-color: #fff2f5 !important;
-  background-image: url("./home-sakura-lake.webp") !important;
+  background-image: url("./home-background.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
@@ -1142,7 +1142,7 @@ html body.home-page footer.home-footer small { color: #87445b !important; }
 /* XILI｜最新指定背景與縮短酒紅頁尾 */
 html body.home-page .home-stage {
  background-color:#fff2f5!important;
- background-image:url("./home-sakura-lake.webp")!important;
+ background-image:url("./home-background.webp")!important;
  background-repeat:no-repeat!important;
  background-position:center top!important;
  background-size:100% auto!important;
@@ -1287,3 +1287,24 @@ html body.home-page .site-header .header-top{margin-bottom:0!important}
 html body.home-page .home-stage{margin-top:-1px!important;padding-top:0!important;border-top:0!important;transform:translateY(-1px)}
 html body.home-page .home-stage .home-hero{margin-top:0!important;padding-top:0!important;border-top:0!important}
 html body.home-page .site-header,.html body.home-page .home-stage{background-position:center top!important}
+
+
+/* XILI 2026-12-23: use the supplied spring lake artwork as the actual page background. */
+html, body.home-page {
+  min-height: 100%;
+  margin: 0 !important;
+  background-color: #fff2f5 !important;
+  background-image: url("./home-background.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: 100% auto !important;
+}
+html body.home-page .home-stage { background: transparent !important; }
+html body.home-page footer.home-footer {
+  margin-top: 0 !important;
+  background: transparent !important;
+  color: #87445b !important;
+}
+html body.home-page footer.home-footer strong,
+html body.home-page footer.home-footer p,
+html body.home-page footer.home-footer small { color: #87445b !important; }
