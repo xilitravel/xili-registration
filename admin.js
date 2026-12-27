@@ -1560,10 +1560,7 @@ tripForm.addEventListener("submit", async event => {
 
     // 每團獨立設定；欄位留白代表清空本團上車地點，不沿用舊資料或其他團資料。
     boardingPoints:
-      document.getElementById("tripBoardingPoints").value
-        .split("\n")
-        .map(item => item.trim())
-        .filter(Boolean),
+      (document.getElementById("tripBoardingPoints")?.value || "").split("\n").map(item => item.trim()).filter(Boolean),
 
     notes:
       document.getElementById("tripNotes")
@@ -1995,9 +1992,7 @@ function editTrip(id) {
       .join("\n");
 
 
-  document.getElementById("tripBoardingPoints")
-    .value = (Array.isArray(trip.boardingPoints) ? trip.boardingPoints : [])
-      .join("\n");
+  if (document.getElementById("tripBoardingPoints")) document.getElementById("tripBoardingPoints").value = (Array.isArray(trip.boardingPoints) ? trip.boardingPoints : []).join("\n");
 
 
   document.getElementById("tripNotes")
@@ -2230,11 +2225,11 @@ function renderBoardingLocations() {
         <td><strong>${escapeHTML(name)}</strong></td>
         <td>${escapeHTML(location.address || "—")}</td>
         <td>${escapeHTML(location.description || "—")}</td>
-        <td class="boarding-row-actions"><div class="boarding-row-actions-inner">
+        <td class="boarding-row-actions">
           <span class="boarding-source-badge is-shared">所有行程固定提供</span>
           <button type="button" class="admin-btn admin-btn-light" data-boarding-edit-index="${index}">編輯</button>
           <button type="button" class="admin-btn admin-btn-danger" data-boarding-delete="${escapeHTML(boardingPointKey)}">刪除</button>
-        </div></td></tr>`;
+        </td></tr>`;
     }).join("");
     return;
   }

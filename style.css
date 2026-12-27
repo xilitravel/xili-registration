@@ -1456,3 +1456,13 @@ html body.album-page .album-grid figure:hover{
   transform:translateY(-3px)!important;
   box-shadow:0 10px 22px rgba(125,61,83,.15)!important;
 }
+
+
+/* XILI 2026-12-27: stage-only background boundary, seamless footer join */
+html body.home-page .home-stage{background-color:#f8e9ed!important;background-clip:padding-box!important;margin:0!important;padding-bottom:0!important;border:0!important}
+html body.home-page footer.home-footer{margin-top:0!important;top:0!important;transform:none!important;border-top:0!important;background:#74283d!important}
+html body.home-page .home-stage .home-hero{margin-bottom:0!important;border-bottom:0!important}
+/* refined floating photo frames */
+html body.home-page .home-stage .hero-memory-card{border:1px solid rgba(255,255,255,.98)!important;border-radius:7px 24px 8px 24px!important;padding:9px!important;background:linear-gradient(145deg,#fff,#fff4f7)!important;box-shadow:0 0 0 1px rgba(220,171,188,.82),0 14px 30px rgba(120,54,78,.2)!important}
+html body.home-page .home-stage .hero-memory-card:before{content:"";position:absolute;inset:4px;border:1px solid rgba(210,159,177,.62);border-radius:4px 19px 5px 19px;pointer-events:none;z-index:2}
+html body.home-page .home-stage .hero-memory-card figcaption{position:relative;z-index:3;text-align:center;letter-spacing:1px;color:#81536a!important}

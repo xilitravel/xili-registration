@@ -1435,15 +1435,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
                 ></textarea>
               </div>
 
-              <div class="admin-form-group full-width">
-                <label for="tripBoardingPoints">本團上車地點（僅此行程使用）</label>
-                <p class="admin-help">每個地點請分行輸入；不同團可設定不同上車地點，留白代表本團不提供選項。此設定只會套用到目前這個行程。</p>
-                <textarea
-                  id="tripBoardingPoints"
-                  rows="3"
-                  placeholder="每個上車地點請用換行分隔"
-                ></textarea>
-              </div>
+              <textarea id="tripBoardingPoints" hidden aria-hidden="true" tabindex="-1"></textarea>
 
               <div class="admin-form-group full-width">
                 <label for="tripNotes">注意事項</label>

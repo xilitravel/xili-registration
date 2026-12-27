@@ -5,20 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261223-footer-cta-frame6">
-  <style id="xili-header-actions-stacked-v1">
-    /* LINE 諮詢與立即報名上下排列，兩顆按鈕總高度對齊旁邊導覽圖鈕 */
-    @media (min-width: 901px) {
-      .header-top .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:6px!important;height:104px!important;min-height:104px!important;max-height:104px!important;transform:translateY(16px)!important;width:clamp(148px,11vw,178px)!important;min-width:0!important;}
-      .header-top .actions .action{display:flex!important;flex:1 1 0!important;width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;padding:5px 10px!important;gap:7px!important;font-size:clamp(12px,.9vw,15px)!important;line-height:1.15!important;border-radius:15px!important;}
-      .header-top .actions .action-icon{width:22px!important;height:22px!important;flex:0 0 22px!important;}
-      .header-top .actions .action-arrow{font-size:19px!important;}
-    }
-    @media (max-width:900px){
-      .header-top .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;}
-      .header-top .actions .action{min-height:34px!important;padding:5px 8px!important;}
-    }
-  </style>
+  <link rel="stylesheet" href="style.css?v=20261227-final7">
+  
 
 <style id="xili-nav-active-v1">
 .nav a{display:block;position:relative;transition:transform .18s ease,filter .18s ease; border-radius:18px}
@@ -42,6 +30,22 @@ html body.home-page footer.home-footer{display:block!important;margin:0!importan
 html body.home-page .home-stage,.home-page main,.home-page .home-hero{background-color:transparent!important}
 @media(min-width:901px){html body.home-page .header-top .actions{height:104px!important;transform:translateY(16px)!important}}
 </style>
+
+<style id="xili-cta-nav-precise-align-20261227">
+@media(min-width:901px){
+ html body.home-page .site-header .header-top{align-items:center!important}
+ html body.home-page .site-header .header-top .actions{height:var(--xili-nav-action-height,104px)!important;min-height:var(--xili-nav-action-height,104px)!important;max-height:var(--xili-nav-action-height,104px)!important;display:flex!important;flex-direction:column!important;gap:6px!important;justify-content:stretch!important;align-items:stretch!important;transform:none!important;box-sizing:border-box!important;width:clamp(148px,11vw,178px)!important}
+ html body.home-page .site-header .header-top .actions .action{height:auto!important;min-height:0!important;max-height:none!important;flex:1 1 0!important;box-sizing:border-box!important;padding:5px 10px!important}
+}
+@media(max-width:900px){html body.home-page .site-header .header-top .actions{display:flex!important;flex-direction:column!important;gap:5px!important;align-items:stretch!important}}
+/* 主視覺背景只屬於首頁主舞台；頁尾緊接舞台，不延伸背景也不留白縫 */
+html body.home-page .home-stage{margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;background-color:#f8e9ed!important}
+html body.home-page .home-stage main,html body.home-page .home-stage .home-hero{margin:0!important;padding-bottom:0!important;border-bottom:0!important}
+html body.home-page footer.home-footer{margin:0!important;position:relative!important;top:0!important;transform:none!important;border:0!important;background:#74283d!important}
+</style>
+<script id="xili-cta-measure-nav-20261227">
+(()=>{const apply=()=>{if(innerWidth<901)return;const nav=document.querySelector('.site-header .nav a img');const actions=document.querySelector('.site-header .header-top .actions');if(!nav||!actions)return;const h=Math.round(nav.getBoundingClientRect().height);if(h>0)actions.style.setProperty('--xili-nav-action-height',h+'px');};addEventListener('load',apply);addEventListener('resize',apply);if(document.fonts?.ready)document.fonts.ready.then(apply);new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});})();
+</script>
 </head>
 <body class="home-page">
 <script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
@@ -137,11 +141,4 @@ html body.home-page .home-stage,.home-page main,.home-page .home-hero{background
 </body>
 </html>
 
-<style id="xili-home-final-cta-and-footer-seam-20261223">
-@media(min-width:901px){
- html body.home-page .site-header .header-top .actions{height:112px!important;min-height:112px!important;max-height:112px!important;display:flex!important;flex-direction:column!important;gap:6px!important;justify-content:stretch!important;align-items:stretch!important;transform:translateY(12px)!important;box-sizing:border-box!important}
- html body.home-page .site-header .header-top .actions .action{height:53px!important;min-height:53px!important;max-height:53px!important;flex:0 0 53px!important;box-sizing:border-box!important}
-}
-html body.home-page .home-stage{margin:0!important;padding-bottom:0!important;border-bottom:0!important;display:flow-root!important}
-html body.home-page footer.home-footer{display:block!important;margin:0!important;margin-top:-1px!important;padding-top:13px!important;border-top:0!important;position:relative!important;top:0!important;transform:none!important}
-</style>
+
