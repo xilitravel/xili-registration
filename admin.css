@@ -12839,3 +12839,10 @@ html body.admin-body section#boarding .boarding-row-actions{display:flex!importa
 html body.admin-body section#boarding .boarding-row-actions .boarding-source-badge{flex:0 0 auto!important;margin:0 3px 0 0!important}
 html body.admin-body section#boarding .boarding-row-actions button{flex:0 0 auto!important;margin:0!important}
 @media(max-width:1050px){html body.admin-body section#boarding .boarding-manager-layout.xili-trip-boarding-layout{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* XILI 2026-12-28 hotfix：行程管理表格高度收斂，避免底部超出左側人物視覺範圍 */
+@media (min-width: 761px){
+ html body.admin-body section#trips .trip-list-card{height:300px!important;min-height:300px!important;max-height:300px!important;overflow:hidden!important}
+ html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{height:300px!important;min-height:0!important;max-height:300px!important;overflow:auto!important}
+}

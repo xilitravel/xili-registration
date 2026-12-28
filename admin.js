@@ -294,20 +294,25 @@ async function loadAllData() {
 
   let timeoutId;
   try {
-    // 四組資料彼此獨立，平行讀取，避免一個 API 等待完才開始下一個。
-    const loadingTask = (async () => {
-      await Promise.all([
-        loadTrips(),
-        loadBoardingLocations(),
-        loadRegistrations(),
-        loadPayments()
-      ]);
-      // 行程資料完成後再次填入上車地點管理的選團下拉選單，避免初次載入時序造成空白。
-      renderBoardingTripOptions(true);
-      await refreshTripRegistrationCountsInBackground(true);
-      updateDashboard();
-      populateTripFilters();
-    })();
+    // 四組資料分開回報：單一 API 失敗時，其他成功資料仍會更新，並指出失敗項目。
+    const jobs = [
+      ["行程資料", loadTrips],
+      ["上車地點", loadBoardingLocations],
+      ["報名資料", loadRegistrations],
+      ["繳費資料", loadPayments]
+    ];
+    const settled = await Promise.allSettled(jobs.map(([, loader]) => loader()));
+    const failed = settled.flatMap((result, index) =>
+      result.status === "rejected"
+        ? [`${jobs[index][0]}：${result.reason?.message || "讀取失敗"}`]
+        : []
+    );
+    // 即使部分資料源失敗，仍更新已成功載入的畫面與篩選器。
+    renderBoardingTripOptions(true);
+    updateDashboard();
+    populateTripFilters();
+    if (failed.length) throw new Error("部分資料未能更新：\n" + failed.join("\n"));
+    await refreshTripRegistrationCountsInBackground(true);
 
     // 避免 API 或網路沒有回應時，畫面永遠停留在載入中。
     await Promise.race([
