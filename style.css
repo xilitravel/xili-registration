@@ -1466,3 +1466,11 @@ html body.home-page .home-stage .home-hero{margin-bottom:0!important;border-bott
 html body.home-page .home-stage .hero-memory-card{border:1px solid rgba(255,255,255,.98)!important;border-radius:7px 24px 8px 24px!important;padding:9px!important;background:linear-gradient(145deg,#fff,#fff4f7)!important;box-shadow:0 0 0 1px rgba(220,171,188,.82),0 14px 30px rgba(120,54,78,.2)!important}
 html body.home-page .home-stage .hero-memory-card:before{content:"";position:absolute;inset:4px;border:1px solid rgba(210,159,177,.62);border-radius:4px 19px 5px 19px;pointer-events:none;z-index:2}
 html body.home-page .home-stage .hero-memory-card figcaption{position:relative;z-index:3;text-align:center;letter-spacing:1px;color:#81536a!important}
+
+
+/* XILI 2026-12-28｜首頁主視覺與頁尾無白縫：背景仍只屬於主舞台 */
+html body.home-page .home-stage{display:flow-root!important;margin:0!important;padding-bottom:0!important;border:0!important;transform:none!important}
+html body.home-page .home-stage>main{margin-bottom:0!important;padding-bottom:0!important}
+html body.home-page footer.home-footer{position:relative!important;z-index:4!important;margin-top:-2px!important;top:0!important;border:0!important;outline:0!important}
+html body.home-page .site-header .header-top .actions{outline:0!important;border:0!important;box-shadow:none!important}
+html body.home-page .site-header .header-top .actions .action{outline:none!important}

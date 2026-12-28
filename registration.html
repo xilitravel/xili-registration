@@ -67,6 +67,28 @@
 @media(max-width:560px){#seatMap .registration-fleet-grid.seat-layout-grid{grid-template-rows:repeat(14,34px)!important;gap:3px!important}#seatMap .registration-fleet-grid.seat-layout-grid .fleet-seat{height:34px!important;min-height:34px!important;font-size:11px!important}}
 </style>
 
+
+<style id="xili-registration-trip-cards-20261228">
+/* 報名行程卡：以柔霧底色、細緻邊線與清楚資訊層級取代擁擠的平面卡片 */
+#tripList,.trip-list,.trips-container{gap:18px!important}
+#tripList .trip-card,.trip-list .trip-card,.trips-container .trip-card,.trip-option-card{position:relative!important;overflow:hidden!important;border:1px solid #ead0d9!important;border-radius:20px!important;background:linear-gradient(135deg,#fffdfd 0%,#fff6f8 58%,#f9edf1 100%)!important;box-shadow:0 8px 24px rgba(121,64,84,.09)!important;padding:18px!important;transition:transform .2s ease,box-shadow .2s ease!important}
+#tripList .trip-card:before,.trip-list .trip-card:before,.trips-container .trip-card:before,.trip-option-card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#d99aaf,#b8758d)!important}
+#tripList .trip-card:hover,.trip-list .trip-card:hover,.trips-container .trip-card:hover,.trip-option-card:hover{transform:translateY(-3px)!important;box-shadow:0 13px 28px rgba(121,64,84,.14)!important}
+#tripList .trip-card img,.trip-list .trip-card img,.trips-container .trip-card img{border-radius:14px!important;object-fit:cover!important}
+#tripList .trip-card h3,.trip-list .trip-card h3,.trips-container .trip-card h3,.trip-option-card h3{color:#754257!important;line-height:1.45!important;letter-spacing:.03em!important}
+#tripList .trip-card button,.trip-list .trip-card button,.trips-container .trip-card button,.trip-option-card button{border-radius:999px!important}
+@media(max-width:680px){#tripList .trip-card,.trip-list .trip-card,.trips-container .trip-card,.trip-option-card{padding:13px!important;border-radius:16px!important}}
+</style>
+<style id="xili-registration-selected-trip-20261228">
+/* 報名頁目前選定行程：海報與資訊分區呈現，避免文字擠成一團 */
+.selected-trip-card{position:relative!important;display:grid!important;grid-template-columns:minmax(180px,34%) minmax(0,1fr)!important;align-items:center!important;gap:8px 22px!important;padding:22px!important;margin:14px 0 24px!important;border:1px solid #e8cbd5!important;border-radius:22px!important;background:linear-gradient(135deg,#fffefd 0%,#fff6f8 62%,#f8e9ef 100%)!important;box-shadow:0 10px 28px rgba(117,63,83,.10)!important;overflow:hidden!important}
+.selected-trip-card:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 8px 8px 0;background:linear-gradient(180deg,#e3a8bb,#ad6a82)!important}
+.selected-trip-card .selected-trip-poster{grid-column:1;grid-row:1 / span 6;width:100%!important;max-height:250px!important;object-fit:cover!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(93,54,68,.13)!important}
+.selected-trip-card h3{grid-column:2!important;margin:0 0 5px!important;color:#754257!important;font-size:clamp(20px,2vw,27px)!important;line-height:1.45!important}
+.selected-trip-card p{grid-column:2!important;margin:3px 0!important;padding:8px 11px!important;border-radius:10px!important;background:rgba(255,255,255,.68)!important;color:#65515a!important;line-height:1.55!important}
+@media(max-width:650px){.selected-trip-card{grid-template-columns:1fr!important;gap:8px!important;padding:15px!important}.selected-trip-card .selected-trip-poster{grid-column:1;grid-row:auto;max-height:210px!important}.selected-trip-card h3,.selected-trip-card p{grid-column:1!important}}
+</style>
+
 </head>
 
 

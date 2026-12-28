@@ -368,7 +368,7 @@ async function getSharedBoardingPoints_() {
             script.onerror = () => { cleanup(); resolve([]); };
             document.head.appendChild(script);
         }).catch(error => {
-            console.warn("共用上車地點讀取失敗，先顯示本團特殊地點：", error);
+            console.warn("共用上車地點讀取失敗，改用內建固定上車地點：", error);
             return [];
         });
     }
@@ -378,7 +378,10 @@ async function getSharedBoardingPoints_() {
 async function syncSelectedTripBoardingPoints_() {
     const shared = await getSharedBoardingPoints_();
     const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
-    boardingPointsList = [...new Set([...shared, ...tripPoints]
+    const defaults = ["虎尾寮", "永康", "新營", "歸仁", "關廟", "佳里", "學甲", "西港"];
+    // API 回傳空陣列時仍顯示全站固定地點，避免報名頁整組消失。
+    const sharedPoints = shared.length ? shared : defaults;
+    boardingPointsList = [...new Set([...sharedPoints, ...tripPoints]
         .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
         .filter(Boolean))];
     boardingPointsReady = true;
@@ -1138,13 +1141,6 @@ function renderTravelers() {
 
             </div>
 
-
-            <p class="boarding-hint">
-
-                💡 第二上車地點不需要選擇時，
-                請直接留空即可。
-
-            </p>
 
         `;
 
