@@ -375,15 +375,24 @@ async function getSharedBoardingPoints_() {
     return sharedBoardingPointsPromise;
 }
 
+function normalizeBoardingPointName_(point) {
+    if (point == null) return "";
+    if (typeof point === "string" || typeof point === "number") return String(point).replace(/\s+/g, " ").trim();
+    if (typeof point === "object") {
+        const value = point.name ?? point.pointName ?? point.boardingPoint ?? point.title ?? point.label ?? point.value ?? "";
+        return String(value).replace(/\s+/g, " ").trim();
+    }
+    return "";
+}
+
 async function syncSelectedTripBoardingPoints_() {
     const shared = await getSharedBoardingPoints_();
     const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
     const defaults = ["虎尾寮", "永康", "新營", "歸仁", "關廟", "佳里", "學甲", "西港"];
-    // API 回傳空陣列時仍顯示全站固定地點，避免報名頁整組消失。
-    const sharedPoints = shared.length ? shared : defaults;
-    boardingPointsList = [...new Set([...sharedPoints, ...tripPoints]
-        .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
-        .filter(Boolean))];
+    // 固定地點與本團額外地點分別正規化後合併，支援 API 回傳字串或物件格式。
+    const sharedPoints = (shared.length ? shared : defaults).map(normalizeBoardingPointName_);
+    const extraPoints = tripPoints.map(normalizeBoardingPointName_);
+    boardingPointsList = [...new Set([...sharedPoints, ...extraPoints].filter(Boolean))];
     boardingPointsReady = true;
     if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) renderTravelers();
 }

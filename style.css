@@ -1474,3 +1474,34 @@ html body.home-page .home-stage>main{margin-bottom:0!important;padding-bottom:0!
 html body.home-page footer.home-footer{position:relative!important;z-index:4!important;margin-top:-2px!important;top:0!important;border:0!important;outline:0!important}
 html body.home-page .site-header .header-top .actions{outline:0!important;border:0!important;box-shadow:none!important}
 html body.home-page .site-header .header-top .actions .action{outline:none!important}
+
+
+/* XILI 2026-12-28｜首頁文字層次、行動按鈕去除多餘黃框、主舞台與頁尾無縫銜接 */
+html body.home-page .home-stage{display:flow-root!important;margin:0!important;padding:0!important;border:0!important;background-color:#f8e9ed!important;overflow:hidden!important}
+html body.home-page .home-stage>main{margin:0!important;padding:0!important;border:0!important}
+html body.home-page .home-stage .home-hero{margin:0!important;padding-bottom:0!important;border:0!important}
+html body.home-page footer.home-footer{margin:0!important;top:0!important;transform:none!important;border:0!important;outline:0!important}
+html body.home-page .site-header .header-top .actions,
+html body.home-page .site-header .header-top .actions .action,
+html body.home-page .site-header .header-top .actions .action:focus,
+html body.home-page .site-header .header-top .actions .action:focus-visible{outline:0!important;border-color:transparent!important;box-shadow:none!important}
+html body.home-page .site-header .header-top .actions .action{border:1px solid rgba(255,255,255,.36)!important;min-width:0!important}
+html body.home-page .home-stage .hero-kicker{color:#76505a!important;text-shadow:0 1px 0 rgba(255,255,255,.7)!important;font-weight:750!important}
+html body.home-page .home-stage .hero-description{color:#8b3f55!important;text-shadow:0 1px 0 rgba(255,255,255,.72)!important;font-weight:750!important}
+html body.home-page .home-stage .hero-subkicker{color:#80616b!important;text-shadow:0 1px 0 rgba(255,255,255,.75)!important;font-weight:650!important}
+html body.home-page .home-stage .hero-bottom-note{color:#80606a!important;text-shadow:0 1px 0 rgba(255,255,255,.8)!important}
+html body.home-page .home-stage .hero-title-img{filter:drop-shadow(0 2px 1px rgba(255,255,255,.45))!important}
+@media(max-width:760px){
+ html body.home-page .site-header .header-top{align-items:center!important;gap:8px!important}
+ html body.home-page .site-header .header-top .actions{width:clamp(112px,31vw,150px)!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;gap:5px!important;flex:0 0 auto!important}
+ html body.home-page .site-header .header-top .actions .action{width:100%!important;min-height:38px!important;padding:6px 8px!important;border-radius:12px!important;gap:5px!important;font-size:12px!important;white-space:nowrap!important}
+ html body.home-page .site-header .header-top .actions .action-icon{width:19px!important;height:19px!important;flex:0 0 19px!important}
+ html body.home-page .site-header .header-top .actions .action-arrow{display:none!important}
+ html body.home-page .home-stage .hero-kicker{letter-spacing:1.5px!important;line-height:1.55!important}
+ html body.home-page .home-stage .hero-description{letter-spacing:1px!important;line-height:1.6!important}
+}
+
+/* LINE 內建瀏覽器：避免標頭、按鈕與行程內容被縮放或超出畫面 */
+html.xili-line-webview,html.xili-line-webview body{width:100%!important;max-width:100%!important;overflow-x:hidden!important;-webkit-text-size-adjust:100%!important}
+html.xili-line-webview .site-header,html.xili-line-webview .header-top,html.xili-line-webview .nav-wrap,html.xili-line-webview main,html.xili-line-webview footer{max-width:100%!important;box-sizing:border-box!important}
+@media(max-width:760px){html.xili-line-webview .header-top{flex-wrap:nowrap!important}html.xili-line-webview .brand{max-width:min(46vw,210px)!important;height:auto!important}html.xili-line-webview .nav-wrap{overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}}

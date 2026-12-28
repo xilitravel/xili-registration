@@ -1203,3 +1203,16 @@
 </body>
 
 </html>
+<style id="xili-20261228-trip-choice-redesign">
+/* 報名行程卡：資訊分層、圖片比例穩定、操作按鈕醒目且易點選。 */
+.trip-list.trip-card-grid{display:grid!important;grid-template-columns:1fr!important;gap:20px!important;align-items:stretch!important}
+.trip-card{display:grid!important;grid-template-columns:minmax(250px,34%) minmax(0,1fr)!important;align-items:stretch!important;min-height:245px!important;overflow:hidden!important;border:1px solid #ead3dc!important;border-radius:22px!important;background:linear-gradient(135deg,#fff 0%,#fff9fb 100%)!important;box-shadow:0 8px 24px rgba(112,61,80,.10)!important}
+.trip-photo{min-height:245px!important;height:100%!important;overflow:hidden!important}
+.trip-photo img{height:100%!important;min-height:245px!important;object-fit:cover!important}
+.trip-content{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding:22px 26px!important;min-width:0!important}
+.trip-content .trip-tag{margin:0 0 2px!important;padding:5px 12px!important;border-radius:20px!important;background:#f7e5eb!important;color:#91445f!important;font-weight:800!important}
+.trip-content .trip-title{margin:0!important;color:#71364e!important;font-size:clamp(20px,2vw,27px)!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+.trip-content .trip-info,.trip-content .trip-meta,.trip-content .trip-details{display:flex!important;flex-wrap:wrap!important;gap:8px 18px!important;width:100%!important;color:#705963!important;line-height:1.65!important}
+.trip-content .trip-button,.trip-content .registration-button{align-self:flex-end!important;margin-top:auto!important;min-width:150px!important;min-height:46px!important;padding:11px 22px!important;border-radius:24px!important;background:linear-gradient(135deg,#a94a66,#81334e)!important;color:#fff!important;font-weight:800!important;box-shadow:0 5px 12px rgba(129,51,78,.2)!important}
+@media(max-width:720px){.trip-list.trip-card-grid{gap:15px!important}.trip-card{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}.trip-photo{height:190px!important;min-height:190px!important}.trip-photo img{height:190px!important;min-height:190px!important}.trip-content{padding:16px!important;gap:9px!important}.trip-content .trip-title{font-size:21px!important}.trip-content .trip-button,.trip-content .registration-button{align-self:stretch!important;width:100%!important;min-width:0!important;margin-top:7px!important}.trip-content .trip-info,.trip-content .trip-meta,.trip-content .trip-details{gap:6px 12px!important}}
+</style>

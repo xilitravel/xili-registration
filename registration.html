@@ -714,3 +714,17 @@
 </body>
 
 </html>
+<style id="xili-20261228-registration-mobile-boarding-refresh">
+/* 上車地點選項清楚分組，手機版可自然換行，不擠壓或橫向溢出。 */
+#boardingContainer .traveler-card{min-width:0!important}
+#boardingContainer .xili-boarding-choice{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important;max-width:100%!important}
+#boardingContainer .xili-boarding-choice .xili-choice-btn{min-height:42px!important;padding:9px 16px!important;border:1px solid #ead9df!important;border-radius:24px!important;background:linear-gradient(180deg,#fff,#fff8fa)!important;color:#654b55!important;box-shadow:0 2px 6px rgba(103,67,79,.08)!important;font-weight:700!important;white-space:normal!important;max-width:100%!important}
+#boardingContainer .xili-boarding-choice .xili-choice-btn[aria-pressed="true"],#boardingContainer .xili-boarding-choice .xili-choice-btn.active{background:linear-gradient(135deg,#a84a66,#81344e)!important;color:#fff!important;border-color:#a84a66!important}
+@media(max-width:600px){
+ body{overflow-x:hidden!important}
+ .container,.card,.traveler-card,#boardingContainer{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .xili-boarding-choice{gap:7px!important}
+ .xili-boarding-choice .xili-choice-btn{flex:0 1 auto!important;min-width:0!important;min-height:40px!important;padding:8px 12px!important;font-size:14px!important}
+ input,select,textarea{max-width:100%!important;box-sizing:border-box!important}
+}
+</style>

@@ -5278,3 +5278,9 @@ html body.admin-body section#boarding .section-refresh-head h2.admin-page-title{
 
 </body>
 </html>
+<style id="xili-20261228-trip-table-foot-boundary">
+/* 行程管理列表高度收短，底線不超過左側人物腳部；資料仍在表格內捲動。 */
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:310px!important;min-height:0!important;max-height:310px!important;overflow-y:auto!important;overflow-x:auto!important;padding-bottom:0!important;margin-bottom:0!important;box-sizing:border-box!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table{height:auto!important;margin-bottom:0!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card > .trip-table-wrapper{height:300px!important;max-height:300px!important}}
+</style>

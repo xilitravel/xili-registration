@@ -5,6 +5,16 @@
 .album-grid figure:hover{z-index:4;transform:translateY(-5px) rotate(0) scale(1.015);box-shadow:0 0 0 1px #d9aaba,0 18px 34px #8b42652b}.album-grid img{flex:1;min-height:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:2px 12px 3px 12px;background:#f8eaf0}.album-grid figcaption{position:relative;z-index:1;padding:11px 8px 2px;text-align:center;color:#87506a;font-family:'Noto Serif TC','Microsoft JhengHei',serif;font-size:14px;letter-spacing:1px;font-weight:700}.album-empty{grid-column:1/-1;grid-row:auto!important}
 @media(max-width:760px){.album-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:28px;gap:12px}.album-grid figure:nth-child(n){grid-column:span 3;grid-row:span 7;margin-top:0}.album-grid figure:nth-child(3n+1){grid-column:span 4;grid-row:span 8}.album-grid figure:nth-child(3n){grid-column:span 2;grid-row:span 6;margin-top:14px}}@media(max-width:480px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:28px}.album-grid figure:nth-child(n){grid-column:span 1;grid-row:span 7;margin-top:0}}
 </style>
+<style id="xili-20261228-album-ornament">
+.album-grid figure{isolation:isolate!important;background:linear-gradient(145deg,#fffefd 0%,#fff6f7 58%,#f5e3e9 100%)!important;box-shadow:0 0 0 1px rgba(219,181,192,.85),0 13px 30px rgba(111,62,80,.15)!important}
+.album-grid figure:before{inset:5px!important;border:1px solid rgba(211,169,181,.72)!important}
+.album-grid figure:after{content:"✿"!important;right:12px!important;top:-15px!important;color:#bc8195!important;font-size:23px!important;text-shadow:0 2px 5px #fff!important}
+.album-grid figure:nth-child(4n+2){margin-top:22px!important}
+.album-grid figure:nth-child(5n){margin-top:-8px!important}
+.album-grid figure:nth-child(7n){border-radius:24px 7px 24px 7px!important}
+.album-grid figure:nth-child(7n):before{border-radius:18px 3px 18px 3px!important}
+@media(max-width:760px){.album-grid figure:nth-child(4n+2){margin-top:12px!important}.album-grid figure:nth-child(5n){margin-top:0!important}}
+</style>
 <style id="xili-nav-active-v1">
 .nav a{display:block;position:relative;transition:transform .18s ease,filter .18s ease; border-radius:18px}
 .nav a[aria-current="page"]{filter:drop-shadow(0 4px 5px rgba(163,48,83,.28));transform:translateY(-4px) scale(1.035)}
