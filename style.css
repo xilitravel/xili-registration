@@ -328,7 +328,7 @@ body.inner-page footer{background:#9e4963!important;color:#fff6f5!important;text
 .hero-memory-card figcaption{min-height:34px;padding:8px 3px 7px;text-align:center;color:#842b47;font-size:12px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
 .hero-memory-stage img,.album-grid img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:900px){.home-hero{padding:32px 18px!important}.hero-layout{grid-template-columns:1fr;gap:14px}.hero-copy{text-align:center;padding-left:0}.hero-copy .hero-bottom-note{text-align:center}.hero-memory-stage{width:min(680px,100%);margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hero-memory-card img{height:clamp(105px,24vw,165px)}.hero-copy .hero-bottom-note{margin-top:18px}}
-@media(max-width:520px){.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-memory-card img{height:125px}/* 手機版也完整顯示首頁六張照片，不隱藏第 5、6 張 */}
+@media(max-width:520px){.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-memory-card img{height:125px}.hero-memory-card:nth-child(n+5){display:none}}
 
 .hero-layout.no-photos{grid-template-columns:1fr!important;max-width:900px!important}.hero-layout.no-photos .hero-copy{grid-column:1;text-align:center}
 
