@@ -265,9 +265,10 @@ function updateAllAdminRefreshTimestamps(status = "success", error = null) {
       el.textContent = "更新中…";
       el.removeAttribute("title");
     } else if (status === "error") {
-      el.textContent = "更新失敗，請重新整理";
+      const detail = error && error.message ? String(error.message).replace(/\\s+/g, " ").trim() : "後台資料載入失敗";
+      el.textContent = "更新失敗：" + detail;
       el.classList.add("is-error");
-      el.title = error && error.message ? error.message : "後台資料載入失敗";
+      el.title = detail;
     } else {
       el.textContent = "更新於 " + stamp;
       el.title = "後台資料已成功載入";

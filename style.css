@@ -1543,3 +1543,18 @@ html body.home-page .site-header .header-top .actions .action:hover{transform:tr
 .home-page .hero-description{
   color:#78656B!important;
 }
+
+/* XILI 2026-12-28 r2：主視覺背景到頁尾無白縫，頁尾本身不使用櫻花背景 */
+html body.home-page .home-stage,
+html body.home-page .home-stage > main,
+html body.home-page .home-stage .home-hero {
+  margin-bottom:0!important;
+  padding-bottom:0!important;
+  border-bottom:0!important;
+}
+html body.home-page footer.home-footer {
+  margin-top:0!important;
+  border-top:0!important;
+  display:block!important;
+  background:#74283d!important;
+}

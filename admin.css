@@ -12875,3 +12875,20 @@ html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.tri
 html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table td.trip-actions-cell{
   padding-right:18px!important;
 }
+
+/* XILI 2026-12-28 r2：行程管理表頭粉色延伸至表格最右側 */
+html body.admin-body section#trips .trip-list-card,
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper {
+  background:#fff!important;
+}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table {
+  width:100%!important;
+  min-width:980px!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead,
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead tr,
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th {
+  background-color:#e9a9bf!important;
+}
