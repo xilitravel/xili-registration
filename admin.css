@@ -12862,3 +12862,10 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:la
  html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
  html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>.trip-admin-table{min-width:900px!important}
 }
+
+/* 2026-12-29 行程管理表頭收尾：粉色完整延伸至最右欄，避免寬度計算留下白邊。 */
+html body section#trips .trip-list-card .trip-table-wrapper{width:100%!important;max-width:100%!important;overflow-x:auto!important;padding-right:0!important}
+html body section#trips .trip-list-card .trip-table-wrapper>table.trip-admin-table{width:100%!important;min-width:980px!important;max-width:none!important;margin:0!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+html body section#trips .trip-list-card .trip-admin-table thead th{background:#F1BFD0!important;background-color:#F1BFD0!important;background-image:none!important;color:#805064!important;white-space:nowrap!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:last-child{background:#F1BFD0!important;border-top-right-radius:16px!important}
+html body section#trips .trip-list-card .trip-admin-table thead th:after{content:none!important;display:none!important}

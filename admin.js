@@ -3119,24 +3119,7 @@ setInterval(() => {
 window.addEventListener("focus", () => refreshTripRegistrationCountsInBackground(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshTripRegistrationCountsInBackground(true); });
 
-// GitHub credential renewal: validate on the server before replacing Script Properties.
-(function bindGitHubTokenSettings(){
-  const button = document.getElementById("saveGithubTokenBtn");
-  const input = document.getElementById("githubTokenInput");
-  const status = document.getElementById("githubTokenStatus");
-  if (!button || !input || !status) return;
-  button.addEventListener("click", async () => {
-    const githubToken = String(input.value || "").trim();
-    if (!githubToken) { status.textContent = "請先貼上新的 GitHub Token。"; return; }
-    button.disabled = true; status.textContent = "正在驗證 GitHub 連線…";
-    try {
-      const result = await apiPost({action:"adminUpdateGitHubToken", token:adminToken, githubToken});
-      input.value = "";
-      status.textContent = result.message || "GitHub 連線已更新。請重新整理資料。";
-      if (typeof refreshAllData === "function") await refreshAllData();
-      else if (typeof loadAllData === "function") await loadAllData();
-    } catch (error) {
-      status.textContent = error && error.message ? error.message : "GitHub Token 更新失敗。";
-    } finally { button.disabled = false; }
-  });
-})();
+;
+
+/* GitHub 憑證由 Apps Script 指令碼屬性維護，不在後台提供額外設定面板。 */
+document.getElementById("githubTokenSettings")?.remove();
