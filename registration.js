@@ -368,7 +368,7 @@ async function getSharedBoardingPoints_() {
             script.onerror = () => { cleanup(); resolve([]); };
             document.head.appendChild(script);
         }).catch(error => {
-            console.warn("共用上車地點讀取失敗，改用內建固定上車地點：", error);
+            console.warn("共用上車地點讀取失敗，請確認後台固定上車地點 API：", error);
             return [];
         });
     }
@@ -387,12 +387,9 @@ function normalizeBoardingPointName_(point) {
 
 async function syncSelectedTripBoardingPoints_() {
     const shared = await getSharedBoardingPoints_();
-    const rawTripPoints = selectedTrip?.boardingPoints;
-    const tripPoints = Array.isArray(rawTripPoints) ? rawTripPoints :
-        (typeof rawTripPoints === "string" ? rawTripPoints.split(/[\n,，、]/) : []);
-    const defaults = ["虎尾寮", "永康", "新營", "歸仁", "關廟", "佳里", "學甲", "西港"];
-    // 固定地點與本團額外地點分別正規化後合併，支援 API 回傳字串或物件格式。
-    const sharedPoints = (shared.length ? shared : defaults).map(normalizeBoardingPointName_);
+    const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
+    // 固定地點只讀取後台共用設定；本團額外地點另行合併，不使用過期寫死清單。
+    const sharedPoints = shared.map(normalizeBoardingPointName_);
     const extraPoints = tripPoints.map(normalizeBoardingPointName_);
     boardingPointsList = [...new Set([...sharedPoints, ...extraPoints].filter(Boolean))];
     boardingPointsReady = true;

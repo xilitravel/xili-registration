@@ -1506,55 +1506,9 @@ html.xili-line-webview,html.xili-line-webview body{width:100%!important;max-widt
 html.xili-line-webview .site-header,html.xili-line-webview .header-top,html.xili-line-webview .nav-wrap,html.xili-line-webview main,html.xili-line-webview footer{max-width:100%!important;box-sizing:border-box!important}
 @media(max-width:760px){html.xili-line-webview .header-top{flex-wrap:nowrap!important}html.xili-line-webview .brand{max-width:min(46vw,210px)!important;height:auto!important}html.xili-line-webview .nav-wrap{overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}}
 
-
-/* XILI 2026-12-28｜首頁主舞台與深色頁尾緊貼銜接，背景不延伸到頁尾 */
-html body.home-page .home-stage{display:flow-root!important;margin:0!important;padding:0 0 1px!important;border:0!important;background-color:#f8e9ed!important;overflow:visible!important}
-html body.home-page .home-stage>main{display:flow-root!important;margin:0!important;padding:0!important;border:0!important}
-html body.home-page .home-stage .home-hero{display:flow-root!important;margin:0!important;padding-bottom:0!important;border:0!important}
-html body.home-page footer.home-footer{display:block!important;position:relative!important;clear:both!important;margin:-1px 0 0!important;padding:28px 15px!important;border:0!important;outline:0!important;transform:none!important;background:#74283d!important;line-height:1.5!important}
-html body.home-page .site-header .header-top .actions .action,html body.home-page .site-header .header-top .actions .action:focus,html body.home-page .site-header .header-top .actions .action:focus-visible{outline:0!important;box-shadow:none!important}
-html body.home-page .site-header .header-top .actions .action:focus-visible{border-color:rgba(255,255,255,.45)!important}
-html body.home-page .site-header .header-top .actions .action::before,html body.home-page .site-header .header-top .actions .action::after{box-shadow:none!important;outline:0!important}
-/* 標題採莓果酒紅，副標題用灰玫瑰，說明文字用柔和咖啡灰 */
-html body.home-page .home-stage .hero-copy h1{color:#8f2949!important;text-shadow:0 1px 0 rgba(255,255,255,.85)!important}
-html body.home-page .home-stage .hero-description{color:#754052!important}
-html body.home-page .home-stage .hero-subkicker{color:#9a6473!important}
-html body.home-page .home-stage .hero-bottom-note{color:#78606a!important}
-@media(max-width:760px){html body.home-page .home-stage{padding-bottom:1px!important}html body.home-page footer.home-footer{margin-top:-1px!important;padding:22px 12px!important}}
-
-/* LINE／立即報名：移除按鈕內層香檳金框，改成乾淨柔和的單層邊線 */
-html body.home-page .site-header .header-top .actions .action::before{display:none!important;content:none!important}
-html body.home-page .site-header .header-top .actions .action.line{border:1px solid #e5cbd2!important;box-shadow:0 3px 9px rgba(119,57,76,.10)!important}
-html body.home-page .site-header .header-top .actions .action.signup{border:1px solid #c66a84!important;box-shadow:0 4px 11px rgba(119,57,76,.16)!important}
-html body.home-page .site-header .header-top .actions .action:hover{transform:translateY(-1px)!important}
-
-
-/* XILI 2026-12-28｜首頁主視覺文字柔和莓果與灰玫瑰配色 */
-.home-page .hero h1,
-.home-page .hero-title{
-  color:#963B5B!important;
-  text-shadow:0 1px 0 rgba(255,255,255,.45);
-}
-.home-page .hero h2,
-.home-page .hero-subtitle{
-  color:#805568!important;
-}
-.home-page .hero p,
-.home-page .hero-description{
-  color:#78656B!important;
-}
-
-/* XILI 2026-12-28 r2：主視覺背景到頁尾無白縫，頁尾本身不使用櫻花背景 */
-html body.home-page .home-stage,
-html body.home-page .home-stage > main,
-html body.home-page .home-stage .home-hero {
-  margin-bottom:0!important;
-  padding-bottom:0!important;
-  border-bottom:0!important;
-}
-html body.home-page footer.home-footer {
-  margin-top:0!important;
-  border-top:0!important;
-  display:block!important;
-  background:#74283d!important;
-}
+/* 2026-12-29：首頁畫布以 viewport 寬度鋪滿，主視覺背景到頁尾前緣，不留下左側黑邊或底部白縫。 */
+html,body.home-page{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow-x:hidden!important;background:#f8e9ed!important}
+body.home-page .home-stage{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:hidden!important;background-position:center top!important;background-size:cover!important}
+body.home-page .home-stage>main,body.home-page .home-stage .home-hero{margin:0!important;padding-bottom:0!important;border:0!important}
+body.home-page footer.home-footer{display:block!important;width:100%!important;margin:0!important;position:relative!important;top:0!important;transform:none!important;border:0!important;outline:0!important;background:#74283d!important}
+@media(max-width:760px){body.home-page .home-stage{background-size:auto 100%!important;background-position:center top!important}body.home-page .home-stage .hero-layout{width:100%!important;grid-template-columns:minmax(0,1fr)!important}body.home-page .home-stage .hero-copy{min-width:0!important;padding-left:0!important;padding-right:0!important}}

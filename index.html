@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261228-r2">
+  <link rel="stylesheet" href="style.css?v=20261227-final7">
   
 
 <style id="xili-nav-active-v1">
@@ -126,7 +126,7 @@ html body.home-page footer.home-footer{margin:0!important;position:relative!impo
         document.querySelector('.hero-layout')?.classList.add('no-photos');
         return;
       }
-      stage.innerHTML=photos.slice(0,6).map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=20261228-r2 vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
+      stage.innerHTML=photos.slice(0,6).map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
       stage.hidden=false; protect(stage);
     }catch(e){
       console.warn("首頁正式照片載入失敗；不顯示備援圖片",e);

@@ -265,10 +265,9 @@ function updateAllAdminRefreshTimestamps(status = "success", error = null) {
       el.textContent = "更新中…";
       el.removeAttribute("title");
     } else if (status === "error") {
-      const detail = error && error.message ? String(error.message).replace(/\\s+/g, " ").trim() : "後台資料載入失敗";
-      el.textContent = "更新失敗：" + detail;
+      el.textContent = "更新失敗，請重新整理";
       el.classList.add("is-error");
-      el.title = detail;
+      el.title = error && error.message ? error.message : "後台資料載入失敗";
     } else {
       el.textContent = "更新於 " + stamp;
       el.title = "後台資料已成功載入";
@@ -295,28 +294,32 @@ async function loadAllData() {
 
   let timeoutId;
   try {
-    // 四組資料分開回報：單一 API 失敗時，其他成功資料仍會更新，並指出失敗項目。
-    const jobs = [
-      ["行程資料", loadTrips],
-      ["上車地點", loadBoardingLocations],
-      ["報名資料", loadRegistrations],
-      ["繳費資料", loadPayments]
-    ];
-    const settled = await Promise.allSettled(jobs.map(([, loader]) => loader()));
-    const failed = settled.flatMap((result, index) =>
-      result.status === "rejected"
-        ? [`${jobs[index][0]}：${result.reason?.message || "讀取失敗"}`]
-        : []
-    );
-    // 即使部分資料源失敗，仍更新已成功載入的畫面與篩選器。
-    renderBoardingTripOptions(true);
-    updateDashboard();
-    populateTripFilters();
-    if (failed.length) throw new Error("部分資料未能更新：\n" + failed.join("\n"));
-    await refreshTripRegistrationCountsInBackground(true);
+    // 四組資料彼此獨立，平行讀取，避免一個 API 等待完才開始下一個。
+    const loadingTask = (async () => {
+      await Promise.all([
+        loadTrips(),
+        loadBoardingLocations(),
+        loadRegistrations(),
+        loadPayments()
+      ]);
+      // 行程資料完成後再次填入上車地點管理的選團下拉選單，避免初次載入時序造成空白。
+      renderBoardingTripOptions(true);
+      await refreshTripRegistrationCountsInBackground(true);
+      updateDashboard();
+      populateTripFilters();
+    })();
 
-    // 四組 loader 已由 allSettled 完整等待；不再引用不存在的 loadingTask，
-    // 避免資料其實已載入成功，卻因 ReferenceError 被顯示成更新失敗。
+    // 避免 API 或網路沒有回應時，畫面永遠停留在載入中。
+    await Promise.race([
+      loadingTask,
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(
+          () => reject(new Error("資料載入逾時，請確認網路或 Google Apps Script 部署狀態後再重新整理。")),
+          25000
+        );
+      })
+    ]);
+
     updateAllAdminRefreshTimestamps("success");
   } catch (error) {
     console.error("管理總覽資料載入失敗：", error);
@@ -359,7 +362,7 @@ async function runSectionRefresh(button, loader, label) {
   } catch (error) {
     console.error(label + "即時更新失敗：", error);
     updateAllAdminRefreshTimestamps("error", error);
-    alert(label + "更新失敗，請稍後再試。\n\n" + (error?.message || "未知錯誤"));
+    alert(label + "更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
   } finally {
     button.disabled = false;
     button.classList.remove("is-loading");
@@ -484,7 +487,7 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
     await refreshTripRegistrationCountsInBackground(true);
   } catch (error) {
     console.error("報名資料即時更新失敗：", error);
-    alert("報名資料更新失敗，請稍後再試。\n\n" + (error?.message || "未知錯誤"));
+    alert("報名資料更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
   } finally {
     button.disabled = false;
     button.classList.remove("is-loading");
@@ -3115,3 +3118,25 @@ setInterval(() => {
 }, 2000);
 window.addEventListener("focus", () => refreshTripRegistrationCountsInBackground(true));
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshTripRegistrationCountsInBackground(true); });
+
+// GitHub credential renewal: validate on the server before replacing Script Properties.
+(function bindGitHubTokenSettings(){
+  const button = document.getElementById("saveGithubTokenBtn");
+  const input = document.getElementById("githubTokenInput");
+  const status = document.getElementById("githubTokenStatus");
+  if (!button || !input || !status) return;
+  button.addEventListener("click", async () => {
+    const githubToken = String(input.value || "").trim();
+    if (!githubToken) { status.textContent = "請先貼上新的 GitHub Token。"; return; }
+    button.disabled = true; status.textContent = "正在驗證 GitHub 連線…";
+    try {
+      const result = await apiPost({action:"adminUpdateGitHubToken", token:adminToken, githubToken});
+      input.value = "";
+      status.textContent = result.message || "GitHub 連線已更新。請重新整理資料。";
+      if (typeof refreshAllData === "function") await refreshAllData();
+      else if (typeof loadAllData === "function") await loadAllData();
+    } catch (error) {
+      status.textContent = error && error.message ? error.message : "GitHub Token 更新失敗。";
+    } finally { button.disabled = false; }
+  });
+})();

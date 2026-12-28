@@ -12840,55 +12840,8 @@ html body.admin-body section#boarding .boarding-row-actions .boarding-source-bad
 html body.admin-body section#boarding .boarding-row-actions button{flex:0 0 auto!important;margin:0!important}
 @media(max-width:1050px){html body.admin-body section#boarding .boarding-manager-layout.xili-trip-boarding-layout{grid-template-columns:minmax(0,1fr)!important}}
 
-
-/* XILI 2026-12-28 hotfix：行程管理表格高度收斂，避免底部超出左側人物視覺範圍 */
-@media (min-width: 761px){
- html body.admin-body section#trips .trip-list-card{height:300px!important;min-height:300px!important;max-height:300px!important;overflow:hidden!important}
- html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{height:300px!important;min-height:0!important;max-height:300px!important;overflow:auto!important}
-}
-
-
-/* XILI 2026-12-28｜行程管理表頭完整填滿，移除右側白色缺口 */
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{
-  padding-right:0!important;
-  scrollbar-gutter:auto!important;
-}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{
-  width:100%!important;
-  min-width:980px!important;
-  table-layout:fixed!important;
-  border-collapse:separate!important;
-  border-spacing:0!important;
-}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead,
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead tr{
-  background:#e9a9bf!important;
-}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th{
-  background:#e9a9bf!important;
-  color:#744052!important;
-  border-color:#e9a9bf!important;
-}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th:first-child{border-top-left-radius:12px!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th:last-child{border-top-right-radius:12px!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table th:last-child,
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table td.trip-actions-cell{
-  padding-right:18px!important;
-}
-
-/* XILI 2026-12-28 r2：行程管理表頭粉色延伸至表格最右側 */
-html body.admin-body section#trips .trip-list-card,
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper {
-  background:#fff!important;
-}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table {
-  width:100%!important;
-  min-width:980px!important;
-  border-collapse:separate!important;
-  border-spacing:0!important;
-}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead,
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead tr,
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th {
-  background-color:#e9a9bf!important;
-}
+/* 2026-12-29：報名管理標題與更新工具列在窄寬度下換行，不把標題擠成逐字直排。 */
+.admin-section .section-refresh-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex-wrap:wrap!important;min-width:0!important}
+.admin-section .section-refresh-head .admin-page-title{display:flex!important;flex:0 1 auto!important;min-width:180px!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:keep-all!important;overflow-wrap:normal!important}
+.admin-section .section-refresh-toolbar{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:10px!important;min-width:0!important;max-width:100%!important}
+@media(max-width:760px){.admin-section .section-refresh-head{align-items:flex-start!important}.admin-section .section-refresh-toolbar{width:100%!important;justify-content:flex-start!important}.admin-section .section-refresh-updated{max-width:100%!important;overflow-wrap:anywhere!important}}
