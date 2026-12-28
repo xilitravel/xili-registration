@@ -387,7 +387,9 @@ function normalizeBoardingPointName_(point) {
 
 async function syncSelectedTripBoardingPoints_() {
     const shared = await getSharedBoardingPoints_();
-    const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
+    const rawTripPoints = selectedTrip?.boardingPoints;
+    const tripPoints = Array.isArray(rawTripPoints) ? rawTripPoints :
+        (typeof rawTripPoints === "string" ? rawTripPoints.split(/[\n,，、]/) : []);
     const defaults = ["虎尾寮", "永康", "新營", "歸仁", "關廟", "佳里", "學甲", "西港"];
     // 固定地點與本團額外地點分別正規化後合併，支援 API 回傳字串或物件格式。
     const sharedPoints = (shared.length ? shared : defaults).map(normalizeBoardingPointName_);

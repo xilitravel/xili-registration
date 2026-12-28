@@ -985,7 +985,7 @@
         let activeTripType = "一日遊";
         let activeTripMonth = "";
         let activeTripPage = 1;
-        const TRIPS_PER_PAGE = 6;
+        const TRIPS_PER_PAGE = 8;
         const tripMonthSelect = document.getElementById("tripMonthSelect");
         const tripPagination = document.getElementById("tripPagination");
 
@@ -1215,4 +1215,29 @@
 .trip-content .trip-info,.trip-content .trip-meta,.trip-content .trip-details{display:flex!important;flex-wrap:wrap!important;gap:8px 18px!important;width:100%!important;color:#705963!important;line-height:1.65!important}
 .trip-content .trip-button,.trip-content .registration-button{align-self:flex-end!important;margin-top:auto!important;min-width:150px!important;min-height:46px!important;padding:11px 22px!important;border-radius:24px!important;background:linear-gradient(135deg,#a94a66,#81334e)!important;color:#fff!important;font-weight:800!important;box-shadow:0 5px 12px rgba(129,51,78,.2)!important}
 @media(max-width:720px){.trip-list.trip-card-grid{gap:15px!important}.trip-card{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}.trip-photo{height:190px!important;min-height:190px!important}.trip-photo img{height:190px!important;min-height:190px!important}.trip-content{padding:16px!important;gap:9px!important}.trip-content .trip-title{font-size:21px!important}.trip-content .trip-button,.trip-content .registration-button{align-self:stretch!important;width:100%!important;min-width:0!important;margin-top:7px!important}.trip-content .trip-info,.trip-content .trip-meta,.trip-content .trip-details{gap:6px 12px!important}}
+</style>
+
+
+<style id="xili-compact-trip-market-grid-20261228">
+/* 行程列表改為緊湊卡片牆，減少大片空白與長距離捲動 */
+#tripContainer .trip-list.trip-card-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;align-items:stretch!important}
+#tripContainer .trip-card{display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;border:1px solid #ead4dc!important;border-radius:17px!important;background:#fffdfd!important;box-shadow:0 5px 16px rgba(112,61,80,.09)!important;transition:transform .2s ease,box-shadow .2s ease!important}
+#tripContainer .trip-card:hover{transform:translateY(-3px)!important;box-shadow:0 10px 22px rgba(112,61,80,.15)!important}
+#tripContainer .trip-photo{height:158px!important;min-height:158px!important;max-height:158px!important;aspect-ratio:auto!important;background:linear-gradient(135deg,#f5dce5,#f8edf1)!important}
+#tripContainer .trip-photo img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;object-fit:cover!important;background:transparent!important}
+#tripContainer .trip-content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:13px 14px 14px!important;min-width:0!important}
+#tripContainer .trip-content .trip-tag{align-self:flex-start!important;margin:0!important;padding:4px 10px!important;font-size:12px!important}
+#tripContainer .trip-content .trip-title{margin:0!important;color:#71364e!important;font-size:18px!important;line-height:1.4!important;min-height:2.8em!important;overflow-wrap:anywhere!important}
+#tripContainer .trip-content .trip-info{display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin:0!important;padding:9px 10px!important;border-radius:10px!important;background:#fff5f8!important}
+#tripContainer .trip-content .trip-info-item{font-size:13px!important;line-height:1.45!important;min-width:0!important;overflow-wrap:anywhere!important}
+#tripContainer .trip-content .trip-info-item strong{color:#98435e!important}
+#tripContainer .trip-content .trip-highlights{margin:0!important}
+#tripContainer .trip-content .trip-highlights h4{font-size:13px!important;margin:0 0 5px!important}
+#tripContainer .trip-content .trip-highlights li{font-size:11px!important;padding:4px 8px!important}
+#tripContainer .trip-content .trip-description{font-size:13px!important;line-height:1.55!important;margin:0!important;display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+#tripContainer .trip-content .trip-button,#tripContainer .trip-content .registration-button{align-self:stretch!important;justify-self:stretch!important;width:100%!important;min-width:0!important;min-height:40px!important;margin:5px 0 0!important;padding:9px 12px!important;border-radius:22px!important;font-size:14px!important}
+#tripContainer .trip-pagination{margin:18px 0 8px!important}
+@media(max-width:1180px){#tripContainer .trip-list.trip-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:820px){#tripContainer .trip-list.trip-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}#tripContainer .trip-photo{height:135px!important;min-height:135px!important;max-height:135px!important}#tripContainer .trip-content{padding:11px!important;gap:7px!important}#tripContainer .trip-content .trip-title{font-size:16px!important;min-height:2.8em!important}}
+@media(max-width:480px){#tripContainer .trip-list.trip-card-grid{grid-template-columns:1fr!important;gap:12px!important}#tripContainer .trip-card{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;flex-direction:row!important}#tripContainer .trip-photo{height:100%!important;min-height:0!important;max-height:none!important;min-height:180px!important}#tripContainer .trip-photo img{min-height:180px!important}#tripContainer .trip-content{padding:10px!important;gap:6px!important}#tripContainer .trip-content .trip-title{font-size:15px!important;min-height:0!important}#tripContainer .trip-content .trip-info{padding:7px!important;gap:3px!important}#tripContainer .trip-content .trip-info-item{font-size:11px!important}#tripContainer .trip-content .trip-description{display:none!important}#tripContainer .trip-content .trip-button,#tripContainer .trip-content .registration-button{min-height:34px!important;font-size:12px!important;padding:7px!important}}
 </style>

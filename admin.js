@@ -314,17 +314,8 @@ async function loadAllData() {
     if (failed.length) throw new Error("部分資料未能更新：\n" + failed.join("\n"));
     await refreshTripRegistrationCountsInBackground(true);
 
-    // 避免 API 或網路沒有回應時，畫面永遠停留在載入中。
-    await Promise.race([
-      loadingTask,
-      new Promise((_, reject) => {
-        timeoutId = setTimeout(
-          () => reject(new Error("資料載入逾時，請確認網路或 Google Apps Script 部署狀態後再重新整理。")),
-          25000
-        );
-      })
-    ]);
-
+    // 四組 loader 已由 allSettled 完整等待；不再引用不存在的 loadingTask，
+    // 避免資料其實已載入成功，卻因 ReferenceError 被顯示成更新失敗。
     updateAllAdminRefreshTimestamps("success");
   } catch (error) {
     console.error("管理總覽資料載入失敗：", error);
@@ -367,7 +358,7 @@ async function runSectionRefresh(button, loader, label) {
   } catch (error) {
     console.error(label + "即時更新失敗：", error);
     updateAllAdminRefreshTimestamps("error", error);
-    alert(label + "更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
+    alert(label + "更新失敗，請稍後再試。\n\n" + (error?.message || "未知錯誤"));
   } finally {
     button.disabled = false;
     button.classList.remove("is-loading");
@@ -492,7 +483,7 @@ document.getElementById("tripsRefreshBtn")?.addEventListener("click", async () =
     await refreshTripRegistrationCountsInBackground(true);
   } catch (error) {
     console.error("報名資料即時更新失敗：", error);
-    alert("報名資料更新失敗，請稍後再試。\\n\\n" + (error?.message || "未知錯誤"));
+    alert("報名資料更新失敗，請稍後再試。\n\n" + (error?.message || "未知錯誤"));
   } finally {
     button.disabled = false;
     button.classList.remove("is-loading");
