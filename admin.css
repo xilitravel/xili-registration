@@ -12846,3 +12846,32 @@ html body.admin-body section#boarding .boarding-row-actions button{flex:0 0 auto
  html body.admin-body section#trips .trip-list-card{height:300px!important;min-height:300px!important;max-height:300px!important;overflow:hidden!important}
  html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{height:300px!important;min-height:0!important;max-height:300px!important;overflow:auto!important}
 }
+
+
+/* XILI 2026-12-28｜行程管理表頭完整填滿，移除右側白色缺口 */
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{
+  padding-right:0!important;
+  scrollbar-gutter:auto!important;
+}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{
+  width:100%!important;
+  min-width:980px!important;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead,
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead tr{
+  background:#e9a9bf!important;
+}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th{
+  background:#e9a9bf!important;
+  color:#744052!important;
+  border-color:#e9a9bf!important;
+}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th:first-child{border-top-left-radius:12px!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th:last-child{border-top-right-radius:12px!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table th:last-child,
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table td.trip-actions-cell{
+  padding-right:18px!important;
+}

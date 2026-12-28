@@ -1527,3 +1527,19 @@ html body.home-page .site-header .header-top .actions .action::before{display:no
 html body.home-page .site-header .header-top .actions .action.line{border:1px solid #e5cbd2!important;box-shadow:0 3px 9px rgba(119,57,76,.10)!important}
 html body.home-page .site-header .header-top .actions .action.signup{border:1px solid #c66a84!important;box-shadow:0 4px 11px rgba(119,57,76,.16)!important}
 html body.home-page .site-header .header-top .actions .action:hover{transform:translateY(-1px)!important}
+
+
+/* XILI 2026-12-28｜首頁主視覺文字柔和莓果與灰玫瑰配色 */
+.home-page .hero h1,
+.home-page .hero-title{
+  color:#963B5B!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+.home-page .hero h2,
+.home-page .hero-subtitle{
+  color:#805568!important;
+}
+.home-page .hero p,
+.home-page .hero-description{
+  color:#78656B!important;
+}
