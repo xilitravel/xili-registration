@@ -12845,3 +12845,20 @@ html body.admin-body section#boarding .boarding-row-actions button{flex:0 0 auto
 .admin-section .section-refresh-head .admin-page-title{display:flex!important;flex:0 1 auto!important;min-width:180px!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:keep-all!important;overflow-wrap:normal!important}
 .admin-section .section-refresh-toolbar{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:10px!important;min-width:0!important;max-width:100%!important}
 @media(max-width:760px){.admin-section .section-refresh-head{align-items:flex-start!important}.admin-section .section-refresh-toolbar{width:100%!important;justify-content:flex-start!important}.admin-section .section-refresh-updated{max-width:100%!important;overflow-wrap:anywhere!important}}
+
+
+/* 囍莉旅遊｜修正行程管理表頭右側白塊：所有欄位含操作欄統一連續粉色 */
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead,
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead tr,
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th,
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child{
+  background:#efb8ca!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
+  color:#784456!important;border-color:#e7b2c3!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child{
+  border-top-right-radius:12px!important;
+}
+@media(max-width:760px){
+ html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
+ html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>.trip-admin-table{min-width:900px!important}
+}
