@@ -2295,17 +2295,22 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
   if (index >= 0) tripsData[index] = { ...tripsData[index], ...updatedTrip, ...(result.trip || {}) };
   else tripsData.push({ ...updatedTrip, ...(result.trip || {}) });
-  // saveTrip 已成功寫入後端。此處以本頁 tripsData 作即時畫面資料，
-  // 不再立刻讀取可能尚未部署完成的 GitHub Pages trips.json，避免舊快取蓋回剛新增／刪除的特殊地點。
+  // saveTrip 已回傳成功；以本頁剛更新的 tripsData 立即重繪，
+  // 不再立刻回讀可能仍是舊快取的公開 JSON，避免把剛新增／刪除的特殊地點洗掉。
   renderTrips();
+  populateTripFilters();
   renderBoardingTripOptions(true);
-  renderBoardingLocations();
   if (boardingTripSelect) boardingTripSelect.value = tripId;
   if (boardingScopeSelect) boardingScopeSelect.value = "special";
   updateBoardingScopeUI();
   renderBoardingTripOptions(true);
   if (boardingTripSelect) boardingTripSelect.value = tripId;
   renderBoardingLocations();
+  if (typeof syncRegistrationFilterOptions === "function") syncRegistrationFilterOptions();
+  if (typeof renderRegistrations === "function") renderRegistrations();
+  window.dispatchEvent(new CustomEvent("xili:boarding-points-updated", {
+    detail: { tripId, boardingPoints: points.slice() }
+  }));
 }
 function editSharedBoardingLocation(idOrLocation) {
   const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();
