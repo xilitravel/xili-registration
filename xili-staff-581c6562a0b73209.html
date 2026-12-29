@@ -1150,6 +1150,15 @@ html body #trips .trip-list-card .trip-admin-table thead th {
   -webkit-text-fill-color: #805064 !important;
   border-color: #EAB2C5 !important;
 }
+/* 移除行程管理表頭偽元素，避免出現白色 +、/N 等殘留裝飾 */
+html body #trips .trip-list-card .trip-admin-table thead th::before,
+html body #trips .trip-list-card .trip-admin-table thead th::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 /* 首頁照片管理標題與系統其他區塊一致，取消寶藍色 */
 html body .admin-main #settings .home-photo-settings-card > h3 {
   color: #8B4265 !important;
@@ -5160,4 +5169,13 @@ html body section#trips .trip-list-card .trip-admin-table thead th:last-child{ba
 html body section#trips .trip-list-card .trip-admin-table{margin-right:0!important}
 html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell{padding-right:24px!important}
 html body section#trips .trip-list-card .trip-admin-table tbody td.trip-actions-cell .admin-btn{margin-right:7px!important}
+</style>
+
+<style id="xili-boarding-special-layout-fix">
+html body.admin-body .admin-sidebar{padding-bottom:150px!important;overflow:visible!important}
+html body.admin-body .admin-sidebar-character{bottom:8px!important;max-height:190px!important;width:auto!important;max-width:78%!important;object-fit:contain!important}
+html body.admin-body .boarding-manager-layout{min-width:0!important;align-items:start!important}
+html body.admin-body .boarding-editor-card,html body.admin-body .boarding-list-card{min-width:0!important}
+html body.admin-body #boardingTripSelectGroup[hidden],html body.admin-body #boardingAddressGroup[hidden],html body.admin-body #boardingDescriptionGroup[hidden]{display:none!important}
+html body.admin-body .boarding-table-scroll{max-width:100%!important;overflow-x:auto!important}
 </style>

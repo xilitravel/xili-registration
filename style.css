@@ -1927,3 +1927,45 @@ html.xili-line-webview body.home-page .home-hero,
 html.xili-line-webview body.home-page .hero-layout{
   max-width:100%!important;box-sizing:border-box!important;overflow-x:clip!important;
 }
+
+/* 囍莉旅遊｜本次修正：照片卡片不再被網格列高撐出大片白底 */
+html body.home-page .hero-memory-stage{
+  align-items:start!important;
+  grid-auto-rows:max-content!important;
+  gap:12px 14px!important;
+}
+html body.home-page .hero-memory-card,
+html body.home-page .hero-memory-card:nth-child(n){
+  align-self:start!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+html body.home-page .hero-memory-card img,
+html body.home-page .hero-memory-card video,
+html body.home-page .hero-memory-card iframe{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:4/3!important;
+  object-fit:cover!important;
+}
+html body.home-page .hero-memory-card figcaption{min-height:0!important}
+/* 首頁右上 LINE／立即報名：移除金色描邊與內層金框 */
+html body.home-page .action.line,
+html body.home-page .action.signup{
+  border:1px solid rgba(151,83,105,.20)!important;
+  box-shadow:0 4px 12px rgba(126,49,69,.13)!important;
+}
+html body.home-page .action.line::before,
+html body.home-page .action.signup::before{content:none!important;border:0!important;box-shadow:none!important}
+/* 標語使用柔霧深綠與灰玫瑰，降低粉色底上的視覺疲勞 */
+html body.home-page .hero-copy .hero-travel-slogan{color:#806777!important}
+html body.home-page .hero-copy .hero-travel-slogan strong{color:#526f68!important}
+html body.home-page .hero-copy .hero-travel-slogan span{color:#927080!important}
+@media(max-width:520px){
+  html body.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start!important}
+  html body.home-page .hero-memory-card{align-self:start!important}
+}
+/* 首頁頁首完全透明，讓櫻花湖畔背景連續呈現 */
+html body.home-page .site-header{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
