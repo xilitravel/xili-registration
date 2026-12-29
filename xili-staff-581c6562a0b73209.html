@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261229-r3">
+<link rel="stylesheet" href="admin.css?v=20261229-final8">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1157,6 +1157,19 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
 }
 </style>
 
+<style id="xili-table-header-right-edge-fix">
+/* XILI 2026-12-29: remove artificial 20px table overflow that exposed a white header strip. */
+.trip-list-card{box-sizing:border-box!important;overflow:hidden!important;padding-left:0!important;padding-right:0!important}
+.trip-list-card .trip-table-wrapper{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-gutter:auto!important;background:#f8e1e8!important;
+}
+.trip-list-card .trip-admin-table{box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;border-spacing:0!important;}
+.trip-list-card .trip-admin-table thead,.trip-list-card .trip-admin-table thead tr,
+.trip-list-card .trip-admin-table thead th{background:#f1bfd0!important;background-image:none!important;}
+.trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:12px!important;}
+</style>
 </head>
 
 <body class="admin-body">
@@ -1738,7 +1751,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261229-r3"></script>
+  <script src="admin.js?v=20261229-final8"></script>
 
 
   <style id="registration-grouped-layout-v1">

@@ -12872,12 +12872,29 @@ html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-
 html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar-track{background:#fbedf1!important}
 html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar-thumb{background:#d9a9b9!important;border-radius:9px!important}
 
-/* 2026-12-29 final：行程管理表頭填滿，不顯示右側白色捲軸槽／假尾欄。 */
-html body.admin-body section#trips .trip-list-card{overflow:hidden!important;padding-right:0!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;scrollbar-gutter:auto!important;overflow-y:auto!important;overflow-x:auto!important;background:transparent!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{width:100%!important;min-width:980px!important;margin:0!important;border-spacing:0!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead{display:table-header-group!important;background:#edb4c6!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead tr{background:#edb4c6!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th{background:linear-gradient(90deg,#efbfd0,#e9a9bf)!important;color:#784456!important;border-right:0!important;box-shadow:none!important;white-space:nowrap!important}
-html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th:last-child{border-top-right-radius:12px!important}
-@media(max-width:760px){html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{overflow-x:auto!important}.admin-section .section-refresh-head{gap:10px!important}}
+/* XILI FIX 2026-12-29: 行程管理表頭右側不保留白色捲軸槽／假字元 */
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper,
+html body.admin-body #trips .trip-table-wrapper{width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow-x:hidden!important;scrollbar-gutter:auto!important;scrollbar-width:none!important;background:#fff!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar,
+html body.admin-body #trips .trip-table-wrapper::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper table,
+html body.admin-body #trips .trip-table-wrapper table{width:100%!important;min-width:0!important;border-collapse:separate!important;border-spacing:0!important;table-layout:fixed!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper thead,
+html body.admin-body #trips .trip-table-wrapper thead{background:#eeb5c8!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper thead th,
+html body.admin-body #trips .trip-table-wrapper thead th{background:#eeb5c8!important;background-image:none!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper thead:after,
+html body.admin-body #trips .trip-table-wrapper thead:after{content:none!important;display:none!important}
+
+
+/* XILI 2026-12-29: remove artificial 20px table overflow that exposed a white header strip. */
+.trip-list-card{box-sizing:border-box!important;overflow:hidden!important;padding-left:0!important;padding-right:0!important}
+.trip-list-card .trip-table-wrapper{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;
+  scrollbar-gutter:auto!important;background:#f8e1e8!important;
+}
+.trip-list-card .trip-admin-table{box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;border-spacing:0!important;}
+.trip-list-card .trip-admin-table thead,.trip-list-card .trip-admin-table thead tr,
+.trip-list-card .trip-admin-table thead th{background:#f1bfd0!important;background-image:none!important;}
+.trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:12px!important;}
