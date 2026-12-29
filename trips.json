@@ -122,7 +122,9 @@
     "departure": "高雄",
     "description": "",
     "highlights": [],
-    "boardingPoints": [],
+    "boardingPoints": [
+      "123"
+    ],
     "notes": [],
     "image": "",
     "posterUrl": "",
