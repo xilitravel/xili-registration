@@ -2152,10 +2152,11 @@ const boardingCancelEditBtn = document.getElementById("boardingCancelEditBtn");
 let editingTripBoardingPoint = "";
 
 function getUniqueBoardingTrips() {
+  // 行程名稱／日期可重複或修改；特殊上車點必須以穩定行程 ID 對應。
   const seen = new Set();
   return (Array.isArray(tripsData) ? tripsData : []).filter(trip => {
-    const key = getTripDuplicateKey(trip);
-    if (seen.has(key)) return false;
+    const key = String(trip.tripId || trip.id || "").trim();
+    if (!key || seen.has(key)) return false;
     seen.add(key);
     return true;
   });
@@ -2292,8 +2293,9 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   if (result?.success === false) throw new Error(result.message || "特殊上車點儲存失敗");
 
   const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
-  if (index >= 0) tripsData[index] = { ...updatedTrip, ...(result.trip || {}) };
-  await loadTrips();
+  if (index >= 0) tripsData[index] = { ...tripsData[index], ...updatedTrip, ...(result.trip || {}) };
+  else tripsData.push({ ...updatedTrip, ...(result.trip || {}) });
+  // 儲存成功即更新目前畫面，不等待公開 JSON／快取回讀，避免看起來像沒新增或沒刪除。
   renderTrips();
   renderBoardingTripOptions(true);
   renderBoardingLocations();
@@ -2986,9 +2988,9 @@ document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
 document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
   const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="照片上傳中…";
   try{
-    for(const file of files){if(homePhotoItems.length>=200)throw new Error("旅遊相簿最多可管理 200 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>8*1024*1024)throw new Error("單張照片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
+    for(const file of files){if(homePhotoItems.length>=200)throw new Error("旅遊相簿最多可管理 200 張照片");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName});}
     const videoFiles=[...(document.getElementById("homeVideoFiles")?.files||[])];
-    for(const file of videoFiles){if(homePhotoItems.length>=200)throw new Error("旅遊相簿最多可管理 200 個媒體項目");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>8*1024*1024)throw new Error("單支影片不可超過 8MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
+    for(const file of videoFiles){if(homePhotoItems.length>=200)throw new Error("旅遊相簿最多可管理 200 個媒體項目");if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName});}
     await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent="已儲存，首頁照片與短影片已更新。";renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });

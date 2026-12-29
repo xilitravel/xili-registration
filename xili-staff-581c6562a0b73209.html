@@ -1166,6 +1166,27 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
 }
 </style>
 
+
+<style id="xili-admin-contained-layout-20261230">
+/* 後台固定在視窗內；長資料只在各自表格容器捲動 */
+@media(min-width:900px){
+ html,body.admin-body{height:100%!important;min-height:0!important;overflow:hidden!important}
+ body.admin-body .admin-main{height:100vh!important;max-height:100vh!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important}
+ body.admin-body .admin-section.active{height:calc(100vh - 24px)!important;max-height:calc(100vh - 24px)!important;min-height:0!important;overflow:hidden!important;box-sizing:border-box!important}
+ body.admin-body #trips .trip-list-card .trip-table-wrapper{max-height:48vh!important;overflow:auto!important;overscroll-behavior:contain!important}
+ body.admin-body #registrations .registration-list-table-wrapper{max-height:48vh!important;overflow:auto!important;overscroll-behavior:contain!important}
+ body.admin-body #payments .admin-table-wrapper,body.admin-body #boarding .admin-table-wrapper{max-height:48vh!important;overflow:auto!important;overscroll-behavior:contain!important}
+}
+html body.admin-body #trips .trip-list-card .trip-admin-table thead th,
+html body.admin-body #trips .trip-list-card .trip-admin-table tbody td{padding-top:7px!important;padding-bottom:7px!important;line-height:1.18!important}
+html body.admin-body #trips .trip-list-card .trip-admin-table thead th:before,
+html body.admin-body #trips .trip-list-card .trip-admin-table thead th:after,
+html body.admin-body #trips .trip-list-card .trip-admin-table thead:before,
+html body.admin-body #trips .trip-list-card .trip-admin-table thead:after{content:none!important;display:none!important;visibility:hidden!important}
+html body.admin-body #trips .trip-list-card .trip-admin-table thead th{background:#efb8cc!important;background-image:none!important;box-shadow:none!important}
+@media(max-width:899px){html body.admin-body{overflow-x:hidden!important;overflow-y:auto!important}body.admin-body .admin-main{height:auto!important;max-height:none!important;overflow:visible!important}body.admin-body .admin-section.active{height:auto!important;max-height:none!important;overflow:visible!important}}
+</style>
+
 </head>
 
 <body class="admin-body">
@@ -1764,7 +1785,7 @@ html body .admin-main #settings .home-photo-settings-card > h3 {
   </main>
 
 
-  <script src="admin.js?v=20261230-special-boarding-1"></script>
+  <script src="admin.js?v=20261230-layout-media-2"></script>
 
 
   <style id="registration-grouped-layout-v1">

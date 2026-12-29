@@ -1969,3 +1969,23 @@ html body.home-page .hero-copy .hero-travel-slogan span{color:#927080!important}
 }
 /* 首頁頁首完全透明，讓櫻花湖畔背景連續呈現 */
 html body.home-page .site-header{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
+
+
+/* 囍莉旅遊 2026-12-30：湖畔背景完整呈現，不再 cover 放大裁切 */
+html body:not(.admin-body){
+  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-sakura-lake-bg.webp")!important;
+  background-repeat:no-repeat!important;background-position:center top!important;
+  background-size:100% 100vh!important;background-attachment:fixed!important;
+  background-color:#fff1f3!important;
+}
+html body.inner-page main,html body.home-page main,
+html body.inner-page .site-header,html body.home-page .site-header{background:transparent!important}
+@media(max-width:760px){html body:not(.admin-body){background-size:100% 100vh!important;background-attachment:scroll!important}}
+/* 首頁六格相框：保留照片完整比例，不裁切、不放大 */
+html body.home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:start!important;grid-auto-rows:max-content!important;gap:14px 16px!important}
+html body.home-page .hero-memory-card img,html body.home-page .hero-memory-card video,html body.home-page .hero-memory-card iframe{width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:210px!important;object-fit:contain!important;background:#fff!important}
+html body.home-page .hero-memory-card:nth-child(3n+1){transform:translateY(5px) rotate(-.7deg)!important}
+html body.home-page .hero-memory-card:nth-child(3n+2){transform:translateY(-4px) rotate(.6deg)!important}
+html body.home-page .hero-memory-card:nth-child(3n){transform:translateY(7px) rotate(-.4deg)!important}
+@media(max-width:900px){html body.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.home-page .hero-memory-card:nth-child(n){transform:none!important}}
+@media(max-width:520px){html body.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html body.home-page .hero-memory-card img,html body.home-page .hero-memory-card video,html body.home-page .hero-memory-card iframe{max-height:150px!important}}
