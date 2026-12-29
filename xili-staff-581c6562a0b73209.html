@@ -5096,6 +5096,29 @@ html body.admin-body #trips .trip-list-card .trip-table-wrapper>table.trip-admin
 }
 </style>
 
+
+<style id="xili-admin-compact-viewport-20261230">
+/* 後台：固定在視窗內，長資料只在各自表格區捲動，左側人物不被表格蓋住。 */
+@media (min-width:900px){
+  html,body.admin-body{height:100%!important;min-height:0!important;overflow:hidden!important}
+  body.admin-body .admin-main{height:100vh!important;max-height:100vh!important;min-height:0!important;overflow:hidden!important}
+  body.admin-body .admin-section.active{height:100vh!important;max-height:100vh!important;min-height:0!important;overflow:hidden!important}
+  body.admin-body #trips .trip-table-wrapper{max-height:min(500px,calc(100vh - 540px))!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important}
+  body.admin-body #trips .trip-admin-table tbody td{padding-top:7px!important;padding-bottom:7px!important;line-height:1.2!important}
+  body.admin-body #trips .trip-admin-table thead th{padding-top:10px!important;padding-bottom:10px!important}
+  body.admin-body #trips .trip-list-card{margin-bottom:0!important}
+  body.admin-body #registrations .registration-list-table-wrapper,body.admin-body #registrations .admin-table-wrapper{max-height:min(500px,calc(100vh - 520px))!important;overflow:auto!important;overscroll-behavior:contain!important}
+  body.admin-body #registrations .registration-group-table tbody td{padding-top:12px!important;padding-bottom:12px!important;line-height:1.25!important}
+  body.admin-body #boarding .boarding-table-scroll{max-height:min(430px,calc(100vh - 500px))!important;overflow:auto!important;overscroll-behavior:contain!important}
+}
+/* 行程表操作欄與刪除按鈕右側保留空間。 */
+body.admin-body #trips .trip-table-wrapper table th:last-child,body.admin-body #trips .trip-table-wrapper table td:last-child{padding-right:30px!important}
+body.admin-body #trips .trip-table-wrapper td.trip-actions-cell{padding-right:34px!important;white-space:nowrap!important}
+/* 首頁背景完整顯示，不再用 cover 放大裁切。 */
+html body.home-page .home-stage{background-size:100% 100%!important;background-position:center top!important;background-repeat:no-repeat!important}
+@media(max-width:899px){html body.home-page .home-stage{background-size:100% auto!important;background-position:center top!important}}
+</style>
+
 </body>
 </html>
 

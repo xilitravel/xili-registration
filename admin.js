@@ -2393,8 +2393,13 @@ boardingForm?.addEventListener("submit", async event => {
         alert("這個地點已經是固定上車點，不需要再新增一次。"); return;
       }
       if (oldIndex >= 0) points[oldIndex] = name; else points.push(name);
+      const keepTripId = String(boardingTripSelect?.value || trip.tripId || trip.id || '');
       await persistSelectedTripBoardingPoints(points);
+      // 新增／修改後留在「單團特殊地點」及原行程，直接顯示更新結果。
       resetBoardingEditor();
+      if (boardingScopeSelect) boardingScopeSelect.value = "special";
+      if (boardingTripSelect) boardingTripSelect.value = keepTripId;
+      updateBoardingScopeUI();
     }
   } catch (error) {
     console.error(error);
@@ -2446,8 +2451,13 @@ document.addEventListener("click", async event => {
     if (!trip || name === undefined) return;
     if (!confirm(`確定從「${trip.name || trip.title}」移除特殊上車地點「${name}」嗎？\n其他行程不會受到影響。`)) return;
     try {
+      const keepTripId = String(boardingTripSelect?.value || trip?.tripId || trip?.id || '');
       await persistSelectedTripBoardingPoints(points.filter((_, i) => i !== index));
+      // 刪除後不切回固定地點，表格立即保留顯示該團剩餘特殊地點。
       resetBoardingEditor();
+      if (boardingScopeSelect) boardingScopeSelect.value = "special";
+      if (boardingTripSelect) boardingTripSelect.value = keepTripId;
+      updateBoardingScopeUI();
     } catch (error) {
       console.error(error);
       alert("刪除特殊上車地點失敗：\n\n" + (error?.message || error));

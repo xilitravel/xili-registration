@@ -1989,3 +1989,6 @@ html body.home-page .hero-memory-card:nth-child(3n+2){transform:translateY(-4px)
 html body.home-page .hero-memory-card:nth-child(3n){transform:translateY(7px) rotate(-.4deg)!important}
 @media(max-width:900px){html body.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.home-page .hero-memory-card:nth-child(n){transform:none!important}}
 @media(max-width:520px){html body.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}html body.home-page .hero-memory-card img,html body.home-page .hero-memory-card video,html body.home-page .hero-memory-card iframe{max-height:150px!important}}
+
+/* 2026-12-30：首頁櫻花湖畔背景完整顯示，不再被 cover 放大裁切。 */
+@media (min-width:761px){html body.home-page .home-stage{background-size:100% 100%!important;background-position:center top!important;background-repeat:no-repeat!important}}
