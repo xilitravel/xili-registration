@@ -3120,6 +3120,3 @@ window.addEventListener("focus", () => refreshTripRegistrationCountsInBackground
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshTripRegistrationCountsInBackground(true); });
 
 ;
-
-/* GitHub 憑證由 Apps Script 指令碼屬性維護，不在後台提供額外設定面板。 */
-document.getElementById("githubTokenSettings")?.remove();

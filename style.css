@@ -328,7 +328,7 @@ body.inner-page footer{background:#9e4963!important;color:#fff6f5!important;text
 .hero-memory-card figcaption{min-height:34px;padding:8px 3px 7px;text-align:center;color:#842b47;font-size:12px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
 .hero-memory-stage img,.album-grid img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:900px){.home-hero{padding:32px 18px!important}.hero-layout{grid-template-columns:1fr;gap:14px}.hero-copy{text-align:center;padding-left:0}.hero-copy .hero-bottom-note{text-align:center}.hero-memory-stage{width:min(680px,100%);margin:0 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hero-memory-card img{height:clamp(105px,24vw,165px)}.hero-copy .hero-bottom-note{margin-top:18px}}
-@media(max-width:520px){.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-memory-card img{height:125px}.hero-memory-card:nth-child(n+5){display:none}}
+@media(max-width:520px){.hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hero-memory-card img{height:125px}.hero-memory-card:nth-child(n+5){display:block}}
 
 .hero-layout.no-photos{grid-template-columns:1fr!important;max-width:900px!important}.hero-layout.no-photos .hero-copy{grid-column:1;text-align:center}
 
@@ -1512,3 +1512,23 @@ body.home-page .home-stage{width:100%!important;max-width:none!important;margin:
 body.home-page .home-stage>main,body.home-page .home-stage .home-hero{margin:0!important;padding-bottom:0!important;border:0!important}
 body.home-page footer.home-footer{display:block!important;width:100%!important;margin:0!important;position:relative!important;top:0!important;transform:none!important;border:0!important;outline:0!important;background:#74283d!important}
 @media(max-width:760px){body.home-page .home-stage{background-size:auto 100%!important;background-position:center top!important}body.home-page .home-stage .hero-layout{width:100%!important;grid-template-columns:minmax(0,1fr)!important}body.home-page .home-stage .hero-copy{min-width:0!important;padding-left:0!important;padding-right:0!important}}
+
+/* XILI 2026-12-29 FINAL: 相簿固定整齊排列；不套用首頁拼貼樣式 */
+html body.album-page main .album-grid{
+  width:min(1240px,92%)!important;margin:0 auto 70px!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-auto-rows:auto!important;gap:22px!important;align-items:stretch!important;
+}
+html body.album-page main .album-grid figure{
+  grid-column:auto!important;grid-row:auto!important;margin:0!important;margin-top:0!important;
+  display:flex!important;flex-direction:column!important;min-width:0!important;
+  padding:10px 10px 12px!important;transform:none!important;
+  border:1px solid rgba(219,181,192,.85)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#fffefd,#fff5f7 58%,#f7e5eb)!important;
+  box-shadow:0 0 0 1px rgba(219,181,192,.55),0 13px 30px rgba(111,62,80,.12)!important;
+}
+html body.album-page main .album-grid figure:before{content:""!important;display:block!important;position:absolute!important;inset:5px!important;border:1px solid rgba(211,169,181,.55)!important;border-radius:8px!important;pointer-events:none!important;z-index:2!important}
+html body.album-page main .album-grid img{display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:7px!important}
+html body.album-page main .album-grid figcaption{position:relative!important;z-index:3!important;display:block!important;min-height:0!important;padding:11px 8px 2px!important;text-align:center!important;color:#87506a!important;font-size:14px!important;letter-spacing:1px!important;font-weight:700!important}
+@media(max-width:760px){html body.album-page main .album-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:94%!important}html body.album-page main .album-grid figure{padding:8px 8px 10px!important}html body.album-page main .album-grid figcaption{font-size:12px!important;letter-spacing:.3px!important}}
+@media(max-width:420px){html body.album-page main .album-grid{gap:10px!important}html body.album-page main .album-grid img{aspect-ratio:1/1!important}}
