@@ -12925,3 +12925,31 @@ html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:after{
 html body.admin-body #trips .trip-list-card .trip-table-wrapper thead th{
   background:#eeb5c8!important;background-image:none!important;color:#784456!important;
 }
+
+
+/* ===== 行程管理表頭左下角白色 + / N 殘影清除 ===== */
+html body.admin-body #trips .trip-list-card,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper table,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead tr{
+  overflow:hidden!important;
+}
+html body.admin-body #trips .trip-list-card .trip-table-wrapper:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper:after,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper table:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper table:after,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:after,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead tr:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead tr:after{
+  content:none!important;display:none!important;
+}
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead th:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead th:after{
+  content:none!important;display:none!important;
+}
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead th{
+  background:#eeb5c8!important;background-image:none!important;
+  border-top:0!important;box-shadow:none!important;
+}

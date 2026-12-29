@@ -1725,3 +1725,78 @@ html body.home-page .hero-memory-card iframe{
   html body.home-page .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   html body.home-page .hero-title{font-size:29px!important}
 }
+
+
+/* ===== 2026-12-29 視覺微調：頁首融入背景、照片不放大 ===== */
+/* 頁首不再有獨立色塊，直接透出全站櫻花湖畔背景 */
+html body.home-page .site-header,
+html body.inner-page .site-header{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  backdrop-filter:none!important;
+}
+html body.home-page .site-header .header-top,
+html body.home-page .site-header .nav-wrap,
+html body.inner-page .site-header .header-top,
+html body.inner-page .site-header .nav-wrap{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* 頁首可保留內容的可讀性，但不可形成一整條獨立底板 */
+html body.home-page .site-header:before,
+html body.home-page .site-header:after,
+html body.inner-page .site-header:before,
+html body.inner-page .site-header:after{
+  content:none!important;display:none!important;
+}
+
+/* 六張照片維持原本尺寸比例，只做細框與輕微錯落；禁止 scale 放大 */
+html body.home-page .home-stage .hero-memory-stage{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:15px 13px!important;
+  align-items:center!important;
+  overflow:visible!important;
+}
+html body.home-page .home-stage .hero-memory-card{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  transform-origin:center center!important;
+  padding:7px 7px 20px!important;
+  border:1px solid rgba(174,124,139,.62)!important;
+  border-radius:13px 20px 12px 18px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,244,247,.96))!important;
+  box-shadow:0 0 0 2px rgba(255,255,255,.88),0 7px 17px rgba(91,66,76,.13)!important;
+}
+html body.home-page .home-stage .hero-memory-card:nth-child(1){transform:translateY(5px) rotate(-1deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(2){transform:translateY(-5px) rotate(.8deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(3){transform:translateY(6px) rotate(-.6deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(4){transform:translateY(-5px) rotate(.8deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(5){transform:translateY(4px) rotate(-.7deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(6){transform:translateY(-4px) rotate(.6deg)!important}
+html body.home-page .home-stage .hero-memory-card img,
+html body.home-page .home-stage .hero-memory-card video,
+html body.home-page .home-stage .hero-memory-card iframe{
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  aspect-ratio:10/7!important;
+  object-fit:cover!important;
+  border-radius:8px!important;
+}
+@media(max-width:760px){
+  html body.home-page .home-stage .hero-memory-stage{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;padding:10px 4px 16px!important;
+  }
+  html body.home-page .home-stage .hero-memory-card{transform:none!important}
+  html body.home-page .home-stage .hero-memory-card img,
+  html body.home-page .home-stage .hero-memory-card video,
+  html body.home-page .home-stage .hero-memory-card iframe{aspect-ratio:4/3!important}
+}
