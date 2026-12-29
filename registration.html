@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261229-final-sakura-2">
+    <link rel="stylesheet" href="style.css?v=20261230-homepage-final-1">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -30,108 +30,63 @@
 /* 12-5 位於第 14 列中央欄，與 12-1、12-2、12-3、12-4 同一排 */.seat-map .aisle{background:#e7efff;border:1px solid #9fb3d8;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-weight:bold;letter-spacing:8px;color:#805064}.seat-map .door{background:#e7efff;border:1px solid #9fb3d8;color:#17243b;display:flex;align-items:center;justify-content:center;font-weight:bold;min-height:38px}.seat-map .door.front{font-size:22px}.seat-map .door.safety,.seat-map .door.middle{font-size:22px}.seat-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.seat-legend span:before{content:'';display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:2px;background:#980d20}.seat-legend .chosen:before{background:#e99a20}.seat-legend .pending-legend:before{background:#bde0fe!important;border:1px solid #91c5f4;box-sizing:border-box}.seat-legend .unavailable:before{background:#777}.payment-info{background:#fff5fa;border:1px solid #f0c8dc;border-radius:12px;padding:16px;line-height:1.9}.payment-info a{overflow-wrap:anywhere}
 @media(max-width:560px){.seat-map{gap:3px}.seat-map button{font-size:11px;min-height:31px;padding:3px 1px}.seat-map .door{font-size:12px}}
 </style>
-
-<style id="xili-choice-buttons-20261214">
-.xili-choice-source{
-  position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;
-  overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
-}
-.xili-choice-group{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 4px}
-.xili-choice-btn{
-  appearance:none;border:1px solid #e6dce1;border-radius:999px;background:#fff;color:#51434a;
-  padding:10px 17px;min-height:42px;font:inherit;font-size:15px;font-weight:650;line-height:1.25;
-  box-shadow:0 2px 5px rgba(90,55,70,.08);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .15s;
-}
-.xili-choice-btn:hover{border-color:#c889a5;background:#fff5f9}
-.xili-choice-btn.is-selected{color:#fff;background:#984d70;border-color:#984d70;box-shadow:0 3px 8px rgba(152,77,112,.2)}
-.xili-payment-choice{margin-top:9px}.xili-boarding-choice{margin-top:8px}
-@media(max-width:600px){.xili-choice-btn{padding:9px 13px;min-height:40px;font-size:14px}}
-</style>
-
-<style>
-.registration-fleet{margin:14px 0;padding:14px;border:1px solid #e8c5d1;border-radius:16px;background:#fff9fb}
-.registration-fleet h4{margin:0 0 10px;color:#87334f}.registration-fleet h4 small{font-weight:500;color:#98717e;margin-left:8px}
-.registration-fleet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(14,42px);grid-auto-rows:42px;gap:7px;width:100%;min-width:680px;align-items:stretch}
-.registration-fleet-grid .fleet-seat{min-height:42px;border:1px solid #d6a6b7;border-radius:9px;background:#a20f2e;color:#fff;font-weight:700;cursor:pointer}
-.registration-fleet-grid .fleet-seat.selected{background:#e7a8c0;color:#64223a;outline:2px solid #b64d76}
-.registration-fleet-grid .fleet-seat.taken{background:#668f79;cursor:not-allowed}.registration-fleet-grid .fleet-seat.pending{background:#9dc9e9;color:#23445d;cursor:not-allowed}.registration-fleet-grid .fleet-seat.staff-only{background:#777;cursor:not-allowed}
-@media(max-width:700px){.registration-fleet{overflow-x:auto;-webkit-overflow-scrolling:touch}.registration-fleet-grid{min-width:680px;grid-template-rows:repeat(14,38px);grid-auto-rows:38px;gap:4px}.registration-fleet-grid .fleet-seat{height:38px;min-height:38px}}
-</style>
-
-<style id="xili-v63-full-width-full-seat-map">
-/* 固定完整車型座位圖：外層 seatMap 不可再把每台車當成 5 欄格子的一格 */
-#seatMap:has(.registration-fleet){display:block!important;width:100%!important;max-width:100%!important;margin:12px 0!important;grid-template-columns:none!important;grid-template-rows:none!important;gap:14px!important}
-#seatMap .registration-fleet{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 16px!important;padding:14px!important;box-sizing:border-box!important}
-#seatMap .registration-fleet-grid.seat-layout-grid{width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(14,42px)!important;grid-auto-rows:42px!important}
-#seatMap .registration-fleet-grid.seat-layout-grid .fleet-seat{width:100%!important;min-width:0!important}
-@media(max-width:560px){#seatMap .registration-fleet-grid.seat-layout-grid{grid-template-rows:repeat(14,34px)!important;gap:3px!important}#seatMap .registration-fleet-grid.seat-layout-grid .fleet-seat{height:34px!important;min-height:34px!important;font-size:11px!important}}
-</style>
-
-
-<style id="xili-registration-trip-cards-20261228">
-/* 報名行程卡：以柔霧底色、細緻邊線與清楚資訊層級取代擁擠的平面卡片 */
-#tripList,.trip-list,.trips-container{gap:18px!important}
-#tripList .trip-card,.trip-list .trip-card,.trips-container .trip-card,.trip-option-card{position:relative!important;overflow:hidden!important;border:1px solid #ead0d9!important;border-radius:20px!important;background:linear-gradient(135deg,#fffdfd 0%,#fff6f8 58%,#f9edf1 100%)!important;box-shadow:0 8px 24px rgba(121,64,84,.09)!important;padding:18px!important;transition:transform .2s ease,box-shadow .2s ease!important}
-#tripList .trip-card:before,.trip-list .trip-card:before,.trips-container .trip-card:before,.trip-option-card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 6px 6px 0;background:linear-gradient(180deg,#d99aaf,#b8758d)!important}
-#tripList .trip-card:hover,.trip-list .trip-card:hover,.trips-container .trip-card:hover,.trip-option-card:hover{transform:translateY(-3px)!important;box-shadow:0 13px 28px rgba(121,64,84,.14)!important}
-#tripList .trip-card img,.trip-list .trip-card img,.trips-container .trip-card img{border-radius:14px!important;object-fit:cover!important}
-#tripList .trip-card h3,.trip-list .trip-card h3,.trips-container .trip-card h3,.trip-option-card h3{color:#754257!important;line-height:1.45!important;letter-spacing:.03em!important}
-#tripList .trip-card button,.trip-list .trip-card button,.trips-container .trip-card button,.trip-option-card button{border-radius:999px!important}
-@media(max-width:680px){#tripList .trip-card,.trip-list .trip-card,.trips-container .trip-card,.trip-option-card{padding:13px!important;border-radius:16px!important}}
-</style>
-<style id="xili-registration-selected-trip-20261228">
-/* 報名頁目前選定行程：海報與資訊分區呈現，避免文字擠成一團 */
-.selected-trip-card{position:relative!important;display:grid!important;grid-template-columns:minmax(180px,34%) minmax(0,1fr)!important;align-items:center!important;gap:8px 22px!important;padding:22px!important;margin:14px 0 24px!important;border:1px solid #e8cbd5!important;border-radius:22px!important;background:linear-gradient(135deg,#fffefd 0%,#fff6f8 62%,#f8e9ef 100%)!important;box-shadow:0 10px 28px rgba(117,63,83,.10)!important;overflow:hidden!important}
-.selected-trip-card:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 8px 8px 0;background:linear-gradient(180deg,#e3a8bb,#ad6a82)!important}
-.selected-trip-card .selected-trip-poster{grid-column:1;grid-row:1 / span 6;width:100%!important;height:250px!important;max-height:250px!important;object-fit:contain!important;object-position:center!important;background:#fff8fa!important;border-radius:15px!important;box-shadow:0 5px 16px rgba(93,54,68,.13)!important}
-.selected-trip-card h3{grid-column:2!important;margin:0 0 5px!important;color:#754257!important;font-size:clamp(20px,2vw,27px)!important;line-height:1.45!important}
-.selected-trip-card p{grid-column:2!important;margin:3px 0!important;padding:8px 11px!important;border-radius:10px!important;background:rgba(255,255,255,.68)!important;color:#65515a!important;line-height:1.55!important}
-@media(max-width:650px){.selected-trip-card{grid-template-columns:1fr!important;gap:8px!important;padding:15px!important}.selected-trip-card .selected-trip-poster{grid-column:1;grid-row:auto;height: min(62vh, 420px)!important;max-height:none!important;object-fit:contain!important}.selected-trip-card h3,.selected-trip-card p{grid-column:1!important}}
-</style>
-
-<style id="xili-poster-portrait-and-line-safe-v2">
-.selected-trip-card{grid-template-columns:minmax(170px,220px) minmax(0,1fr)!important;align-items:start!important}
-.selected-trip-card .selected-trip-poster{width:100%!important;aspect-ratio:2/3!important;height:auto!important;max-height:330px!important;object-fit:contain!important;object-position:center!important;background:#fff8fa!important}
-@media(max-width:700px){html,body{max-width:100%!important;overflow-x:hidden!important}.site-header,.container,main,.registration-container{max-width:100%!important;min-width:0!important}.selected-trip-card{grid-template-columns:minmax(0,1fr)!important}.selected-trip-card .selected-trip-poster{width:min(100%,320px)!important;aspect-ratio:2/3!important;height:auto!important;max-height:62vh!important;justify-self:center!important}.selected-trip-card h3,.selected-trip-card p{grid-column:1!important;min-width:0!important;overflow-wrap:anywhere!important}#boardingContainer .xili-boarding-choice{flex-wrap:wrap!important;max-width:100%!important}}
-</style>
 </head>
 
 
-<body class="home-page inner-page">
-<script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
+<body>
 
 
     <!-- =========================
          網站導覽列
     ========================= -->
 
-      <header class="site-header">
-    <div class="header-top">
-      <a href="index.html" aria-label="囍莉旅遊首頁"><img class="brand" src="xili-logo.webp" alt="囍莉旅遊 XILI TRAVEL"></a>
-      <div class="actions">
-        <a class="action line" href="https://line.me/" target="_blank" rel="noopener" aria-label="LINE 諮詢">
-          <span class="action-icon line-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3C10.6 3 3 9.7 3 18c0 4.7 2.5 8.8 6.5 11.4L8 36l8.2-3.2c1.2.2 2.5.3 3.8.3 9.4 0 17-6.7 17-15S29.4 3 20 3Z" fill="currentColor"/><text x="20" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">LINE</text></svg></span>
-          <span class="action-label">LINE 諮詢</span><span class="action-arrow" aria-hidden="true">›</span>
-        </a>
-        <a class="action signup" href="registration.html" aria-label="立即報名">
-          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v8M22 3v8M5 13h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m11 21 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="action-label">立即報名</span><span class="action-arrow" aria-hidden="true">›</span>
-        </a>
-      </div>
-    </div>
-    <nav class="nav-wrap" aria-label="網站主要導覽">
-      <div class="nav">
-        <a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a>
-        <a href="trips.html" aria-label="旅遊行程" aria-current="page"><img src="02-itinerary.webp" alt="旅遊行程"></a>
-        <a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a>
-        
-        <a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a>
-        <a href="album.html" aria-label="旅遊相簿"><img src="06-travel-album.webp" alt="旅遊相簿"></a>
-        <a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a>
-        <a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a>
-      </div>
-    </nav>
-  </header>
+    <header class="site-header">
+
+        <div class="navbar">
+
+            <div class="nav-container">
+
+                <a href="index.html" class="logo">
+                    囍莉旅遊
+                </a>
+
+                <nav class="nav-menu">
+
+                    <a href="index.html">
+                        首頁
+                    </a>
+
+                    <a href="trips.html">
+                        旅遊行程
+                    </a>
+
+                    <a href="notice.html">
+                        注意事項
+                    </a>
+
+                    <a href="process.html">
+                        報名流程
+                    </a>
+
+                    <a href="faq.html">
+                        常見問題
+                    </a>
+
+                    <a href="boarding.html">
+                        上車地點
+                    </a>
+
+                    <a href="about.html">
+                        關於我們
+                    </a>
+
+                </nav>
+
+            </div>
+
+        </div>
+
+    </header>
 
 
     <!-- =========================
@@ -158,7 +113,7 @@
         <section class="container">
 
 
-            <form id="registrationForm" autocomplete="off">
+            <form id="registrationForm">
 
 
                 <!-- =========================
@@ -244,68 +199,7 @@
                             <option value="37">37 人</option>
                             <option value="38">38 人</option>
                             <option value="39">39 人</option>
-                            <option value="40">40 人</option>
-                            <option value="41">41 人</option>
-                            <option value="42">42 人</option>
-                            <option value="43">43 人</option>
-                            <option value="44">44 人</option>
-                            <option value="45">45 人</option>
-                            <option value="46">46 人</option>
-                            <option value="47">47 人</option>
-                            <option value="48">48 人</option>
-                            <option value="49">49 人</option>
-                            <option value="50">50 人</option>
-                            <option value="51">51 人</option>
-                            <option value="52">52 人</option>
-                            <option value="53">53 人</option>
-                            <option value="54">54 人</option>
-                            <option value="55">55 人</option>
-                            <option value="56">56 人</option>
-                            <option value="57">57 人</option>
-                            <option value="58">58 人</option>
-                            <option value="59">59 人</option>
-                            <option value="60">60 人</option>
-                            <option value="61">61 人</option>
-                            <option value="62">62 人</option>
-                            <option value="63">63 人</option>
-                            <option value="64">64 人</option>
-                            <option value="65">65 人</option>
-                            <option value="66">66 人</option>
-                            <option value="67">67 人</option>
-                            <option value="68">68 人</option>
-                            <option value="69">69 人</option>
-                            <option value="70">70 人</option>
-                            <option value="71">71 人</option>
-                            <option value="72">72 人</option>
-                            <option value="73">73 人</option>
-                            <option value="74">74 人</option>
-                            <option value="75">75 人</option>
-                            <option value="76">76 人</option>
-                            <option value="77">77 人</option>
-                            <option value="78">78 人</option>
-                            <option value="79">79 人</option>
-                            <option value="80">80 人</option>
-                            <option value="81">81 人</option>
-                            <option value="82">82 人</option>
-                            <option value="83">83 人</option>
-                            <option value="84">84 人</option>
-                            <option value="85">85 人</option>
-                            <option value="86">86 人</option>
-                            <option value="87">87 人</option>
-                            <option value="88">88 人</option>
-                            <option value="89">89 人</option>
-                            <option value="90">90 人</option>
-                            <option value="91">91 人</option>
-                            <option value="92">92 人</option>
-                            <option value="93">93 人</option>
-                            <option value="94">94 人</option>
-                            <option value="95">95 人</option>
-                            <option value="96">96 人</option>
-                            <option value="97">97 人</option>
-                            <option value="98">98 人</option>
-                            <option value="99">99 人</option>
-                            <option value="100">100 人</option>
-                        </select>
+                            <option value="40">40 人</option></select>
 
                     </div>
 
@@ -337,7 +231,7 @@
                     <div id="travelerContainer">
 
                         <!--
-                            旅客資料將由 registration.js?v=20261229-final8
+                            旅客資料將由 registration.js
                             根據報名人數自動產生
                         -->
 
@@ -356,11 +250,27 @@
                     <h2>④ 上車地點</h2>
 
 
+                    <p>
+
+                        每位旅客可以選擇自己的上車地點。
+
+                    </p>
+
+
+                    <p>
+
+                        第一上車地點為必填，
+                        第二上車地點為選填。
+                        如不需要第二上車地點，請留空即可。
+
+                    </p>
+
+
                     <div id="boardingContainer">
 
                         <!--
                             每位旅客的上車地點
-                            將由 registration.js?v=20261229-fix8 自動產生
+                            將由 registration.js 自動產生
                         -->
 
                     </div>
@@ -370,12 +280,12 @@
 
 
                 
-                <!-- 遊覽車座位選擇 -->
+                <!-- 遊覽車座位選擇（選填） -->
                 <section class="card">
-                    <h2>⑤ 遊覽車座位選擇</h2>
-                    <p>座位以成功送出報名的時間為準；送出後 24 小時內未完成繳費，座位將自動釋出。</p>
+                    <h2>⑤ 遊覽車座位選擇（選填）</h2>
+                    <p>可依座位表選擇座位；不選座位也可以完成報名。每位旅客最多選一個座位，座位以成功送出報名的時間為準。</p>
                     <div class="seat-picker">
-                      <div class="seat-legend"><span>可選</span><span class="chosen">已選擇</span><span class="pending-legend">保留中（尚未付款，24 小時）</span><span class="unavailable">已付款／工作人員專用</span></div>
+                      <div class="seat-legend"><span>可選</span><span class="chosen">已選擇</span><span class="pending-legend">已選／保留中（尚未付款，24 小時）</span><span class="unavailable">已付款／工作人員專用</span></div>
                       <div id="seatMap" class="seat-map" aria-label="遊覽車座位表"></div>
                       <p id="seatSelectionText">尚未選擇座位</p>
                     </div>
@@ -385,13 +295,7 @@
                 <section class="card">
                   <h2>⑥ 繳費方式</h2>
                   <div class="form-group"><label for="paymentMethod">請選擇繳費方式 <span class="required">*</span></label>
-                    <select id="paymentMethod" name="paymentMethod" class="xili-choice-source" aria-required="true"><option value="">請選擇</option><option value="銀行轉帳">銀行轉帳</option><option value="面交繳費">面交繳費</option><option value="LINE Pay">LINE Pay</option></select><div class="xili-choice-group xili-payment-choice" data-choice-group="payment" data-select-id="paymentMethod"><button type="button" class="xili-choice-btn" data-choice-value="銀行轉帳">銀行轉帳</button><button type="button" class="xili-choice-btn" data-choice-value="面交繳費">面交繳費</button><button type="button" class="xili-choice-btn" data-choice-value="LINE Pay">LINE Pay</button></div></div>
-                  <div class="form-group coupon-code-group">
-                    <label for="couponCode">優惠券代碼（選填）</label>
-                    <input type="text" id="couponCode" name="couponCode" maxlength="40"
-                      placeholder="有優惠券請輸入代碼" autocomplete="off" autocapitalize="characters" spellcheck="false">
-                    <small>送出報名後，優惠券代碼會一併傳送至後台供核對。</small>
-                  </div>
+                    <select id="paymentMethod" name="paymentMethod" required><option value="">請選擇</option><option value="銀行轉帳">銀行轉帳</option><option value="面交繳費">面交繳費</option><option value="LINE Pay">LINE Pay</option></select></div>
                   <div class="payment-info">
                     <strong>💳 繳費方式</strong><br>
                     <strong>1️⃣ 銀行轉帳</strong><br>銀行代碼：012（台北富邦）<br>帳號：00730168502204<br>戶名：陳莉瀅<br>【若要打備註請打自己名字謝謝，不然小幫手對不到帳喔，如：阿冷百香果】<br><br>
@@ -629,12 +533,28 @@
                         </button>
 
 
-                        <p id="submitStatus" role="status" aria-live="polite" style="min-height:1.5em;color:#9A5472;font-weight:600"></p>
-                        <div class="xili-submit-contact">
-                            <p>送出後請加入 LINE 聯絡阿冷，確認報名資料及報名成功。</p>
-                            <p>LINE：<strong>0909686339</strong></p>
-                            <p>聯絡人：<strong>陳莉瀅（阿冷）－悅揚旅行社</strong></p>
-                        </div>
+                        <p>
+
+                            送出後請加入 LINE 聯絡阿冷，
+                            確認報名資料及報名成功。
+
+                        </p>
+
+
+                        <p>
+
+                            LINE：
+                            <strong>0909686339</strong>
+
+                        </p>
+
+
+                        <p>
+
+                            聯絡人：
+                            <strong>陳莉瀅（阿冷）－悅揚旅行社</strong>
+
+                        </p>
 
 
                     </div>
@@ -677,84 +597,17 @@
          行程資料
     ========================= -->
 
-    <script src="trips.js?v=20261216-v54"></script>
+    <script src="trips.js"></script>
 
 
     <!-- =========================
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261229-fix8"></script>
+    <script src="registration.js?v=20261230-boarding-1"></script>
 
 
-
-
-<style id="xili-v47-required-seat-and-white-seat-labels">
-#seatMap button[data-seat]{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;font-weight:900!important;text-shadow:0 1px 2px rgba(70,0,15,.25)!important}
-#seatMap button[data-seat].selected{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important}
-#seatSelectionText{font-weight:800!important}
-</style>
-
-<style id="xili-v51-registration-contact-compact">
-.xili-submit-contact{margin-top:8px!important;padding-top:0!important}
-.xili-submit-contact p{margin:7px 0!important;line-height:1.45!important}
-.submit-area #submitButton{margin-bottom:0!important}
-</style>
-
-<style id="xili-v52-submit-contact-spacing">
-.xili-submit-contact{margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
-.xili-submit-contact p{margin:2px 0!important;line-height:1.35!important}
-#submitStatus{min-height:0!important;margin:2px 0 4px!important}
-.boarding-second-hint{display:block;margin-top:5px;color:#9a7180;font-size:13px;line-height:1.45}
-</style>
-
-<style id="xili-v62-customer-seat-layout">
-.registration-fleet-grid.seat-layout-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(14,42px)!important;grid-auto-rows:42px!important;gap:4px!important;min-width:0!important}
-.registration-fleet-grid.seat-layout-grid .fleet-seat{width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;padding:2px 3px!important;font-size:14px!important;white-space:nowrap!important;border-radius:9px!important}
-.registration-fleet-grid.seat-layout-grid .door{display:flex!important;align-items:center!important;justify-content:center!important;background:#e8f1ff!important;border:1px solid #b9cce5!important;color:#23466c!important;font-weight:800!important;border-radius:5px!important;min-width:0!important}
-.registration-fleet-grid.seat-layout-grid .aisle{display:flex!important;align-items:center!important;justify-content:center!important;writing-mode:vertical-rl!important;letter-spacing:5px!important;background:#e8f1ff!important;border:1px solid #b9cce5!important;color:#45617f!important;font-weight:800!important;border-radius:5px!important}
-@media(max-width:560px){.registration-fleet-grid.seat-layout-grid{grid-template-rows:repeat(14,34px)!important;gap:3px!important}.registration-fleet-grid.seat-layout-grid .fleet-seat{height:34px!important;min-height:34px!important;font-size:11px!important}}
-</style>
-
-
-<style id="xili-registration-responsive-final-20261229">
-/* 報名頁與 LINE 內建瀏覽器：卡片、表單、海報皆限制在視窗寬度內。 */
-html,body{max-width:100%;overflow-x:hidden!important}#tripList,.trip-list,.trips-container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important}
-#tripList .trip-card,.trip-list .trip-card,.trips-container .trip-card,.trip-option-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-#tripList .trip-card img,.trip-list .trip-card img,.trips-container .trip-card img{object-fit:contain!important;max-width:100%!important}
-.selected-trip-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-.selected-trip-card .selected-trip-poster{width:100%!important;height:auto!important;max-height:460px!important;aspect-ratio:3/4!important;object-fit:contain!important}
-input,select,textarea,button{max-width:100%;box-sizing:border-box}
-@media(max-width:760px){#tripList,.trip-list,.trips-container{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.selected-trip-card{grid-template-columns:minmax(0,1fr)!important;padding:13px!important;gap:9px!important}.selected-trip-card .selected-trip-poster{grid-column:1!important;grid-row:auto!important;width:100%!important;height:auto!important;max-height: min(68vh,480px)!important;aspect-ratio:3/4!important;object-fit:contain!important}.selected-trip-card h3,.selected-trip-card p{grid-column:1!important;min-width:0!important;overflow-wrap:anywhere!important}}
-@media(max-width:420px){.page-banner{padding-left:14px!important;padding-right:14px!important}.registration-container,.registration-card,.form-card{width:100%!important;max-width:100%!important;padding-left:12px!important;padding-right:12px!important}.selected-trip-card{margin-left:0!important;margin-right:0!important}.selected-trip-card .selected-trip-poster{max-height:62vh!important}}
-</style>
 
 </body>
 
 </html>
-<style id="xili-20261228-registration-mobile-boarding-refresh">
-/* 上車地點選項清楚分組，手機版可自然換行，不擠壓或橫向溢出。 */
-#boardingContainer .traveler-card{min-width:0!important}
-#boardingContainer .xili-boarding-choice{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:stretch!important;max-width:100%!important}
-#boardingContainer .xili-boarding-choice .xili-choice-btn{min-height:42px!important;padding:9px 16px!important;border:1px solid #ead9df!important;border-radius:24px!important;background:linear-gradient(180deg,#fff,#fff8fa)!important;color:#654b55!important;box-shadow:0 2px 6px rgba(103,67,79,.08)!important;font-weight:700!important;white-space:normal!important;max-width:100%!important}
-#boardingContainer .xili-boarding-choice .xili-choice-btn[aria-pressed="true"],#boardingContainer .xili-boarding-choice .xili-choice-btn.active{background:linear-gradient(135deg,#a84a66,#81344e)!important;color:#fff!important;border-color:#a84a66!important}
-@media(max-width:600px){
- body{overflow-x:hidden!important}
- .container,.card,.traveler-card,#boardingContainer{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
- .xili-boarding-choice{gap:7px!important}
- .xili-boarding-choice .xili-choice-btn{flex:0 1 auto!important;min-width:0!important;min-height:40px!important;padding:8px 12px!important;font-size:14px!important}
- input,select,textarea{max-width:100%!important;box-sizing:border-box!important}
-}
-</style>
-
-<style id="xili-registration-responsive-final-20261229">
-/* 報名頁與 LINE 內建瀏覽器：卡片、表單、海報皆限制在視窗寬度內。 */
-html,body{max-width:100%;overflow-x:hidden!important}#tripList,.trip-list,.trips-container{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;width:100%!important;min-width:0!important}
-#tripList .trip-card,.trip-list .trip-card,.trips-container .trip-card,.trip-option-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-#tripList .trip-card img,.trip-list .trip-card img,.trips-container .trip-card img{object-fit:contain!important;max-width:100%!important}
-.selected-trip-card{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-.selected-trip-card .selected-trip-poster{width:100%!important;height:auto!important;max-height:460px!important;aspect-ratio:3/4!important;object-fit:contain!important}
-input,select,textarea,button{max-width:100%;box-sizing:border-box}
-@media(max-width:760px){#tripList,.trip-list,.trips-container{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.selected-trip-card{grid-template-columns:minmax(0,1fr)!important;padding:13px!important;gap:9px!important}.selected-trip-card .selected-trip-poster{grid-column:1!important;grid-row:auto!important;width:100%!important;height:auto!important;max-height: min(68vh,480px)!important;aspect-ratio:3/4!important;object-fit:contain!important}.selected-trip-card h3,.selected-trip-card p{grid-column:1!important;min-width:0!important;overflow-wrap:anywhere!important}}
-@media(max-width:420px){.page-banner{padding-left:14px!important;padding-right:14px!important}.registration-container,.registration-card,.form-card{width:100%!important;max-width:100%!important;padding-left:12px!important;padding-right:12px!important}.selected-trip-card{margin-left:0!important;margin-right:0!important}.selected-trip-card .selected-trip-poster{max-height:62vh!important}}
-</style>
