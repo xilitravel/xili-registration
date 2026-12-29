@@ -1992,3 +1992,44 @@ html body.home-page .hero-memory-card:nth-child(3n){transform:translateY(7px) ro
 
 /* 2026-12-30：首頁櫻花湖畔背景完整顯示，不再被 cover 放大裁切。 */
 @media (min-width:761px){html body.home-page .home-stage{background-size:100% 100%!important;background-position:center top!important;background-repeat:no-repeat!important}}
+
+
+/* 囍莉旅遊｜2026-12-30 表格高度、背景比例與首頁相框微調 */
+@media(min-width:900px){
+  html body.admin-body{height:100vh!important;overflow:hidden!important}
+  html body.admin-body .admin-main{height:100vh!important;max-height:100vh!important;overflow:hidden!important}
+  html body.admin-body .admin-section.active{height:calc(100vh - 34px)!important;max-height:calc(100vh - 34px)!important;overflow:hidden!important}
+  /* 行程列表約限制在人物腳部上方；只有資料列過多時才在表格內捲動 */
+  html body.admin-body #trips .trip-list-card .trip-table-wrapper{height:min(39vh,350px)!important;max-height:min(39vh,350px)!important;overflow-y:auto!important;overflow-x:auto!important}
+  html body.admin-body #registrations .registration-list-table-wrapper{height:min(34vh,285px)!important;min-height:0!important;max-height:min(34vh,285px)!important;overflow:auto!important}
+  html body.admin-body #trips .trip-admin-table thead th,html body.admin-body #trips .trip-admin-table tbody td{padding-top:5px!important;padding-bottom:5px!important;line-height:1.12!important}
+  html body.admin-body #registrations .registration-group-table thead th{padding-top:6px!important;padding-bottom:6px!important;line-height:1.15!important}
+  html body.admin-body #registrations .registration-group-table tbody td{padding-top:9px!important;padding-bottom:9px!important;line-height:1.15!important}
+}
+html body.admin-body #trips .trip-list-card .trip-admin-table{width:calc(100% - 12px)!important;margin-right:12px!important}
+html body.admin-body #trips .trip-list-card .trip-admin-table th:last-child,
+html body.admin-body #trips .trip-list-card .trip-admin-table td:last-child{padding-right:30px!important}
+html body.admin-body #trips .trip-list-card .trip-admin-table td.trip-actions-cell{padding-right:36px!important}
+html body.admin-body #trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn{margin-right:7px!important}
+/* 背景依原圖比例縮放，不再 cover 放大裁切；內容較長時沿頁面自然延伸 */
+html,body,body.home-page,body.inner-page{background-size:100% auto!important;background-position:center top!important;background-repeat:repeat-y!important;background-attachment:scroll!important}
+body.home-page .site-header,body.inner-page .site-header{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+body.home-page .home-stage{background:transparent!important;background-image:none!important}
+/* 首頁六張照片不裁切、不放大，保留原始比例與不規則相框 */
+html body.home-page .home-stage .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(110px,auto)!important;gap:13px!important;align-items:center!important}
+html body.home-page .home-stage .hero-memory-card{height:auto!important;min-height:0!important;padding:8px!important}
+html body.home-page .home-stage .hero-memory-card img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:205px!important;object-fit:contain!important;background:#fff!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(1){transform:translateY(8px) rotate(-1.5deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(2){transform:translateY(-6px) rotate(1deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(3){transform:translateY(9px) rotate(-.8deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(4){transform:translateY(-7px) rotate(1.2deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(5){transform:translateY(5px) rotate(-1deg)!important}
+html body.home-page .home-stage .hero-memory-card:nth-child(6){transform:translateY(-5px) rotate(.8deg)!important}
+@media(max-width:760px){html body.home-page .home-stage .hero-memory-stage{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.home-page .home-stage .hero-memory-card{transform:none!important}html body.home-page .home-stage .hero-memory-card img{max-height:150px!important}}
+/* 相簿主輪播縮小，影片／照片維持框內，不撐爆版面 */
+html body.album-page .album-feature{width:min(850px,90%)!important;margin:0 auto 26px!important;padding:8px!important}
+html body.album-page .album-feature img{height:clamp(190px,32vw,390px)!important;max-height:390px!important;object-fit:contain!important}
+html body.album-page .album-feature video,html body.album-page .album-feature iframe{display:block;width:100%;height:clamp(190px,32vw,390px);max-height:390px;object-fit:contain;background:#211b20;border-radius:12px}
+html body.album-page .album-grid{width:min(1120px,92%)!important;gap:16px!important}
+html body.album-page .album-grid figure{min-height:0!important}
+html body.album-page .album-grid img{max-height:230px!important;object-fit:contain!important;background:#fff!important}

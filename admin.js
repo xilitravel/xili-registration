@@ -2295,8 +2295,11 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
   if (index >= 0) tripsData[index] = { ...tripsData[index], ...updatedTrip, ...(result.trip || {}) };
   else tripsData.push({ ...updatedTrip, ...(result.trip || {}) });
-  // 儲存成功即更新目前畫面，不等待公開 JSON／快取回讀，避免看起來像沒新增或沒刪除。
+  // 先即時更新本頁，再從後台 API 回讀一次，避免新增／刪除後被舊快取覆蓋。
   renderTrips();
+  renderBoardingTripOptions(true);
+  renderBoardingLocations();
+  await loadTrips();
   renderBoardingTripOptions(true);
   renderBoardingLocations();
 }
