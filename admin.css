@@ -12862,3 +12862,12 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:la
  html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}
  html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>.trip-admin-table{min-width:900px!important}
 }
+
+/* 2026-12-29｜行程管理表頭延伸至完整欄寬，移除右側白色捲軸槽造成的白角。 */
+html body.admin-body section#trips .trip-list-card{overflow:hidden!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{padding-right:0!important;scrollbar-gutter:auto!important;overflow-y:auto!important;overflow-x:auto!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{width:100%!important;min-width:980px!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child{background:#e9a9bf!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;border-right:0!important;box-shadow:none!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar{width:9px!important;height:9px!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar-track{background:#fbedf1!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar-thumb{background:#d9a9b9!important;border-radius:9px!important}
