@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅遊相簿｜囍莉旅遊</title><meta name="description" content="囍莉旅遊旅途照片，收藏每一段美好回憶。"><link rel="stylesheet" href="style.css?v=20261229-final8"><style id="xili-album-neat-grid-20261229">
-.album-page main{padding-bottom:34px}.album-intro{padding:48px 18px 30px}
+.album-page main{padding-bottom:34px}.album-intro{display:none!important}.album-feature{margin-top:12px!important}
 .album-grid{width:min(1240px,92%);margin:0 auto 70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .album-grid figure{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;margin:0!important;padding:10px 10px 12px;background:linear-gradient(145deg,#fffefd,#fff5f7 58%,#f7e5eb);border:1px solid #fff;border-radius:12px;box-shadow:0 0 0 1px rgba(219,181,192,.85),0 13px 30px rgba(111,62,80,.15);transform:none!important;transition:transform .2s ease,box-shadow .2s ease}
 .album-grid figure:before{content:"";position:absolute;inset:5px;border:1px solid rgba(211,169,181,.72);border-radius:8px;pointer-events:none;z-index:2}.album-grid figure:after{content:"";display:none}
 .album-grid figure:hover{z-index:4;transform:translateY(-3px)!important;box-shadow:0 0 0 1px #d9aaba,0 18px 34px rgba(139,66,101,.16)}
-.album-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:#f8eaf0}
+.album-grid img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:7px;background:#f8eaf0}
 .album-grid figcaption{position:relative;z-index:1;padding:11px 8px 2px;text-align:center;color:#87506a;font-family:'Noto Serif TC','Microsoft JhengHei',serif;font-size:14px;letter-spacing:1px;font-weight:700}.album-empty{grid-column:1/-1}
 @media(max-width:760px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:94%}.album-grid figure{padding:8px 8px 10px}.album-grid figcaption{font-size:12px;letter-spacing:.3px}}
 @media(max-width:420px){.album-grid{gap:10px}.album-grid img{aspect-ratio:1/1}}
@@ -57,7 +57,7 @@
         <a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a>
       </div>
     </nav>
-  </header><main><section class="album-intro"><h1>✿ 旅途美好時光</h1><p>每一次出發，都是值得收藏的回憶。</p></section><section class="album-feature" id="albumFeature" aria-label="旅途照片輪播" hidden><img id="albumFeatureImage" alt="旅途照片"><div class="album-feature-caption" id="albumFeatureCaption"></div><button type="button" id="albumPrev" aria-label="上一張">‹</button><button type="button" id="albumNext" aria-label="下一張">›</button><div class="album-feature-dots" id="albumFeatureDots"></div></section><section class="album-grid" id="albumGrid"><div class="album-empty">正在載入旅遊照片…</div></section></main><script>
+  </header><main><section class="album-feature" id="albumFeature" aria-label="旅途照片輪播" hidden><img id="albumFeatureImage" alt="旅途照片"><div class="album-feature-caption" id="albumFeatureCaption"></div><button type="button" id="albumPrev" aria-label="上一張">‹</button><button type="button" id="albumNext" aria-label="下一張">›</button><div class="album-feature-dots" id="albumFeatureDots"></div></section><section class="album-grid" id="albumGrid"><div class="album-empty">正在載入旅遊照片…</div></section></main><script>
 (function(){
  const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');
  const grid=document.getElementById('albumGrid'), feature=document.getElementById('albumFeature');
@@ -70,3 +70,6 @@
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.album-grid,.album-feature'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('.album-grid,.album-feature'))e.preventDefault()});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p'].includes(String(e.key).toLowerCase()))e.preventDefault()});
 })();
 </script></body></html>
+<style id="xili-album-remove-intro-natural-media">
+.album-page main{padding-top:8px!important}.album-page .album-intro{display:none!important}.album-page .album-feature{margin:10px auto 24px!important;width:min(1040px,92%)!important}.album-page .album-feature img{width:100%!important;height:auto!important;max-height:430px!important;aspect-ratio:auto!important;object-fit:contain!important}.album-page .album-feature video,.album-page .album-feature iframe{height:clamp(180px,30vw,390px)!important;max-height:390px!important}.album-page .album-grid img{height:auto!important;max-height:220px!important;aspect-ratio:auto!important;object-fit:contain!important}
+</style>

@@ -2300,9 +2300,13 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   renderBoardingTripOptions(true);
   renderBoardingLocations();
   await loadTrips();
-  // 重新讀取行程與上車點資料，確保新增／編輯／刪除後列表不必手動重整。
+  // 重新讀取行程與上車點資料，並保留原本選取的行程，列表立即呈現最新內容。
   await loadBoardingLocations();
+  if (boardingTripSelect) boardingTripSelect.value = tripId;
+  if (boardingScopeSelect) boardingScopeSelect.value = "special";
+  updateBoardingScopeUI();
   renderBoardingTripOptions(true);
+  if (boardingTripSelect) boardingTripSelect.value = tripId;
   renderBoardingLocations();
 }
 function editSharedBoardingLocation(idOrLocation) {
@@ -2380,8 +2384,12 @@ boardingForm?.addEventListener("submit", async event => {
         if (boardingData.some(item => String(item.name || item.id || "").trim() === name)) {
           alert("這個共用上車地點已存在。"); return;
         }
-        await apiPost({ action: "addBoardingPoint", boardingPoint: location });
-        await loadBoardingLocations();
+        const addResult = await apiPost({ action: "addBoardingPoint", boardingPoint: location });
+        if (addResult?.success === false) throw new Error(addResult.message || "新增共用上車地點失敗");
+        await Promise.all([loadBoardingLocations(), loadTrips()]);
+        populateTripFilters();
+        renderBoardingTripOptions(true);
+        renderBoardingLocations();
         alert("共用上車地點已新增，所有行程都能使用。");
       }
       populateTripFilters();
@@ -2437,9 +2445,12 @@ document.addEventListener("click", async event => {
     const name = location?.name || key;
     if (!confirm(`確定刪除固定上車地點「${name}」？\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
     try {
-      await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
-      await loadBoardingLocations();
+      const deleteResult = await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
+      if (deleteResult?.success === false) throw new Error(deleteResult.message || "刪除共用上車地點失敗");
+      await Promise.all([loadBoardingLocations(), loadTrips()]);
       populateTripFilters();
+      renderBoardingTripOptions(true);
+      renderBoardingLocations();
       resetBoardingEditor();
     } catch (error) {
       console.error(error);

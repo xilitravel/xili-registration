@@ -2188,3 +2188,10 @@ html body.admin-body #registrations .registration-detail-table .reg-field-pill {
 /* 網站背景保持原始比例；只在寬度縮放，不用 cover 拉近裁切 */
 html body:not(.admin-body) { background-size:100% auto!important; background-position:center top!important; background-repeat:repeat-y!important; background-attachment:scroll!important; }
 html body.home-page .home-stage { background-size:100% auto!important; background-position:center top!important; background-repeat:no-repeat!important; }
+
+/* 囍莉旅遊｜完整背景圖：依視窗寬度等比例顯示，不使用 cover 放大裁切 */
+html body:not(.admin-body),html body:not(.admin-body).home-page,html body:not(.admin-body).inner-page{
+  background-size:100% auto!important;background-position:center top!important;
+  background-repeat:repeat-y!important;background-attachment:scroll!important;
+}
+html body.home-page .home-stage{background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat!important}
