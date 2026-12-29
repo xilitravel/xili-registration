@@ -2295,22 +2295,15 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
   if (index >= 0) tripsData[index] = { ...tripsData[index], ...updatedTrip, ...(result.trip || {}) };
   else tripsData.push({ ...updatedTrip, ...(result.trip || {}) });
-  // saveTrip 已回傳成功；以本頁剛更新的 tripsData 立即重繪，
-  // 不再立刻回讀可能仍是舊快取的公開 JSON，避免把剛新增／刪除的特殊地點洗掉。
+  // 先即時更新本頁，再從後台 API 回讀一次，避免新增／刪除後被舊快取覆蓋。
   renderTrips();
-  populateTripFilters();
   renderBoardingTripOptions(true);
-  if (boardingTripSelect) boardingTripSelect.value = tripId;
-  if (boardingScopeSelect) boardingScopeSelect.value = "special";
-  updateBoardingScopeUI();
-  renderBoardingTripOptions(true);
-  if (boardingTripSelect) boardingTripSelect.value = tripId;
   renderBoardingLocations();
-  if (typeof syncRegistrationFilterOptions === "function") syncRegistrationFilterOptions();
-  if (typeof renderRegistrations === "function") renderRegistrations();
-  window.dispatchEvent(new CustomEvent("xili:boarding-points-updated", {
-    detail: { tripId, boardingPoints: points.slice() }
-  }));
+  await loadTrips();
+  // 重新讀取行程與上車點資料，確保新增／編輯／刪除後列表不必手動重整。
+  await loadBoardingLocations();
+  renderBoardingTripOptions(true);
+  renderBoardingLocations();
 }
 function editSharedBoardingLocation(idOrLocation) {
   const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();
@@ -2387,12 +2380,8 @@ boardingForm?.addEventListener("submit", async event => {
         if (boardingData.some(item => String(item.name || item.id || "").trim() === name)) {
           alert("這個共用上車地點已存在。"); return;
         }
-        const addResult = await apiPost({ action: "addBoardingPoint", boardingPoint: location });
-        if (addResult?.success === false) throw new Error(addResult.message || "新增共用上車地點失敗");
-        await Promise.all([loadBoardingLocations(), loadTrips()]);
-        populateTripFilters();
-        renderBoardingTripOptions(true);
-        renderBoardingLocations();
+        await apiPost({ action: "addBoardingPoint", boardingPoint: location });
+        await loadBoardingLocations();
         alert("共用上車地點已新增，所有行程都能使用。");
       }
       populateTripFilters();
@@ -2448,12 +2437,9 @@ document.addEventListener("click", async event => {
     const name = location?.name || key;
     if (!confirm(`確定刪除固定上車地點「${name}」？\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
     try {
-      const deleteResult = await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
-      if (deleteResult?.success === false) throw new Error(deleteResult.message || "刪除共用上車地點失敗");
-      await Promise.all([loadBoardingLocations(), loadTrips()]);
+      await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
+      await loadBoardingLocations();
       populateTripFilters();
-      renderBoardingTripOptions(true);
-      renderBoardingLocations();
       resetBoardingEditor();
     } catch (error) {
       console.error(error);
