@@ -355,17 +355,23 @@ async function getSharedBoardingPoints_() {
                 script.remove();
                 try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
             };
-            const timeoutId = setTimeout(() => { cleanup(); resolve([]); }, 12000);
+            const timeoutId = setTimeout(() => { cleanup(); sharedBoardingPointsPromise = null; resolve([]); }, 12000);
             window[callbackName] = payload => {
                 cleanup();
-                resolve(payload?.success === true && Array.isArray(payload.data) ? payload.data : []);
+                const valid = payload?.success === true && Array.isArray(payload.data);
+                if (!valid) {
+                    sharedBoardingPointsPromise = null;
+                    resolve([]);
+                    return;
+                }
+                resolve(payload.data);
             };
             url.searchParams.set("action", "boardingPoints");
             url.searchParams.set("callback", callbackName);
             url.searchParams.set("_refresh", String(Date.now()));
             script.async = true;
             script.src = url.toString();
-            script.onerror = () => { cleanup(); resolve([]); };
+            script.onerror = () => { cleanup(); sharedBoardingPointsPromise = null; resolve([]); };
             document.head.appendChild(script);
         }).catch(error => {
             console.warn("共用上車地點讀取失敗，請確認後台固定上車地點 API：", error);
@@ -391,12 +397,7 @@ async function syncSelectedTripBoardingPoints_() {
     // 固定地點只讀取後台共用設定；本團額外地點另行合併，不使用過期寫死清單。
     const sharedPoints = shared.map(normalizeBoardingPointName_);
     const extraPoints = tripPoints.map(normalizeBoardingPointName_);
-    // 固定共用點由 Apps Script boardingPoints API 提供；本團額外點來自 trips.json 的 boardingPoints。
-    // 兩邊合併後正規化空白並去重，避免改名後舊名稱重複出現。
-    const seen = new Set();
-    boardingPointsList = [...sharedPoints, ...extraPoints].map(v => String(v || '').replace(/[\s　]+/g,' ').trim()).filter(v => {
-      const key = v.toLocaleLowerCase(); if (!key || seen.has(key)) return false; seen.add(key); return true;
-    });
+    boardingPointsList = [...new Set([...sharedPoints, ...extraPoints].filter(Boolean))];
     boardingPointsReady = true;
     if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) renderTravelers();
 }

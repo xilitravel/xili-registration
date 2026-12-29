@@ -12887,14 +12887,12 @@ html body.admin-body section#trips .trip-list-card>.trip-table-wrapper thead:aft
 html body.admin-body #trips .trip-table-wrapper thead:after{content:none!important;display:none!important}
 
 
-/* XILI 2026-12-29: remove artificial 20px table overflow that exposed a white header strip. */
-.trip-list-card{box-sizing:border-box!important;overflow:hidden!important;padding-left:0!important;padding-right:0!important}
-.trip-list-card .trip-table-wrapper{
-  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
-  margin:0!important;padding:0!important;overflow-x:auto!important;overflow-y:hidden!important;
-  scrollbar-gutter:auto!important;background:#f8e1e8!important;
-}
-.trip-list-card .trip-admin-table{box-sizing:border-box!important;width:100%!important;min-width:100%!important;max-width:100%!important;margin:0!important;border-spacing:0!important;}
-.trip-list-card .trip-admin-table thead,.trip-list-card .trip-admin-table thead tr,
-.trip-list-card .trip-admin-table thead th{background:#f1bfd0!important;background-image:none!important;}
-.trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:12px!important;}
+/* XILI 2026-12-29 final｜行程管理表頭清除右側白色 +/N 假區塊 */
+html body.admin-body section#trips .trip-list-card{overflow:hidden!important;background:#fff!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;overflow-y:auto!important;overflow-x:auto!important;scrollbar-gutter:auto!important;scrollbar-width:none!important;background:#fff!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{width:100%!important;min-width:980px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead,html body.admin-body section#trips .trip-list-card .trip-admin-table thead tr,html body.admin-body section#trips .trip-list-card .trip-admin-table thead th{background:#eeb5c8!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;color:#784456!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead:before,html body.admin-body section#trips .trip-list-card .trip-admin-table thead:after,html body.admin-body section#trips .trip-list-card .trip-admin-table thead tr:before,html body.admin-body section#trips .trip-list-card .trip-admin-table thead tr:after{content:none!important;display:none!important}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:12px!important;border-right:0!important;box-shadow:none!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{min-width:900px!important;width:900px!important}}

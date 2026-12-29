@@ -62,31 +62,31 @@ async function apiGet(action) {
 
 
 async function apiPost(payload) {
-
-  const response = await fetch(API_URL, {
-
-    method: "POST",
-
-    headers: {
-      "Content-Type": "text/plain;charset=utf-8"
-    },
-
-    body: JSON.stringify(payload)
-
-  });
-
-  const result = await response.json();
-
-  if (!result.success) {
-
-    throw new Error(
-      result.message || "API 儲存失敗"
-    );
-
+  let response;
+  try {
+    response = await fetch(API_URL, {
+      method: "POST",
+      mode: "cors",
+      redirect: "follow",
+      cache: "no-store",
+      headers: { "Content-Type": "text/plain;charset=utf-8", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+  } catch (networkError) {
+    throw new Error("連線 Apps Script 失敗：" + (networkError?.message || "網路或部署權限異常") + "。請確認 Web App 已部署為任何知道連結的人可存取，且前端 API 網址是最新部署網址。");
   }
 
+  const raw = await response.text();
+  let result;
+  try { result = JSON.parse(raw); }
+  catch (_) {
+    const hint = raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 220);
+    throw new Error("Apps Script 回傳的不是 JSON（HTTP " + response.status + "）。可能是部署權限、登入頁或舊版部署；回應摘要：" + (hint || "空白回應"));
+  }
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || ("API 儲存失敗（HTTP " + response.status + "）"));
+  }
   return result.data;
-
 }
 
 
