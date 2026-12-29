@@ -265,9 +265,10 @@ function updateAllAdminRefreshTimestamps(status = "success", error = null) {
       el.textContent = "更新中…";
       el.removeAttribute("title");
     } else if (status === "error") {
-      el.textContent = "更新失敗，請重新整理";
+      const detail = error && error.message ? error.message : "後台資料載入失敗";
+      el.textContent = "更新失敗：" + detail;
       el.classList.add("is-error");
-      el.title = error && error.message ? error.message : "後台資料載入失敗";
+      el.title = detail;
     } else {
       el.textContent = "更新於 " + stamp;
       el.title = "後台資料已成功載入";
@@ -294,19 +295,28 @@ async function loadAllData() {
 
   let timeoutId;
   try {
-    // 四組資料彼此獨立，平行讀取，避免一個 API 等待完才開始下一個。
+    // 四組資料獨立讀取；即使其中一項失敗，其餘資料仍可更新，並列出確切失敗項目。
+    const tasks = [
+      ["行程資料", loadTrips],
+      ["上車地點", loadBoardingLocations],
+      ["報名資料", loadRegistrations],
+      ["繳費資料", loadPayments]
+    ];
     const loadingTask = (async () => {
-      await Promise.all([
-        loadTrips(),
-        loadBoardingLocations(),
-        loadRegistrations(),
-        loadPayments()
-      ]);
-      // 行程資料完成後再次填入上車地點管理的選團下拉選單，避免初次載入時序造成空白。
-      renderBoardingTripOptions(true);
-      await refreshTripRegistrationCountsInBackground(true);
+      const results = await Promise.allSettled(tasks.map(([, loader]) => loader()));
+      const failures = results
+        .map((result, index) => ({ result, name: tasks[index][0] }))
+        .filter(item => item.result.status === "rejected")
+        .map(item => item.name + "：「" + (item.result.reason?.message || String(item.result.reason || "未知錯誤")) + "」");
+      // 只有行程載入成功後才更新依賴行程資料的下拉與人數統計。
+      if (results[0].status === "fulfilled") {
+        renderBoardingTripOptions(true);
+        try { await refreshTripRegistrationCountsInBackground(true); }
+        catch (error) { failures.push("報名人數統計：「" + (error?.message || error) + "」"); }
+      }
       updateDashboard();
       populateTripFilters();
+      if (failures.length) throw new Error(failures.join("；"));
     })();
 
     // 避免 API 或網路沒有回應時，畫面永遠停留在載入中。
