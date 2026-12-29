@@ -2295,13 +2295,11 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
   if (index >= 0) tripsData[index] = { ...tripsData[index], ...updatedTrip, ...(result.trip || {}) };
   else tripsData.push({ ...updatedTrip, ...(result.trip || {}) });
-  // 先即時更新本頁，再從後台 API 回讀一次，避免新增／刪除後被舊快取覆蓋。
+  // saveTrip 已成功寫入後端。此處以本頁 tripsData 作即時畫面資料，
+  // 不再立刻讀取可能尚未部署完成的 GitHub Pages trips.json，避免舊快取蓋回剛新增／刪除的特殊地點。
   renderTrips();
   renderBoardingTripOptions(true);
   renderBoardingLocations();
-  await loadTrips();
-  // 重新讀取行程與上車點資料，並保留原本選取的行程，列表立即呈現最新內容。
-  await loadBoardingLocations();
   if (boardingTripSelect) boardingTripSelect.value = tripId;
   if (boardingScopeSelect) boardingScopeSelect.value = "special";
   updateBoardingScopeUI();
