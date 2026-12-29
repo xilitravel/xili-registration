@@ -173,6 +173,7 @@
     "price": 100,
     "priceText": "$100",
     "deadline": "2027-01-26",
+    "confirmDate": "2027-01-26",
     "maxPeople": 2,
     "status": "報名中",
     "sheetName": "2027-01-28 555",
@@ -184,7 +185,7 @@
     "image": "",
     "posterUrl": "",
     "days": 3,
-    "lodging": false,
+    "lodging": true,
     "roomTypes": [],
     "meals": [
       {
@@ -218,16 +219,7 @@
       "9-3",
       "9-4"
     ],
-    "seatStatusPresets": [
-      {
-        "seatId": "9-3",
-        "status": "staff"
-      },
-      {
-        "seatId": "9-4",
-        "status": "staff"
-      }
-    ]
+    "seatStatusPresets": []
   },
   {
     "tripId": "b701e7f1-2bd7-4d17-b0ee-56776b59d291",
