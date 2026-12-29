@@ -2300,6 +2300,8 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   renderBoardingTripOptions(true);
   renderBoardingLocations();
   await loadTrips();
+  // 重新讀取行程與上車點資料，確保新增／編輯／刪除後列表不必手動重整。
+  await loadBoardingLocations();
   renderBoardingTripOptions(true);
   renderBoardingLocations();
 }
