@@ -12897,31 +12897,23 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead:befor
 html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:12px!important;border-right:0!important;box-shadow:none!important}
 @media(max-width:760px){html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{min-width:900px!important;width:900px!important}}
 
-/* 囍莉旅遊｜行程管理表頭白色 +/N 殘留區塊清除 */
-html body.admin-body #trips .trip-list-card,
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper{background:#fff!important}
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper{position:relative!important;isolation:isolate!important}
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper:before,
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper:after,
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table:before,
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table:after,
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead:before,
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead:after{content:none!important;display:none!important}
-html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead th{background-color:#eeb5c8!important;background-image:none!important;color:#784456!important}
-
-/* 行程管理表頭：移除表頭容器的裝飾殘留，避免白色 +/N 假區塊 */
-html body.admin-body #trips .trip-list-card .trip-table-wrapper,
-html body.admin-body #trips .trip-list-card .trip-table-wrapper table{
-  background:#fff!important;
+/* 囍莉旅遊｜後台表格實際載入的 admin.css 修正 */
+@media (min-width: 900px) {
+  html body.admin-body { height:100vh!important; min-height:0!important; overflow:hidden!important; }
+  html body.admin-body .admin-main { height:100vh!important; max-height:100vh!important; min-height:0!important; overflow:hidden!important; }
+  html body.admin-body .admin-section.active { height:100vh!important; max-height:100vh!important; min-height:0!important; overflow:hidden!important; }
+  html body.admin-body #trips .trip-list-card .trip-table-wrapper { height:min(21vh,190px)!important; max-height:min(21vh,190px)!important; min-height:110px!important; overflow-y:auto!important; overflow-x:hidden!important; }
+  html body.admin-body #registrations .registration-list-table-wrapper { height:min(23vh,205px)!important; max-height:min(23vh,205px)!important; min-height:110px!important; overflow-y:auto!important; overflow-x:hidden!important; }
 }
-html body.admin-body #trips .trip-list-card .trip-table-wrapper:before,
-html body.admin-body #trips .trip-list-card .trip-table-wrapper:after,
-html body.admin-body #trips .trip-list-card .trip-table-wrapper table:before,
-html body.admin-body #trips .trip-list-card .trip-table-wrapper table:after,
-html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:before,
-html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:after{
-  content:none!important;display:none!important;
-}
-html body.admin-body #trips .trip-list-card .trip-table-wrapper thead th{
-  background:#eeb5c8!important;background-image:none!important;color:#784456!important;
-}
+html body.admin-body #trips .trip-list-card { padding-right:18px!important; box-sizing:border-box!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table { width:calc(100% - 22px)!important; margin-right:22px!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table th:last-child,
+html body.admin-body #trips .trip-list-card .trip-admin-table td:last-child { padding-right:26px!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table td.trip-actions-cell { padding-right:28px!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn:last-child { margin-right:12px!important; }
+html body.admin-body #registrations .registration-detail-wrap { width:100%!important; max-width:100%!important; min-width:0!important; overflow-x:hidden!important; padding:6px 4px!important; box-sizing:border-box!important; }
+html body.admin-body #registrations .registration-detail-table { width:100%!important; min-width:0!important; max-width:100%!important; table-layout:fixed!important; }
+html body.admin-body #registrations .registration-detail-table th,
+html body.admin-body #registrations .registration-detail-table td { padding:4px 2px!important; font-size:10px!important; line-height:1.15!important; white-space:normal!important; overflow-wrap:anywhere!important; word-break:break-word!important; }
+html body.admin-body #registrations .registration-detail-table .reg-field-pill { max-width:100%!important; padding:3px 4px!important; font-size:10px!important; white-space:normal!important; }
+@media(max-width:899px) { html body.admin-body #registrations .registration-detail-wrap { overflow-x:hidden!important; } html body.admin-body #registrations .registration-detail-table { width:100%!important; min-width:0!important; } }

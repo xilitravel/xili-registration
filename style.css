@@ -2154,3 +2154,37 @@ html body.album-page .album-grid{width:min(1080px,92%)!important;gap:16px!import
 html body.album-page .album-grid img{height:auto!important;max-height:220px!important;aspect-ratio:auto!important;object-fit:contain!important;background:#fff!important}
 html body.album-page .album-grid video,html body.album-page .album-grid iframe{max-height:220px!important}
 @media(max-width:760px){html body.album-page .album-feature{width:92vw!important}html body.album-page .album-feature img{height:clamp(160px,42vw,240px)!important}}
+
+
+/* 囍莉旅遊｜真正覆蓋前面衝突規則的版面修正 */
+@media (min-width: 900px) {
+  html body.admin-body { height:100vh!important; min-height:0!important; overflow:hidden!important; }
+  html body.admin-body .admin-main { height:100vh!important; max-height:100vh!important; min-height:0!important; overflow:hidden!important; }
+  html body.admin-body .admin-section.active { height:100vh!important; max-height:100vh!important; min-height:0!important; overflow:hidden!important; }
+  html body.admin-body #trips .trip-list-card .trip-table-wrapper {
+    height: min(21vh, 190px)!important; max-height:min(21vh,190px)!important; min-height:110px!important;
+    overflow-y:auto!important; overflow-x:hidden!important;
+  }
+  html body.admin-body #registrations .registration-list-table-wrapper {
+    height:min(23vh,205px)!important; max-height:min(23vh,205px)!important; min-height:110px!important;
+    overflow-y:auto!important; overflow-x:hidden!important;
+  }
+}
+html body.admin-body #trips .trip-list-card { padding-right:18px!important; box-sizing:border-box!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table { width:calc(100% - 22px)!important; margin-right:22px!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table th:last-child,
+html body.admin-body #trips .trip-list-card .trip-admin-table td:last-child { padding-right:26px!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table td.trip-actions-cell { padding-right:28px!important; }
+html body.admin-body #trips .trip-list-card .trip-admin-table td.trip-actions-cell .admin-btn:last-child { margin-right:12px!important; }
+html body.admin-body #registrations .registration-detail-wrap { width:100%!important; max-width:100%!important; min-width:0!important; overflow-x:hidden!important; padding:6px 4px!important; box-sizing:border-box!important; }
+html body.admin-body #registrations .registration-detail-table { width:100%!important; min-width:0!important; max-width:100%!important; table-layout:fixed!important; }
+html body.admin-body #registrations .registration-detail-table th,
+html body.admin-body #registrations .registration-detail-table td { padding:4px 2px!important; font-size:10px!important; line-height:1.15!important; white-space:normal!important; overflow-wrap:anywhere!important; word-break:break-word!important; }
+html body.admin-body #registrations .registration-detail-table .reg-field-pill { max-width:100%!important; padding:3px 4px!important; font-size:10px!important; white-space:normal!important; }
+@media(max-width:899px) {
+  html body.admin-body #registrations .registration-detail-wrap { overflow-x:hidden!important; }
+  html body.admin-body #registrations .registration-detail-table { width:100%!important; min-width:0!important; }
+}
+/* 網站背景保持原始比例；只在寬度縮放，不用 cover 拉近裁切 */
+html body:not(.admin-body) { background-size:100% auto!important; background-position:center top!important; background-repeat:repeat-y!important; background-attachment:scroll!important; }
+html body.home-page .home-stage { background-size:100% auto!important; background-position:center top!important; background-repeat:no-repeat!important; }
