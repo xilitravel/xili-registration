@@ -2286,7 +2286,7 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
 
   // 特殊上車點只屬於目前選取的行程；不依團名／日期分組，避免同團名互相覆蓋。
   const points = [...new Set((Array.isArray(nextPoints) ? nextPoints : [])
-    .map(point => String(point ?? "").replace(/\\s+/g, " ").trim()).filter(Boolean))];
+    .map(point => String(point ?? "").replace(/\s+/g, " ").trim()).filter(Boolean))];
   const updatedTrip = { ...selected, boardingPoints: points };
   const result = await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
   if (result?.success === false) throw new Error(result.message || "特殊上車點儲存失敗");

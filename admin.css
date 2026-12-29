@@ -12908,3 +12908,20 @@ html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table:after,
 html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead:before,
 html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead:after{content:none!important;display:none!important}
 html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead th{background-color:#eeb5c8!important;background-image:none!important;color:#784456!important}
+
+/* 行程管理表頭：移除表頭容器的裝飾殘留，避免白色 +/N 假區塊 */
+html body.admin-body #trips .trip-list-card .trip-table-wrapper,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper table{
+  background:#fff!important;
+}
+html body.admin-body #trips .trip-list-card .trip-table-wrapper:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper:after,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper table:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper table:after,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:before,
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead:after{
+  content:none!important;display:none!important;
+}
+html body.admin-body #trips .trip-list-card .trip-table-wrapper thead th{
+  background:#eeb5c8!important;background-image:none!important;color:#784456!important;
+}
