@@ -391,6 +391,7 @@ async function syncSelectedTripBoardingPoints_() {
     // 固定地點只讀取後台共用設定；本團額外地點另行合併，不使用過期寫死清單。
     const sharedPoints = shared.map(normalizeBoardingPointName_);
     const extraPoints = tripPoints.map(normalizeBoardingPointName_);
+    // API 失敗時不清空本團已設定的上車點；正常時固定共用點與本團額外點合併去重。
     boardingPointsList = [...new Set([...sharedPoints, ...extraPoints].filter(Boolean))];
     boardingPointsReady = true;
     if (Number(peopleCountSelect?.value || 0) > 0 && selectedTrip) renderTravelers();

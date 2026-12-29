@@ -12871,3 +12871,13 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:la
 html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar{width:9px!important;height:9px!important}
 html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar-track{background:#fbedf1!important}
 html body.admin-body section#trips .trip-list-card>.trip-table-wrapper::-webkit-scrollbar-thumb{background:#d9a9b9!important;border-radius:9px!important}
+
+/* 2026-12-29 final：行程管理表頭填滿，不顯示右側白色捲軸槽／假尾欄。 */
+html body.admin-body section#trips .trip-list-card{overflow:hidden!important;padding-right:0!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;scrollbar-gutter:auto!important;overflow-y:auto!important;overflow-x:auto!important;background:transparent!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{width:100%!important;min-width:980px!important;margin:0!important;border-spacing:0!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead{display:table-header-group!important;background:#edb4c6!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead tr{background:#edb4c6!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th{background:linear-gradient(90deg,#efbfd0,#e9a9bf)!important;color:#784456!important;border-right:0!important;box-shadow:none!important;white-space:nowrap!important}
+html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table thead th:last-child{border-top-right-radius:12px!important}
+@media(max-width:760px){html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{overflow-x:auto!important}.admin-section .section-refresh-head{gap:10px!important}}
