@@ -392,10 +392,13 @@ function normalizeBoardingPointName_(point) {
 }
 
 async function syncSelectedTripBoardingPoints_() {
-    const shared = await getSharedBoardingPoints_();
+    // 固定地點來自後台共用設定；額外地點只取目前行程的 boardingPoints。
+    // 即使共用地點 API 暫時失敗，也不能因此讓本團額外地點整批消失。
+    let shared = [];
+    try { shared = await getSharedBoardingPoints_(); }
+    catch (error) { console.warn("固定上車地點暫時無法載入：", error); }
     const tripPoints = Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : [];
-    // 固定地點只讀取後台共用設定；本團額外地點另行合併，不使用過期寫死清單。
-    const sharedPoints = shared.map(normalizeBoardingPointName_);
+    const sharedPoints = (Array.isArray(shared) ? shared : []).map(normalizeBoardingPointName_);
     const extraPoints = tripPoints.map(normalizeBoardingPointName_);
     boardingPointsList = [...new Set([...sharedPoints, ...extraPoints].filter(Boolean))];
     boardingPointsReady = true;

@@ -12896,3 +12896,15 @@ html body.admin-body section#trips .trip-list-card .trip-admin-table thead,html 
 html body.admin-body section#trips .trip-list-card .trip-admin-table thead:before,html body.admin-body section#trips .trip-list-card .trip-admin-table thead:after,html body.admin-body section#trips .trip-list-card .trip-admin-table thead tr:before,html body.admin-body section#trips .trip-list-card .trip-admin-table thead tr:after{content:none!important;display:none!important}
 html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child{border-top-right-radius:12px!important;border-right:0!important;box-shadow:none!important}
 @media(max-width:760px){html body.admin-body section#trips .trip-list-card>.trip-table-wrapper{overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}html body.admin-body section#trips .trip-list-card>.trip-table-wrapper>table.trip-admin-table{min-width:900px!important;width:900px!important}}
+
+/* 囍莉旅遊｜行程管理表頭白色 +/N 殘留區塊清除 */
+html body.admin-body #trips .trip-list-card,
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper{background:#fff!important}
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper{position:relative!important;isolation:isolate!important}
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper:before,
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper:after,
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table:before,
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table:after,
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead:before,
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead:after{content:none!important;display:none!important}
+html body.admin-body #trips .trip-list-card>.trip-table-wrapper>table>thead th{background-color:#eeb5c8!important;background-image:none!important;color:#784456!important}

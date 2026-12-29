@@ -1563,3 +1563,53 @@ html body.home-page .home-stage .hero-memory-card iframe{width:100%!important;he
 /* 囍莉旅遊｜LINE 內建瀏覽器與窄螢幕首頁防溢出 */
 html.xili-line-webview,html.xili-line-webview body,body.home-page{max-width:100%;overflow-x:hidden!important}
 @media(max-width:760px){body.home-page .home-stage{background-position:center top!important;background-size:min(100%,3642px) auto!important}body.home-page .hero-layout{width:100%!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding-left:14px!important;padding-right:14px!important;box-sizing:border-box!important}body.home-page .hero-copy,body.home-page .hero-memory-stage{min-width:0!important;max-width:100%!important}body.home-page .hero-title{overflow-wrap:anywhere!important}}
+
+
+/* 囍莉旅遊｜全站櫻花湖畔背景與行動版穩定排版 */
+html,body{min-height:100%}
+body,body.home-page,body.inner-page{
+  background-color:#faedf0!important;
+  background-image:linear-gradient(rgba(255,249,249,.30),rgba(255,249,249,.30)),url("xili-sakura-lake-bg.webp")!important;
+  background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body.home-page .home-stage,body.home-page main,body.inner-page main,
+body.inner-page .page-content,body.inner-page .content-wrap{background:transparent!important}
+body.home-page .site-header,body.inner-page .site-header{
+  background:rgba(255,250,249,.88)!important;backdrop-filter:blur(8px)
+}
+body.home-page .hero-title{color:#754052!important;text-shadow:0 2px 9px rgba(255,255,255,.88)!important}
+body.home-page .hero-kicker{color:#526e68!important;text-shadow:0 1px 5px rgba(255,255,255,.9)!important}
+body.home-page .hero-subkicker{color:#876071!important;text-shadow:0 1px 5px rgba(255,255,255,.9)!important}
+body.home-page .hero-memory-stage{align-items:center!important;gap:clamp(12px,2vw,26px)!important}
+body.home-page .hero-memory-card{
+  border:1px solid rgba(164,111,127,.52)!important;border-radius:19px 8px 19px 8px!important;
+  padding:7px!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(250,233,238,.95))!important;
+  box-shadow:0 9px 24px rgba(99,58,70,.17),inset 0 0 0 1px rgba(255,255,255,.95)!important;
+  overflow:hidden!important
+}
+body.home-page .hero-memory-card:after{content:"";position:absolute;inset:4px;border:1px solid rgba(198,151,163,.34);border-radius:14px 5px 14px 5px;pointer-events:none}
+body.home-page .hero-memory-card img,body.home-page .hero-memory-card video,body.home-page .hero-memory-card iframe{
+  display:block;max-width:100%;border-radius:13px!important
+}
+body.home-page footer.home-footer,body.inner-page footer{background:rgba(116,54,75,.93)!important;backdrop-filter:blur(6px)}
+/* LINE 內建瀏覽器／手機：解除固定背景、避免橫向溢位 */
+@media(max-width:900px){
+  html,body,body.home-page,body.inner-page{width:100%;max-width:100%;overflow-x:hidden;background-attachment:scroll!important;background-position:center top!important;background-size:auto 100vh!important}
+  body.home-page .home-hero{min-height:0!important;background-position:center center!important;padding:28px 14px 34px!important}
+  body.home-page .hero-copy{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:20px 15px!important}
+  body.home-page .hero-title{font-size:clamp(28px,7.5vw,43px)!important;line-height:1.38!important;overflow-wrap:anywhere!important}
+  body.home-page .hero-kicker,body.home-page .hero-subkicker{font-size:clamp(14px,3.8vw,18px)!important;line-height:1.75!important;overflow-wrap:anywhere!important}
+  body.home-page .hero-memory-stage{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;padding:14px 4px!important}
+  body.home-page .hero-memory-card{display:block!important;min-width:0!important;max-width:100%!important;transform:none!important}
+  body.home-page .hero-memory-card img,body.home-page .hero-memory-card video,body.home-page .hero-memory-card iframe{width:100%!important;height:auto!important;object-fit:cover!important}
+  body.home-page .hero-cta,body.home-page .action{max-width:100%!important;min-width:0!important;white-space:normal!important}
+  body.home-page .hero-service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.home-page .site-header,body.inner-page .site-header{max-width:100%;overflow:hidden}
+}
+@media(max-width:430px){
+  body.home-page .hero-service-list{grid-template-columns:1fr!important}
+  body.home-page .header-top{flex-wrap:wrap!important}
+  body.home-page .header-top .actions{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  body.home-page .header-top .actions .action{min-width:0!important;width:100%!important;padding:8px 6px!important;font-size:13px!important}
+}

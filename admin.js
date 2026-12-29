@@ -2279,20 +2279,24 @@ function renderBoardingLocations() {
 }
 async function persistSelectedTripBoardingPoints(nextPoints) {
   const selected = getSelectedBoardingTrip();
-  if (!selected) throw new Error("請先選擇行程");
+  if (!selected) throw new Error("請先選擇需要新增特殊上車點的行程");
   if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入後再修改。");
-  const group = getTripDuplicateGroup(selected);
-  for (const trip of group) {
-    const updatedTrip = { ...trip, boardingPoints: [...nextPoints] };
-    await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
-    const id = String(trip.tripId || trip.id || "");
-    const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === id);
-    if (index >= 0) tripsData[index] = updatedTrip;
-  }
-  renderTrips();
-  renderBoardingLocations();
+  const tripId = String(selected.tripId || selected.id || "").trim();
+  if (!tripId) throw new Error("這筆行程缺少行程 ID，無法安全儲存特殊上車點。");
+
+  // 特殊上車點只屬於目前選取的行程；不依團名／日期分組，避免同團名互相覆蓋。
+  const points = [...new Set((Array.isArray(nextPoints) ? nextPoints : [])
+    .map(point => String(point ?? "").replace(/\\s+/g, " ").trim()).filter(Boolean))];
+  const updatedTrip = { ...selected, boardingPoints: points };
+  const result = await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
+  if (result?.success === false) throw new Error(result.message || "特殊上車點儲存失敗");
+
+  const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
+  if (index >= 0) tripsData[index] = { ...updatedTrip, ...(result.trip || {}) };
   await loadTrips();
+  renderTrips();
   renderBoardingTripOptions(true);
+  renderBoardingLocations();
 }
 function editSharedBoardingLocation(idOrLocation) {
   const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();
