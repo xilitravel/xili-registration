@@ -68,10 +68,7 @@
     "departure": "台南",
     "description": "",
     "highlights": [],
-    "boardingPoints": [
-      "123",
-      "12"
-    ],
+    "boardingPoints": [],
     "notes": [],
     "image": "",
     "posterUrl": "",
