@@ -7,7 +7,7 @@
 
   <title>關於我們｜囍莉旅遊</title>
 
-  <link rel="stylesheet" href="style.css?v=20261230-home-bg-headline-video-v5">
+  <link rel="stylesheet" href="style.css?v=20261231-global-bg-sticky-album-v1">
 
 <style>
 .xili-about-page{padding-top:24px;padding-bottom:38px}.xili-about-intro{padding:30px 34px;border:1px solid #ead1d9;border-radius:25px;background:rgba(255,251,252,.94)}.xili-about-kicker{margin:0 0 8px;color:#bd7891;font-size:.8rem;letter-spacing:.16em}.xili-about-intro h2{margin:0 0 12px;color:#a65d78;font-size:1.8rem}.xili-about-intro p:last-child{max-width:850px;color:#705b65;line-height:1.9}.xili-about-lead{color:#806d75;line-height:1.9;margin:0 0 18px}.xili-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.xili-about-feature{display:flex;gap:16px;align-items:flex-start;padding:21px 22px;border-radius:22px;border:1px solid #ecd5dc;background:rgba(255,251,252,.94)}.xili-about-feature>span{display:grid;place-items:center;flex:0 0 48px;height:44px;border-radius:13px;background:#f6e1e8;color:#ad637e;font-size:1.05rem;font-weight:700}.xili-about-feature h3{margin:2px 0 9px;color:#59414b;font-size:1.12rem;line-height:1.5}.xili-about-feature p{margin:0;color:#806d75;line-height:1.8}.xili-about-contact{text-align:center;margin-top:20px;padding:26px;border-radius:22px;background:#f8e8ed;border:1px solid #ecd3dc}.xili-about-contact h2{color:#a65d78}.xili-about-contact p{color:#705b65;margin-bottom:18px}@media(max-width:760px){.xili-about-page{padding:14px 12px 26px}.xili-about-intro{padding:22px 20px}.xili-about-grid{grid-template-columns:1fr;gap:12px}.xili-about-feature{padding:17px 16px;gap:12px}.xili-about-feature h3{font-size:1.02rem}.xili-about-feature p{font-size:.94rem;line-height:1.75}}
@@ -319,6 +319,39 @@ html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{display:bl
 html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:0!important;color:#65555c!important;font-size:13px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.02em!important;}
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11.5px!important;font-weight:500!important;}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:76px!important;margin-top:12px!important;padding:9px 8px!important;gap:2px!important;background:rgba(255,250,252,.40)!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:14px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:11px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:10px!important}}
+</style>
+
+
+<style id="xili-global-background-sticky-header-album-final-20261231">
+/* 全站背景：維持原始比例，寬度隨螢幕縮放，完整呈現、不裁切、不拉伸、不平鋪。 */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  background-color:#fff2f5!important;
+}
+html::before{
+  content:""!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;background-size:100vw auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body){
+  position:relative!important;min-height:100vh!important;
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  background-repeat:no-repeat!important;overflow-x:clip!important;
+}
+/* 所有網站頁面共用固定頁首，捲動時仍停留於畫面頂端。 */
+html body:not(.admin-body) header.site-header{
+  position:sticky!important;top:0!important;z-index:12000!important;
+  width:100%!important;max-width:none!important;margin-top:0!important;
+  background:rgba(255,247,249,.58)!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+  box-shadow:0 3px 14px rgba(117,65,83,.08)!important;
+}
+@media(max-width:760px){
+  html::before{background-size:100vw auto!important;background-position:center top!important}
+  html body:not(.admin-body) header.site-header{top:0!important}
+}
 </style>
 
 </body>

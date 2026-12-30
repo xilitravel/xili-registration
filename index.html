@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261230-home-bg-headline-video-v5">
+  <link rel="stylesheet" href="style.css?v=20261231-global-bg-sticky-album-v1">
 </head>
 <body class="home-page">
 <script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
@@ -916,6 +916,39 @@ html body.home-page {
 }
 @media (max-width: 760px) {
   html { background-size: 100vw auto !important; background-position: center top !important; }
+}
+</style>
+
+
+<style id="xili-global-background-sticky-header-album-final-20261231">
+/* 全站背景：維持原始比例，寬度隨螢幕縮放，完整呈現、不裁切、不拉伸、不平鋪。 */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  background-color:#fff2f5!important;
+}
+html::before{
+  content:""!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;background-size:100vw auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body){
+  position:relative!important;min-height:100vh!important;
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  background-repeat:no-repeat!important;overflow-x:clip!important;
+}
+/* 所有網站頁面共用固定頁首，捲動時仍停留於畫面頂端。 */
+html body:not(.admin-body) header.site-header{
+  position:sticky!important;top:0!important;z-index:12000!important;
+  width:100%!important;max-width:none!important;margin-top:0!important;
+  background:rgba(255,247,249,.58)!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+  box-shadow:0 3px 14px rgba(117,65,83,.08)!important;
+}
+@media(max-width:760px){
+  html::before{background-size:100vw auto!important;background-position:center top!important}
+  html body:not(.admin-body) header.site-header{top:0!important}
 }
 </style>
 

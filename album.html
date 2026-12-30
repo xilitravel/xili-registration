@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>旅遊影音回憶館｜囍莉旅遊</title>
 <meta name="description" content="依旅程收藏囍莉旅遊照片與影片，回看每一段美好回憶。">
-<link rel="stylesheet" href="style.css?v=20261230-home-bg-headline-video-v5">
+<link rel="stylesheet" href="style.css?v=20261231-global-bg-sticky-album-v1">
 </head>
 <body class="home-page inner-page album-page">
 <script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
@@ -28,6 +28,7 @@
     <nav class="nav-wrap" aria-label="網站主要導覽"><div class="nav"><a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a><a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a><a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a><a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a><a href="album.html" aria-label="旅遊相簿" aria-current="page"><img src="06-travel-album.webp" alt="旅遊相簿"></a><a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a><a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a></div></nav>
   </header>
 <main class="xili-memory-main">
+  <div class="xili-memory-heading"><h1>旅遊影音回憶館</h1><p>把每一趟旅程的風景與笑容，收藏成值得回味的回憶。</p></div>
 <section class="xili-memory-browser" aria-label="旅遊相簿瀏覽">
     <aside class="xili-album-sidebar">
       <div class="xili-album-filterbar">
@@ -44,8 +45,7 @@
     </section>
   </section>
 </main>
-</div>
-<script src="album.js?v=20261230-1750-small-thumbnails-icons"></script>
+<script src="album.js?v=20261231-album-layout-fix-v1"></script>
 <style id="xili-final-morning-bg-common-header-v6">
 /* 新上傳的粉櫻湖畔晨霧圖：全站每頁同一張固定背景，不接續、不平鋪。 */
 html{min-height:100%!important;background:#f9edf0!important}
@@ -249,6 +249,39 @@ html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{display:bl
 html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:0!important;color:#65555c!important;font-size:13px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.02em!important;}
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11.5px!important;font-weight:500!important;}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:76px!important;margin-top:12px!important;padding:9px 8px!important;gap:2px!important;background:rgba(255,250,252,.40)!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:14px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:11px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:10px!important}}
+</style>
+
+
+<style id="xili-global-background-sticky-header-album-final-20261231">
+/* 全站背景：維持原始比例，寬度隨螢幕縮放，完整呈現、不裁切、不拉伸、不平鋪。 */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  background-color:#fff2f5!important;
+}
+html::before{
+  content:""!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;background-size:100vw auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body){
+  position:relative!important;min-height:100vh!important;
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  background-repeat:no-repeat!important;overflow-x:clip!important;
+}
+/* 所有網站頁面共用固定頁首，捲動時仍停留於畫面頂端。 */
+html body:not(.admin-body) header.site-header{
+  position:sticky!important;top:0!important;z-index:12000!important;
+  width:100%!important;max-width:none!important;margin-top:0!important;
+  background:rgba(255,247,249,.58)!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+  box-shadow:0 3px 14px rgba(117,65,83,.08)!important;
+}
+@media(max-width:760px){
+  html::before{background-size:100vw auto!important;background-position:center top!important}
+  html body:not(.admin-body) header.site-header{top:0!important}
+}
 </style>
 
 </body></html>

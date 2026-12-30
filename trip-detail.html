@@ -9,7 +9,7 @@
 
     <title>行程詳細資訊｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261230-home-bg-headline-video-v5">
+    <link rel="stylesheet" href="style.css?v=20261231-global-bg-sticky-album-v1">
 
 
     <style>
@@ -1462,6 +1462,39 @@ html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{display:bl
 html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:0!important;color:#65555c!important;font-size:13px!important;font-weight:600!important;line-height:1.4!important;letter-spacing:.02em!important;}
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11.5px!important;font-weight:500!important;}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:76px!important;margin-top:12px!important;padding:9px 8px!important;gap:2px!important;background:rgba(255,250,252,.40)!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:14px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:11px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:10px!important}}
+</style>
+
+
+<style id="xili-global-background-sticky-header-album-final-20261231">
+/* 全站背景：維持原始比例，寬度隨螢幕縮放，完整呈現、不裁切、不拉伸、不平鋪。 */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  background-color:#fff2f5!important;
+}
+html::before{
+  content:""!important;position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;background-size:100vw auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body){
+  position:relative!important;min-height:100vh!important;
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  background-repeat:no-repeat!important;overflow-x:clip!important;
+}
+/* 所有網站頁面共用固定頁首，捲動時仍停留於畫面頂端。 */
+html body:not(.admin-body) header.site-header{
+  position:sticky!important;top:0!important;z-index:12000!important;
+  width:100%!important;max-width:none!important;margin-top:0!important;
+  background:rgba(255,247,249,.58)!important;
+  -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+  box-shadow:0 3px 14px rgba(117,65,83,.08)!important;
+}
+@media(max-width:760px){
+  html::before{background-size:100vw auto!important;background-position:center top!important}
+  html body:not(.admin-body) header.site-header{top:0!important}
+}
 </style>
 
 </body>
