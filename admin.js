@@ -2969,7 +2969,7 @@ function renderRegistrations() {
       <tr>
         <td><span class="reg-field-pill reg-name-pill">${escapeHTML(item.name)}</span></td>
         <td><span class="reg-field-pill reg-birthday-pill">${escapeHTML(item.birthDate)}</span></td>
-        <td><span class="reg-field-pill reg-id-pill" style="color:#37614A!important;-webkit-text-fill-color:#37614A!important;background:#E5F0E9!important;background-color:#E5F0E9!important;border-color:#D3E5D9!important"><span class="id-mask" style="color:#37614A!important;-webkit-text-fill-color:#37614A!important;background:transparent!important">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-registration-id="${escapeHTML(item.registrationId || "")}" data-revealed="false">查看</button></td>
+        <td><span class="reg-field-pill reg-id-pill" style="color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important;background-color:#EAF2F1!important;border-color:#D6E6E4!important"><span class="id-mask" style="color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:transparent!important">${escapeHTML(maskIdNumber(getRegistrationIdNumber(item)))}</span></span> <button type="button" class="admin-btn admin-btn-light reveal-id-btn" data-registration-id="${escapeHTML(item.registrationId || "")}" data-revealed="false">查看</button></td>
         <td><span class="reg-field-pill reg-phone-pill">${escapeHTML(item.phone)}</span></td>
         <td><span class="reg-field-pill reg-boarding1-pill">${escapeHTML(item.boarding1)}</span></td>
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>

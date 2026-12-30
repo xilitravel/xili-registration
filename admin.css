@@ -1847,7 +1847,7 @@ html, body.admin-body {
 }
 body.admin-body {
   background-color: #fff8f7 !important;
-  background-image: url("xili-morning-lake-bg.webp") !important;
+  background-image: url("admin-page-background-v19.webp") !important;
   background-position: center center !important;
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
@@ -2577,7 +2577,7 @@ body.admin-body {
   font-size:16px !important;
   line-height:1.55 !important;
   background-color:#fff7f7 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-position:center top !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
@@ -2654,7 +2654,7 @@ html { min-height:100%; background:#fff7f8; }
 body.admin-body {
   min-height:100vh !important;
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-repeat:no-repeat !important;
   background-position:center center !important;
   background-size:100% 100% !important;
@@ -2662,7 +2662,7 @@ body.admin-body {
 }
 body.admin-body::after {
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:url("xili-morning-lake-bg.webp") center center / 100% 100% no-repeat;
+  background:url("admin-page-background-v19.webp") center center / 100% 100% no-repeat;
 }
 .dashboard-premium .dashboard-heading h2 { font-size:30px !important; }
 .dashboard-premium .admin-description { font-size:18px !important; }
@@ -2936,7 +2936,7 @@ html, body.admin-body {
 }
 body.admin-body {
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-repeat:no-repeat !important;
   background-position:center top !important;
   background-size:100% 100vh !important;
@@ -3318,7 +3318,7 @@ body.admin-body {
 html, body.admin-body { margin:0 !important; min-height:100% !important; }
 body.admin-body {
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-position:center top !important;
   background-size:100% auto !important;
   background-repeat:repeat-y !important;
@@ -3413,7 +3413,7 @@ body.admin-body {
   top:0 !important;
   width:min(255px,16vw) !important;
   height:116px !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-repeat:no-repeat !important;
   background-position:left top !important;
   background-size:100vw 100vh !important;
@@ -3447,7 +3447,7 @@ html, body.admin-body {
 }
 body.admin-body {
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-position:center top !important;
   background-size:100% auto !important;
   background-repeat:repeat-y !important;
@@ -3479,7 +3479,7 @@ body.admin-body {
   top:0 !important;
   width:min(255px,16vw) !important;
   height:116px !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-repeat:no-repeat !important;
   background-position:left top !important;
   background-size:100vw 100vh !important;
@@ -3501,7 +3501,7 @@ body.admin-body {
 :root { --xili-rose:#b84f68; --xili-deep:#923e52; --xili-gold:#c79b50; --xili-line:#ead4cf; --xili-ink:#34282a; }
 html, body.admin-body { margin:0 !important; min-height:100% !important; }
 body.admin-body {
-  background:#fff8f8 url("xili-morning-lake-bg.webp") center top / cover fixed no-repeat !important;
+  background:#fff8f8 url("admin-page-background-v19.webp") center top / cover fixed no-repeat !important;
   color:var(--xili-ink) !important;
   font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif !important;
 }
@@ -3673,7 +3673,7 @@ body.admin-body {
   height:96px !important;
   min-height:96px !important;
   max-height:96px !important;
-  background-image: url("xili-morning-lake-bg.webp") !important;
+  background-image: url("admin-page-background-v19.webp") !important;
   background-position:center top !important;
   background-size:100% 96px !important;
   background-repeat:no-repeat !important;
@@ -3684,7 +3684,7 @@ body.admin-body {
 html, body.admin-body { min-height:100vh !important; }
 body.admin-body {
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-position:center center !important;
   background-size:100% 100vh !important;
   background-repeat:no-repeat !important;
@@ -3711,7 +3711,7 @@ body.admin-body {
 .admin-header-inner { height:100% !important; }
 body.admin-body {
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-position:center bottom !important;
   background-size:100% 100vh !important;
   background-repeat:no-repeat !important;
@@ -3791,7 +3791,7 @@ body.admin-body {
 html, body.admin-body { min-height:100%; margin:0 !important; }
 body.admin-body {
   background-color:#fff5f7 !important;
-  background-image:url("xili-morning-lake-bg.webp?v=20261126-21") !important;
+  background-image:url("admin-page-background-v19.webp?v=20261126-21") !important;
   background-position:center top !important;
   background-size:100% auto !important;
   background-repeat:no-repeat !important;
@@ -3965,7 +3965,7 @@ html, body.admin-body { min-height:100%; }
 body.admin-body {
   margin:0 !important;
   background-color:#fff7f8 !important;
-  background-image:url("xili-morning-lake-bg.webp") !important;
+  background-image:url("admin-page-background-v19.webp") !important;
   background-position:center top !important;
   background-size:100% 100vh !important;
   background-repeat:no-repeat !important;
@@ -13460,10 +13460,10 @@ html body.admin-body .registration-list-modal-table-wrap .reg-field-pill{max-wid
 
 
 /* 囍莉旅遊後台：與所有前台統一使用同一張櫻花湖畔背景。 */
-html{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
+html{min-height:100%!important;background:#fff2f5 url("admin-page-background-v19.webp") center top/100vw auto no-repeat fixed!important}
 html body.admin-body{
   min-height:100vh!important;background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("admin-page-background-v19.webp")!important;
   background-position:center top!important;background-size:100vw auto!important;
   background-repeat:no-repeat!important;background-attachment:fixed!important;
 }
@@ -13474,3 +13474,85 @@ html body.admin-body header.admin-header{position:static!important;top:auto!impo
 html body.admin-body .registration-list-modal-dialog{width:min(1360px,calc(100vw - 48px))!important;max-width:1360px!important;max-height:min(88dvh,900px)!important}
 html body.admin-body .registration-list-modal-body{overflow:auto!important;min-height:0!important}
 @media(max-width:760px){html body.admin-body .registration-list-modal-dialog{width:calc(100vw - 16px)!important;max-width:none!important;max-height:calc(100dvh - 16px)!important}}
+
+
+/* XILI v9: restore the original administration-only background image. */
+html:has(body.admin-body){min-height:100%!important;background:#fff7f8 url("admin-page-background-v19.webp") center center/100% 100vh no-repeat fixed!important}
+html body.admin-body{
+  min-height:100vh!important;background:#fff7f8 url("admin-page-background-v19.webp") center center/100% 100vh no-repeat fixed!important;
+}
+html body.admin-body header.admin-header{position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important}
+
+/* The summary-group header stays rose; the member detail header is the blue sub-header from the reference. */
+html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead th{
+  background:#efbfd0!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
+  color:#784456!important;-webkit-text-fill-color:#784456!important;border-color:#e7b2c3!important;
+}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table,
+html body.admin-body section#registrations table.registration-detail-table{
+  border-collapse:separate!important;border-spacing:0!important;background:#fff!important;
+}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table thead th,
+html body.admin-body section#registrations table.registration-detail-table thead th{
+  position:sticky!important;top:0!important;z-index:4!important;
+  background:#CAD9F0!important;background-image:none!important;
+  color:#31547C!important;-webkit-text-fill-color:#31547C!important;
+  border:0!important;border-bottom:1px solid #B8CAE5!important;
+  padding:10px 8px!important;font-size:14px!important;font-weight:850!important;
+  text-align:center!important;white-space:nowrap!important;
+}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table tbody td,
+html body.admin-body section#registrations table.registration-detail-table tbody td{
+  background:#fff!important;color:#6e5962!important;
+  border-bottom:1px solid #e8eaf0!important;padding:10px 8px!important;
+  vertical-align:middle!important;
+}
+html body.admin-body .registration-list-modal-table-wrap .reg-field-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-field-pill{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  max-width:100%!important;min-height:32px!important;padding:6px 10px!important;
+  border:1px solid rgba(125,105,115,.10)!important;border-radius:999px!important;
+  font-weight:750!important;line-height:1.35!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;box-shadow:none!important;
+}
+html body.admin-body .registration-list-modal-table-wrap .reg-name-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-name-pill{color:#875F45!important;-webkit-text-fill-color:#875F45!important;background:#F3E8DF!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-birthday-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-birthday-pill{color:#7B8FB7!important;-webkit-text-fill-color:#7B8FB7!important;background:#EDEFF9!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-id-pill,
+html body.admin-body .registration-list-modal-table-wrap .reg-id-pill .id-mask,
+html body.admin-body section#registrations table.registration-detail-table .reg-id-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-id-pill .id-mask{color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-phone-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-phone-pill{color:#C49A35!important;-webkit-text-fill-color:#C49A35!important;background:#FFF4CF!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-boarding1-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-boarding1-pill{color:#C97892!important;-webkit-text-fill-color:#C97892!important;background:#FEEBF1!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-boarding2-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-boarding2-pill{color:#C97842!important;-webkit-text-fill-color:#C97842!important;background:#FFF0E4!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-consent-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-consent-pill{color:#6E9F87!important;-webkit-text-fill-color:#6E9F87!important;background:#EEF6F1!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-room-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-meal-pill,
+html body.admin-body section#registrations table.registration-detail-table .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;border-radius:10px!important}
+
+
+/* XILI v10: restore the original administration background asset; separate from the public lake background. */
+html{min-height:100%!important;background:#fff7f8!important}
+html body.admin-body{min-height:100vh!important;background:#fff7f8 url("admin-page-background-v19.webp") center center/100% 100vh no-repeat fixed!important}
+html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important}
+html body.admin-body header.admin-header{position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important}
+/* Pink summary-group header; pale blue detail-field header; white rows and pastel field chips per the supplied reference. */
+html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead th{background:#efbfd0!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;color:#784456!important;-webkit-text-fill-color:#784456!important;border-color:#e7b2c3!important}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table thead th,html body.admin-body section#registrations table.registration-detail-table thead th{position:sticky!important;top:0!important;z-index:4!important;background:#CAD9F0!important;background-image:none!important;color:#31547C!important;-webkit-text-fill-color:#31547C!important;border:0!important;border-bottom:1px solid #B8CAE5!important;padding:10px 8px!important;font-size:14px!important;font-weight:850!important;text-align:center!important;white-space:nowrap!important}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table tbody td,html body.admin-body section#registrations table.registration-detail-table tbody td{background:#fff!important;color:#6e5962!important;border-bottom:1px solid #e8eaf0!important;padding:10px 8px!important;vertical-align:middle!important}
+html body.admin-body .registration-list-modal-table-wrap .reg-field-pill,html body.admin-body section#registrations table.registration-detail-table .reg-field-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:100%!important;min-height:32px!important;padding:6px 10px!important;border:1px solid rgba(125,105,115,.10)!important;border-radius:999px!important;font-weight:750!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important}
+html body.admin-body .reg-name-pill{color:#875F45!important;-webkit-text-fill-color:#875F45!important;background:#F3E8DF!important}
+html body.admin-body .reg-birthday-pill{color:#7B8FB7!important;-webkit-text-fill-color:#7B8FB7!important;background:#EDEFF9!important}
+html body.admin-body .reg-id-pill,html body.admin-body .reg-id-pill .id-mask{color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important}
+html body.admin-body .reg-phone-pill{color:#C49A35!important;-webkit-text-fill-color:#C49A35!important;background:#FFF4CF!important}
+html body.admin-body .reg-boarding1-pill{color:#C97892!important;-webkit-text-fill-color:#C97892!important;background:#FEEBF1!important}
+html body.admin-body .reg-boarding2-pill{color:#C97842!important;-webkit-text-fill-color:#C97842!important;background:#FFF0E4!important}
+html body.admin-body .reg-consent-pill{color:#6E9F87!important;-webkit-text-fill-color:#6E9F87!important;background:#EEF6F1!important}
+html body.admin-body .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important}
+html body.admin-body .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;border-radius:10px!important}
