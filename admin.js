@@ -3173,7 +3173,29 @@ document.getElementById("homePhotoPreview")?.addEventListener("input",event=>{
   if(nameInput){const item=homePhotoItems[Number(nameInput.dataset.homePhotoName)];if(item)item.name=nameInput.value;}
   if(albumInput){const item=homePhotoItems[Number(albumInput.dataset.homePhotoAlbum)];if(item)item.albumName=albumInput.value;}
 });
-document.getElementById("homePhotoPreview")?.addEventListener("click",event=>{const btn=event.target.closest("[data-remove-home-photo]");if(!btn)return;homePhotoItems.splice(Number(btn.dataset.removeHomePhoto),1);renderHomePhotoPreview();});
+document.getElementById("homePhotoPreview")?.addEventListener("click", async event => {
+  const btn = event.target.closest("[data-remove-home-photo]");
+  if (!btn) return;
+  const index = Number(btn.dataset.removeHomePhoto);
+  const item = homePhotoItems[index];
+  if (!item) return;
+  const displayName = String(item.name || item.alt || (item.type === "video" ? "這支影片" : "這張照片"));
+  if (!confirm(`確定刪除「${displayName}」？\n\n若是上傳到 GitHub 的檔案，會同步刪除 assets/home/ 裡的實體檔案。`)) return;
+  const status = document.getElementById("homePhotoStatus");
+  btn.disabled = true;
+  if (status) status.textContent = "正在從 GitHub 移除媒體…";
+  try {
+    const result = await apiPost({action:"adminDeleteHomeMedia", token:adminToken, url:item.url});
+    homePhotoItems.splice(index, 1);
+    renderHomePhotoPreview();
+    if (status) status.textContent = result.fileDeleted
+      ? `已刪除「${displayName}」，GitHub 實體檔案也已刪除。`
+      : `已從相簿移除「${displayName}」；此項為外部網址，未刪除外部網站檔案。`;
+  } catch (error) {
+    if (status) status.textContent = "刪除失敗，原項目已保留：" + (error?.message || "請稍後再試");
+    btn.disabled = false;
+  }
+});
 document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
   const input=document.getElementById("homeVideoUrl"),nameInput=document.getElementById("homeVideoName"),url=String(input?.value||"").trim();
   if(!/^https:\/\//i.test(url)){alert("請輸入 https:// 開頭的 MP4／WebM／YouTube／Vimeo 影片網址");return;}
@@ -3202,9 +3224,11 @@ document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async eve
       const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});
       const defaultName=file.name.replace(/\.[^.]+$/ ,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName,albumName:uploadAlbumName,featured:false});
     }
-    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim(),albumName:String(x.albumName||"未分類回憶").trim()||"未分類回憶"}))});
+    const saved = await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim(),albumName:String(x.albumName||"未分類回憶").trim()||"未分類回憶"}))});
     if(photoInput)photoInput.value="";if(videoInput)videoInput.value="";
-    if(status)status.textContent="已儲存：旅程相簿分組、照片／影片及首頁精選已更新。";
+    if(status)status.textContent = saved?.deleteFailures?.length
+      ? `相簿已儲存；有 ${saved.deleteFailures.length} 個舊檔未能從 GitHub 刪除，請檢查後重試。`
+      : `已儲存 ${saved?.count ?? homePhotoItems.length} 項媒體；移除的 GitHub 舊檔已同步清理。`;
     renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}
   finally{button.disabled=false;}

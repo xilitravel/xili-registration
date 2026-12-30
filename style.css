@@ -2829,3 +2829,98 @@ html body.inner-page {
   }
   html body:not(.admin-body) { background-attachment: scroll !important; }
 }
+
+
+/* ==========================================================
+   XILI 2026-12-30｜社群圖示、共用頁尾、完整不裁切湖景背景
+   ========================================================== */
+html{position:relative!important;isolation:isolate!important;min-height:100%!important;background:#fff3f6!important}
+html::before{
+  content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+  z-index:-1!important;pointer-events:none!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;
+  /* 原圖 2004×785；依視窗寬高共同限制，只等比例縮小，不放大、不裁切。 */
+  background-size:min(100vw,calc(100vh * 2.552866)) auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body),html body.home-page,html body.inner-page{
+  position:relative!important;isolation:isolate!important;min-height:100vh!important;max-width:100%!important;
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  background-repeat:no-repeat!important;background-attachment:fixed!important;overflow-x:clip!important;
+}
+@media(max-width:760px){
+  html::before{background-size:min(100vw,calc(100vh * 2.552866)) auto!important;background-position:center top!important}
+  html body:not(.admin-body){background-attachment:scroll!important}
+}
+
+/* 右上角：四個社群識別圖示，下面保留 LINE 諮詢與立即報名雙按鈕。 */
+html body:not(.admin-body) header.site-header .header-top .actions{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;
+  gap:7px!important;width:clamp(156px,11.5vw,194px)!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;transform:none!important;
+  box-sizing:border-box!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  width:100%!important;margin:0 0 1px!important;padding:0!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:31px!important;height:31px!important;flex:0 0 31px!important;padding:0!important;
+  border:0!important;border-radius:9px!important;background:transparent!important;line-height:0!important;
+  box-shadow:0 2px 5px rgba(83,48,61,.15)!important;overflow:hidden!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-icon svg{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+}
+html body:not(.admin-body) header.site-header .header-top .actions>.action{
+  display:flex!important;width:100%!important;min-width:0!important;min-height:40px!important;height:40px!important;
+  flex:0 0 40px!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;margin:0!important;padding:6px 10px!important;border-radius:999px!important;
+  font-size:12px!important;line-height:1!important;white-space:nowrap!important;
+}
+html body:not(.admin-body) header.site-header .header-top .actions>.action .action-icon,
+html body:not(.admin-body) header.site-header .header-top .actions>.action .line-icon{
+  display:inline-flex!important;width:21px!important;height:21px!important;flex:0 0 21px!important;
+}
+html body:not(.admin-body) header.site-header .header-top .actions>.action .action-arrow{font-size:18px!important}
+@media(max-width:1100px){
+  html body:not(.admin-body) header.site-header .header-top .actions{width:clamp(145px,21vw,180px)!important;gap:6px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-links{gap:7px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon{width:28px!important;height:28px!important;flex-basis:28px!important}
+}
+@media(max-width:620px){
+  html body:not(.admin-body) header.site-header .header-top .actions{width:clamp(116px,38vw,150px)!important;gap:5px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-links{gap:5px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon{width:23px!important;height:23px!important;flex-basis:23px!important;border-radius:6px!important}
+  html body:not(.admin-body) header.site-header .header-top .actions>.action{min-height:34px!important;height:34px!important;flex-basis:34px!important;padding:5px 6px!important;font-size:10px!important;gap:4px!important}
+  html body:not(.admin-body) header.site-header .header-top .actions>.action .action-icon,
+  html body:not(.admin-body) header.site-header .header-top .actions>.action .line-icon{width:17px!important;height:17px!important;flex-basis:17px!important}
+  html body:not(.admin-body) header.site-header .header-top .actions>.action .action-arrow{font-size:15px!important}
+}
+
+/* 全站統一頁尾：所有頁面固定使用同一組品牌文字。 */
+html body:not(.admin-body) footer.xili-site-footer{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;min-height:118px!important;margin:26px 0 0!important;
+  padding:20px 16px 17px!important;gap:5px!important;
+  background:rgba(255,250,251,.96)!important;background-image:none!important;
+  color:#67565d!important;text-align:center!important;border-top:1px solid rgba(214,177,188,.58)!important;
+  border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{
+  margin:0!important;color:#6f5260!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;
+  font-size:17px!important;font-weight:850!important;line-height:1.5!important;letter-spacing:.045em!important;
+}
+html body:not(.admin-body) footer.xili-site-footer p{
+  margin:0!important;padding:0!important;color:#65555c!important;font-size:14px!important;
+  font-weight:600!important;line-height:1.55!important;letter-spacing:.02em!important;
+}
+html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
+@media(max-width:620px){
+  html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}
+  html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}
+  html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}
+  html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}
+}
