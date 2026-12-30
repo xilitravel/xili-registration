@@ -3,42 +3,49 @@
     "type": "image",
     "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/bfc336c3-6316-4de6-a5ef-78f6e3adaf27_20261107_152303.jpg",
     "name": "20261107_152303",
-    "alt": "20261107_152303"
+    "alt": "20261107_152303",
+    "featured": true
   },
   {
     "type": "image",
     "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/3913af2a-c6bb-4a10-9e79-2ae09db4d16a_20261108_085241_0_.jpg",
     "name": "20261108_085241(0)",
-    "alt": "20261108_085241(0)"
+    "alt": "20261108_085241(0)",
+    "featured": true
   },
   {
     "type": "image",
     "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/f4415a57-a93a-480a-a38b-1d9cee35fb17_20261128_140039_0_.jpg",
     "name": "20261128_140039(0)",
-    "alt": "20261128_140039(0)"
+    "alt": "20261128_140039(0)",
+    "featured": true
   },
   {
     "type": "image",
     "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/cea26efc-6197-4bd0-a801-171251358d6b_20261128_192420.jpg",
     "name": "20261128_192420",
-    "alt": "20261128_192420"
+    "alt": "20261128_192420",
+    "featured": true
   },
   {
     "type": "image",
     "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/3f5c3386-b4ec-48be-9156-9936c862c490_20261129_092511.jpg",
     "name": "20261129_092511",
-    "alt": "20261129_092511"
+    "alt": "20261129_092511",
+    "featured": false
   },
   {
     "type": "video",
     "url": "https://www.youtube.com/watch?v=i3j36aL1izk&t=96s",
     "name": "台東",
-    "alt": "台東"
+    "alt": "台東",
+    "featured": true
   },
   {
     "type": "video",
     "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/8385f225-6000-4cde-94f6-d466d7d5511f_20261128_140443.mp4",
     "name": "20261128_140443",
-    "alt": "20261128_140443"
+    "alt": "20261128_140443",
+    "featured": true
   }
 ]
