@@ -2553,3 +2553,279 @@ html body.album-page .xili-album-select-name{font-size:10px!important;line-heigh
 html body.album-page .album-ui-icon,html body.album-page .album-search-icon svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;vertical-align:middle!important}
 html body.album-page .xili-album-tabs button,html body.album-page .xili-album-stats span{display:inline-flex!important;align-items:center!important;gap:7px!important}
 @media(max-width:760px){html body.album-page .xili-album-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}html body.album-page .xili-album-select-thumb{height:72px!important}html body.album-page .xili-album-select-name{font-size:9px!important}}
+
+
+/* FINAL USER REQUESTS 2026-12-30 */
+
+/* 2026-12-30 final polish: reference-matched homepage left composition. */
+@media (min-width: 1101px) {
+  html body.home-page .home-hero {
+    min-height: 590px !important;
+    padding: 24px clamp(32px, 4.2vw, 78px) 30px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    overflow: visible !important;
+  }
+  html body.home-page .hero-layout {
+    width: min(1660px, 100%) !important;
+    max-width: 1660px !important;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
+    gap: clamp(22px, 2.6vw, 48px) !important;
+    align-items: center !important;
+  }
+  html body.home-page .hero-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    min-width: 0 !important;
+    padding: 8px 8px 8px 0 !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  html body.home-page .hero-copy .hero-travel-slogan {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 680px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 auto 14px !important;
+    text-align: center !important;
+  }
+  html body.home-page .hero-slogan-main {
+    width: 100% !important;
+    margin: 0 !important;
+    color: #46363d !important;
+    font-family: "Noto Serif TC", "Microsoft JhengHei", serif !important;
+    font-size: clamp(36px, 2.55vw, 48px) !important;
+    font-weight: 900 !important;
+    line-height: 1.25 !important;
+    letter-spacing: .045em !important;
+    text-align: center !important;
+  }
+  html body.home-page .hero-slogan-main em {
+    color: #bf5576 !important;
+    font-style: normal !important;
+    font-weight: 900 !important;
+    white-space: nowrap !important;
+  }
+  html body.home-page .hero-slogan-main em::after {
+    height: 3px !important;
+    bottom: -4px !important;
+    background: #c56b88 !important;
+  }
+  html body.home-page .hero-slogan-ribbon {
+    align-self: center !important;
+    width: min(88%, 560px) !important;
+    min-height: 48px !important;
+    margin: 3px auto 0 !important;
+    padding: 8px 28px !important;
+    border-radius: 7px 22px 7px 22px !important;
+    background: linear-gradient(100deg, #718e72 0%, #8aa486 52%, #6e896f 100%) !important;
+    color: #fff !important;
+    font-size: clamp(17px, 1.45vw, 22px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .075em !important;
+    text-align: center !important;
+    box-shadow: 0 4px 10px rgba(82, 112, 82, .18) !important;
+  }
+  html body.home-page .hero-slogan-ribbon::before,
+  html body.home-page .hero-slogan-ribbon::after {
+    content: "❧" !important;
+    color: #77975f !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.95) !important;
+  }
+  html body.home-page .hero-slogan-ribbon::before {
+    left: -24px !important;
+    transform: translateY(-50%) rotate(-28deg) !important;
+  }
+  html body.home-page .hero-slogan-ribbon::after {
+    right: -24px !important;
+    transform: translateY(-50%) scaleX(-1) rotate(-28deg) !important;
+  }
+  html body.home-page .hero-slogan-note {
+    width: min(90%, 560px) !important;
+    margin: 0 auto !important;
+    padding: 0 50px 0 0 !important;
+    color: #80666f !important;
+    font-size: clamp(17px, 1.35vw, 21px) !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    letter-spacing: .07em !important;
+    text-align: center !important;
+  }
+  html body.home-page .hero-slogan-note svg {
+    right: 1px !important;
+    bottom: 0 !important;
+    width: 42px !important;
+    height: 42px !important;
+    stroke: #c39a62 !important;
+  }
+  html body.home-page .hero-cta {
+    align-self: center !important;
+    min-width: min(390px, 84%) !important;
+    margin: 3px auto 0 !important;
+    padding: 13px 30px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(110deg, #c64b70, #a82c52) !important;
+    border: 2px solid #f8dfdf !important;
+    color: #fff !important;
+    font-size: clamp(18px, 1.55vw, 22px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .09em !important;
+    box-shadow: 0 4px 0 rgba(131, 46, 73, .16), 0 8px 17px rgba(131, 46, 73, .16) !important;
+  }
+  html body.home-page .hero-service-list {
+    display: grid !important;
+    width: 100% !important;
+    max-width: 700px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    margin: 18px auto 0 !important;
+  }
+  html body.home-page .hero-service-list > div {
+    display: grid !important;
+    grid-template-columns: 27px minmax(0,1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    min-height: 82px !important;
+    min-width: 0 !important;
+    padding: 9px 9px !important;
+    column-gap: 6px !important;
+    border: 1px solid rgba(193, 151, 158, .42) !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(255,246,248,.86)) !important;
+    box-shadow: 0 4px 12px rgba(125, 74, 89, .09), inset 0 0 0 2px rgba(255,255,255,.82) !important;
+  }
+  html body.home-page .hero-service-list .service-icon {
+    grid-row: 1 / 3 !important;
+    width: 26px !important;
+    height: 30px !important;
+    color: #a66a7b !important;
+  }
+  html body.home-page .hero-service-list .service-icon svg {
+    width: 23px !important;
+    height: 23px !important;
+    stroke-width: 1.7 !important;
+  }
+  html body.home-page .hero-service-list strong {
+    color: #654651 !important;
+    font-size: clamp(12px, .92vw, 15px) !important;
+    font-weight: 900 !important;
+    letter-spacing: .035em !important;
+    white-space: nowrap !important;
+  }
+  html body.home-page .hero-service-list small {
+    color: #967983 !important;
+    font-size: clamp(9px, .68vw, 11px) !important;
+    line-height: 1.3 !important;
+    white-space: normal !important;
+  }
+  html body.home-page .hero-bottom-note {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3px !important;
+    width: min(92%, 600px) !important;
+    margin: 15px auto 0 !important;
+    padding: 0 !important;
+    color: #78616a !important;
+    font-family: "Noto Serif TC", "Microsoft JhengHei", serif !important;
+    font-size: clamp(16px, 1.35vw, 21px) !important;
+    font-weight: 750 !important;
+    letter-spacing: .12em !important;
+    text-align: center !important;
+  }
+  html body.home-page .hero-bottom-note > div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 24px !important;
+    white-space: nowrap !important;
+  }
+  html body.home-page .hero-bottom-note > div:nth-child(2) {
+    position: relative !important;
+    margin-top: 1px !important;
+    padding: 3px 28px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, transparent, rgba(248, 213, 222, .82) 18%, rgba(248,213,222,.82) 82%, transparent) !important;
+    color: #805767 !important;
+  }
+  html body.home-page .hero-bottom-note > div:nth-child(2)::before,
+  html body.home-page .hero-bottom-note > div:nth-child(2)::after {
+    content: "❧" !important;
+    position: absolute !important;
+    top: 50% !important;
+    color: #8b9b68 !important;
+    font-size: 23px !important;
+    transform: translateY(-50%) rotate(-20deg) !important;
+  }
+  html body.home-page .hero-bottom-note > div:nth-child(2)::before { left: -17px !important; }
+  html body.home-page .hero-bottom-note > div:nth-child(2)::after { right: -17px !important; transform: translateY(-50%) scaleX(-1) rotate(-20deg) !important; }
+}
+@media (max-width: 1100px) {
+  html body.home-page .hero-copy { text-align: center !important; }
+  html body.home-page .hero-copy .hero-travel-slogan { align-items: center !important; }
+  html body.home-page .hero-slogan-main { text-align: center !important; }
+  html body.home-page .hero-cta { align-self: center !important; }
+  html body.home-page .hero-service-list { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  html body.home-page .hero-bottom-note { padding-left: 0 !important; text-align: center !important; }
+}
+@media (max-width: 520px) {
+  html body.home-page .hero-service-list { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  html body.home-page .hero-bottom-note > div { gap: 12px !important; font-size: 13px !important; letter-spacing: .05em !important; }
+}
+
+/* 全站背景：完整顯示新的湖畔圖，不用 cover，避免左右櫻花樹被切掉。 */
+html {
+  position: relative !important;
+  min-height: 100% !important;
+  background: #fff2f5 !important;
+}
+html::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  width: 100vw !important;
+  height: min(100vh, calc(100vw * 941 / 1672)) !important;
+  min-height: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-image: url("xili-morning-lake-bg.webp") !important;
+  background-position: center top !important;
+  background-size: min(100vw, calc(100vh * 1.777)) auto !important;
+  background-repeat: no-repeat !important;
+}
+html body:not(.admin-body),
+html body.home-page,
+html body.inner-page {
+  position: relative !important;
+  isolation: isolate !important;
+  min-height: 100vh !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  overflow-x: clip !important;
+}
+@media (max-width: 760px) {
+  html::before {
+    height: min(100vh, calc(100vw * 941 / 1672)) !important;
+    background-size: min(100vw, calc(100vh * 1.777)) auto !important;
+    background-position: center top !important;
+  }
+  html body:not(.admin-body) { background-attachment: scroll !important; }
+}
