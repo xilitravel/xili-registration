@@ -3141,6 +3141,18 @@ document.getElementById("exportRegistrationBtn")
 // 首頁照片／影片管理
 // =====================================================
 
+
+async function detectMp4VideoCodec(file) {
+  if (!file || !/\.mp4$/i.test(file.name || "") || file.size > 30 * 1024 * 1024) return "unknown";
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const signature = new TextDecoder("latin1").decode(bytes);
+    if (/\b(?:hvc1|hev1|dvh1|dvhe)\b/i.test(signature)) return "hevc";
+    if (/\b(?:avc1|avc3)\b/i.test(signature)) return "h264";
+  } catch (_) {}
+  return "unknown";
+}
+
 let homePhotoItems=[];
 function renderHomePhotoPreview(){
   const root=document.getElementById("homePhotoPreview");if(!root)return;
@@ -3187,7 +3199,17 @@ document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async eve
   try{
     for(const file of files){if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName,featured:false});}
     const videoFiles=[...(document.getElementById("homeVideoFiles")?.files||[])];
-    for(const file of videoFiles){if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg");if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName,featured:false});}
+    // 先檢查整批影片，再開始上傳，避免傳到一半才發現 HEVC 無法跨瀏覽器播放。
+    for (const file of videoFiles) {
+      if (!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type)) {
+        throw new Error("短影片僅支援 MP4、WebM、Ogg");
+      }
+      const codec = await detectMp4VideoCodec(file);
+      if (codec === "hevc") {
+        throw new Error(`「${file.name}」使用 HEVC／H.265 編碼。為避免網站或 LINE 內建瀏覽器黑畫面，請先轉成 MP4（H.264／AVC＋AAC）後再上傳。`);
+      }
+    }
+    for(const file of videoFiles){if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName,featured:false});}
     await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent="已儲存，旅遊相簿已更新，完整相簿同步完成。";renderHomePhotoPreview();
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
 });

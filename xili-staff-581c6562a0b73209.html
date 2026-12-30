@@ -1772,7 +1772,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
           <h3>旅遊相簿管理</h3>
           <p class="home-photo-help">旅遊相簿可不限數量新增照片與影片；首頁右側六格只作為精選預覽，完整媒體會顯示在「旅遊相簿」頁面。照片會自動輪播，影片可直接在主展示區播放。請先確認已取得照片／影片使用同意。</p>
           <div class="admin-form-group"><label for="homePhotoFiles">批次新增圖片（可一次多選；JPG／PNG／WebP，單張 30MB 內）</label><input type="file" id="homePhotoFiles" accept="image/jpeg,image/png,image/webp" multiple><small class="home-photo-help">圖片上傳後可自行輸入顯示名稱；媒體項目不限數量。</small></div>
-          <div class="admin-form-group"><label for="homeVideoFiles">直接上傳短影片檔（可一次多選；MP4／WebM／Ogg，單支 30MB 內）</label><input type="file" id="homeVideoFiles" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg" multiple><small class="home-photo-help">可直接選取手機或電腦中的影片檔，會上傳到 GitHub assets/home，並同步顯示於完整旅遊相簿；首頁僅取前六項作為預覽。</small></div>
+          <div class="admin-form-group"><label for="homeVideoFiles">直接上傳短影片檔（可一次多選；MP4 H.264／WebM VP8／VP9，單支 30MB 內）</label><input type="file" id="homeVideoFiles" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg" multiple><small class="home-photo-help">可直接選取手機或電腦中的影片檔，會上傳到 GitHub assets/home。為避免 HEVC／H.265 在部分瀏覽器或 LINE 內建瀏覽器黑畫面，請先轉成 MP4（H.264／AVC＋AAC）；上傳時會先檢查 HEVC。</small></div>
           <div class="admin-form-group"><label for="homeVideoUrl">或新增短影片網址</label><input type="url" id="homeVideoUrl" placeholder="https://... MP4／WebM／YouTube／Vimeo"><input type="text" id="homeVideoName" maxlength="60" placeholder="影片顯示名稱（可自行輸入）" style="margin-top:8px"><button type="button" class="admin-btn admin-btn-light" id="addHomeVideoBtn" style="margin-top:8px">加入短影片網址</button><small class="home-photo-help">網址支援 MP4、WebM、Ogg、YouTube 或 Vimeo。</small></div>
           <div id="homePhotoPreview" class="home-photo-preview" aria-live="polite"><span>讀取首頁照片中…</span></div>
           <div class="home-photo-actions"><button type="button" class="admin-btn admin-btn-primary" id="saveHomePhotosBtn">儲存旅遊相簿</button><span id="homePhotoStatus" role="status"></span></div>
@@ -1785,7 +1785,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261230-featured-six-center-pill"></script>
+  <script src="admin.js?v=20261230-room-header-album-fix"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5968,5 +5968,133 @@ html body.admin-body #registrations .registration-detail-table td:nth-child(3) .
   }
 }
 </style>
+
+<style id="xili-registration-table-continuous-header-sticky-v1">
+/* 主報名列表外框保持白底，避免背景透出。 */
+html body.admin-body #registrations .admin-card:has(#registrationsTableBody),
+html body.admin-body #registrations .admin-table-wrapper.registration-list-table-wrapper {
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+}
+html body.admin-body #registrations .admin-table-wrapper.registration-list-table-wrapper {
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  overflow:auto!important;overscroll-behavior:contain!important;
+}
+/* 主表頭是整條連續漸層；th 本身透明，不再一格一格上不同色。 */
+html body.admin-body #registrations table.registration-group-table {
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;
+  background:#fff!important;
+}
+html body.admin-body #registrations table.registration-group-table > thead {
+  position:sticky!important;top:0!important;z-index:70!important;
+  background:linear-gradient(100deg,#f1bfd0 0%,#eaa9c0 52%,#e5a0ba 100%)!important;
+}
+html body.admin-body #registrations table.registration-group-table > thead > tr {
+  background:linear-gradient(100deg,#f1bfd0 0%,#eaa9c0 52%,#e5a0ba 100%)!important;
+}
+html body.admin-body #registrations table.registration-group-table > thead > tr > th {
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  color:#805064!important;-webkit-text-fill-color:#805064!important;
+  border-top:1px solid #e7afc1!important;border-bottom:1px solid #e7afc1!important;
+  border-left:0!important;border-right:0!important;
+  padding:14px 12px!important;font-size:15px!important;font-weight:850!important;
+  text-align:center!important;white-space:nowrap!important;
+  box-shadow:none!important;opacity:1!important;
+}
+html body.admin-body #registrations table.registration-group-table > thead > tr > th:first-child {
+  border-top-left-radius:15px!important;
+}
+html body.admin-body #registrations table.registration-group-table > thead > tr > th:last-child {
+  border-top-right-radius:15px!important;
+}
+html body.admin-body #registrations table.registration-group-table > tbody {
+  background:#fff!important;
+}
+html body.admin-body #registrations table.registration-group-table > tbody > tr.registration-trip-summary > td {
+  background:#fff!important;background-image:none!important;
+  border-bottom:1px solid #eadde2!important;
+}
+html body.admin-body #registrations table.registration-group-table > tbody > tr.registration-detail-row > td {
+  background:#fff!important;padding:0 8px 12px!important;
+}
+
+/* 明細表固定九欄比例，不使用 850px／max-content 寬度。 */
+html body.admin-body #registrations .registration-detail-wrap {
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  padding:8px 6px 12px!important;margin:0!important;
+  overflow:visible!important;background:#fff!important;box-sizing:border-box!important;
+}
+html body.admin-body #registrations table.registration-detail-table {
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;
+  background:#fff!important;box-sizing:border-box!important;
+}
+html body.admin-body #registrations table.registration-detail-table > thead {
+  position:sticky!important;top:54px!important;z-index:60!important;
+}
+html body.admin-body #registrations table.registration-detail-table > thead > tr > th {
+  position:sticky!important;top:54px!important;z-index:61!important;
+  background:linear-gradient(100deg,#f0bfd0 0%,#e9adc2 100%)!important;
+  color:#75475a!important;-webkit-text-fill-color:#75475a!important;
+  font-size:13px!important;font-weight:850!important;line-height:1.25!important;
+  padding:10px 5px!important;text-align:center!important;white-space:normal!important;
+  border-bottom:1px solid #dfb0c0!important;box-shadow:0 2px 4px rgba(105,55,74,.07)!important;
+}
+html body.admin-body #registrations table.registration-detail-table > tbody > tr > td {
+  padding:10px 4px!important;text-align:center!important;vertical-align:middle!important;
+  font-size:14px!important;line-height:1.35!important;color:#6f5360!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+  background:#fff!important;box-sizing:border-box!important;
+}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(1),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(1) {width:8%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(2),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(2) {width:10%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(3),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(3) {width:12%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(4),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(4) {width:11%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(5),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(5) {width:13%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(6),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(6) {width:13%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(7),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(7) {width:7%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(8),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(8) {width:11%!important}
+html body.admin-body #registrations table.registration-detail-table th:nth-child(9),
+html body.admin-body #registrations table.registration-detail-table td:nth-child(9) {width:15%!important}
+
+/* 內文放大、每個膠囊框及文字水平垂直置中。 */
+html body.admin-body #registrations table.registration-detail-table .reg-field-pill {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;min-height:34px!important;
+  margin:0 auto!important;padding:6px 5px!important;
+  border-radius:18px!important;text-align:center!important;
+  font-size:13px!important;font-weight:750!important;line-height:1.35!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:break-word!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body #registrations table.registration-detail-table .reveal-id-btn {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:28px!important;margin:4px auto 0!important;padding:3px 9px!important;
+  font-size:12px!important;line-height:1.2!important;
+}
+html body.admin-body #registrations table.registration-detail-table .registration-meal-cell .reg-meal-pill {
+  text-align:center!important;white-space:normal!important;
+}
+@media(max-width:1000px){
+  html body.admin-body #registrations table.registration-detail-table > thead > tr > th {
+    font-size:11.5px!important;padding:8px 3px!important;
+  }
+  html body.admin-body #registrations table.registration-detail-table > tbody > tr > td {
+    font-size:12px!important;padding:7px 3px!important;
+  }
+  html body.admin-body #registrations table.registration-detail-table .reg-field-pill {
+    font-size:11.5px!important;padding:5px 3px!important;
+  }
+}
+</style>
+
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261230-global-bg-featured-six">
+  <link rel="stylesheet" href="style.css?v=20261230-room-header-album-fix">
 </head>
 <body class="home-page">
 <script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
@@ -60,36 +60,7 @@
     <p>© 2026 囍莉旅遊 All Rights Reserved.</p>
   </footer>
 
-<script>
-(function(){
-  const esc = value => String(value || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
-  const protect = root => {
-    root.querySelectorAll('img,video,iframe').forEach(media => { media.draggable=false; media.addEventListener('dragstart',e=>e.preventDefault()); media.addEventListener('contextmenu',e=>e.preventDefault()); });
-  };
-  (async function(){
-    try{
-      const r=await fetch("https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=homePhotos&t="+Date.now(),{cache:"no-store"});
-      const j=await r.json(); const photos=Array.isArray(j.data)?j.data:[];
-      const stage=document.getElementById("heroMemoryStage"); if(!stage)return;
-      if(!photos.length){
-        stage.innerHTML=""; stage.hidden=true;
-        document.querySelector('.hero-layout')?.classList.add('no-photos');
-        return;
-      }
-      const hasFeaturedSelection=photos.some(photo=>Object.prototype.hasOwnProperty.call(photo,"featured"));
-      const featuredPhotos=hasFeaturedSelection?photos.filter(photo=>photo.featured===true).slice(0,6):photos.slice(0,6);
-      stage.innerHTML=featuredPhotos.map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
-      stage.hidden=false; protect(stage);
-    }catch(e){
-      console.warn("首頁正式照片載入失敗；不顯示備援圖片",e);
-      const stage=document.getElementById("heroMemoryStage");if(stage){stage.innerHTML="";stage.hidden=true;document.querySelector('.hero-layout')?.classList.add('no-photos');}
-    }
-  })();
-  document.addEventListener('contextmenu',e=>{if(e.target.closest('.hero-memory-stage,.album-grid'))e.preventDefault();});
-  document.addEventListener('dragstart',e=>{if(e.target.closest('.hero-memory-stage,.album-grid'))e.preventDefault();});
-  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p'].includes(String(e.key).toLowerCase())){e.preventDefault();}});
-})();
-</script>
+<script src="index-media.js?v=20261230-hevc-fallback" defer></script>
 <style id="xili-front-background-full-image-v2">
 html body:not(.admin-body),html body.home-page,html body.inner-page {
   background-color:#fff2f5!important;

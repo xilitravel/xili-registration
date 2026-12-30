@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅遊相簿｜囍莉旅遊</title><meta name="description" content="囍莉旅遊旅途照片，收藏每一段美好回憶。"><link rel="stylesheet" href="style.css?v=20261230-global-bg-featured-six"><style id="xili-album-neat-grid-20261229">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅遊相簿｜囍莉旅遊</title><meta name="description" content="囍莉旅遊旅途照片，收藏每一段美好回憶。"><link rel="stylesheet" href="style.css?v=20261230-room-header-album-fix"><style id="xili-album-neat-grid-20261229">
 .album-page main{padding-bottom:34px}.album-intro{display:none!important}.album-feature{margin-top:12px!important}
 .album-grid{width:min(1240px,92%);margin:0 auto 70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .album-grid figure{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;margin:0!important;padding:10px 10px 12px;background:linear-gradient(145deg,#fffefd,#fff5f7 58%,#f7e5eb);border:1px solid #fff;border-radius:12px;box-shadow:0 0 0 1px rgba(219,181,192,.85),0 13px 30px rgba(111,62,80,.15);transform:none!important;transition:transform .2s ease,box-shadow .2s ease}
@@ -46,81 +46,7 @@
       </div>
     </div>
     <nav class="nav-wrap" aria-label="網站主要導覽"><div class="nav"><a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a><a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a><a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a><a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a><a href="album.html" aria-label="旅遊相簿" aria-current="page"><img src="06-travel-album.webp" alt="旅遊相簿"></a><a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a><a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a></div></nav>
-  </header><main><section class="album-feature" id="albumFeature" aria-label="旅途照片輪播" hidden><img id="albumFeatureImage" alt="旅途照片"><div class="album-feature-caption" id="albumFeatureCaption"></div><button type="button" id="albumPrev" aria-label="上一張">‹</button><button type="button" id="albumNext" aria-label="下一張">›</button><div class="album-feature-dots" id="albumFeatureDots"></div></section><section class="album-grid" id="albumGrid"><div class="album-empty">正在載入旅遊照片…</div></section></main><script>
-(function(){
- const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\"/g,'&quot;').replace(/'/g,'&#39;');
- const grid=document.getElementById('albumGrid'), feature=document.getElementById('albumFeature');
- let slideItems=[], slideIndex=0, slideTimer=null;
- const videoMarkup=(url,title)=>{const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);return yt?`<iframe id="xiliFeatureYoutube" src="https://www.youtube-nocookie.com/embed/${yt[1]}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}&rel=0" title="${esc(title)}" loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:vm?`<iframe id="xiliFeatureVimeo" src="https://player.vimeo.com/video/${vm[1]}?api=1" title="${esc(title)}" loading="eager" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video id="xiliFeatureNativeVideo" src="${esc(url)}" controls playsinline preload="metadata" controlsList="nodownload noplaybackrate"></video>`};
- function showSlide(i){if(!slideItems.length)return;slideIndex=(i+slideItems.length)%slideItems.length;const item=slideItems[slideIndex];const image=document.getElementById('albumFeatureImage');let media=document.getElementById('albumFeatureMedia');if(!media){media=document.createElement('div');media.id='albumFeatureMedia';image.replaceWith(media);}const isVideo=String(item.type||'image').toLowerCase()==='video';media.innerHTML=isVideo?videoMarkup(item.url,item.name):`<img id="albumFeatureImage" src="${esc(item.url)}" alt="${esc(item.name)}">`;document.getElementById('albumFeatureCaption').textContent=item.name;document.getElementById('albumFeatureDots').innerHTML=slideItems.map((_,n)=>`<button type="button" aria-label="第 ${n+1} 項" aria-current="${n===slideIndex}"></button>`).join('');document.querySelectorAll('#albumFeatureDots button').forEach((b,n)=>b.addEventListener('click',()=>{showSlide(n);restart()}));}
- function clearSlideTimer(){if(slideTimer){clearTimeout(slideTimer);slideTimer=null;}}
- function advanceSlide(){clearSlideTimer();showSlide(slideIndex+1);restart();}
- function scheduleAdvance(ms){clearSlideTimer();if(!document.hidden&&slideItems.length>1)slideTimer=setTimeout(advanceSlide,ms);}
- function loadPlayerApi(src,marker,ready){
-   if(ready())return;
-   let script=document.querySelector('script['+marker+']');
-   if(script){script.addEventListener('load',()=>{if(ready())return;});return;}
-   script=document.createElement('script');script.src=src;script.async=true;script.setAttribute(marker,'1');document.head.appendChild(script);
- }
- function attachYoutubePlayer(iframe,indexAtBind){
-   const init=()=>{
-     if(!window.YT||!window.YT.Player||!iframe.isConnected||iframe.dataset.xiliPlayerReady)return;
-     iframe.dataset.xiliPlayerReady='1';
-     new window.YT.Player(iframe,{events:{onStateChange:event=>{
-       if(indexAtBind!==slideIndex)return;
-       if(event.data===1)clearSlideTimer();                 // 正在播放：不跳走
-       else if(event.data===2||event.data===5)scheduleAdvance(15000); // 暫停／待播：避免停在這一格
-       else if(event.data===0)advanceSlide();               // 播放完畢：下一項
-     }}});
-   };
-   if(window.YT&&window.YT.Player){init();return;}
-   const previous=window.onYouTubeIframeAPIReady;
-   window.onYouTubeIframeAPIReady=function(){try{if(typeof previous==='function')previous();}catch(_){}init();};
-   loadPlayerApi('https://www.youtube.com/iframe_api','data-xili-youtube-api',()=>!!(window.YT&&window.YT.Player));
- }
- function attachVimeoPlayer(iframe,indexAtBind){
-   const init=()=>{
-     if(!window.Vimeo||!window.Vimeo.Player||!iframe.isConnected||iframe.dataset.xiliPlayerReady)return;
-     iframe.dataset.xiliPlayerReady='1';
-     const player=new window.Vimeo.Player(iframe);
-     player.on('play',()=>{if(indexAtBind===slideIndex)clearSlideTimer();});
-     player.on('pause',()=>{if(indexAtBind===slideIndex)scheduleAdvance(15000);});
-     player.on('ended',()=>{if(indexAtBind===slideIndex)advanceSlide();});
-   };
-   if(window.Vimeo&&window.Vimeo.Player){init();return;}
-   loadPlayerApi('https://player.vimeo.com/api/player.js','data-xili-vimeo-api',()=>!!(window.Vimeo&&window.Vimeo.Player));
-   const check=setInterval(()=>{if(window.Vimeo&&window.Vimeo.Player){clearInterval(check);init();}},250);
-   setTimeout(()=>clearInterval(check),10000);
- }
- function restart(){
-   clearSlideTimer();
-   if(document.hidden||slideItems.length<2)return;
-   const current=slideItems[slideIndex];
-   const isVideo=String(current?.type||'image').toLowerCase()==='video';
-   if(!isVideo){
-     scheduleAdvance(5000);
-     return;
-   }
-   // 未按播放的影片 22 秒後自動往下一項；開始播放後等待結束，不會中途切走。
-   scheduleAdvance(22000);
-   const indexAtBind=slideIndex;
-   const nativePlayer=document.querySelector('#albumFeatureMedia video');
-   if(nativePlayer){
-     nativePlayer.addEventListener('play',clearSlideTimer,{once:false});
-     nativePlayer.addEventListener('pause',()=>{if(!nativePlayer.ended)scheduleAdvance(15000);});
-     nativePlayer.addEventListener('ended',advanceSlide,{once:true});
-     return;
-   }
-   const ytPlayer=document.querySelector('#albumFeatureMedia iframe#xiliFeatureYoutube');
-   const vimeoPlayer=document.querySelector('#albumFeatureMedia iframe#xiliFeatureVimeo');
-   if(ytPlayer)attachYoutubePlayer(ytPlayer,indexAtBind);
-   if(vimeoPlayer)attachVimeoPlayer(vimeoPlayer,indexAtBind);
- }
- (async()=>{try{const r=await fetch('https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec?action=homePhotos&t='+Date.now(),{cache:'no-store'});const j=await r.json();const media=Array.isArray(j.data)?j.data:[];if(!media.length){grid.innerHTML='<div class="album-empty">目前還沒有公開的旅遊照片或影片，期待與您分享下一段旅程。</div>';return;}slideItems=media.map((p,i)=>({type:String(p.type||p.mediaType||'image').toLowerCase()==='video'?'video':'image',url:String(p.url||''),name:p.name||p.alt||('旅途回憶 '+String(i+1).padStart(2,'0'))}));if(slideItems.length){feature.hidden=false;showSlide(0);restart();document.getElementById('albumPrev').addEventListener('click',()=>{showSlide(slideIndex-1);restart()});document.getElementById('albumNext').addEventListener('click',()=>{showSlide(slideIndex+1);restart()});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(slideTimer)clearTimeout(slideTimer);slideTimer=null;}else restart();});}
- grid.innerHTML=media.map((p,i)=>{const title=p.name||p.alt||('旅途回憶 '+String(i+1).padStart(2,'0'));const isVideo=String(p.type||p.mediaType||'image').toLowerCase()==='video';const mediaHtml=isVideo?videoMarkup(String(p.url||''),title):`<img src="${esc(p.url)}" alt="${esc(title)}" loading="lazy" draggable="false">`;return `<figure class="${isVideo?'is-video':''}">${mediaHtml}<figcaption>${esc(title)}</figcaption></figure>`}).join('');}catch(e){grid.innerHTML='<div class="album-empty">照片與影片暫時無法載入，請稍後再試。</div>';console.warn(e)}})();
- document.addEventListener('contextmenu',e=>{if(e.target.closest('.album-grid,.album-feature'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('.album-grid,.album-feature'))e.preventDefault()});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p'].includes(String(e.key).toLowerCase()))e.preventDefault()});
-})();
-</script><style id="xili-front-background-full-image-v2">
+  </header><main><section class="album-feature" id="albumFeature" aria-label="旅途照片輪播" hidden><div id="albumFeatureMedia" class="album-feature-media"></div><div class="album-feature-caption" id="albumFeatureCaption"></div><button type="button" id="albumPrev" aria-label="上一張">‹</button><button type="button" id="albumNext" aria-label="下一張">›</button><div class="album-feature-dots" id="albumFeatureDots"></div></section><section class="album-grid" id="albumGrid"><div class="album-empty">正在載入旅遊照片…</div></section></main><script src="album.js?v=20261230-album-hevc-roomfix" defer></script><style id="xili-front-background-full-image-v2">
 html body:not(.admin-body),html body.home-page,html body.inner-page {
   background-color:#fff2f5!important;
   background-image:url("xili-sakura-lake-bg.webp")!important;
@@ -248,84 +174,60 @@ html{position:relative!important;background:transparent!important}
 html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-sakura-lake-bg.webp") center top/100% auto no-repeat!important}
 html body:not(.admin-body),html body.home-page,html body.inner-page{background:transparent!important;background-image:none!important;background-color:transparent!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 </style>
-</body>
-</html>
 
-<style id="xili-album-aspect-fit-autoplay-v3">
-/* 主展示框依照片本身的比例縮放，直式／方形照片不再塞在寬大的白色框中。 */
-html body.album-page .album-feature{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:fit-content!important;
-  min-width:min(300px,92vw)!important;
-  max-width:min(92vw,1040px)!important;
-  margin:12px auto 22px!important;
-  padding:12px!important;
+<style id="xili-album-final-layout-v1">
+html body.album-page #albumFeature[hidden]{display:none!important}
+html body.album-page #albumFeature.album-feature{
+  position:relative!important;display:flex;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:6px!important;
+  width:max-content!important;min-width:min(300px,92vw)!important;max-width:94vw!important;
+  margin:16px auto 28px!important;padding:9px!important;
+  border:1px solid rgba(178,126,145,.55)!important;border-radius:20px!important;
+  background:rgba(255,252,252,.92)!important;box-shadow:0 8px 24px rgba(105,52,68,.13)!important;
   box-sizing:border-box!important;
-  gap:0!important;
 }
-html body.album-page .album-feature #albumFeatureMedia{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:fit-content!important;
-  min-width:0!important;
-  max-width:100%!important;
-  margin:0 auto!important;
-  background:transparent!important;
-  line-height:0!important;
+html body.album-page #albumFeatureMedia{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;max-width:100%!important;
+  margin:0 auto!important;line-height:0!important;background:transparent!important;
 }
-html body.album-page .album-feature #albumFeatureMedia img,
-html body.album-page .album-feature #albumFeatureMedia video{
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  min-width:0!important;
-  max-width:min(82vw,920px)!important;
-  max-height:min(56vh,520px)!important;
-  aspect-ratio:auto!important;
-  object-fit:contain!important;
-  margin:0 auto!important;
-  border-radius:8px!important;
-  background:transparent!important;
+html body.album-page #albumFeatureMedia img,
+html body.album-page #albumFeatureMedia video{
+  display:block!important;width:auto!important;height:auto!important;
+  max-width:min(84vw,920px)!important;max-height:min(58vh,560px)!important;
+  min-width:0!important;object-fit:contain!important;aspect-ratio:auto!important;
+  margin:0 auto!important;border-radius:10px!important;background:#fff!important;
 }
-html body.album-page .album-feature #albumFeatureMedia iframe{
-  display:block!important;
-  width:min(80vw,900px)!important;
-  height:auto!important;
-  aspect-ratio:16/9!important;
-  max-height:min(56vh,520px)!important;
-  border:0!important;
-  border-radius:8px!important;
-  background:#171219!important;
+html body.album-page #albumFeatureMedia iframe{
+  display:block!important;width:min(84vw,900px)!important;height:auto!important;
+  aspect-ratio:16/9!important;max-height:min(58vh,540px)!important;
+  border:0!important;border-radius:10px!important;background:#171219!important;
 }
-html body.album-page .album-feature-caption{
-  width:100%!important;
-  padding:9px 4px 3px!important;
-  line-height:1.4!important;
+html body.album-page .album-feature-caption{width:100%!important;padding:7px 4px 2px!important;text-align:center!important}
+html body.album-page #albumFeature > button{
+  position:absolute!important;top:46%!important;z-index:5!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:40px!important;height:40px!important;padding:0!important;
+  border:1px solid #e6c4d0!important;border-radius:50%!important;
+  background:rgba(255,255,255,.94)!important;color:#91445f!important;
 }
-html body.album-page .album-feature > button{
-  top:46%!important;
-  width:40px!important;
-  height:40px!important;
-  z-index:5!important;
-  box-shadow:0 2px 8px rgba(100,55,72,.10)!important;
-}
-html body.album-page #albumPrev{left:10px!important}
-html body.album-page #albumNext{right:10px!important}
-html body.album-page .album-feature-dots{padding:7px 4px 2px!important}
-html body.album-page .album-grid{width:min(1120px,92%)!important;gap:16px!important}
-html body.album-page .album-grid figure{padding:7px 7px 9px!important}
-html body.album-page .album-grid img{width:100%!important;height:auto!important;max-height:230px!important;object-fit:contain!important}
+html body.album-page #albumPrev{left:9px!important}
+html body.album-page #albumNext{right:9px!important}
+html body.album-page .album-feature-dots{display:flex!important;justify-content:center!important;gap:8px!important;padding:5px 4px 2px!important}
+html body.album-page .album-feature-dots button{position:static!important;width:9px!important;height:9px!important;min-width:9px!important;min-height:9px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#d8b8c4!important}
+html body.album-page .album-feature-dots button[aria-current="true"]{background:#a83f68!important;transform:scale(1.25)!important}
+html body.album-page .album-grid figure img{width:100%!important;height:auto!important;max-height:260px!important;object-fit:contain!important}
+html body.album-page .album-grid figure video,
+html body.album-page .album-grid figure iframe{width:100%!important;aspect-ratio:16/9!important;height:auto!important;object-fit:contain!important}
+.album-media-fallback{display:flex;min-width:min(280px,80vw);min-height:160px;max-width:84vw;align-items:center;justify-content:center;padding:24px;text-align:center;white-space:normal;color:#7b5665;background:#fff7fa;border:1px dashed #d9b4c3;border-radius:12px;line-height:1.6}
 @media(max-width:760px){
-  html body.album-page .album-feature{width:fit-content!important;min-width:min(280px,92vw)!important;max-width:94vw!important;padding:9px!important}
-  html body.album-page .album-feature #albumFeatureMedia img,
-  html body.album-page .album-feature #albumFeatureMedia video{max-width:86vw!important;max-height:50vh!important}
-  html body.album-page .album-feature #albumFeatureMedia iframe{width:84vw!important;max-height:50vh!important}
-  html body.album-page .album-feature > button{width:34px!important;height:34px!important}
-  html body.album-page #albumPrev{left:7px!important}
-  html body.album-page #albumNext{right:7px!important}
+  html body.album-page #albumFeature.album-feature{min-width:min(280px,92vw)!important;max-width:94vw!important;padding:7px!important}
+  html body.album-page #albumFeatureMedia img,
+  html body.album-page #albumFeatureMedia video{max-width:88vw!important;max-height:48vh!important}
+  html body.album-page #albumFeatureMedia iframe{width:86vw!important;max-height:48vh!important}
+  html body.album-page #albumFeature > button{width:34px!important;height:34px!important}
 }
 </style>
+
+</body>
+</html>

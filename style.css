@@ -2343,3 +2343,53 @@ html body.inner-page {
   background-repeat:no-repeat!important;
   background-attachment:fixed!important;
 }
+
+
+/* 囍莉旅遊｜房型改為與餐食、上車地點一致的膠囊按鈕 */
+html body.registration-page .traveler-room-group select.xili-choice-source,
+html body.registration-page .traveler-room-group .xili-choice-source {
+  display:none!important;
+  position:absolute!important;
+  width:1px!important;height:1px!important;min-width:0!important;
+  padding:0!important;margin:0!important;opacity:0!important;
+  pointer-events:none!important;
+}
+html body.registration-page .traveler-room-group .xili-room-choice {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:9px!important;width:100%!important;max-width:100%!important;margin:8px 0 12px!important;
+}
+html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn {
+  appearance:none!important;-webkit-appearance:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:104px!important;min-height:42px!important;max-width:100%!important;
+  padding:9px 18px!important;border:1px solid #e2cbd5!important;border-radius:24px!important;
+  background:linear-gradient(145deg,#fffdfd,#fff5f8)!important;color:#70495b!important;
+  font:700 14px/1.35 "Noto Sans TC","Microsoft JhengHei",sans-serif!important;
+  text-align:center!important;white-space:normal!important;cursor:pointer!important;
+  box-shadow:0 2px 6px rgba(115,65,84,.08)!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn:hover {
+  transform:translateY(-1px)!important;border-color:#cb8da5!important;
+}
+html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn.is-selected {
+  background:linear-gradient(135deg,#b85d80,#984665)!important;
+  border-color:#984665!important;color:#fff!important;
+  box-shadow:0 4px 10px rgba(145,62,98,.18)!important;
+}
+@media(max-width:760px){
+  html body.registration-page .traveler-room-group .xili-room-choice{gap:7px!important}
+  html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn {
+    min-width:calc(50% - 5px)!important;flex:1 1 calc(50% - 5px)!important;
+    min-height:42px!important;padding:8px 10px!important;
+  }
+}
+
+/* 全站前台頁首統一套用 shared header，不允許單頁覆蓋 flex／grid 結構 */
+html body.registration-page header.site-header {
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+}
+
+.home-media-fallback{display:flex;align-items:center;justify-content:center;min-height:160px;padding:20px;text-align:center;color:#815568;background:#fff7fa;border:1px dashed #d9b4c3;border-radius:12px}
+.home-memory-card video{display:block;width:100%;height:190px;object-fit:contain;background:#211b20;border-radius:12px}
