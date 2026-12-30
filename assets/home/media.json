@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/178ce3c4-f1f4-49ba-a23f-48d1082b9a11_20261107_152320.jpg",
+    "name": "20261107_152320",
+    "alt": "20261107_152320",
+    "albumName": "2026 台東二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/cf2641bb-8420-4633-8ddf-8444809349c7_20261108_085444.jpg",
+    "name": "20261108_085444",
+    "alt": "20261108_085444",
+    "albumName": "2026 台東二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/60a3523a-6147-4637-82d1-ba171530ca8c_20261108_085920.jpg",
+    "name": "20261108_085920",
+    "alt": "20261108_085920",
+    "albumName": "2026 台東二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/04a07323-2aff-423e-a2f5-6895ebbc979f_20261108_120849.jpg",
+    "name": "20261108_120849",
+    "alt": "20261108_120849",
+    "albumName": "2026 台東二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/1eb9582e-bf3e-4e82-adf4-1338bfa51d07_20261108_130843.jpg",
+    "name": "20261108_130843",
+    "alt": "20261108_130843",
+    "albumName": "2026 台東二日遊",
+    "featured": false
+  },
+  {
+    "type": "video",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/9f8bacbe-60f4-4ce7-8493-da21a194b25d_20261108_130915.mp4",
+    "name": "20261108_130915",
+    "alt": "20261108_130915",
+    "albumName": "2026 台東二日遊",
+    "featured": false
+  }
+]
