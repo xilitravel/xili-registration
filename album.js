@@ -164,6 +164,8 @@
     }
 
     const counts = albumCounts(album);
+    const photoIcon = '<svg class="album-ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.7"/><path d="m4 17 5-5 3.5 3 2.5-2 5 4"/></svg>';
+    const videoIcon = '<svg class="album-ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>';
     const photos = album.items.filter(item => !isVideo(item));
     const videos = album.items.filter(isVideo);
     const visibleItems = activeTab === "photos" ? photos : videos;
@@ -175,15 +177,15 @@
 
     root.innerHTML = `<div class="xili-album-detail-heading">
         <div class="xili-album-detail-title"><h2>${esc(album.name)}</h2><p>${esc(album.date || "旅途回憶")}${album.location ? "　·　" + esc(album.location) : ""}</p></div>
-        <div class="xili-album-stats"><span>▧ ${counts.photos} 張照片</span><span>▣ ${counts.videos} 部影片</span></div>
+        <div class="xili-album-stats"><span>${photoIcon}${counts.photos} 張照片</span><span>${videoIcon}${counts.videos} 部影片</span></div>
       </div>
       <div class="xili-album-preview-stage" id="xiliAlbumPreviewStage">
         <div class="xili-album-preview-media">${previewMarkup(previewItem)}</div>
         <div class="xili-album-preview-caption">${previewItem ? esc(previewItem.name) : "尚無可預覽的內容"}</div>
       </div>
       <div class="xili-album-tabs" role="tablist">
-        <button type="button" data-album-tab="photos" class="${activeTab === "photos" ? "is-active" : ""}" role="tab" aria-selected="${activeTab === "photos"}">▧ 旅遊照片 <b>${counts.photos}</b></button>
-        <button type="button" data-album-tab="videos" class="${activeTab === "videos" ? "is-active" : ""}" role="tab" aria-selected="${activeTab === "videos"}">▣ 旅遊影片 <b>${counts.videos}</b></button>
+        <button type="button" data-album-tab="photos" class="${activeTab === "photos" ? "is-active" : ""}" role="tab" aria-selected="${activeTab === "photos"}">${photoIcon}<span>旅遊照片</span><b>${counts.photos}</b></button>
+        <button type="button" data-album-tab="videos" class="${activeTab === "videos" ? "is-active" : ""}" role="tab" aria-selected="${activeTab === "videos"}">${videoIcon}<span>旅遊影片</span><b>${counts.videos}</b></button>
       </div>
       <div class="xili-album-media-grid ${activeTab === "videos" ? "is-video-grid" : "is-photo-grid"}" id="xiliAlbumMediaGrid">
         ${visibleItems.length ? visibleItems.map(item => {

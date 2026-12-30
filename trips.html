@@ -8,7 +8,7 @@
 
     <title>旅遊行程｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261230-1610-final">
+    <link rel="stylesheet" href="style.css?v=20261230-1750-home-background-final">
 
     <style>
 
@@ -1445,6 +1445,58 @@ html body.home-page.inner-page.registration-page header.site-header .actions .ac
  html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{gap:5px!important}
  html body.home-page.inner-page.registration-page header.site-header .actions .action{padding:7px 9px!important;font-size:11px!important}
 }
+</style>
+<style id="xili-20261230-user-polish-final">
+/* 全站背景：完整顯示原圖，不用 cover，不裁掉左右櫻花樹，不重複平鋪。 */
+html{position:relative!important;min-height:100%!important;background:#fff2f5!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;
+  background-size:min(100vw,2004px) auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body){position:relative!important;isolation:isolate!important;min-height:100vh!important;width:100%!important;max-width:100%!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;overflow-x:hidden!important}
+@media(max-width:760px){html::before{background-size:100vw auto!important;background-position:center top!important}html body:not(.admin-body){background-attachment:scroll!important}}
+
+/* 首頁左側文字與服務卡片：依參考圖的主標、綠色宣傳帶、回憶文字、CTA 排列。 */
+html body.home-page .home-hero{min-height:560px!important;padding:28px clamp(24px,4vw,64px) 36px!important;background:transparent!important;background-image:none!important;border:0!important;overflow:visible!important}
+html body.home-page .home-hero:before{display:none!important;content:none!important}
+html body.home-page .hero-layout{width:min(1510px,100%)!important;grid-template-columns:minmax(410px,.94fr) minmax(500px,1.06fr)!important;gap:clamp(26px,3vw,54px)!important;align-items:center!important}
+html body.home-page .hero-copy{padding:8px 10px 8px 18px!important;margin:0!important;max-width:100%!important;min-width:0!important;border:0!important;border-radius:0!important;background:transparent!important;backdrop-filter:none!important;box-shadow:none!important}
+html body.home-page .hero-eyebrow,html body.home-page .hero-copy>h1,html body.home-page .hero-description{display:none!important}
+html body.home-page .hero-copy .hero-travel-slogan{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;margin:0 0 16px!important;max-width:650px!important;color:#57424a!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;text-shadow:0 1px 4px rgba(255,255,255,.82)!important}
+html body.home-page .hero-slogan-main{margin:0!important;color:#49383e!important;font-size:clamp(28px,2.65vw,39px)!important;font-weight:850!important;line-height:1.36!important;letter-spacing:.035em!important}
+html body.home-page .hero-slogan-main em{color:#bd5778!important;font-style:normal!important;font-weight:900!important;white-space:nowrap!important;position:relative!important}
+html body.home-page .hero-slogan-main em:after{content:"";position:absolute;left:0;right:-3px;bottom:-5px;height:3px;border-radius:50%;background:#c46b87;transform:rotate(-2deg)}
+html body.home-page .hero-slogan-ribbon{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:2px 0 0!important;padding:7px 24px!important;min-height:38px!important;border-radius:4px 18px 4px 18px!important;background:linear-gradient(100deg,#708b72,#8aa486 55%,#6f896f)!important;color:#fff!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:850!important;letter-spacing:.06em!important;box-shadow:0 3px 9px rgba(84,117,84,.16)!important}
+html body.home-page .hero-slogan-ribbon:before,html body.home-page .hero-slogan-ribbon:after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:#819a68;font-size:21px;text-shadow:0 1px 0 #fff}
+html body.home-page .hero-slogan-ribbon:before{left:-18px}html body.home-page .hero-slogan-ribbon:after{right:-18px}
+html body.home-page .hero-slogan-note{position:relative!important;display:block!important;margin:0!important;padding:0 48px 0 4px!important;color:#846a72!important;font-size:clamp(16px,1.4vw,20px)!important;font-weight:650!important;line-height:1.55!important;letter-spacing:.045em!important}
+html body.home-page .hero-slogan-note svg{position:absolute!important;right:0!important;bottom:-2px!important;width:42px!important;height:42px!important;fill:none!important;stroke:#bd8b53!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body.home-page .hero-cta{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;margin:2px 0 0!important;padding:13px 28px!important;border:2px solid #f4d8d4!important;border-radius:999px!important;background:linear-gradient(115deg,#c94c70,#a72850)!important;color:#fff!important;font-size:19px!important;font-weight:900!important;letter-spacing:.08em!important;box-shadow:0 4px 0 rgba(139,49,75,.16),0 8px 18px rgba(125,48,72,.18)!important}
+html body.home-page .hero-cta svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body.home-page .hero-service-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:17px 0 0!important;max-width:690px!important}
+html body.home-page .hero-service-list>div{display:grid!important;grid-template-columns:26px minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:center!important;column-gap:6px!important;min-width:0!important;padding:10px 8px!important;border:1px solid rgba(188,145,154,.42)!important;border-radius:14px!important;background:rgba(255,250,250,.82)!important;color:#76505d!important;box-shadow:0 3px 10px rgba(130,82,97,.07)!important}
+html body.home-page .hero-service-list .service-icon{grid-row:1/3!important;display:grid!important;place-items:center!important;width:24px!important;height:28px!important;color:#96566d!important}
+html body.home-page .hero-service-list .service-icon svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.55!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body.home-page .hero-service-list strong{font-size:clamp(11px,.92vw,14px)!important;white-space:nowrap!important;letter-spacing:.025em!important;color:#714a58!important}
+html body.home-page .hero-service-list small{display:block!important;margin:2px 0 0!important;color:#9a7a84!important;font-size:clamp(9px,.7vw,11px)!important;line-height:1.25!important;white-space:normal!important}
+html body.home-page .hero-bottom-note{display:flex!important;flex-direction:column!important;gap:5px!important;margin:15px 0 0!important;padding-left:clamp(26px,5vw,80px)!important;color:#76616a!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:clamp(14px,1.3vw,18px)!important;font-weight:700!important;letter-spacing:.12em!important;text-align:center!important}
+html body.home-page .hero-bottom-note>div{display:flex!important;align-items:center!important;justify-content:center!important;gap:22px!important;white-space:nowrap!important}
+html body.home-page .hero-bottom-note i{font-style:normal!important;color:#bd8797!important;font-weight:400!important}
+html body.home-page .hero-memory-stage{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(125px,auto)!important;gap:12px!important;align-items:center!important;padding:12px 8px 18px!important;min-width:0!important;max-width:100%!important;overflow:visible!important}
+html body.home-page .hero-memory-card{min-width:0!important;width:100%!important;margin:0!important;padding:6px 6px 0!important;border:1px solid rgba(188,150,121,.54)!important;border-radius:15px 9px 15px 9px!important;background:linear-gradient(145deg,#fff,#fff8f9)!important;box-shadow:0 0 0 3px rgba(255,255,255,.84),0 0 0 4px rgba(194,153,116,.25),0 8px 18px rgba(94,57,70,.14)!important;overflow:hidden!important}
+html body.home-page .hero-memory-card:nth-child(1){transform:translateY(6px) rotate(-1deg)!important}
+html body.home-page .hero-memory-card:nth-child(2){transform:translateY(-7px) rotate(.8deg)!important}
+html body.home-page .hero-memory-card:nth-child(3){transform:translateY(10px) rotate(1deg)!important}
+html body.home-page .hero-memory-card:nth-child(4){transform:translateY(-4px) rotate(.6deg)!important}
+html body.home-page .hero-memory-card:nth-child(5){transform:translateY(8px) rotate(-.7deg)!important}
+html body.home-page .hero-memory-card:nth-child(6){transform:translateY(-5px) rotate(.8deg)!important}
+html body.home-page .hero-memory-card img,html body.home-page .hero-memory-card video,html body.home-page .hero-memory-card iframe{display:block!important;width:100%!important;height:clamp(105px,11vw,155px)!important;aspect-ratio:4/3!important;object-fit:cover!important;border-radius:9px!important}
+html body.home-page .hero-memory-card figcaption{min-height:24px!important;padding:5px 2px 4px!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:1100px){html body.home-page .hero-layout{grid-template-columns:minmax(320px,.95fr) minmax(360px,1.05fr)!important;gap:22px!important}html body.home-page .hero-service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){html body.home-page .home-hero{min-height:0!important;padding:20px 13px 28px!important}html body.home-page .hero-layout{grid-template-columns:1fr!important;gap:14px!important}html body.home-page .hero-copy{padding:0 5px!important}html body.home-page .hero-slogan-main{font-size:clamp(25px,7vw,32px)!important}html body.home-page .hero-slogan-ribbon{font-size:15px!important;padding:7px 14px!important}html body.home-page .hero-slogan-note{font-size:15px!important}html body.home-page .hero-cta{font-size:16px!important;padding:10px 21px!important}html body.home-page .hero-service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:100%!important}html body.home-page .hero-bottom-note{padding-left:0!important}html body.home-page .hero-memory-stage{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important;gap:7px!important;padding:7px 2px!important}html body.home-page .hero-memory-card{padding:4px 4px 0!important}html body.home-page .hero-memory-card img,html body.home-page .hero-memory-card video,html body.home-page .hero-memory-card iframe{height:clamp(75px,24vw,112px)!important}html body.home-page .hero-memory-card figcaption{font-size:9px!important}}
 </style>
 </body>
 </html>

@@ -2891,7 +2891,7 @@ function renderRegistrations() {
         <td><span class="reg-field-pill reg-boarding2-pill">${escapeHTML(item.boarding2)}</span></td>
         <td><span class="reg-field-pill reg-consent-pill">${escapeHTML(item.photoConsent)}</span></td>
         <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
-        <td class="registration-meal-cell"><span class="reg-field-pill reg-meal-pill">${escapeHTML(formatRegistrationMealText(item.meals || item.meal || "")).replace(/\n/g, "<br>")}</span></td>
+        <td class="registration-meal-cell"><span class="reg-field-pill reg-meal-pill">${escapeHTML(formatRegistrationMealText(item.meals || item.meal || "").replace(/\s*\n\s*/g, "；"))}</span></td>
       </tr>`).join("");
     return `
       <tr class="registration-trip-summary">
@@ -2902,7 +2902,7 @@ function renderRegistrations() {
       </tr>
       <tr class="registration-detail-row" id="${id}" hidden>
         <td colspan="4"><div class="registration-detail-wrap">
-          <div class="registration-detail-label">👥 報名名單｜${escapeHTML(group.name)}</div>
+          <div class="registration-detail-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.2 2.4-5 5.5-5s5.1 1.8 5.5 5"/><path d="M16 5.2a3 3 0 0 1 0 5.7M17 14c2.2.5 3.4 2.1 3.7 4.4"/></svg><strong>報名名單</strong><span class="registration-detail-trip-name">${escapeHTML(group.name)}</span></div>
           <table class="registration-detail-table">
             <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
             <tbody>${details || '<tr><td colspan="9" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>

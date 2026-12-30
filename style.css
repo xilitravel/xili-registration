@@ -2540,3 +2540,16 @@ html body.album-page .xili-album-detail { min-width:0!important; padding:14px!im
   html body.album-page .xili-memory-main{width:100%!important;margin:6px auto 24px!important;padding:0 8px!important}
   .xili-album-preview-media{height:clamp(210px,58vw,320px)!important}
 }
+
+
+/* 2026-12-30 user-polish: global background must show the full scenery without cover cropping. */
+html::before{background-size:min(100vw,2004px) auto!important;background-position:center top!important;background-repeat:no-repeat!important}
+/* Album thumbnails stay compact; clicking them updates the single preview above. */
+html body.album-page .xili-album-media-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:8px!important;align-items:start!important}
+html body.album-page .xili-album-select-tile{padding:4px!important;border-radius:10px!important;gap:3px!important}
+html body.album-page .xili-album-select-thumb{height:82px!important;aspect-ratio:4/3!important;border-radius:7px!important}
+html body.album-page .xili-album-select-thumb img{object-fit:cover!important}
+html body.album-page .xili-album-select-name{font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body.album-page .album-ui-icon,html body.album-page .album-search-icon svg{width:17px!important;height:17px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;vertical-align:middle!important}
+html body.album-page .xili-album-tabs button,html body.album-page .xili-album-stats span{display:inline-flex!important;align-items:center!important;gap:7px!important}
+@media(max-width:760px){html body.album-page .xili-album-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}html body.album-page .xili-album-select-thumb{height:72px!important}html body.album-page .xili-album-select-name{font-size:9px!important}}
