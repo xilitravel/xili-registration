@@ -2644,3 +2644,7 @@ html{position:relative!important;isolation:isolate!important;min-height:100%!imp
 html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:clip!important}
 html body:not(.admin-body) header.site-header{position:sticky!important;top:0!important;z-index:12000!important;background:rgba(255,247,249,.58)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+
+
+/* 2026-12-31 全站頁首透明固定的備援規則；各頁最末端 inline override 為最終優先。 */
+html body:not(.admin-body) header.site-header{position:sticky!important;top:0!important;z-index:12000!important;background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
