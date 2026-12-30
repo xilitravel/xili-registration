@@ -2244,3 +2244,30 @@ html body.home-page main {
     background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   }
 }
+
+
+/* 囍莉旅遊｜報名頁上車點只顯示按鈕，底層 select 保留給表單／JS 使用 */
+html body.home-page.inner-page .boarding-card select.xili-choice-source,
+html body.home-page.inner-page .boarding-card .xili-choice-source {
+  display:none!important;
+  position:absolute!important;width:1px!important;height:1px!important;
+  min-width:0!important;padding:0!important;margin:0!important;
+  opacity:0!important;pointer-events:none!important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice {
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:9px!important;width:100%!important;max-width:100%!important;margin:9px 0 12px!important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:40px!important;min-width:108px!important;max-width:100%!important;
+  padding:8px 17px!important;border:1px solid #e4cbd5!important;border-radius:24px!important;
+  background:linear-gradient(145deg,#fffdfd,#fff5f8)!important;color:#70495b!important;
+  font:700 14px/1.4 "Noto Sans TC","Microsoft JhengHei",sans-serif!important;
+  box-shadow:0 2px 6px rgba(115,65,84,.08)!important;cursor:pointer!important;
+  white-space:normal!important;text-align:center!important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn.is-selected {
+  background:linear-gradient(135deg,#b85d80,#984665)!important;
+  border-color:#984665!important;color:#fff!important;
+}

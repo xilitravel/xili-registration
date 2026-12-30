@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261230-1245-full-image">
+    <link rel="stylesheet" href="style.css?v=20261230-registration-header-buttons">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -33,7 +33,8 @@
 </head>
 
 
-<body>
+<body class="home-page inner-page">
+<script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
 
 
     <!-- =========================
@@ -41,52 +42,32 @@
     ========================= -->
 
     <header class="site-header">
-
-        <div class="navbar">
-
-            <div class="nav-container">
-
-                <a href="index.html" class="logo">
-                    囍莉旅遊
-                </a>
-
-                <nav class="nav-menu">
-
-                    <a href="index.html">
-                        首頁
-                    </a>
-
-                    <a href="trips.html">
-                        旅遊行程
-                    </a>
-
-                    <a href="notice.html">
-                        注意事項
-                    </a>
-
-                    <a href="process.html">
-                        報名流程
-                    </a>
-
-                    <a href="faq.html">
-                        常見問題
-                    </a>
-
-                    <a href="boarding.html">
-                        上車地點
-                    </a>
-
-                    <a href="about.html">
-                        關於我們
-                    </a>
-
-                </nav>
-
-            </div>
-
-        </div>
-
-    </header>
+    <div class="header-top">
+      <a href="index.html" aria-label="囍莉旅遊首頁"><img class="brand" src="xili-logo.webp" alt="囍莉旅遊 XILI TRAVEL"></a>
+      <div class="actions">
+        <a class="action line" href="https://line.me/" target="_blank" rel="noopener" aria-label="LINE 諮詢">
+          <span class="action-icon line-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 3C10.6 3 3 9.7 3 18c0 4.7 2.5 8.8 6.5 11.4L8 36l8.2-3.2c1.2.2 2.5.3 3.8.3 9.4 0 17-6.7 17-15S29.4 3 20 3Z" fill="currentColor"/><text x="20" y="22" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">LINE</text></svg></span>
+          <span class="action-label">LINE 諮詢</span><span class="action-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="action signup" href="registration.html" aria-label="立即報名">
+          <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v8M22 3v8M5 13h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m11 21 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="action-label">立即報名</span><span class="action-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+    <nav class="nav-wrap" aria-label="網站主要導覽">
+      <div class="nav">
+        <a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a>
+        <a href="trips.html" aria-label="旅遊行程" aria-current="page"><img src="02-itinerary.webp" alt="旅遊行程"></a>
+        <a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a>
+        
+        <a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a>
+        <a href="album.html" aria-label="旅遊相簿"><img src="06-travel-album.webp" alt="旅遊相簿"></a>
+        <a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a>
+        <a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a>
+      </div>
+    </nav>
+  </header>
 
 
     <!-- =========================
@@ -604,7 +585,7 @@
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261230-boarding-1"></script>
+    <script src="registration.js?v=20261230-registration-header-buttons"></script>
 
 
 
@@ -624,6 +605,91 @@ html body.home-page .home-stage,html body.home-page .home-hero,html body.home-pa
   html body:not(.admin-body),html body.home-page,html body.inner-page {
     background-attachment:scroll!important;
     background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  }
+}
+</style>
+<style id="xili-registration-header-buttons">
+/* 報名頁使用與其他內頁相同的正式導覽列版型 */
+html body.home-page.inner-page header.site-header {
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:#fffaf6 !important;
+  border-bottom:1px solid #ead9d1 !important;
+  box-sizing:border-box !important;
+}
+html body.home-page.inner-page header.site-header .header-top,
+html body.home-page.inner-page header.site-header .nav-wrap {
+  max-width:1600px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+/* 上車點仍由原 select 作為表單資料來源，但畫面只顯示按鈕。 */
+html body.home-page.inner-page .boarding-card select.xili-choice-source,
+html body.home-page.inner-page .boarding-card .xili-choice-source {
+  display:none !important;
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  min-width:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:9px !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin:9px 0 12px !important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:40px !important;
+  min-width:108px !important;
+  max-width:100% !important;
+  padding:8px 17px !important;
+  border:1px solid #e4cbd5 !important;
+  border-radius:24px !important;
+  background:linear-gradient(145deg,#fffdfd,#fff5f8) !important;
+  color:#70495b !important;
+  font:700 14px/1.4 "Noto Sans TC","Microsoft JhengHei",sans-serif !important;
+  box-shadow:0 2px 6px rgba(115,65,84,.08) !important;
+  cursor:pointer !important;
+  white-space:normal !important;
+  text-align:center !important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease !important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn:hover {
+  transform:translateY(-1px) !important;
+  border-color:#cb8da5 !important;
+}
+html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn.is-selected {
+  background:linear-gradient(135deg,#b85d80,#984665) !important;
+  border-color:#984665 !important;
+  color:#fff !important;
+  box-shadow:0 4px 10px rgba(145,62,98,.18) !important;
+}
+html body.home-page.inner-page .boarding-card .form-group > input[type="text"] {
+  display:block;
+  width:min(100%,520px);
+  margin-top:8px;
+}
+@media(max-width:760px) {
+  html body.home-page.inner-page header.site-header .nav-wrap { padding:4px 10px 10px !important; }
+  html body.home-page.inner-page .boarding-card .xili-boarding-choice { gap:7px !important; }
+  html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn {
+    min-width:calc(50% - 5px) !important;
+    flex:1 1 calc(50% - 5px) !important;
+    min-height:42px !important;
+    padding:8px 10px !important;
   }
 }
 </style>
