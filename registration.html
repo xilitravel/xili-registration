@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261230-single-fixed-bg-album">
+    <link rel="stylesheet" href="style.css?v=20261230-gallery-header-v3">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -705,3 +705,62 @@ html body:not(.admin-body).home-page main{
 </body>
 
 </html>
+<style id="xili-registration-header-one-row-v3">
+@media(min-width:900px){
+  html body.registration-page header.site-header{
+    display:grid!important;
+    grid-template-columns:minmax(150px,clamp(155px,17vw,245px)) minmax(0,1fr) auto!important;
+    grid-template-rows:minmax(90px,126px)!important;
+    align-items:center!important;
+    gap:8px clamp(8px,1vw,16px)!important;
+    width:100%!important;min-height:108px!important;
+    padding:6px clamp(10px,1.7vw,28px)!important;
+    box-sizing:border-box!important;
+  }
+  html body.registration-page header.site-header>.header-top{display:contents!important}
+  html body.registration-page header.site-header>.header-top>a{
+    grid-column:1!important;grid-row:1!important;
+    display:flex!important;align-items:center!important;
+    width:100%!important;max-width:245px!important;min-width:0!important;margin:0!important;
+  }
+  html body.registration-page header.site-header .brand{
+    display:block!important;width:100%!important;max-width:245px!important;
+    max-height:108px!important;height:auto!important;object-fit:contain!important;
+  }
+  html body.registration-page header.site-header>.nav-wrap{
+    grid-column:2!important;grid-row:1!important;
+    display:block!important;width:100%!important;max-width:none!important;
+    min-width:0!important;margin:0!important;padding:0!important;
+  }
+  html body.registration-page header.site-header .nav{
+    display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    align-items:center!important;justify-items:center!important;gap:3px!important;width:100%!important;
+  }
+  html body.registration-page header.site-header .nav a{
+    display:block!important;width:100%!important;max-width:clamp(54px,5.2vw,88px)!important;
+    margin:0 auto!important;transform:none!important;
+  }
+  html body.registration-page header.site-header .nav img{
+    display:block!important;width:100%!important;max-width:88px!important;
+    max-height:88px!important;height:auto!important;object-fit:contain!important;
+  }
+  html body.registration-page header.site-header>.header-top>.actions{
+    grid-column:3!important;grid-row:1!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;gap:6px!important;
+    width:auto!important;margin:0!important;white-space:nowrap!important;
+  }
+  html body.registration-page header.site-header .action{
+    display:inline-flex!important;flex-direction:row!important;min-height:38px!important;
+    padding:5px 8px!important;gap:5px!important;font-size:11px!important;
+  }
+  html body.registration-page header.site-header .action-icon,
+  html body.registration-page header.site-header .line-icon{
+    width:20px!important;height:20px!important;flex:0 0 20px!important;
+  }
+}
+@media(max-width:899px){
+  html body.registration-page header.site-header .actions{flex-direction:row!important;flex-wrap:wrap!important}
+  html body.registration-page header.site-header .nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+</style>

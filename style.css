@@ -2299,3 +2299,18 @@ html body:not(.admin-body).registration-page{
   background-repeat:no-repeat!important;
   background-attachment:fixed!important;
 }
+
+
+/* 囍莉旅遊｜全站單張固定背景 v3：完整等比例延展到視窗全寬，不平鋪、不接縫。 */
+html{background-color:#fff2f5!important;background-image:none!important}
+html body:not(.admin-body){
+  background-color:#fff2f5!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+@media(max-width:760px){
+  html body:not(.admin-body){background-attachment:scroll!important;background-size:100% auto!important}
+}
