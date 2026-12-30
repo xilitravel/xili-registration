@@ -2271,3 +2271,31 @@ html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice
   background:linear-gradient(135deg,#b85d80,#984665)!important;
   border-color:#984665!important;color:#fff!important;
 }
+
+
+/* 囍莉旅遊｜前台全站共用背景：只顯示一張固定圖片，不接縫、不平鋪。 */
+html {
+  background-color:#fff2f5!important;
+  background-image:none!important;
+}
+html body:not(.admin-body) {
+  background-color:#fff2f5!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center center!important;
+  background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+
+
+/* 最終背景規則：高於舊版 body.home-page / body.inner-page repeat-y 規則。 */
+html body:not(.admin-body).home-page,
+html body:not(.admin-body).inner-page,
+html body:not(.admin-body).registration-page{
+  background-color:#fff2f5!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center center!important;
+  background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}

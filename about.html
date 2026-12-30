@@ -7,7 +7,7 @@
 
   <title>關於我們｜囍莉旅遊</title>
 
-  <link rel="stylesheet" href="style.css?v=20261230-1245-full-image">
+  <link rel="stylesheet" href="style.css?v=20261230-single-fixed-bg-album">
 
 <style>
 .xili-about-page{padding-top:24px;padding-bottom:38px}.xili-about-intro{padding:30px 34px;border:1px solid #ead1d9;border-radius:25px;background:rgba(255,251,252,.94)}.xili-about-kicker{margin:0 0 8px;color:#bd7891;font-size:.8rem;letter-spacing:.16em}.xili-about-intro h2{margin:0 0 12px;color:#a65d78;font-size:1.8rem}.xili-about-intro p:last-child{max-width:850px;color:#705b65;line-height:1.9}.xili-about-lead{color:#806d75;line-height:1.9;margin:0 0 18px}.xili-about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.xili-about-feature{display:flex;gap:16px;align-items:flex-start;padding:21px 22px;border-radius:22px;border:1px solid #ecd5dc;background:rgba(255,251,252,.94)}.xili-about-feature>span{display:grid;place-items:center;flex:0 0 48px;height:44px;border-radius:13px;background:#f6e1e8;color:#ad637e;font-size:1.05rem;font-weight:700}.xili-about-feature h3{margin:2px 0 9px;color:#59414b;font-size:1.12rem;line-height:1.5}.xili-about-feature p{margin:0;color:#806d75;line-height:1.8}.xili-about-contact{text-align:center;margin-top:20px;padding:26px;border-radius:22px;background:#f8e8ed;border:1px solid #ecd3dc}.xili-about-contact h2{color:#a65d78}.xili-about-contact p{color:#705b65;margin-bottom:18px}@media(max-width:760px){.xili-about-page{padding:14px 12px 26px}.xili-about-intro{padding:22px 20px}.xili-about-grid{grid-template-columns:1fr;gap:12px}.xili-about-feature{padding:17px 16px;gap:12px}.xili-about-feature h3{font-size:1.02rem}.xili-about-feature p{font-size:.94rem;line-height:1.75}}
@@ -33,18 +33,7 @@
         </a>
       </div>
     </div>
-    <nav class="nav-wrap" aria-label="網站主要導覽">
-      <div class="nav">
-        <a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a>
-        <a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a>
-        <a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a>
-        
-        <a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a>
-        <a href="album.html" aria-label="旅遊相簿"><img src="06-travel-album.webp" alt="旅遊相簿"></a>
-        <a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a>
-        <a href="about.html" aria-label="關於我們" aria-current="page"><img src="08-about-us.webp" alt="關於我們"></a>
-      </div>
-    </nav>
+    <nav class="nav-wrap" aria-label="網站主要導覽"><div class="nav"><a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a><a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a><a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a><a href="boarding.html" aria-label="上車地點"><img src="05-boarding-points.webp" alt="上車地點"></a><a href="album.html" aria-label="旅遊相簿"><img src="06-travel-album.webp" alt="旅遊相簿"></a><a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a><a href="about.html" aria-label="關於我們" aria-current="page"<img src="08-about-us.webp" alt="關於我們"></a></div></nav>
   </header>
 
 
@@ -114,6 +103,26 @@ html body.home-page .home-stage,html body.home-page .home-hero,html body.home-pa
     background-attachment:scroll!important;
     background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   }
+}
+</style>
+<style id="xili-fixed-single-front-background-v2">
+/* 高 specificity 覆蓋早期 repeat-y / scroll 規則：前台只有一張固定背景。 */
+html{background-color:#fff2f5!important;background-image:none!important}
+html body:not(.admin-body).home-page,
+html body:not(.admin-body).inner-page,
+html body:not(.admin-body).registration-page{
+  background-color:#fff2f5!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center center!important;
+  background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body:not(.admin-body).home-page .home-stage,
+html body:not(.admin-body).home-page .home-hero,
+html body:not(.admin-body).home-page main{
+  background-image:none!important;
+  background-repeat:no-repeat!important;
 }
 </style>
 </body>

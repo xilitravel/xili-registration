@@ -6,7 +6,7 @@
 
   <title>上車地點｜囍莉旅遊</title>
 
-  <link rel="stylesheet" href="style.css?v=20261230-1245-full-image">
+  <link rel="stylesheet" href="style.css?v=20261230-single-fixed-bg-album">
 </head>
 
 <body class="home-page inner-page">
@@ -27,18 +27,7 @@
         </a>
       </div>
     </div>
-    <nav class="nav-wrap" aria-label="網站主要導覽">
-      <div class="nav">
-        <a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a>
-        <a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a>
-        <a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a>
-        
-        <a href="boarding.html" aria-label="上車地點" aria-current="page"><img src="05-boarding-points.webp" alt="上車地點"></a>
-        <a href="album.html" aria-label="旅遊相簿"><img src="06-travel-album.webp" alt="旅遊相簿"></a>
-        <a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a>
-        <a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a>
-      </div>
-    </nav>
+    <nav class="nav-wrap" aria-label="網站主要導覽"><div class="nav"><a href="index.html" aria-label="首頁"><img src="01-home.webp" alt="首頁"></a><a href="trips.html" aria-label="旅遊行程"><img src="02-itinerary.webp" alt="旅遊行程"></a><a href="notice.html" aria-label="報名須知"><img src="03-registration-notes.webp" alt="報名須知"></a><a href="boarding.html" aria-label="上車地點" aria-current="page"<img src="05-boarding-points.webp" alt="上車地點"></a><a href="album.html" aria-label="旅遊相簿"><img src="06-travel-album.webp" alt="旅遊相簿"></a><a href="faq.html" aria-label="常見問題"><img src="07-faq.webp" alt="常見問題"></a><a href="about.html" aria-label="關於我們"><img src="08-about-us.webp" alt="關於我們"></a></div></nav>
   </header>
 
 
@@ -331,6 +320,26 @@ html body.home-page .home-stage,html body.home-page .home-hero,html body.home-pa
     background-attachment:scroll!important;
     background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   }
+}
+</style>
+<style id="xili-fixed-single-front-background-v2">
+/* 高 specificity 覆蓋早期 repeat-y / scroll 規則：前台只有一張固定背景。 */
+html{background-color:#fff2f5!important;background-image:none!important}
+html body:not(.admin-body).home-page,
+html body:not(.admin-body).inner-page,
+html body:not(.admin-body).registration-page{
+  background-color:#fff2f5!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center center!important;
+  background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body:not(.admin-body).home-page .home-stage,
+html body:not(.admin-body).home-page .home-hero,
+html body:not(.admin-body).home-page main{
+  background-image:none!important;
+  background-repeat:no-repeat!important;
 }
 </style>
 </body>
