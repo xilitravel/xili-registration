@@ -76,12 +76,20 @@
         anchor.dataset.socialUrl = url;
         anchor.dataset.socialQr = qrUrl;
         anchor.setAttribute("aria-disabled", String(!url && !qrUrl));
+        anchor.setAttribute("aria-label", LABELS[platform] + (url || qrUrl ? " 社群連結" : " 尚未設定連結"));
+        anchor.title = LABELS[platform] + (url || qrUrl ? "｜開啟社群" : "｜請至後台設定連結或 QR Code");
         if (url && !qrUrl) {
           anchor.target = "_blank";
           anchor.rel = "noopener noreferrer";
+          anchor.dataset.socialMode = "link";
+        } else if (qrUrl) {
+          anchor.removeAttribute("target");
+          anchor.removeAttribute("rel");
+          anchor.dataset.socialMode = "qr";
         } else {
           anchor.removeAttribute("target");
           anchor.removeAttribute("rel");
+          anchor.dataset.socialMode = "disabled";
         }
         if (!anchor.dataset.socialBound) {
           anchor.addEventListener("click", event => {

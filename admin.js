@@ -1401,23 +1401,76 @@ document.getElementById("tripSeatActionBar")?.addEventListener("click",async eve
 // 新增行程
 // =====================================================
 
-const tripForm =
-  document.getElementById("tripForm");
+const tripForm = document.getElementById("tripForm");
+const tripFormCard = document.getElementById("tripFormCard");
 
-const tripFormCard =
-  document.getElementById("tripFormCard");
+// 行程編輯視窗移到 body 最外層，避開後台 section 的 overflow:hidden / transform 裁切。
+// 原位置保留註記；關閉時精確放回，不改變行程列表的版面與捲動位置。
+let tripFormPortal = null;
+let tripFormAnchor = null;
+let tripFormScrollSnapshot = null;
 
-// 行程編輯器固定為視窗，不佔用原列表文件流；長表單只在視窗內捲動。
 function openTripFormEditor() {
+  if (!tripFormPortal) {
+    const parent = tripFormCard.parentNode;
+    tripFormAnchor = document.createComment("xili-trip-form-original-position");
+    parent.insertBefore(tripFormAnchor, tripFormCard);
+
+    const adminMain = document.querySelector(".admin-main");
+    const tripsSection = document.getElementById("trips");
+    tripFormScrollSnapshot = {
+      windowY: window.scrollY || 0,
+      mainY: adminMain?.scrollTop || 0,
+      sectionY: tripsSection?.scrollTop || 0
+    };
+
+    tripFormPortal = document.createElement("div");
+    tripFormPortal.id = "tripFormPortal";
+    tripFormPortal.className = "trip-form-editor-overlay";
+    tripFormPortal.setAttribute("role", "presentation");
+    document.body.appendChild(tripFormPortal);
+    tripFormPortal.appendChild(tripFormCard);
+  }
+
   document.body.classList.add("trip-form-editor-active");
   tripFormCard.classList.add("is-trip-form-open");
-  tripFormCard.style.display = "block";
+  tripFormCard.setAttribute("role", "dialog");
+  tripFormCard.setAttribute("aria-modal", "true");
+  tripFormCard.setAttribute("aria-labelledby", "tripFormTitle");
+  tripFormCard.style.display = "flex";
+  requestAnimationFrame(() => {
+    if (tripForm) tripForm.scrollTop = 0;
+  });
 }
 
 function closeTripFormEditor() {
   document.body.classList.remove("trip-form-editor-active");
   tripFormCard.classList.remove("is-trip-form-open");
+  tripFormCard.removeAttribute("role");
+  tripFormCard.removeAttribute("aria-modal");
+  tripFormCard.removeAttribute("aria-labelledby");
+
+  if (tripFormPortal) {
+    if (tripFormAnchor?.parentNode) {
+      tripFormAnchor.parentNode.insertBefore(tripFormCard, tripFormAnchor);
+      tripFormAnchor.remove();
+    }
+    tripFormPortal.remove();
+    tripFormPortal = null;
+    tripFormAnchor = null;
+  }
   tripFormCard.style.display = "none";
+
+  // 關閉後將列表所在的捲動位置還原，避免畫面突然往上跳。
+  const snapshot = tripFormScrollSnapshot;
+  tripFormScrollSnapshot = null;
+  if (snapshot) requestAnimationFrame(() => {
+    const adminMain = document.querySelector(".admin-main");
+    const tripsSection = document.getElementById("trips");
+    if (adminMain) adminMain.scrollTop = snapshot.mainY;
+    if (tripsSection) tripsSection.scrollTop = snapshot.sectionY;
+    if (snapshot.windowY) window.scrollTo(0, snapshot.windowY);
+  });
 }
 
 document.getElementById("addTripBtn")
