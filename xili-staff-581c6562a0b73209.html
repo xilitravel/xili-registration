@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261230-background-v19">
+<link rel="stylesheet" href="admin.css?v=20261230-1245-final-layout">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1785,7 +1785,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261230-background-v19"></script>
+  <script src="admin.js?v=20261230-1245-final-layout"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5119,8 +5119,7 @@ html body.home-page .home-stage{background-size:100% 100%!important;background-p
 @media(max-width:899px){html body.home-page .home-stage{background-size:100% auto!important;background-position:center top!important}}
 </style>
 
-</body>
-</html>
+
 
 <style id="xili-v52-seat-checkbox-and-settings">
 #tripStaffSeats.admin-seat-map .admin-seat-option .admin-seat-name{gap:5px!important}
@@ -5223,3 +5222,171 @@ html body.admin-body .boarding-editor-card,html body.admin-body .boarding-list-c
 html body.admin-body #boardingTripSelectGroup[hidden],html body.admin-body #boardingAddressGroup[hidden],html body.admin-body #boardingDescriptionGroup[hidden]{display:none!important}
 html body.admin-body .boarding-table-scroll{max-width:100%!important;overflow-x:auto!important}
 </style>
+
+
+
+<style id="xili-20261230-final-table-layout-v2">
+/* 表格只在自己的區域捲動；列表底部停在左側人物腳部以上。 */
+@media (min-width:900px) {
+  html body.admin-body section#trips .trip-list-card {
+    height:min(44vh,345px,calc(91vh - 370px)) !important;
+    min-height:170px !important;
+    max-height:min(44vh,345px,calc(91vh - 370px)) !important;
+    overflow:hidden !important; box-sizing:border-box !important;
+  }
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+    display:block !important; width:100% !important; max-width:100% !important;
+    height:100% !important; min-height:0 !important; max-height:100% !important;
+    margin:0 !important; padding:0 !important; overflow-y:auto !important;
+    overflow-x:hidden !important; overscroll-behavior:contain !important;
+    scrollbar-gutter:stable !important; box-sizing:border-box !important;
+    background:linear-gradient(to bottom,#efb8cc 0 54px,#fff 54px 100%) !important;
+  }
+  html body.admin-body section#registrations .registration-list-table-wrapper {
+    display:block !important; width:100% !important;
+    height:min(78vh,700px,calc(91vh - 120px)) !important;
+    min-height:280px !important; max-height:min(78vh,700px,calc(91vh - 120px)) !important;
+    flex:0 1 auto !important; margin:0 !important; padding:0 !important;
+    overflow-y:auto !important; overflow-x:hidden !important;
+    overscroll-behavior:contain !important; scrollbar-gutter:stable !important;
+    box-sizing:border-box !important;
+  }
+}
+@media (max-width:899px) {
+  html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+    height:min(48vh,350px) !important; max-height:min(48vh,350px) !important;
+    overflow:auto !important; overscroll-behavior:contain !important;
+  }
+  html body.admin-body section#registrations .registration-list-table-wrapper {
+    height:min(78vh,640px) !important; min-height:280px !important;
+    max-height:min(78vh,640px) !important; overflow-y:auto !important; overflow-x:hidden !important;
+  }
+}
+
+/* 行程表：不要再用 980px min-width 或負邊距；表頭整列粉色填滿，不留白尾巴。 */
+html body.admin-body section#trips .trip-list-card {
+  width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important;
+  overflow:hidden !important; box-sizing:border-box !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper {
+  width:100% !important; max-width:100% !important; margin:0 !important; padding:0 !important;
+  border:0 !important; border-radius:16px !important;
+  overflow-y:auto !important; overflow-x:hidden !important;
+  background:linear-gradient(to bottom,#efb8cc 0 54px,#fff 54px 100%) !important;
+  box-sizing:border-box !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table {
+  display:table !important; width:100% !important; min-width:0 !important; max-width:100% !important;
+  margin:0 !important; padding:0 !important; table-layout:fixed !important;
+  border-collapse:separate !important; border-spacing:0 !important; box-sizing:border-box !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead,
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr {
+  width:100% !important; background:#efb8cc !important; background-image:none !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th,
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(n),
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:last-child {
+  background:#efb8cc !important; background-color:#efb8cc !important; background-image:none !important;
+  color:#805064 !important; -webkit-text-fill-color:#805064 !important; opacity:1 !important;
+  box-shadow:none !important; border:0 !important; background-clip:padding-box !important;
+  padding:12px 7px !important; text-align:center !important; white-space:nowrap !important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(1) {width:12%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(2) {width:14%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(3) {width:12%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(4) {width:10%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(5) {width:10%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(6) {width:13%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(7) {width:13%!important}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th:nth-child(8) {
+  width:16%!important; border-top-right-radius:16px!important; padding-right:7px!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th::before,
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead > tr > th::after,
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead::before,
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > thead::after {
+  content:none!important; display:none!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > tbody > tr > td {
+  padding:8px 6px!important; line-height:1.25!important; box-sizing:border-box!important; vertical-align:middle!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > tbody > tr > td.trip-actions-cell {
+  padding:7px 8px!important; text-align:center!important; white-space:nowrap!important;
+}
+html body.admin-body section#trips .trip-list-card > .trip-table-wrapper > table.trip-admin-table > tbody > tr > td.trip-actions-cell .admin-btn {
+  display:inline-flex!important; align-items:center!important; justify-content:center!important;
+  min-width:56px!important; margin:2px 3px!important; position:static!important; left:auto!important;
+}
+
+/* 報名摘要表不要再固定 300px 撐高單列；外框有足夠高度、每團摘要保持緊湊。 */
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table,
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  display:table!important; width:100%!important; min-width:0!important; max-width:100%!important;
+  height:auto!important; min-height:0!important; max-height:none!important; margin:0!important;
+  table-layout:fixed!important; border-collapse:separate!important; border-spacing:0!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr.registration-trip-summary {
+  height:82px!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr.registration-trip-summary > td {
+  height:82px!important; padding:14px 10px!important; vertical-align:middle!important; box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr.registration-detail-row > td {
+  padding:0 6px 10px!important; width:100%!important; max-width:100%!important; box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-wrap {
+  display:block!important; width:100%!important; min-width:0!important; max-width:100%!important;
+  height:auto!important; min-height:0!important; max-height:none!important; overflow:visible!important;
+  margin:0!important; padding:8px 6px!important; box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  display:table!important; width:100%!important; min-width:0!important; max-width:100%!important;
+  height:auto!important; margin:0!important; table-layout:fixed!important;
+  border-collapse:separate!important; border-spacing:0!important; box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th,
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td {
+  min-width:0!important; max-width:none!important; padding:6px 4px!important;
+  font-size:10.5px!important; line-height:1.28!important; white-space:normal!important;
+  overflow-wrap:anywhere!important; word-break:break-word!important; vertical-align:middle!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(1),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(1) {width:8%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(2),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(2) {width:10%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(3),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(3) {width:13%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(4),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(4) {width:11%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(5),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(5) {width:13%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(6),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(6) {width:13%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(7),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(7) {width:7%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(8),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(8) {width:10%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th:nth-child(9),
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td:nth-child(9) {width:15%!important}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table .reg-field-pill,
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table .reveal-id-btn {
+  display:inline-block!important; width:auto!important; max-width:100%!important; padding:3px 4px!important;
+  font-size:10px!important; line-height:1.22!important; white-space:normal!important;
+  overflow-wrap:anywhere!important; word-break:break-word!important; box-sizing:border-box!important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table .reveal-id-btn {
+  display:block!important; margin:4px auto 0!important;
+}
+
+/* 單團／固定上車地點顯示切換：隱藏時使用 inline display，防止表單 grid 規則蓋掉 hidden。 */
+html body.admin-body #boarding #boardingTripSelectGroup[hidden],
+html body.admin-body #boarding #boardingAddressGroup[hidden],
+html body.admin-body #boarding #boardingDescriptionGroup[hidden] {
+  display:none!important;
+}
+</style>
+</body>
+</html>

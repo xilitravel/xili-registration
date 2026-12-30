@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅遊相簿｜囍莉旅遊</title><meta name="description" content="囍莉旅遊旅途照片，收藏每一段美好回憶。"><link rel="stylesheet" href="style.css?v=20261230-actual-full-bg"><style id="xili-album-neat-grid-20261229">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>旅遊相簿｜囍莉旅遊</title><meta name="description" content="囍莉旅遊旅途照片，收藏每一段美好回憶。"><link rel="stylesheet" href="style.css?v=20261230-1245-full-image"><style id="xili-album-neat-grid-20261229">
 .album-page main{padding-bottom:34px}.album-intro{display:none!important}.album-feature{margin-top:12px!important}
 .album-grid{width:min(1240px,92%);margin:0 auto 70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
 .album-grid figure{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;margin:0!important;padding:10px 10px 12px;background:linear-gradient(145deg,#fffefd,#fff5f7 58%,#f7e5eb);border:1px solid #fff;border-radius:12px;box-shadow:0 0 0 1px rgba(219,181,192,.85),0 13px 30px rgba(111,62,80,.15);transform:none!important;transition:transform .2s ease,box-shadow .2s ease}
@@ -69,7 +69,26 @@
  grid.innerHTML=media.map((p,i)=>{const title=p.name||p.alt||('旅途回憶 '+String(i+1).padStart(2,'0'));const isVideo=String(p.type||p.mediaType||'image').toLowerCase()==='video';const mediaHtml=isVideo?videoMarkup(String(p.url||''),title):`<img src="${esc(p.url)}" alt="${esc(title)}" loading="lazy" draggable="false">`;return `<figure class="${isVideo?'is-video':''}">${mediaHtml}<figcaption>${esc(title)}</figcaption></figure>`}).join('');}catch(e){grid.innerHTML='<div class="album-empty">照片與影片暫時無法載入，請稍後再試。</div>';console.warn(e)}})();
  document.addEventListener('contextmenu',e=>{if(e.target.closest('.album-grid,.album-feature'))e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.closest('.album-grid,.album-feature'))e.preventDefault()});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p'].includes(String(e.key).toLowerCase()))e.preventDefault()});
 })();
-</script></body></html>
+</script><style id="xili-front-background-full-image-v2">
+html body:not(.admin-body),html body.home-page,html body.inner-page {
+  background-color:#fff2f5!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center top!important;
+  background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body.home-page .home-stage,html body.home-page .home-hero,html body.home-page main {
+  background:transparent!important;background-image:none!important;background-size:auto!important;
+}
+@media(max-width:760px){
+  html body:not(.admin-body),html body.home-page,html body.inner-page {
+    background-attachment:scroll!important;
+    background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
+  }
+}
+</style>
+</body></html>
 <style id="xili-album-remove-intro-natural-media">
 .album-page main{padding-top:8px!important}.album-page .album-intro{display:none!important}.album-page .album-feature{margin:10px auto 24px!important;width:min(1040px,92%)!important}.album-page .album-feature img{width:100%!important;height:auto!important;max-height:430px!important;aspect-ratio:auto!important;object-fit:contain!important}.album-page .album-feature video,.album-page .album-feature iframe{height:clamp(180px,30vw,390px)!important;max-height:390px!important}.album-page .album-grid img{height:auto!important;max-height:220px!important;aspect-ratio:auto!important;object-fit:contain!important}
 </style>
