@@ -3138,27 +3138,16 @@ document.getElementById("exportRegistrationBtn")
 
 
 // =====================================================
-// 首頁照片／影片管理
+// 首頁照片／影片與旅程相簿管理
 // =====================================================
-
-
-async function detectMp4VideoCodec(file) {
-  if (!file || !/\.mp4$/i.test(file.name || "") || file.size > 30 * 1024 * 1024) return "unknown";
-  try {
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const signature = new TextDecoder("latin1").decode(bytes);
-    if (/\b(?:hvc1|hev1|dvh1|dvhe)\b/i.test(signature)) return "hevc";
-    if (/\b(?:avc1|avc3)\b/i.test(signature)) return "h264";
-  } catch (_) {}
-  return "unknown";
-}
 
 let homePhotoItems=[];
 function renderHomePhotoPreview(){
   const root=document.getElementById("homePhotoPreview");if(!root)return;
   const featuredCount=homePhotoItems.filter(item=>item.featured===true).length;
-  const countLabel=`<div class="home-photo-count">目前共 ${homePhotoItems.length} 項媒體（不限數量）｜已選首頁精選 ${featuredCount}／6 張；可自由指定，不必使用前 6 項</div>`;
-  const itemsHtml=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item ${item.featured===true?"is-home-featured":""}">${item.type==="video"?`<video src="${escapeHTML(item.url)}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`:`<img src="${escapeHTML(item.url)}" alt="旅遊相簿圖片 ${i+1}" draggable="false">`}<small>${item.type==="video"?"影片":"圖片"} · 相簿第 ${i+1} 項</small><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入顯示名稱"><label class="home-photo-featured-toggle"><input type="checkbox" data-home-photo-featured="${i}" ${item.featured===true?"checked":""}><span>設為首頁精選</span></label><button type="button" data-remove-home-photo="${i}">移除此項目</button></div>`).join(""):'<span>目前尚未設定旅遊照片／影片</span>';
+  const albumCount=new Set(homePhotoItems.map(item=>String(item.albumName||"未分類回憶").trim()||"未分類回憶")).size;
+  const countLabel=`<div class="home-photo-count">目前共 ${homePhotoItems.length} 項媒體、${albumCount} 本旅程相簿｜首頁精選 ${featuredCount}／6 項；可自行指定</div>`;
+  const itemsHtml=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item ${item.featured===true?"is-home-featured":""}">${item.type==="video"?`<video src="${escapeHTML(item.url)}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`:`<img src="${escapeHTML(item.url)}" alt="旅遊相簿圖片 ${i+1}" draggable="false">`}<small>${item.type==="video"?"影片":"圖片"} · 第 ${i+1} 項</small><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入顯示名稱"><input class="home-photo-album-name" type="text" maxlength="60" data-home-photo-album="${i}" value="${escapeHTML(item.albumName||"未分類回憶")}" placeholder="所屬旅程／相簿名稱"><label class="home-photo-featured-toggle"><input type="checkbox" data-home-photo-featured="${i}" ${item.featured===true?"checked":""}><span>設為首頁精選</span></label><button type="button" data-remove-home-photo="${i}">移除此項目</button></div>`).join(""):'<span>目前尚未設定旅遊照片／影片</span>';
   root.innerHTML=countLabel+itemsHtml;
 }
 async function loadHomePhotos(){
@@ -3167,51 +3156,58 @@ async function loadHomePhotos(){
     const data=await res.json();
     const raw=Array.isArray(data.data)?data.data:[];
     const hasSavedSelection=raw.some(x=>Object.prototype.hasOwnProperty.call(x,"featured"));
-    homePhotoItems=raw.map((x,i)=>({...x,name:x.name||x.alt||"",featured:hasSavedSelection?x.featured===true:i<6}));
+    homePhotoItems=raw.map((x,i)=>({...x,name:x.name||x.alt||"",albumName:String(x.albumName||x.album||"未分類回憶"),featured:hasSavedSelection?x.featured===true:i<6}));
     renderHomePhotoPreview();
-  }catch(e){console.warn("讀取首頁照片失敗",e);}
+  }catch(e){console.warn("讀取旅遊相簿失敗",e);}
 }
 document.getElementById("homePhotoPreview")?.addEventListener("change",event=>{
-  const checkbox=event.target.closest("[data-home-photo-featured]");
-  if(!checkbox)return;
-  const index=Number(checkbox.dataset.homePhotoFeatured);
-  const item=homePhotoItems[index];
-  if(!item)return;
+  const checkbox=event.target.closest("[data-home-photo-featured]");if(!checkbox)return;
+  const index=Number(checkbox.dataset.homePhotoFeatured),item=homePhotoItems[index];if(!item)return;
   const selectedCount=homePhotoItems.filter(x=>x.featured===true).length;
-  if(checkbox.checked && selectedCount>=6){
-    checkbox.checked=false;
-    alert("首頁精選最多只能選擇 6 張，請先取消其他項目。");
-    return;
-  }
-  item.featured=checkbox.checked;
-  renderHomePhotoPreview();
+  if(checkbox.checked&&selectedCount>=6){checkbox.checked=false;alert("首頁精選最多只能選擇 6 項，請先取消其他項目。");return;}
+  item.featured=checkbox.checked;renderHomePhotoPreview();
 });
-document.getElementById("homePhotoPreview")?.addEventListener("input",event=>{const input=event.target.closest("[data-home-photo-name]");if(!input)return;const item=homePhotoItems[Number(input.dataset.homePhotoName)];if(item)item.name=input.value;});
+document.getElementById("homePhotoPreview")?.addEventListener("input",event=>{
+  const nameInput=event.target.closest("[data-home-photo-name]");
+  const albumInput=event.target.closest("[data-home-photo-album]");
+  if(nameInput){const item=homePhotoItems[Number(nameInput.dataset.homePhotoName)];if(item)item.name=nameInput.value;}
+  if(albumInput){const item=homePhotoItems[Number(albumInput.dataset.homePhotoAlbum)];if(item)item.albumName=albumInput.value;}
+});
 document.getElementById("homePhotoPreview")?.addEventListener("click",event=>{const btn=event.target.closest("[data-remove-home-photo]");if(!btn)return;homePhotoItems.splice(Number(btn.dataset.removeHomePhoto),1);renderHomePhotoPreview();});
 document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
   const input=document.getElementById("homeVideoUrl"),nameInput=document.getElementById("homeVideoName"),url=String(input?.value||"").trim();
   if(!/^https:\/\//i.test(url)){alert("請輸入 https:// 開頭的 MP4／WebM／YouTube／Vimeo 影片網址");return;}
   if(!(/\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url)||/(youtube\.com|youtu\.be|vimeo\.com)/i.test(url))){alert("目前支援 MP4、WebM、Ogg、YouTube 或 Vimeo 影片網址");return;}
-  const name=String(nameInput?.value||"").trim()||"旅途短影片";homePhotoItems.push({type:"video",url,name,alt:name,featured:false});if(input)input.value="";if(nameInput)nameInput.value="";renderHomePhotoPreview();
+  const name=String(nameInput?.value||"").trim()||"旅途短影片";
+  const albumName=String(document.getElementById("homeAlbumName")?.value||"").trim()||"未分類回憶";
+  homePhotoItems.push({type:"video",url,name,alt:name,albumName,featured:false});if(input)input.value="";if(nameInput)nameInput.value="";renderHomePhotoPreview();
 });
 document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
-  const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),files=[...(document.getElementById("homePhotoFiles")?.files||[])];button.disabled=true;if(status)status.textContent="旅遊相簿媒體上傳中…";
+  const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),photoInput=document.getElementById("homePhotoFiles"),videoInput=document.getElementById("homeVideoFiles");
+  const files=[...(photoInput?.files||[])],videoFiles=[...(videoInput?.files||[])];
+  const uploadAlbumName=String(document.getElementById("homeAlbumName")?.value||"").trim()||"未分類回憶";
+  button.disabled=true;if(status)status.textContent="旅遊相簿媒體上傳中…";
   try{
-    for(const file of files){if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName,featured:false});}
-    const videoFiles=[...(document.getElementById("homeVideoFiles")?.files||[])];
-    // 先檢查整批影片，再開始上傳，避免傳到一半才發現 HEVC 無法跨瀏覽器播放。
-    for (const file of videoFiles) {
-      if (!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type)) {
-        throw new Error("短影片僅支援 MP4、WebM、Ogg");
-      }
-      const codec = await detectMp4VideoCodec(file);
-      if (codec === "hevc") {
-        throw new Error(`「${file.name}」使用 HEVC／H.265 編碼。為避免網站或 LINE 內建瀏覽器黑畫面，請先轉成 MP4（H.264／AVC＋AAC）後再上傳。`);
-      }
+    for(const file of files){
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");
+      if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");
+      const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+      const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});
+      const defaultName=file.name.replace(/\.[^.]+$/ ,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName,albumName:uploadAlbumName,featured:false});
     }
-    for(const file of videoFiles){if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});const defaultName=file.name.replace(/\.[^.]+$/,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName,featured:false});}
-    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim()}))});document.getElementById("homePhotoFiles").value="";const videoInput=document.getElementById("homeVideoFiles");if(videoInput)videoInput.value="";if(status)status.textContent="已儲存，旅遊相簿已更新，完整相簿同步完成。";renderHomePhotoPreview();
-  }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}finally{button.disabled=false;}
+    for(const file of videoFiles){
+      if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg；HEVC/H.265 請先轉成 H.264/AVC。注意：副檔名是 MP4 不代表編碼一定是 H.264。");
+      if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");
+      const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+      const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});
+      const defaultName=file.name.replace(/\.[^.]+$/ ,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName,albumName:uploadAlbumName,featured:false});
+    }
+    await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim(),albumName:String(x.albumName||"未分類回憶").trim()||"未分類回憶"}))});
+    if(photoInput)photoInput.value="";if(videoInput)videoInput.value="";
+    if(status)status.textContent="已儲存：旅程相簿分組、照片／影片及首頁精選已更新。";
+    renderHomePhotoPreview();
+  }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}
+  finally{button.disabled=false;}
 });
 loadHomePhotos();
 

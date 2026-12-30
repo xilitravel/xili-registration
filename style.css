@@ -2345,51 +2345,65 @@ html body.inner-page {
 }
 
 
-/* 囍莉旅遊｜房型改為與餐食、上車地點一致的膠囊按鈕 */
-html body.registration-page .traveler-room-group select.xili-choice-source,
-html body.registration-page .traveler-room-group .xili-choice-source {
-  display:none!important;
-  position:absolute!important;
-  width:1px!important;height:1px!important;min-width:0!important;
-  padding:0!important;margin:0!important;opacity:0!important;
-  pointer-events:none!important;
-}
-html body.registration-page .traveler-room-group .xili-room-choice {
-  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
-  gap:9px!important;width:100%!important;max-width:100%!important;margin:8px 0 12px!important;
-}
-html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn {
-  appearance:none!important;-webkit-appearance:none!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  min-width:104px!important;min-height:42px!important;max-width:100%!important;
-  padding:9px 18px!important;border:1px solid #e2cbd5!important;border-radius:24px!important;
-  background:linear-gradient(145deg,#fffdfd,#fff5f8)!important;color:#70495b!important;
-  font:700 14px/1.35 "Noto Sans TC","Microsoft JhengHei",sans-serif!important;
-  text-align:center!important;white-space:normal!important;cursor:pointer!important;
-  box-shadow:0 2px 6px rgba(115,65,84,.08)!important;
-  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
-}
-html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn:hover {
-  transform:translateY(-1px)!important;border-color:#cb8da5!important;
-}
-html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn.is-selected {
-  background:linear-gradient(135deg,#b85d80,#984665)!important;
-  border-color:#984665!important;color:#fff!important;
-  box-shadow:0 4px 10px rgba(145,62,98,.18)!important;
-}
-@media(max-width:760px){
-  html body.registration-page .traveler-room-group .xili-room-choice{gap:7px!important}
-  html body.registration-page .traveler-room-group .xili-room-choice .xili-choice-btn {
-    min-width:calc(50% - 5px)!important;flex:1 1 calc(50% - 5px)!important;
-    min-height:42px!important;padding:8px 10px!important;
-  }
-}
+/* ===== 囍莉旅遊｜旅遊影音回憶館（依指定示意圖：左側相簿卡片、右側相簿內容） ===== */
+html body.album-page .xili-memory-main{width:min(1560px,96%);margin:20px auto 60px;padding:0 12px}
+html body.album-page .xili-memory-heading{text-align:center;margin:8px auto 24px;color:#78445a}
+.xili-memory-kicker{font:700 11px/1.5 Arial,sans-serif;letter-spacing:3px;color:#ad7890}
+.xili-memory-heading h1{margin:4px 0 5px;color:#883c5a;font:900 clamp(26px,3vw,38px)/1.3 "Noto Serif TC","Microsoft JhengHei",serif;letter-spacing:3px}
+.xili-memory-heading p{margin:0;color:#8b6b78;font-size:15px}
+.xili-memory-browser{display:grid;grid-template-columns:minmax(380px,1.02fr) minmax(500px,1.15fr);gap:18px;align-items:start}
+.xili-album-sidebar,.xili-album-detail{min-width:0;border:1px solid rgba(219,185,196,.8);border-radius:22px;background:rgba(255,253,253,.92);box-shadow:0 10px 28px rgba(125,74,91,.12);padding:15px}
+.xili-album-filterbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.xili-album-filterbar button{border:1px solid #edd5df;border-radius:18px;padding:7px 15px;background:#fff7fa;color:#8d5b70;font-weight:800;cursor:pointer}
+.xili-album-filterbar button.is-active{background:linear-gradient(135deg,#b9587c,#92415f);color:white;border-color:transparent}
+.xili-album-search{display:flex;align-items:center;gap:8px;border:1px solid #ead4de;border-radius:20px;background:#fff;padding:8px 13px;margin:0 0 10px;color:#a45d79}
+.xili-album-search span{font-size:24px;line-height:1}.xili-album-search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#70495b;font:inherit}
+.xili-album-count{font-size:12px;color:#a17d8b;margin:0 2px 9px}
+.xili-album-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.xili-album-card{display:flex;min-width:0;flex-direction:column;align-items:stretch;text-align:left;gap:4px;padding:7px;border:1px solid #ecd7df;border-radius:15px;background:linear-gradient(145deg,#fff,#fff6f8);color:#795065;cursor:pointer;box-shadow:0 3px 9px rgba(117,65,85,.06);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.xili-album-card:hover,.xili-album-card.is-active{transform:translateY(-2px);border-color:#c57b96;box-shadow:0 7px 16px rgba(145,77,104,.15)}
+.xili-album-cover{position:relative;display:block;overflow:hidden;aspect-ratio:1.2/1;border-radius:10px;background:#f8e8ef}
+.xili-album-cover img{width:100%;height:100%;display:block;object-fit:cover}
+.xili-album-cover-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:40px;color:#c77997;background:linear-gradient(135deg,#fbe7ee,#f7d6e2)}
+.xili-album-cover-count{position:absolute;left:6px;bottom:6px;padding:3px 7px;border-radius:10px;background:rgba(70,35,49,.72);color:#fff;font-size:10px;font-weight:700}
+.xili-album-card-title{display:block;font-size:13px;font-weight:900;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xili-album-card-meta{font-size:11px;color:#a17c8d}.xili-album-card-link{font-size:11px;color:#a74d70;font-weight:800;margin-top:2px}
+.xili-album-banner{position:relative;overflow:hidden;min-height:190px;aspect-ratio:2.8/1;border-radius:18px;background:linear-gradient(120deg,#f6d6e1,#e7a9bf);color:white}
+.xili-album-banner-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xili-album-banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(45,29,39,.66),rgba(45,29,39,.08) 80%)}
+.xili-album-banner-copy{position:absolute;left:22px;right:18px;bottom:18px;text-shadow:0 2px 7px rgba(40,20,30,.4)}
+.xili-album-banner-kicker{font:700 10px/1.5 Arial,sans-serif;letter-spacing:2px;color:#ffe8f0}
+.xili-album-banner-copy h2{font:900 clamp(21px,2.3vw,30px)/1.25 "Noto Serif TC","Microsoft JhengHei",serif;margin:4px 0}
+.xili-album-banner-copy p{font-size:12px;margin:0 0 8px}.xili-album-stats{display:flex;gap:8px;flex-wrap:wrap}.xili-album-stats span{border:1px solid rgba(255,255,255,.55);border-radius:15px;background:rgba(255,255,255,.18);padding:4px 9px;font-size:11px;font-weight:800}
+.xili-album-banner-fallback{height:100%;min-height:190px;display:grid;place-items:center;color:#fff;font:900 23px "Noto Serif TC",serif}
+.xili-album-tabs{display:flex;gap:8px;margin:14px 0 12px;border-bottom:1px solid #edd8e1}
+.xili-album-tabs button{border:0;border-bottom:3px solid transparent;padding:9px 14px;background:transparent;color:#987082;font-weight:900;cursor:pointer}
+.xili-album-tabs button.is-active{color:#963f60;border-bottom-color:#b64c73}.xili-album-tabs b{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:5px;padding:0 5px;border-radius:10px;background:#f8e5ed;font-size:11px}
+.xili-album-media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}
+.xili-album-photo-tile{display:flex;min-width:0;flex-direction:column;gap:6px;border:1px solid #ead6df;border-radius:13px;padding:6px;background:#fff;color:#80546a;text-align:center;cursor:zoom-in;box-shadow:0 3px 8px rgba(130,73,96,.06)}
+.xili-album-photo-tile img{display:block;width:100%;aspect-ratio:1.2/1;object-fit:cover;border-radius:8px;background:#f8e8ef}
+.xili-album-photo-tile span{font-size:11px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.xili-album-photo-tile.is-image-unavailable{min-height:130px;display:grid;place-items:center;cursor:default;background:#fff5f8}.xili-album-photo-tile.is-image-unavailable:after{content:"照片暫時無法載入";font-size:12px;color:#9b7b89}
+.xili-album-video-card{min-width:0;overflow:hidden;border:1px solid #ead6df;border-radius:14px;background:#fff;box-shadow:0 3px 8px rgba(130,73,96,.06)}
+.xili-album-video-frame{aspect-ratio:16/9;background:#251b21}.xili-album-video-frame video,.xili-album-video-frame iframe{display:block;width:100%;height:100%;border:0;object-fit:contain;background:#241c21}
+.xili-album-video-caption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;color:#80546a}.xili-album-video-caption strong{font-size:12px;overflow-wrap:anywhere}.xili-album-video-caption span{font-size:10px;color:#aa8394;white-space:nowrap}
+.xili-album-empty-tab,.xili-album-loading,.xili-album-detail-empty{padding:28px 12px;text-align:center;color:#987d89;font-size:13px}
+.xili-photo-lightbox{display:none;position:fixed;inset:0;z-index:2147482500;background:rgba(30,18,25,.92);align-items:center;justify-content:center;padding:60px 9vw 70px}
+.xili-photo-lightbox.is-open{display:flex}.xili-photo-lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 8px 32px rgba(0,0,0,.28)}
+.xili-photo-lightbox button{position:absolute;border:1px solid rgba(255,255,255,.55);border-radius:50%;width:42px;height:42px;background:rgba(255,255,255,.9);color:#8e4965;font-size:28px;cursor:pointer}
+.xili-lightbox-close{top:18px;right:20px}.xili-lightbox-prev{left:20px;top:50%;transform:translateY(-50%)}.xili-lightbox-next{right:20px;top:50%;transform:translateY(-50%)}
+#albumLightboxCaption{position:absolute;left:10px;right:10px;bottom:18px;text-align:center;color:#fff;font-weight:800}
+@media(max-width:1100px){.xili-memory-browser{grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr)}.xili-album-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){html body.album-page .xili-memory-main{width:100%;padding:0 9px;margin-top:10px}.xili-memory-heading{margin-bottom:14px!important}.xili-memory-browser{grid-template-columns:1fr;gap:12px}.xili-album-sidebar,.xili-album-detail{padding:10px;border-radius:16px}.xili-album-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.xili-album-card{padding:5px;border-radius:11px}.xili-album-card-title{font-size:11px}.xili-album-card-meta,.xili-album-card-link{font-size:9px}.xili-album-banner{min-height:150px;aspect-ratio:2/1}.xili-album-banner-copy{left:13px;bottom:12px}.xili-album-media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.xili-album-photo-tile{padding:4px}.xili-album-tabs button{padding:8px 10px;font-size:13px}}
 
-/* 全站前台頁首統一套用 shared header，不允許單頁覆蓋 flex／grid 結構 */
-html body.registration-page header.site-header {
-  display:block!important;width:100%!important;max-width:none!important;
-  margin:0!important;padding:0!important;
-}
+/* 全站背景最終共用設定：新粉櫻湖畔晨霧圖，固定單張、不平鋪。 */
+html{position:relative!important;min-height:100%!important;background:#f9edf0!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center center/cover no-repeat!important}
+html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;background-attachment:fixed!important}
 
-.home-media-fallback{display:flex;align-items:center;justify-content:center;min-height:160px;padding:20px;text-align:center;color:#815568;background:#fff7fa;border:1px dashed #d9b4c3;border-radius:12px}
-.home-memory-card video{display:block;width:100%;height:190px;object-fit:contain;background:#211b20;border-radius:12px}
+/* 影片解碼失敗時仍留在原卡片中顯示可理解的提示，不留下黑色空播放器。 */
+.xili-album-video-frame{position:relative;min-height:170px;overflow:hidden}
+.xili-video-decode-fallback{width:100%;height:100%;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px;background:linear-gradient(145deg,#fff8fb,#f7eaf0);color:#795264;text-align:center}
+.xili-video-decode-fallback strong{font-size:14px;color:#8d3f5e}
+.xili-video-decode-fallback p{max-width:520px;margin:0;font-size:12px;line-height:1.65}
+.xili-video-decode-fallback a{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border:1px solid #d9afbf;border-radius:20px;background:#fff;color:#8d3f5e;font-size:12px;font-weight:800;text-decoration:none}

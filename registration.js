@@ -728,7 +728,7 @@ function renderTravelers() {
 
         const roomFieldHTML = selectedTrip.lodging
             ? `
-                <div class="form-group traveler-room-group">
+                <div class="form-group">
 
                     <label for="travelerRoom${i}">
 

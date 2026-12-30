@@ -10,7 +10,7 @@
 
     <title>報名須知｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261230-room-header-album-fix">
+    <link rel="stylesheet" href="style.css?v=20261230-0830-global-bg-coupon-header">
 
 
 <style>
@@ -144,6 +144,39 @@ html body:not(.admin-body).home-page main{
 html{position:relative!important;background:transparent!important}
 html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-sakura-lake-bg.webp") center top/100% auto no-repeat!important}
 html body:not(.admin-body),html body.home-page,html body.inner-page{background:transparent!important;background-image:none!important;background-color:transparent!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+</style>
+<style id="xili-final-morning-bg-common-header-v6">
+/* 新上傳的粉櫻湖畔晨霧圖：全站每頁同一張固定背景，不接續、不平鋪。 */
+html{min-height:100%!important;background:#f9edf0!important}
+html body:not(.admin-body){position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important;background-image:none!important;background-color:transparent!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+html body:not(.admin-body)::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center center/cover no-repeat!important}
+/* 報名頁也使用共用頁首，不受舊的 home-page / inner-page 專屬排版影響。 */
+html body.home-page.inner-page.registration-page header.site-header{display:grid!important;grid-template-columns:minmax(190px,1fr) auto minmax(180px,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:8px 14px!important;width:100%!important;max-width:none!important;margin:0!important;padding:10px clamp(12px,2vw,30px) 8px!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top{display:contents!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top>a{grid-column:1!important;grid-row:1!important;justify-self:start!important;display:block!important;min-width:0!important;max-width:min(25vw,390px)!important;margin:0!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top>a .brand{display:block!important;width:100%!important;max-width:390px!important;height:auto!important;max-height:190px!important;object-fit:contain!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;width:auto!important;max-width:100%!important;margin:0!important}
+html body.home-page.inner-page.registration-page header.site-header>.nav-wrap{grid-column:2!important;grid-row:1!important;display:block!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+html body.home-page.inner-page.registration-page header.site-header .nav{display:grid!important;grid-template-columns:repeat(7,minmax(68px,96px))!important;justify-content:center!important;align-items:center!important;gap:clamp(3px,.45vw,8px)!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body.home-page.inner-page.registration-page header.site-header .nav a{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:96px!important;min-width:0!important;margin:0!important}
+html body.home-page.inner-page.registration-page header.site-header .nav img{display:block!important;width:100%!important;max-width:96px!important;max-height:108px!important;height:auto!important;object-fit:contain!important}
+html body.home-page.inner-page.registration-page header.site-header .actions .action{min-width:0!important;white-space:nowrap!important}
+@media(max-width:1100px){
+ html body.home-page.inner-page.registration-page header.site-header{grid-template-columns:minmax(140px,1fr) minmax(0,auto)!important;grid-template-rows:auto auto!important;gap:4px 10px!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>a{grid-column:1!important;grid-row:1!important;max-width:min(33vw,270px)!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{grid-column:2!important;grid-row:1!important}
+ html body.home-page.inner-page.registration-page header.site-header>.nav-wrap{grid-column:1/-1!important;grid-row:2!important;justify-self:center!important;width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav{grid-template-columns:repeat(7,minmax(64px,82px))!important;gap:4px!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav img{max-width:82px!important;max-height:88px!important}
+}
+@media(max-width:620px){
+ html body.home-page.inner-page.registration-page header.site-header{padding:7px 8px!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>a{max-width:min(42vw,190px)!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav{justify-content:start!important;grid-template-columns:repeat(7,72px)!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav img{max-width:72px!important;max-height:76px!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{gap:5px!important}
+ html body.home-page.inner-page.registration-page header.site-header .actions .action{padding:7px 9px!important;font-size:11px!important}
+}
 </style>
 </body>
 

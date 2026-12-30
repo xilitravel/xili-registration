@@ -9,7 +9,7 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261230-room-header-fix">
+    <link rel="stylesheet" href="style.css?v=20261230-0830-global-bg-coupon-header">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -266,6 +266,11 @@
                   <h2>⑥ 繳費方式</h2>
                   <div class="form-group"><label for="paymentMethod">請選擇繳費方式 <span class="required">*</span></label>
                     <select id="paymentMethod" name="paymentMethod" required><option value="">請選擇</option><option value="銀行轉帳">銀行轉帳</option><option value="面交繳費">面交繳費</option><option value="LINE Pay">LINE Pay</option></select></div>
+                  <div class="form-group coupon-code-group">
+                    <label for="couponCode">優惠券代碼（選填）</label>
+                    <input id="couponCode" name="couponCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="請輸入優惠券代碼；沒有可留空">
+                    <small>如有收到優惠券，請輸入代碼；本欄會隨報名資料一併記錄。</small>
+                  </div>
                   <div class="payment-info">
                     <strong>💳 繳費方式</strong><br>
                     <strong>1️⃣ 銀行轉帳</strong><br>銀行代碼：012（台北富邦）<br>帳號：00730168502204<br>戶名：陳莉瀅<br>【若要打備註請打自己名字謝謝，不然小幫手對不到帳喔，如：阿冷百香果】<br><br>
@@ -574,7 +579,7 @@
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261230-room-header-fix"></script>
+    <script src="registration.js?v=20261230-0830-coupon-room"></script>
 
 
 
@@ -655,7 +660,7 @@ html body.home-page.inner-page .boarding-card .form-group > input[type="text"] {
   margin-top:8px;
 }
 @media(max-width:760px) {
-  html body.home-page.inner-page header.site-header .nav-wrap { padding:4px 10px 10px !important; }
+
   html body.home-page.inner-page .boarding-card .xili-boarding-choice { gap:7px !important; }
   html body.home-page.inner-page .boarding-card .xili-boarding-choice .xili-choice-btn {
     min-width:calc(50% - 5px) !important;
@@ -689,6 +694,71 @@ html body:not(.admin-body).home-page main{
 html{position:relative!important;background:transparent!important}
 html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-sakura-lake-bg.webp") center top/100% auto no-repeat!important}
 html body:not(.admin-body),html body.home-page,html body.inner-page{background:transparent!important;background-image:none!important;background-color:transparent!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+</style>
+<style id="xili-registration-room-coupon-final-v2">
+/* 房型來源 select 僅供程式與表單提交；畫面只顯示選項膠囊按鈕。 */
+html body.registration-page .traveler-card select.xili-choice-source,
+html body.registration-page .traveler-card select[id^="travelerRoom"]{
+  position:absolute!important;display:block!important;width:1px!important;height:1px!important;
+  min-width:0!important;padding:0!important;margin:0!important;opacity:0!important;
+  overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;
+  pointer-events:none!important;border:0!important;
+}
+html body.registration-page .traveler-card .xili-room-choice{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;
+  width:100%!important;max-width:100%!important;margin:9px 0 12px!important;
+}
+html body.registration-page .traveler-card .xili-room-choice .xili-choice-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:40px!important;min-width:100px!important;max-width:100%!important;
+  padding:8px 16px!important;border:1px solid #e4cbd5!important;border-radius:24px!important;
+  background:linear-gradient(145deg,#fffdfd,#fff5f8)!important;color:#70495b!important;
+  font:700 14px/1.4 "Noto Sans TC","Microsoft JhengHei",sans-serif!important;
+  box-shadow:0 2px 6px rgba(115,65,84,.08)!important;cursor:pointer!important;
+  text-align:center!important;white-space:normal!important;
+}
+html body.registration-page .traveler-card .xili-room-choice .xili-choice-btn.is-selected{
+  background:linear-gradient(135deg,#b85d80,#984665)!important;border-color:#984665!important;color:#fff!important;
+}
+html body.registration-page .coupon-code-group input{
+  display:block!important;width:min(100%,560px)!important;min-height:44px!important;
+  border:1px solid #e5cbd6!important;border-radius:12px!important;padding:10px 14px!important;
+  background:#fffdfd!important;color:#70495b!important;font:inherit!important;
+}
+html body.registration-page .coupon-code-group small{display:block;margin-top:6px;color:#9a7d89;font-size:12px}
+</style>
+<style id="xili-final-morning-bg-common-header-v6">
+/* 新上傳的粉櫻湖畔晨霧圖：全站每頁同一張固定背景，不接續、不平鋪。 */
+html{min-height:100%!important;background:#f9edf0!important}
+html body:not(.admin-body){position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important;background-image:none!important;background-color:transparent!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+html body:not(.admin-body)::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center center/cover no-repeat!important}
+/* 報名頁也使用共用頁首，不受舊的 home-page / inner-page 專屬排版影響。 */
+html body.home-page.inner-page.registration-page header.site-header{display:grid!important;grid-template-columns:minmax(190px,1fr) auto minmax(180px,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:8px 14px!important;width:100%!important;max-width:none!important;margin:0!important;padding:10px clamp(12px,2vw,30px) 8px!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top{display:contents!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top>a{grid-column:1!important;grid-row:1!important;justify-self:start!important;display:block!important;min-width:0!important;max-width:min(25vw,390px)!important;margin:0!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top>a .brand{display:block!important;width:100%!important;max-width:390px!important;height:auto!important;max-height:190px!important;object-fit:contain!important}
+html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{grid-column:3!important;grid-row:1!important;justify-self:end!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;width:auto!important;max-width:100%!important;margin:0!important}
+html body.home-page.inner-page.registration-page header.site-header>.nav-wrap{grid-column:2!important;grid-row:1!important;display:block!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+html body.home-page.inner-page.registration-page header.site-header .nav{display:grid!important;grid-template-columns:repeat(7,minmax(68px,96px))!important;justify-content:center!important;align-items:center!important;gap:clamp(3px,.45vw,8px)!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+html body.home-page.inner-page.registration-page header.site-header .nav a{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:96px!important;min-width:0!important;margin:0!important}
+html body.home-page.inner-page.registration-page header.site-header .nav img{display:block!important;width:100%!important;max-width:96px!important;max-height:108px!important;height:auto!important;object-fit:contain!important}
+html body.home-page.inner-page.registration-page header.site-header .actions .action{min-width:0!important;white-space:nowrap!important}
+@media(max-width:1100px){
+ html body.home-page.inner-page.registration-page header.site-header{grid-template-columns:minmax(140px,1fr) minmax(0,auto)!important;grid-template-rows:auto auto!important;gap:4px 10px!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>a{grid-column:1!important;grid-row:1!important;max-width:min(33vw,270px)!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{grid-column:2!important;grid-row:1!important}
+ html body.home-page.inner-page.registration-page header.site-header>.nav-wrap{grid-column:1/-1!important;grid-row:2!important;justify-self:center!important;width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important;-webkit-overflow-scrolling:touch!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav{grid-template-columns:repeat(7,minmax(64px,82px))!important;gap:4px!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav img{max-width:82px!important;max-height:88px!important}
+}
+@media(max-width:620px){
+ html body.home-page.inner-page.registration-page header.site-header{padding:7px 8px!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>a{max-width:min(42vw,190px)!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav{justify-content:start!important;grid-template-columns:repeat(7,72px)!important}
+ html body.home-page.inner-page.registration-page header.site-header .nav img{max-width:72px!important;max-height:76px!important}
+ html body.home-page.inner-page.registration-page header.site-header>.header-top>.actions{gap:5px!important}
+ html body.home-page.inner-page.registration-page header.site-header .actions .action{padding:7px 9px!important;font-size:11px!important}
+}
 </style>
 </body>
 

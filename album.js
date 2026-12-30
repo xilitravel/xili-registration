@@ -1,282 +1,120 @@
-(function () {
+/* 囍莉旅遊｜旅程分組影音相簿 */
+(function(){
   "use strict";
-  const API_URL = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
-  const grid = document.getElementById("albumGrid");
-  const feature = document.getElementById("albumFeature");
-  const mediaBox = document.getElementById("albumFeatureMedia");
-  const caption = document.getElementById("albumFeatureCaption");
-  const dots = document.getElementById("albumFeatureDots");
-  if (!grid || !feature || !mediaBox) return;
+  const API="https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;");
+  let albums=[],selectedAlbumId="",activeTab="photos",selectedYear="all",searchText="",lightboxItems=[],lightboxIndex=0;
+  let heroTimer=null;
 
-  let items = [];
-  let index = 0;
-  let timer = null;
-  let youtubeApiLoading = false;
-  let vimeoApiLoading = false;
-
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[ch]));
-
-  function normalizeUrl(item) {
-    let raw = "";
-    if (typeof item === "string") raw = item;
-    else {
-      const candidate = item.url || item.src || item.fileUrl || item.imageUrl ||
-        item.videoUrl || item.downloadUrl || item.publicUrl || item.uri || "";
-      raw = typeof candidate === "object" ? (candidate.url || candidate.href || "") : candidate;
-      if (!raw && item.fileId) raw = `https://drive.google.com/uc?export=view&id=${encodeURIComponent(item.fileId)}`;
-    }
-    raw = String(raw || "").trim();
-    if (!raw) return "";
-    // GitHub blob page is HTML; convert to raw media URL.
-    raw = raw.replace(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i,
-      "https://raw.githubusercontent.com/$1/$2/$3/$4");
-    const drive = raw.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
-    if (drive) raw = `https://drive.google.com/uc?export=view&id=${drive[1]}`;
-    try {
-      const parsed = new URL(raw, location.href);
-      if (!["https:","http:"].includes(parsed.protocol)) return "";
-      return parsed.href;
-    } catch (_) { return ""; }
+  function normalizedUrl(value){
+    let url=String(value||"").trim();
+    if(!url)return "";
+    // Convert common GitHub file-view links into direct asset URLs.
+    const blob=url.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+)$/i);
+    if(blob)url=`https://raw.githubusercontent.com/${blob[1]}/${blob[2]}/${blob[3]}`;
+    const githubRaw=url.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/raw\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
+    if(githubRaw)url=`https://raw.githubusercontent.com/${githubRaw[1]}/${githubRaw[2]}/${githubRaw[3]}`;
+    // Google Drive share links: turn a file ID into a direct view/download URL.
+    const drive=url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([A-Za-z0-9_-]+)/i);
+    if(drive)url=`https://drive.google.com/uc?export=download&id=${drive[1]}`;
+    return url;
   }
-
-  function isVideo(item) {
-    const type = String(item.type || item.mediaType || item.kind || "").toLowerCase();
-    return type === "video" || /\.(mp4|m4v|webm|ogg|ogv)(?:[?#].*)?$/i.test(item.url);
+  function isVideo(item){return String(item.type||item.mediaType||"").toLowerCase()==="video";}
+  function youtubeId(url){const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);return m?m[1]:"";}
+  function vimeoId(url){const m=String(url||"").match(/vimeo\.com\/(?:video\/)?(\d+)/i);return m?m[1]:"";}
+  function videoPoster(item){const y=youtubeId(item.url);return y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:String(item.poster||item.thumbnail||"");}
+  function dateFromText(value){
+    const m=String(value||"").match(/(20\d{2})[\-_/年.]?(\d{1,2})[\-_/月.]?(\d{1,2})?/);
+    if(!m)return "";
+    return `${m[1]}-${String(m[2]).padStart(2,"0")}${m[3]?"-"+String(m[3]).padStart(2,"0"):""}`;
   }
-
-  function titleOf(item, i) {
-    return String(item.name || item.alt || item.title || `旅途回憶 ${String(i + 1).padStart(2,"0")}`);
-  }
-
-  function friendlyFallback(message) {
-    const node = document.createElement("div");
-    node.className = "album-media-fallback";
-    node.textContent = message;
-    return node;
-  }
-
-  function youtubeId(url) {
-    return url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i)?.[1] || "";
-  }
-  function vimeoId(url) {
-    return url.match(/vimeo\.com\/(?:video\/)?(\d+)/i)?.[1] || "";
-  }
-
-  function stopTimer() {
-    if (timer) clearTimeout(timer);
-    timer = null;
-  }
-  function schedule(ms) {
-    stopTimer();
-    if (!document.hidden && items.length > 1) timer = setTimeout(next, ms);
-  }
-  function next() {
-    stopTimer();
-    if (!items.length) return;
-    show(index + 1);
-    startTimer();
-  }
-
-  function loadExternalScript(src, marker, ready) {
-    if (ready()) return Promise.resolve();
-    let script = document.querySelector(`script[${marker}]`);
-    if (!script) {
-      script = document.createElement("script");
-      script.src = src;
-      script.async = true;
-      script.setAttribute(marker, "1");
-      document.head.appendChild(script);
-    }
-    return new Promise(resolve => {
-      const began = Date.now();
-      const poll = setInterval(() => {
-        if (ready() || Date.now() - began > 10000) {
-          clearInterval(poll);
-          resolve();
-        }
-      }, 200);
+  function makeAlbumId(name){return String(name||"未分類回憶").trim().toLocaleLowerCase();}
+  function groupAlbums(items){
+    const map=new Map();
+    items.forEach((raw,i)=>{
+      const item={...raw,url:normalizedUrl(raw.url||raw.fileUrl),name:String(raw.name||raw.alt||`旅途回憶 ${i+1}`).trim(),albumName:String(raw.albumName||raw.album||raw.tripName||"未分類回憶").trim()||"未分類回憶"};
+      if(!item.url)return;
+      const id=makeAlbumId(item.albumName);
+      if(!map.has(id))map.set(id,{id,name:item.albumName,items:[],date:dateFromText(item.albumDate||item.date||item.name),location:String(item.location||""),cover:""});
+      const album=map.get(id);album.items.push(item);
+      const d=dateFromText(item.albumDate||item.date||item.name);if(d&&(!album.date||d<album.date))album.date=d;
+      if(!album.cover&&(!isVideo(item)||videoPoster(item)))album.cover=isVideo(item)?videoPoster(item):item.url;
     });
+    return [...map.values()].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.name.localeCompare(b.name,"zh-Hant"));
   }
-
-  function addPlayerListeners(itemIndex, kind, frame) {
-    if (kind === "youtube") {
-      if (youtubeApiLoading) return;
-      youtubeApiLoading = true;
-      const previous = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = function () {
-        try { if (typeof previous === "function") previous(); } catch (_) {}
-        if (!frame.isConnected || itemIndex !== index || !window.YT?.Player) return;
-        new window.YT.Player(frame, { events: { onStateChange: e => {
-          if (itemIndex !== index) return;
-          if (e.data === 1) stopTimer();
-          else if (e.data === 0) next();
-          else if (e.data === 2 || e.data === 5) schedule(15000);
-        }}});
-      };
-      loadExternalScript("https://www.youtube.com/iframe_api", "data-xili-youtube-api", () => !!window.YT?.Player);
-    } else if (kind === "vimeo") {
-      if (vimeoApiLoading) return;
-      vimeoApiLoading = true;
-      loadExternalScript("https://player.vimeo.com/api/player.js", "data-xili-vimeo-api", () => !!window.Vimeo?.Player)
-        .then(() => {
-          if (!frame.isConnected || itemIndex !== index || !window.Vimeo?.Player) return;
-          const player = new window.Vimeo.Player(frame);
-          player.on("play", stopTimer);
-          player.on("pause", () => schedule(15000));
-          player.on("ended", next);
-        });
-    }
+  function visibleAlbums(){return albums.filter(a=>{
+    const year=String(a.date||"").slice(0,4);
+    return (selectedYear==="all"||year===selectedYear)&&(!searchText||a.name.toLowerCase().includes(searchText.toLowerCase()));
+  });}
+  function albumCounts(album){return {photos:album.items.filter(x=>!isVideo(x)).length,videos:album.items.filter(isVideo).length};}
+  function renderAlbumCards(){
+    const grid=$("albumCardGrid");if(!grid)return;
+    const list=visibleAlbums();
+    $("albumCount").textContent=`共 ${albums.length} 本旅程相簿`;
+    if(!list.length){grid.innerHTML='<div class="xili-album-loading">找不到符合條件的旅程相簿。</div>';return;}
+    if(!list.some(a=>a.id===selectedAlbumId))selectedAlbumId=list[0].id;
+    grid.innerHTML=list.map(a=>{
+      const c=albumCounts(a),cover=a.cover;
+      return `<button type="button" class="xili-album-card ${a.id===selectedAlbumId?"is-active":""}" data-open-album="${esc(a.id)}">
+        <span class="xili-album-cover">${cover?`<img src="${esc(cover)}" alt="${esc(a.name)}" loading="lazy">`:'<span class="xili-album-cover-fallback">✿</span>'}<span class="xili-album-cover-count">${c.photos} 張照片 · ${c.videos} 部影片</span></span>
+        <span class="xili-album-card-title">${esc(a.name)}</span>
+        <span class="xili-album-card-meta">${esc(a.date||"旅途回憶")}</span>
+        <span class="xili-album-card-link">查看相簿　›</span>
+      </button>`;
+    }).join("");
+    grid.querySelectorAll("[data-open-album]").forEach(btn=>btn.addEventListener("click",()=>{selectedAlbumId=btn.dataset.openAlbum;activeTab="photos";renderAlbumCards();renderAlbumDetail();}));
+    grid.querySelectorAll(".xili-album-cover img").forEach(img=>img.addEventListener("error",()=>{
+      const cover=img.closest(".xili-album-cover");
+      if(cover)cover.innerHTML='<span class="xili-album-cover-fallback">✿</span>';
+    },{once:true}));
   }
-
-  function show(i) {
-    if (!items.length) return;
-    index = (i + items.length) % items.length;
-    const item = items[index];
-    const itemUrl = item.url;
-    mediaBox.replaceChildren();
-    const yt = youtubeId(itemUrl);
-    const vm = vimeoId(itemUrl);
-
-    if (!item.video) {
-      const img = document.createElement("img");
-      img.id = "albumFeatureImage";
-      img.alt = item.name;
-      img.decoding = "async";
-      img.loading = "eager";
-      img.src = itemUrl;
-      img.addEventListener("error", () => {
-        if (index === i % items.length) {
-          mediaBox.replaceChildren(friendlyFallback("這張照片暫時無法載入，請確認相簿圖片網址或重新上傳。"));
-        }
-      }, { once: true });
-      mediaBox.appendChild(img);
-    } else if (yt || vm) {
-      const frame = document.createElement("iframe");
-      frame.id = yt ? "xiliFeatureYoutube" : "xiliFeatureVimeo";
-      frame.title = item.name;
-      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.src = yt
-        ? `https://www.youtube-nocookie.com/embed/${yt}?enablejsapi=1&origin=${encodeURIComponent(location.origin)}&rel=0`
-        : `https://player.vimeo.com/video/${vm}?api=1`;
-      mediaBox.appendChild(frame);
-      addPlayerListeners(index, yt ? "youtube" : "vimeo", frame);
-    } else {
-      const video = document.createElement("video");
-      video.id = "xiliFeatureNativeVideo";
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.controlsList = "nodownload noplaybackrate";
-      video.src = itemUrl;
-      video.addEventListener("error", () => {
-        if (index === i % items.length) {
-          mediaBox.replaceChildren(friendlyFallback("這支影片無法在目前瀏覽器解碼。若為 HEVC／H.265，請轉成 MP4（H.264／AVC＋AAC）後重新上傳。"));
-        }
-      }, { once: true });
-      video.addEventListener("play", stopTimer);
-      video.addEventListener("pause", () => { if (!video.ended) schedule(15000); });
-      video.addEventListener("ended", next, { once: true });
-      mediaBox.appendChild(video);
-    }
-
-    caption.textContent = item.name;
-    dots.innerHTML = items.map((_, n) =>
-      `<button type="button" aria-label="第 ${n + 1} 項" aria-current="${n === index ? "true" : "false"}"></button>`
-    ).join("");
-    dots.querySelectorAll("button").forEach((button, n) => button.addEventListener("click", () => {
-      show(n); startTimer();
-    }));
+  function videoEmbed(item,compact){
+    const y=youtubeId(item.url),v=vimeoId(item.url);
+    if(y)return `<iframe src="https://www.youtube-nocookie.com/embed/${y}?rel=0" title="${esc(item.name)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    if(v)return `<iframe src="https://player.vimeo.com/video/${v}" title="${esc(item.name)}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    return `<video src="${esc(item.url)}" controls playsinline preload="metadata" controlsList="nodownload noplaybackrate" aria-label="${esc(item.name)}"></video>`;
   }
-
-  function startTimer() {
-    stopTimer();
-    if (document.hidden || items.length < 2) return;
-    const current = items[index];
-    if (!current.video) {
-      schedule(5000);
-      return;
-    }
-    const native = mediaBox.querySelector("video");
-    if (native) {
-      // 未播放的影片最多停留 22 秒；播放後等待結束。
-      schedule(22000);
-      return;
-    }
-    const iframe = mediaBox.querySelector("iframe");
-    if (iframe) schedule(22000);
+  function renderAlbumDetail(){
+    const root=$("albumDetail"),album=albums.find(a=>a.id===selectedAlbumId);if(!root)return;
+    if(!album){root.innerHTML='<div class="xili-album-detail-empty">目前還沒有旅遊相簿，期待與您分享下一段旅程。</div>';return;}
+    const c=albumCounts(album),photos=album.items.filter(x=>!isVideo(x)),videos=album.items.filter(isVideo);
+    const selectedItems=activeTab==="photos"?photos:videos;
+    const cover=album.cover?`<img src="${esc(album.cover)}" alt="${esc(album.name)}" class="xili-album-banner-image">`:'<div class="xili-album-banner-fallback">囍莉旅遊 · 旅途回憶</div>';
+    root.innerHTML=`<div class="xili-album-banner">${cover}<div class="xili-album-banner-shade"></div><div class="xili-album-banner-copy"><span class="xili-album-banner-kicker">XILI TRAVEL MEMORY</span><h2>${esc(album.name)}</h2><p>${esc(album.date||"每一段旅程")}${album.location?"　·　"+esc(album.location):""}</p><div class="xili-album-stats"><span>▧ ${c.photos} 張照片</span><span>▣ ${c.videos} 部影片</span></div></div></div>
+      <div class="xili-album-tabs" role="tablist"><button type="button" data-album-tab="photos" class="${activeTab==="photos"?"is-active":""}" role="tab" aria-selected="${activeTab==="photos"}">▧ 旅遊照片 <b>${c.photos}</b></button><button type="button" data-album-tab="videos" class="${activeTab==="videos"?"is-active":""}" role="tab" aria-selected="${activeTab==="videos"}">▣ 旅遊影片 <b>${c.videos}</b></button></div>
+      <div class="xili-album-media-grid ${activeTab==="videos"?"is-video-grid":"is-photo-grid"}" id="xiliAlbumMediaGrid">${selectedItems.length?selectedItems.map((item,i)=>{
+        if(activeTab==="photos")return `<button type="button" class="xili-album-photo-tile" data-photo-index="${i}"><img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy"><span>${esc(item.name)}</span></button>`;
+        const poster=videoPoster(item);
+        return `<article class="xili-album-video-card"><div class="xili-album-video-frame">${videoEmbed(item,true)}</div><div class="xili-album-video-caption"><strong>${esc(item.name)}</strong><span>旅途影片</span></div></article>`;
+      }).join(""):'<div class="xili-album-empty-tab">這本相簿目前沒有'+(activeTab==="photos"?"照片":"影片")+'。</div>'}</div>`;
+    root.querySelectorAll("[data-album-tab]").forEach(btn=>btn.addEventListener("click",()=>{activeTab=btn.dataset.albumTab;renderAlbumDetail();}));
+    const bannerImage=root.querySelector(".xili-album-banner-image");
+    if(bannerImage)bannerImage.addEventListener("error",()=>{
+      const fallback=document.createElement("div");fallback.className="xili-album-banner-fallback";fallback.textContent="囍莉旅遊 · 旅途回憶";
+      bannerImage.replaceWith(fallback);
+    },{once:true});
+    const images=root.querySelectorAll(".xili-album-photo-tile img");
+    images.forEach(img=>img.addEventListener("error",()=>{img.closest(".xili-album-photo-tile")?.classList.add("is-image-unavailable");img.removeAttribute("src");img.alt="照片目前無法載入";}));
+    // 原生播放器在 HEVC／H.265 或影片來源無法讀取時，會觸發 error；在影片卡內直接顯示原因與處理方法。
+    root.querySelectorAll(".xili-album-video-frame video").forEach(video=>{
+      video.addEventListener("error",()=>{
+        const frame=video.closest(".xili-album-video-frame");
+        if(!frame||frame.dataset.failed==="1")return;
+        frame.dataset.failed="1";
+        const source=video.currentSrc||video.src||"";
+        frame.innerHTML=`<div class="xili-video-decode-fallback"><strong>這支影片目前無法在此瀏覽器播放</strong><p>若原始影片使用 HEVC／H.265，請轉成 MP4（H.264／AVC＋AAC）後重新上傳；也請確認影片網址可公開讀取。</p>${source?`<a href="${esc(source)}" target="_blank" rel="noopener">另開原始影片</a>`:""}</div>`;
+      },{once:true});
+    });
+    root.querySelectorAll("[data-photo-index]").forEach(btn=>btn.addEventListener("click",()=>openLightbox(photos,Number(btn.dataset.photoIndex))));
   }
-
-  async function load() {
-    grid.innerHTML = '<div class="album-empty">正在載入旅遊照片與影片…</div>';
-    feature.hidden = true;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 18000);
-    try {
-      const response = await fetch(`${API_URL}?action=homePhotos&t=${Date.now()}`, {
-        cache: "no-store", signal: controller.signal
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const json = await response.json();
-      const raw = Array.isArray(json.data) ? json.data :
-        Array.isArray(json.photos) ? json.photos :
-        Array.isArray(json.media) ? json.media : [];
-      items = raw.map((record, i) => {
-        const url = normalizeUrl(record);
-        return {
-          url,
-          video: isVideo({ ...record, url }),
-          name: titleOf(record, i)
-        };
-      }).filter(item => item.url);
-      if (!items.length) {
-        feature.hidden = true;
-        grid.innerHTML = '<div class="album-empty">目前沒有可顯示的旅遊照片或影片。若剛上傳，請稍後重新整理。</div>';
-        return;
-      }
-
-      feature.hidden = false;
-      show(0);
-      startTimer();
-      document.getElementById("albumPrev")?.addEventListener("click", () => { show(index - 1); startTimer(); });
-      document.getElementById("albumNext")?.addEventListener("click", () => { show(index + 1); startTimer(); });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopTimer();
-        else startTimer();
-      });
-
-      grid.innerHTML = items.map((item, i) => {
-        const safeTitle = esc(item.name);
-        const media = item.video
-          ? `<video src="${esc(item.url)}" controls playsinline preload="metadata" controlsList="nodownload noplaybackrate"></video>`
-          : `<img src="${esc(item.url)}" alt="${safeTitle}" loading="lazy" draggable="false">`;
-        return `<figure class="${item.video ? "is-video" : ""}">${media}<figcaption>${safeTitle}</figcaption></figure>`;
-      }).join("");
-      grid.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
-        img.replaceWith(friendlyFallback("照片暫時無法載入，請確認圖片網址或重新上傳。"));
-      }, { once: true }));
-      grid.querySelectorAll("video").forEach(video => video.addEventListener("error", () => {
-        video.replaceWith(friendlyFallback("目前瀏覽器無法解碼此影片；HEVC／H.265 請轉 H.264／AVC。"));
-      }, { once: true }));
-    } catch (error) {
-      grid.innerHTML = `<div class="album-empty">相簿資料載入失敗：${esc(error?.message || "請稍後再試")}</div>`;
-      console.warn("囍莉旅遊相簿載入失敗", error);
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-
-  document.addEventListener("contextmenu", event => {
-    if (event.target.closest(".album-grid,.album-feature")) event.preventDefault();
-  });
-  document.addEventListener("dragstart", event => {
-    if (event.target.closest(".album-grid,.album-feature")) event.preventDefault();
-  });
-  document.addEventListener("keydown", event => {
-    if ((event.ctrlKey || event.metaKey) && ["s","p"].includes(String(event.key).toLowerCase())) event.preventDefault();
-  });
-  load();
+  function openLightbox(items,index){lightboxItems=items;lightboxIndex=index;updateLightbox();$("albumLightbox").classList.add("is-open");$("albumLightbox").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+  function updateLightbox(){const item=lightboxItems[lightboxIndex];if(!item)return;const img=$("albumLightboxImage");img.onerror=()=>{img.removeAttribute("src");img.alt="照片目前無法載入";$("albumLightboxCaption").textContent=item.name+"（照片暫時無法載入）";};img.src=item.url;img.alt=item.name;$("albumLightboxCaption").textContent=item.name;}
+  function closeLightbox(){$("albumLightbox").classList.remove("is-open");$("albumLightbox").setAttribute("aria-hidden","true");document.body.style.overflow="";}
+  $("albumLightboxClose").addEventListener("click",closeLightbox);$("albumLightboxPrev").addEventListener("click",()=>{lightboxIndex=(lightboxIndex+lightboxItems.length-1)%lightboxItems.length;updateLightbox();});$("albumLightboxNext").addEventListener("click",()=>{lightboxIndex=(lightboxIndex+1)%lightboxItems.length;updateLightbox();});$("albumLightbox").addEventListener("click",e=>{if(e.target.id==="albumLightbox")closeLightbox();});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();if($("albumLightbox").classList.contains("is-open")&&e.key==="ArrowRight"){$("albumLightboxNext").click();}if($("albumLightbox").classList.contains("is-open")&&e.key==="ArrowLeft"){$("albumLightboxPrev").click();}});
+  document.querySelectorAll("[data-album-year]").forEach(btn=>btn.addEventListener("click",()=>{selectedYear=btn.dataset.albumYear;document.querySelectorAll("[data-album-year]").forEach(x=>x.classList.toggle("is-active",x===btn));renderAlbumCards();renderAlbumDetail();}));
+  $("albumSearch").addEventListener("input",e=>{searchText=e.target.value||"";renderAlbumCards();renderAlbumDetail();});
+  fetch(API+"?action=homePhotos&_="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(j=>{
+    const raw=Array.isArray(j.data)?j.data:[];albums=groupAlbums(raw);renderAlbumCards();renderAlbumDetail();
+  }).catch(err=>{$("albumCardGrid").innerHTML='<div class="xili-album-loading">旅遊相簿暫時無法載入，請稍後再試。</div>';$("albumDetail").innerHTML='<div class="xili-album-detail-empty">請稍後重新整理頁面。</div>';console.warn("XILI album load failed",err);});
 })();
