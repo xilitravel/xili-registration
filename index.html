@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>囍莉旅遊｜精選行程・安心出遊</title>
   <meta name="description" content="囍莉旅遊，台南出發，遊覽車旅行、輕鬆慢遊、溫暖同行。">
-  <link rel="stylesheet" href="style.css?v=20261230-gallery-header-v3">
+  <link rel="stylesheet" href="style.css?v=20261230-global-bg-featured-six">
 </head>
 <body class="home-page">
 <script id="xili-environment-detect-v58">(function(){var ua=navigator.userAgent||"";if(/Line\//i.test(ua)||/LIFF/i.test(ua)){document.documentElement.classList.add("xili-line-webview");document.body&&document.body.classList.add("xili-line-webview");document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("xili-line-webview");},{once:true});}})();</script>
@@ -76,7 +76,9 @@
         document.querySelector('.hero-layout')?.classList.add('no-photos');
         return;
       }
-      stage.innerHTML=photos.slice(0,6).map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
+      const hasFeaturedSelection=photos.some(photo=>Object.prototype.hasOwnProperty.call(photo,"featured"));
+      const featuredPhotos=hasFeaturedSelection?photos.filter(photo=>photo.featured===true).slice(0,6):photos.slice(0,6);
+      stage.innerHTML=featuredPhotos.map((photo,i)=>{const name=esc(photo.name||photo.alt||`旅途回憶 ${String(i+1).padStart(2,'0')}`);const url=esc(photo.url);const type=String(photo.type||photo.mediaType||"image").toLowerCase();let media=`<img src="${url}" alt="${name}" loading="lazy" draggable="false">`;if(type==="video"){const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);const vm=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);media=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${name}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm[1]}" title="${name}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<video src="${url}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`;}return `<figure class="hero-memory-card hero-memory-card-${i+1} ${type==="video"?"hero-memory-video":""}">${media}<figcaption>${name}</figcaption></figure>`;}).join("");
       stage.hidden=false; protect(stage);
     }catch(e){
       console.warn("首頁正式照片載入失敗；不顯示備援圖片",e);
@@ -126,6 +128,11 @@ html body:not(.admin-body).home-page main{
   background-image:none!important;
   background-repeat:no-repeat!important;
 }
+</style>
+<style id="xili-global-single-background-v4">
+html{position:relative!important;background:transparent!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-sakura-lake-bg.webp") center top/100% auto no-repeat!important}
+html body:not(.admin-body),html body.home-page,html body.inner-page{background:transparent!important;background-image:none!important;background-color:transparent!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 </style>
 </body>
 </html>

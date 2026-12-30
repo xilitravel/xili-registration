@@ -13321,3 +13321,10 @@ html body.admin-body section#registrations .registration-list-table-wrapper tabl
   html body.admin-body section#registrations .registration-list-table-wrapper table.registration-detail-table th,
   html body.admin-body section#registrations .registration-list-table-wrapper table.registration-detail-table td{font-size:11.5px!important;padding:6px 3px!important}
 }
+
+
+/* 首頁精選六張可由後台自由指定 */
+.home-photo-count{font-weight:800;color:#8c4c66;margin:4px 0 12px}
+.home-photo-item.is-home-featured{border-color:#bf7894!important;box-shadow:0 0 0 2px rgba(190,111,145,.16),0 8px 18px rgba(138,76,100,.08)!important}
+.home-photo-featured-toggle{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;margin:8px 0!important;padding:8px 10px!important;border:1px solid #e7c4d1!important;border-radius:999px!important;background:#fff5f8!important;color:#874d66!important;font-weight:800!important;cursor:pointer!important}
+.home-photo-featured-toggle input{width:17px!important;height:17px!important;accent-color:#b64d78!important;flex:0 0 17px!important}

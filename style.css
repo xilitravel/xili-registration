@@ -2314,3 +2314,32 @@ html body:not(.admin-body){
 @media(max-width:760px){
   html body:not(.admin-body){background-attachment:scroll!important;background-size:100% auto!important}
 }
+
+
+/* 囍莉旅遊｜單張背景真正鋪滿視窗寬度：不平鋪、不接縫、不留左右粉紅邊。 */
+html {
+  position:relative!important;
+  min-height:100%!important;
+  background:transparent!important;
+}
+html::before {
+  content:""!important;
+  position:fixed!important;
+  inset:0!important;
+  z-index:-1!important;
+  pointer-events:none!important;
+  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body),
+html body.home-page,
+html body.inner-page {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  background-size:auto!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}

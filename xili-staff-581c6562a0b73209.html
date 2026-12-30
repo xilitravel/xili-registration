@@ -1785,7 +1785,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261230-album-table-v3"></script>
+  <script src="admin.js?v=20261230-featured-six-center-pill"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5799,6 +5799,173 @@ html body.admin-body section#registrations .registration-list-table-wrapper tabl
 @media(max-width:1100px){
   html body.admin-body section#registrations .registration-list-table-wrapper table.registration-detail-table th,
   html body.admin-body section#registrations .registration-list-table-wrapper table.registration-detail-table td{font-size:11.5px!important;padding:6px 3px!important}
+}
+</style>
+<style id="xili-registration-list-continuous-gradient-v2">
+/* 表頭整條連續漸層：漸層畫在 thead，th 保持透明，不再每格各自一塊。 */
+html body.admin-body #registrations .registration-list-table-wrapper {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:hidden!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+}
+html body.admin-body #registrations .registration-group-table {
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0 8px!important;
+  background:#fff!important;
+}
+html body.admin-body #registrations .registration-group-table thead {
+  background:linear-gradient(100deg,#f3bfd0 0%,#edb1c5 48%,#e9a7be 100%)!important;
+}
+html body.admin-body #registrations .registration-group-table thead tr {
+  background:transparent!important;
+}
+html body.admin-body #registrations .registration-group-table thead th,
+html body.admin-body #registrations .registration-group-table thead th:first-child,
+html body.admin-body #registrations .registration-group-table thead th:last-child {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  color:#805064!important;
+  border-top:1px solid rgba(205,145,168,.22)!important;
+  border-bottom:1px solid rgba(205,145,168,.22)!important;
+  border-left:0!important;
+  border-right:0!important;
+}
+html body.admin-body #registrations .registration-group-table thead th:first-child {
+  border-radius:14px 0 0 14px!important;
+}
+html body.admin-body #registrations .registration-group-table thead th:last-child {
+  border-radius:0 14px 14px 0!important;
+}
+html body.admin-body #registrations .registration-group-table tbody {
+  background:#fff!important;
+}
+html body.admin-body #registrations .registration-trip-summary td {
+  background:#fff!important;
+  background-color:#fff!important;
+  opacity:1!important;
+}
+
+/* 展開資料不准用 max-content 或大型 min-width 撐寬；每格內容和膠囊框置中。 */
+html body.admin-body #registrations .registration-detail-row,
+html body.admin-body #registrations .registration-detail-row > td {
+  background:#fff!important;
+  background-color:#fff!important;
+}
+html body.admin-body #registrations .registration-detail-row > td {
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  padding:0 6px 9px!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body #registrations .registration-detail-wrap {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  padding:8px 4px!important;
+  margin:0!important;
+  overflow-x:hidden!important;
+  overflow-y:visible!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+}
+html body.admin-body #registrations .registration-detail-wrap > table.registration-detail-table {
+  display:table!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  table-layout:fixed!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body #registrations .registration-detail-table th,
+html body.admin-body #registrations .registration-detail-table td {
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  padding:8px 4px!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+  font-size:12.5px!important;
+  line-height:1.35!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body #registrations .registration-detail-table th:nth-child(1),
+html body.admin-body #registrations .registration-detail-table td:nth-child(1){width:9%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(2),
+html body.admin-body #registrations .registration-detail-table td:nth-child(2){width:10%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(3),
+html body.admin-body #registrations .registration-detail-table td:nth-child(3){width:13%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(4),
+html body.admin-body #registrations .registration-detail-table td:nth-child(4){width:11%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(5),
+html body.admin-body #registrations .registration-detail-table td:nth-child(5){width:13%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(6),
+html body.admin-body #registrations .registration-detail-table td:nth-child(6){width:12%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(7),
+html body.admin-body #registrations .registration-detail-table td:nth-child(7){width:7%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(8),
+html body.admin-body #registrations .registration-detail-table td:nth-child(8){width:10%!important}
+html body.admin-body #registrations .registration-detail-table th:nth-child(9),
+html body.admin-body #registrations .registration-detail-table td:nth-child(9){width:15%!important}
+html body.admin-body #registrations .registration-detail-table .reg-field-pill {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  max-width:100%!important;
+  min-height:26px!important;
+  margin:0 auto!important;
+  padding:4px 7px!important;
+  text-align:center!important;
+  line-height:1.3!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:break-word!important;
+  box-sizing:border-box!important;
+  font-size:12.5px!important;
+}
+html body.admin-body #registrations .registration-detail-table .id-mask {
+  display:inline-block!important;
+  text-align:center!important;
+}
+html body.admin-body #registrations .registration-detail-table .reveal-id-btn {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:4px auto 0!important;
+  min-width:44px!important;
+  padding:3px 7px!important;
+  font-size:11px!important;
+}
+html body.admin-body #registrations .registration-detail-table td:nth-child(3) .reveal-id-btn {
+  display:flex!important;
+}
+@media(max-width:1100px) {
+  html body.admin-body #registrations .registration-detail-table th,
+  html body.admin-body #registrations .registration-detail-table td {
+    padding:6px 2px!important;
+    font-size:11.5px!important;
+  }
+  html body.admin-body #registrations .registration-detail-table .reg-field-pill {
+    font-size:11px!important;
+    padding:3px 4px!important;
+  }
 }
 </style>
 </body>
