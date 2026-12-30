@@ -2282,34 +2282,43 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const selected = getSelectedBoardingTrip();
   if (!selected) throw new Error("請先選擇需要新增特殊上車點的行程");
   if (!adminToken) throw new Error("管理員登入狀態已失效，請重新登入後再修改。");
+
   const tripId = String(selected.tripId || selected.id || "").trim();
   if (!tripId) throw new Error("這筆行程缺少行程 ID，無法安全儲存特殊上車點。");
 
-  // 特殊上車點只屬於目前選取的行程；不依團名／日期分組，避免同團名互相覆蓋。
+  const previousPoints = Array.isArray(selected.boardingPoints)
+    ? selected.boardingPoints.map(point => String(point).trim()).filter(Boolean)
+    : [];
   const points = [...new Set((Array.isArray(nextPoints) ? nextPoints : [])
-    .map(point => String(point ?? "").replace(/\s+/g, " ").trim()).filter(Boolean))];
+    .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
+    .filter(Boolean))];
+
+  // 先向 Apps Script 寫入。只有後端回報成功才更新本機畫面。
   const updatedTrip = { ...selected, boardingPoints: points };
   const result = await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
-  if (result?.success === false) throw new Error(result.message || "特殊上車點儲存失敗");
+  const returnedTrip = result && typeof result === "object"
+    ? (result.trip && typeof result.trip === "object" ? result.trip : result)
+    : {};
+  const savedTrip = {
+    ...selected,
+    ...returnedTrip,
+    ...updatedTrip,
+    tripId,
+    id: String(updatedTrip.id || selected.id || tripId),
+    boardingPoints: points
+  };
 
-  // 後端已確認 saveTrip 成功。立即更新本頁並加入樂觀同步佇列；
-  // GitHub Pages／CDN 的 trips.json 可能稍後才更新，不可立刻用舊 JSON 蓋掉新地點。
-  const savedTrip = { ...selected, ...(result?.trip || {}), ...updatedTrip, boardingPoints: points };
-  const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
-  if (index >= 0) tripsData[index] = savedTrip;
+  // GitHub Pages/CDN 的 trips.json 可能短時間還是舊內容；以 optimisticSavedTrips 保護新值。
+  const savedIndex = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
+  if (savedIndex >= 0) tripsData[savedIndex] = savedTrip;
   else tripsData.push(savedTrip);
-
   optimisticSavedTrips = optimisticSavedTrips.filter(item =>
     String(item.trip?.tripId || item.trip?.id || "") !== tripId
   );
-  optimisticSavedTrips.push({
-    trip: savedTrip,
-    expiresAt: Date.now() + 900000
-  });
+  optimisticSavedTrips.push({ trip: savedTrip, expiresAt: Date.now() + 30 * 60 * 1000 });
 
-  // 固定停留在原行程的「單團特殊地點」頁籤，新增／編輯／刪除後馬上看到結果。
+  // 本機畫面立即更新；新增／編輯／刪除都不需要手動重整。
   if (boardingScopeSelect) boardingScopeSelect.value = "special";
-  if (boardingTripSelect) boardingTripSelect.value = tripId;
   renderTrips();
   updateDashboard();
   populateTripFilters();
@@ -2318,11 +2327,31 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   updateBoardingScopeUI();
   renderBoardingLocations();
 
-  // 背景確認公開 trips.json；loadTrips 會先套用 optimisticSavedTrips，
-  // 因此即使 Pages/CDN 暫時回傳舊版，也不會把剛儲存的特殊地點洗掉。
-  loadTrips().catch(error => {
-    console.warn("特殊上車地點已儲存；公開行程 JSON 正在等待同步：", error);
+  let notice = document.getElementById("xiliBoardingSaveNotice");
+  if (!notice) {
+    notice = document.createElement("div");
+    notice.id = "xiliBoardingSaveNotice";
+    notice.setAttribute("role", "status");
+    notice.style.cssText = "position:fixed;right:22px;bottom:22px;z-index:99999;padding:11px 17px;border:1px solid #d9a5b8;border-radius:14px;background:#fff8fb;color:#8b4265;box-shadow:0 5px 18px rgba(120,65,85,.16);font-weight:700;max-width:min(420px,90vw)";
+    document.body.appendChild(notice);
+  }
+  const operation = points.length > previousPoints.length ? "新增" : points.length < previousPoints.length ? "刪除" : "修改";
+  notice.textContent = `單團特殊上車地點已${operation}，列表已立即更新。`;
+  notice.hidden = false;
+  clearTimeout(notice._xiliHideTimer);
+  notice._xiliHideTimer = setTimeout(() => { notice.hidden = true; }, 3200);
+
+  // 背景確認公開 JSON。即使暫時回傳舊資料，optimisticSavedTrips 也會保護剛才的修改。
+  loadTrips().then(() => {
+    if (boardingScopeSelect) boardingScopeSelect.value = "special";
+    renderBoardingTripOptions(true);
+    if (boardingTripSelect) boardingTripSelect.value = tripId;
+    updateBoardingScopeUI();
+    renderBoardingLocations();
+  }).catch(error => {
+    console.warn("特殊上車地點已成功寫入 Apps Script；公開 trips.json 尚在同步：", error);
   });
+  return savedTrip;
 }
 function editSharedBoardingLocation(idOrLocation) {
   const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();
@@ -2399,8 +2428,12 @@ boardingForm?.addEventListener("submit", async event => {
         if (boardingData.some(item => String(item.name || item.id || "").trim() === name)) {
           alert("這個共用上車地點已存在。"); return;
         }
-        await apiPost({ action: "addBoardingPoint", boardingPoint: location });
-        await loadBoardingLocations();
+        const addResult = await apiPost({ action: "addBoardingPoint", boardingPoint: location });
+        if (addResult?.success === false) throw new Error(addResult.message || "新增共用上車地點失敗");
+        await Promise.all([loadBoardingLocations(), loadTrips()]);
+        populateTripFilters();
+        renderBoardingTripOptions(true);
+        renderBoardingLocations();
         alert("共用上車地點已新增，所有行程都能使用。");
       }
       populateTripFilters();
@@ -2456,9 +2489,12 @@ document.addEventListener("click", async event => {
     const name = location?.name || key;
     if (!confirm(`確定刪除固定上車地點「${name}」？\n這會影響所有行程的可選地點，既有報名資料仍會保留。`)) return;
     try {
-      await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
-      await loadBoardingLocations();
+      const deleteResult = await apiPost({ action: "deleteBoardingPoint", boardingPointId: name });
+      if (deleteResult?.success === false) throw new Error(deleteResult.message || "刪除共用上車地點失敗");
+      await Promise.all([loadBoardingLocations(), loadTrips()]);
       populateTripFilters();
+      renderBoardingTripOptions(true);
+      renderBoardingLocations();
       resetBoardingEditor();
     } catch (error) {
       console.error(error);

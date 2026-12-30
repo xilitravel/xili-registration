@@ -2197,46 +2197,20 @@ html body:not(.admin-body),html body:not(.admin-body).home-page,html body:not(.a
 html body.home-page .home-stage{background-size:100% auto!important;background-position:center top!important;background-repeat:no-repeat!important}
 
 
-/* 囍莉旅遊｜2026-12-30 前台完整背景：原比例、原尺寸上限、不裁切 */
-html {
-  min-height: 100%;
-  background-color: #fff3f5 !important;
+/* 囍莉旅遊｜前台完整背景：直接作用於真正的 body，不再指定不存在的 .home-stage。 */
+html body:not(.admin-body),html body.home-page,html body.inner-page{
+ background-color:#fff1f4!important;
+ background-image:url("xili-sakura-lake-bg.webp")!important;
+ background-position:center top!important;
+ background-size:min(100vw,1672px) auto!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
 }
-html body:not(.admin-body) {
-  min-height: 100vh !important;
-  background-color: #fff3f5 !important;
-  background-image: url("xili-sakura-lake-bg.webp") !important;
-  /* 原圖 1672×941；依視窗寬高縮小，最大維持原圖尺寸。 */
-  background-size: min(100vw, calc(100vh * 1.777), 1672px) auto !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+html body.home-page .home-hero,html body.home-page main{
+ background-color:transparent!important;background-image:none!important;
 }
-/* 首頁原本的內嵌舊底圖會蓋住 body 背景，改為透明，統一透出同一張完整背景。 */
-html body.home-page .home-stage {
-  background-color: transparent !important;
-  background-image: none !important;
-  background-size: auto !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-html body.home-page {
-  background-color: #fff3f5 !important;
-  background-image: url("xili-sakura-lake-bg.webp") !important;
-  background-size: min(100vw, calc(100vh * 1.777), 1672px) auto !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
-}
-/* LINE／手機瀏覽器避免 fixed 背景抖動，仍完整等比例顯示。 */
-@media (max-width: 760px) {
-  html body:not(.admin-body),
-  html body.home-page {
-    background-attachment: scroll !important;
-    background-size: min(100vw, calc(100vh * 1.777), 1672px) auto !important;
-  }
-  html body.home-page .home-stage {
-    background: transparent !important;
-  }
+@media(max-width:760px){
+ html body:not(.admin-body),html body.home-page,html body.inner-page{
+  background-attachment:scroll!important;background-size:min(100vw,1672px) auto!important;
+ }
 }
