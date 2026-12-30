@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261230-registration-header-match-v5">
+<link rel="stylesheet" href="admin.css?v=20261231-add-trip-click-hotfix-v4">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1839,7 +1839,48 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261230-official-brand-icons-home-bg-modal-v4"></script>
+  <script src="admin.js?v=20261231-add-trip-click-hotfix-v4"></script>
+<script id="xili-add-trip-click-recovery-20261231-v4">
+(function(){
+  if (window.__xiliAddTripCaptureBound) return;
+  window.__xiliAddTripCaptureBound = true;
+  document.addEventListener("click", function(event){
+    const button = event.target && event.target.closest ? event.target.closest("#addTripBtn") : null;
+    if (!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    try {
+      if (typeof window.xiliOpenNewTripForm === "function") {
+        window.xiliOpenNewTripForm();
+        return;
+      }
+      // Last-resort fallback if the main admin script stopped before registering its helper.
+      const card = document.getElementById("tripFormCard");
+      const form = document.getElementById("tripForm");
+      if (!card || !form) throw new Error("找不到行程表單元件。");
+      form.reset();
+      const title = document.getElementById("tripFormTitle");
+      if (title) title.textContent = "新增行程";
+      const overlay = document.createElement("div");
+      overlay.id = "xiliAddTripFallbackOverlay";
+      overlay.className = "trip-form-editor-overlay";
+      overlay.style.cssText = "position:fixed;inset:0;z-index:25000;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;background:rgba(54,34,43,.48);";
+      const anchor = document.createComment("xili-add-trip-fallback-anchor");
+      card.parentNode.insertBefore(anchor, card);
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+      window.__xiliAddTripFallbackAnchor = anchor;
+      card.classList.add("is-trip-form-open");
+      card.style.display = "flex";
+      document.body.classList.add("trip-form-editor-active");
+    } catch (error) {
+      console.error("新增行程按鈕無法開啟表單", error);
+      alert("新增行程無法開啟：" + (error && error.message ? error.message : "請重新整理後再試。"));
+    }
+  }, true);
+})();
+</script>
+
 
 
   <style id="registration-grouped-layout-v1">
@@ -6396,5 +6437,44 @@ html body.admin-body header.admin-header{
 }
 </style>
 
+
+<style id="xili-admin-trip-form-and-headers-final-20261231-v2">
+/* Match registration summary header to the trip-management table header: same gradient, text and geometry. */
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th,
+html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th{
+  background:#eeb5c8!important;
+  background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
+  color:#784456!important;border-color:#e7b2c3!important;
+  font-size:18px!important;font-weight:800!important;line-height:1.25!important;
+  text-align:center!important;vertical-align:middle!important;
+  padding:12px 12px!important;box-shadow:none!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:first-child,
+html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th:first-child{
+  border-top-left-radius:12px!important;
+}
+html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child,
+html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th:last-child{
+  border-top-right-radius:12px!important;
+}
+</style>
+
+
+<script id="xili-add-trip-fallback-close-20261231-v1">
+(function(){
+  function closeFallback(){
+    const overlay=document.getElementById("xiliAddTripFallbackOverlay");
+    const card=document.getElementById("tripFormCard");
+    const anchor=window.__xiliAddTripFallbackAnchor;
+    if(!overlay||!card)return;
+    card.classList.remove("is-trip-form-open");card.style.display="none";
+    if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor);anchor.remove();}
+    overlay.remove();document.body.classList.remove("trip-form-editor-active");
+    window.__xiliAddTripFallbackAnchor=null;
+  }
+  document.addEventListener("click",function(e){if(e.target.closest("#cancelTripBtn,#cancelTripTopBtn")){if(document.getElementById("xiliAddTripFallbackOverlay")){e.preventDefault();closeFallback();}}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("xiliAddTripFallbackOverlay"))closeFallback();});
+})();
+</script>
 </body>
 </html>

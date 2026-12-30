@@ -2648,3 +2648,24 @@ html body:not(.admin-body) header.site-header{position:sticky!important;top:0!im
 
 /* 2026-12-31 全站頁首透明固定的備援規則；各頁最末端 inline override 為最終優先。 */
 html body:not(.admin-body) header.site-header{position:sticky!important;top:0!important;z-index:12000!important;background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+
+/* XILI 2026-12-31 final override: restore the supplied lake background at full viewport width. */
+html:root{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top / 100vw auto no-repeat fixed!important}
+html::before{content:none!important;display:none!important}
+html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important}
+/* Official platform favicons/images are used as supplied; do not redraw or restyle the marks. */
+html body:not(.admin-body) header.site-header .header-top .social-icon{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{object-fit:contain!important;border-radius:0!important;filter:none!important}
+@media(max-width:760px){html:root{background-attachment:scroll!important;background-size:100vw auto!important}}
+
+
+/* XILI 2026-12-31 final correction: natural full-viewport width background, normal-flow page headers. */
+html{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important}
+html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:clip!important}
+html body:not(.admin-body) header.site-header{position:static!important;top:auto!important;z-index:auto!important;transform:none!important}
+html body.album-page .xili-memory-heading{display:none!important}
+html body.album-page .xili-album-preview-media{width:min(100%,760px)!important;max-width:760px!important;max-height:428px!important;min-height:0!important}
+html body.album-page .xili-album-media-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;max-width:960px!important;margin:0 auto!important}
+@media(max-width:760px){html{background-attachment:scroll!important;background-size:100vw auto!important}}

@@ -1473,34 +1473,58 @@ function closeTripFormEditor() {
   });
 }
 
-document.getElementById("addTripBtn")
-  .addEventListener("click", () => {
+// 新增行程：先打開表單，再執行座位／餐食重繪，避免其中任何一項失敗時整個按鈕像沒反應。
+function xiliOpenNewTripForm() {
+  if (!tripForm || !tripFormCard) throw new Error("找不到行程表單，請重新整理後台頁面。");
 
-    tripForm.reset();
-    if (tripEditorSeatStatusTimer) clearInterval(tripEditorSeatStatusTimer);
-    tripEditorSeatStatusTimer = null;
-    tripEditorSeatStatusTripId = "";
-    tripEditorSeatStatusMap = new Map();
-    tripEditorDraftSeatPresets = new Map();
-    adminSeatEditSourceId = "";
-    adminSelectedSeatIds.clear();
-    renderStaffSeatOptions([], new Map());
+  tripForm.reset();
+  if (tripEditorSeatStatusTimer) clearInterval(tripEditorSeatStatusTimer);
+  tripEditorSeatStatusTimer = null;
+  tripEditorSeatStatusTripId = "";
+  tripEditorSeatStatusMap = new Map();
+  tripEditorDraftSeatPresets = new Map();
+  adminSeatEditSourceId = "";
+  adminSelectedSeatIds.clear();
 
-    document.getElementById("tripDays").value = 1;
-    renderTripMealsConfig(1);
-    updateLodgingSettings();
+  const setValue = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.value = value;
+  };
+  setValue("tripDays", "1");
+  setValue("tripId", "");
+  setValue("tripPosterFile", "");
+  setValue("tripPosterUrl", "");
+  const preview = document.getElementById("tripPosterPreview");
+  if (preview) preview.hidden = true;
+  const title = document.getElementById("tripFormTitle");
+  if (title) title.textContent = "新增行程";
 
-    document.getElementById("tripId").value = "";
-    document.getElementById("tripPosterFile").value = "";
-    document.getElementById("tripPosterUrl").value = "";
-    document.getElementById("tripPosterPreview").hidden = true;
+  // 不讓次要初始化動作擋住主要表單視窗。
+  openTripFormEditor();
 
-    document.getElementById("tripFormTitle")
-      .textContent = "新增行程";
+  try { renderStaffSeatOptions([], new Map()); }
+  catch (error) { console.warn("新增行程：座位區初始化失敗，表單仍可繼續使用。", error); }
+  try { renderTripMealsConfig(1); }
+  catch (error) { console.warn("新增行程：餐食設定初始化失敗。", error); }
+  try { updateLodgingSettings(); }
+  catch (error) { console.warn("新增行程：住宿設定初始化失敗。", error); }
 
-    openTripFormEditor();
-
+  requestAnimationFrame(() => {
+    const first = document.getElementById("tripTitle");
+    if (first) first.focus({preventScroll:true});
+    if (tripForm) tripForm.scrollTop = 0;
   });
+}
+window.xiliOpenNewTripForm = xiliOpenNewTripForm;
+
+document.getElementById("addTripBtn")?.addEventListener("click", event => {
+  event.preventDefault();
+  try { xiliOpenNewTripForm(); }
+  catch (error) {
+    console.error("開啟新增行程表單失敗", error);
+    alert("新增行程視窗開啟失敗：" + (error?.message || "請重新整理後台再試一次。"));
+  }
+});
 
 
 // =====================================================

@@ -13331,3 +13331,65 @@ html body.admin-body section#registrations .registration-list-table-wrapper tabl
 
 /* XILI admin fixed top bar. */
 html body.admin-body header.admin-header{position:sticky!important;top:0!important;z-index:9000!important;width:100%!important;max-width:none!important}
+
+
+/* ==========================================================
+   XILI 2026-12-31: usable Add/Edit Trip modal
+   ========================================================== */
+html body.admin-body.trip-form-editor-active{overflow:hidden!important}
+html body.admin-body .trip-form-editor-overlay{
+  position:fixed!important;inset:0!important;z-index:25000!important;
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  padding:18px!important;box-sizing:border-box!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  background:rgba(54,34,43,.48)!important;
+  -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;
+  overscroll-behavior:contain!important;
+}
+html body.admin-body #tripFormCard:not(.is-trip-form-open){display:none!important}
+html body.admin-body #tripFormCard.is-trip-form-open{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:min(1120px,calc(100vw - 36px))!important;max-width:1120px!important;
+  min-width:0!important;max-height:calc(100dvh - 36px)!important;min-height:0!important;
+  height:auto!important;margin:0 auto!important;padding:22px!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  border:1px solid rgba(207,159,177,.75)!important;border-radius:22px!important;
+  background:#fffdfd!important;
+  box-shadow:0 24px 70px rgba(46,25,35,.28)!important;
+}
+html body.admin-body #tripFormCard.is-trip-form-open .trip-form-heading{
+  position:relative!important;z-index:2!important;flex:0 0 auto!important;
+  margin:0 0 14px!important;padding:0 0 13px!important;
+  border-bottom:1px solid #efd9e1!important;background:#fffdfd!important;
+}
+html body.admin-body #tripFormCard.is-trip-form-open #tripForm{
+  display:block!important;flex:1 1 auto!important;min-height:0!important;
+  width:100%!important;max-width:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain!important;padding:2px 8px 18px 2px!important;
+  box-sizing:border-box!important;
+}
+html body.admin-body #tripFormCard.is-trip-form-open #tripForm .admin-form-actions{
+  position:sticky!important;bottom:0!important;z-index:3!important;
+  display:flex!important;justify-content:flex-end!important;gap:10px!important;
+  padding:12px 0 4px!important;margin-top:14px!important;
+  background:linear-gradient(180deg,rgba(255,253,253,0),#fffdfd 22%)!important;
+}
+html body.admin-body #tripFormCard.is-trip-form-open .trip-form-heading-actions{flex:0 0 auto!important}
+@media(max-width:760px){
+ html body.admin-body .trip-form-editor-overlay{padding:8px!important;align-items:stretch!important}
+ html body.admin-body #tripFormCard.is-trip-form-open{
+   width:100%!important;max-width:none!important;max-height:calc(100dvh - 16px)!important;
+   padding:15px!important;border-radius:16px!important;
+ }
+ html body.admin-body #tripFormCard.is-trip-form-open .trip-form-heading{align-items:flex-start!important;gap:8px!important}
+ html body.admin-body #tripFormCard.is-trip-form-open .trip-form-heading-actions{width:auto!important;flex-wrap:wrap!important;gap:6px!important}
+ html body.admin-body #tripFormCard.is-trip-form-open .trip-form-heading-actions .admin-btn{padding:8px 11px!important;font-size:13px!important}
+ html body.admin-body #tripFormCard.is-trip-form-open #tripForm{padding-right:2px!important}
+}
+
+
+/* XILI 2026-12-31: backend header scrolls with the page; keep Add Trip dialog click target unobstructed. */
+html body.admin-body header.admin-header{position:static!important;top:auto!important;z-index:auto!important;transform:none!important}
+html body.admin-body #addTripBtn{position:relative!important;z-index:5!important;pointer-events:auto!important;cursor:pointer!important}
+html body.admin-body .trip-form-editor-overlay{pointer-events:auto!important}
