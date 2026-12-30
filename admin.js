@@ -3233,7 +3233,119 @@ document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async eve
   }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}
   finally{button.disabled=false;}
 });
+
 loadHomePhotos();
+
+// =====================================================
+// 社群平台連結與 QR Code 設定
+// =====================================================
+const XILI_SOCIAL_KEYS = ["line", "facebook", "instagram", "threads"];
+const XILI_SOCIAL_LABELS = {line:"LINE", facebook:"Facebook", instagram:"Instagram", threads:"Threads"};
+
+function socialFieldId(platform, kind) {
+  const cap = platform.charAt(0).toUpperCase() + platform.slice(1);
+  return "social" + cap + (kind === "url" ? "Url" : kind === "qr" ? "QrUrl" : "QrFile");
+}
+function renderSocialQrPreview(platform, url) {
+  const preview = document.getElementById("social" + platform.charAt(0).toUpperCase() + platform.slice(1) + "QrPreview");
+  if (!preview) return;
+  if (!url) {
+    preview.textContent = "尚未設定 QR Code";
+    return;
+  }
+  preview.innerHTML = `<img src="${escapeHTML(url)}" alt="${escapeHTML(XILI_SOCIAL_LABELS[platform])} QR Code" loading="lazy">`;
+}
+async function loadSocialSettings() {
+  try {
+    const settings = await apiGet("siteSocials");
+    XILI_SOCIAL_KEYS.forEach(platform => {
+      const item = settings?.[platform] || {};
+      const urlInput = document.getElementById(socialFieldId(platform, "url"));
+      const qrInput = document.getElementById(socialFieldId(platform, "qr"));
+      if (urlInput) urlInput.value = item.url || "";
+      if (qrInput) qrInput.value = item.qrUrl || "";
+      renderSocialQrPreview(platform, item.qrUrl || "");
+    });
+  } catch (error) {
+    const status = document.getElementById("socialSettingsStatus");
+    if (status) status.textContent = "讀取社群設定失敗：" + (error?.message || "請重新整理後再試");
+  }
+}
+function readSocialImageAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || "");
+      resolve(result.includes(",") ? result.split(",")[1] : result);
+    };
+    reader.onerror = () => reject(new Error("讀取 QR Code 圖片失敗"));
+    reader.readAsDataURL(file);
+  });
+}
+document.getElementById("xiliSocialSettingsCard")?.addEventListener("click", event => {
+  const remove = event.target.closest("[data-remove-social-qr]");
+  if (!remove) return;
+  const platform = remove.dataset.removeSocialQr;
+  const qrInput = document.getElementById(socialFieldId(platform, "qr"));
+  const fileInput = document.getElementById(socialFieldId(platform, "file"));
+  if (qrInput) qrInput.value = "";
+  if (fileInput) fileInput.value = "";
+  renderSocialQrPreview(platform, "");
+});
+document.getElementById("saveSocialSettingsBtn")?.addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const status = document.getElementById("socialSettingsStatus");
+  if (button.disabled) return;
+  button.disabled = true;
+  const originalText = button.textContent;
+  button.textContent = "儲存中…";
+  if (status) status.textContent = "正在儲存社群連結與 QR Code…";
+  try {
+    const payload = {action:"adminSaveSocialSettings", token:adminToken};
+    for (const platform of XILI_SOCIAL_KEYS) {
+      const urlInput = document.getElementById(socialFieldId(platform, "url"));
+      const qrInput = document.getElementById(socialFieldId(platform, "qr"));
+      const fileInput = document.getElementById(socialFieldId(platform, "file"));
+      let qrUrl = String(qrInput?.value || "").trim();
+      const file = fileInput?.files?.[0];
+      if (file) {
+        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+          throw new Error(XILI_SOCIAL_LABELS[platform] + " QR Code 僅支援 JPG、PNG、WebP");
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error(XILI_SOCIAL_LABELS[platform] + " QR Code 不可超過 5MB");
+        }
+        const uploaded = await apiPost({
+          action:"adminUploadSocialQr", token:adminToken, platform:platform,
+          fileName:file.name, mimeType:file.type, data:await readSocialImageAsBase64(file)
+        });
+        qrUrl = String(uploaded?.url || "");
+        if (!qrUrl) throw new Error(XILI_SOCIAL_LABELS[platform] + " QR Code 上傳後沒有取得網址");
+        if (qrInput) qrInput.value = qrUrl;
+        renderSocialQrPreview(platform, qrUrl);
+      }
+      payload[platform + "Url"] = String(urlInput?.value || "").trim();
+      payload[platform + "QrUrl"] = qrUrl;
+    }
+    const saved = await apiPost(payload);
+    if (status) {
+      status.textContent = saved?.warnings?.length
+        ? "社群設定已儲存；" + saved.warnings.join("；")
+        : "社群連結與 QR Code 已儲存，前台重新整理後會套用。";
+    }
+    XILI_SOCIAL_KEYS.forEach(platform => {
+      const fileInput = document.getElementById(socialFieldId(platform, "file"));
+      if (fileInput) fileInput.value = "";
+    });
+  } catch (error) {
+    if (status) status.textContent = "儲存失敗：" + (error?.message || "請稍後再試");
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
+loadSocialSettings();
+
 
 // =====================================================
 // 登出

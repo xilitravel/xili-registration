@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261230-1750-registration-label-sticky">
+<link rel="stylesheet" href="admin.css?v=20261230-1932-github-media-delete">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1778,6 +1778,58 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
           <div id="homePhotoPreview" class="home-photo-preview" aria-live="polite"><span>讀取首頁照片中…</span></div>
           <div class="home-photo-actions"><button type="button" class="admin-btn admin-btn-primary" id="saveHomePhotosBtn">儲存旅遊相簿</button><span id="homePhotoStatus" role="status"></span></div>
         </div>
+
+        <div class="admin-card xili-social-settings-card" id="xiliSocialSettingsCard">
+          <h3>社群平台設定</h3>
+          <p class="social-settings-intro">設定前台右上角 LINE、Facebook、Instagram、Threads 四個圖示。每個平台可設定連結網址，也可上傳 QR Code；若同時設定網址與 QR Code，訪客點圖示會先看到 QR Code，並可選擇前往社群。</p>
+          <div class="social-settings-grid">
+            <div class="social-setting-item">
+              <div class="social-setting-heading"><strong>LINE</strong><span class="social-mini-icon social-line">LINE</span></div>
+              <label for="socialLineUrl">社群連結網址</label>
+              <input type="url" id="socialLineUrl" placeholder="https://line.me/ti/p/..." autocomplete="url">
+              <label for="socialLineQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
+              <input type="file" id="socialLineQrFile" accept="image/jpeg,image/png,image/webp">
+              <input type="hidden" id="socialLineQrUrl">
+              <div class="social-qr-preview" id="socialLineQrPreview">尚未設定 QR Code</div>
+              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="line">移除 QR Code</button>
+            </div>
+            <div class="social-setting-item">
+              <div class="social-setting-heading"><strong>Facebook</strong><span class="social-mini-icon social-facebook">f</span></div>
+              <label for="socialFacebookUrl">社群連結網址</label>
+              <input type="url" id="socialFacebookUrl" placeholder="https://www.facebook.com/..." autocomplete="url">
+              <label for="socialFacebookQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
+              <input type="file" id="socialFacebookQrFile" accept="image/jpeg,image/png,image/webp">
+              <input type="hidden" id="socialFacebookQrUrl">
+              <div class="social-qr-preview" id="socialFacebookQrPreview">尚未設定 QR Code</div>
+              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="facebook">移除 QR Code</button>
+            </div>
+            <div class="social-setting-item">
+              <div class="social-setting-heading"><strong>Instagram</strong><span class="social-mini-icon social-instagram">◎</span></div>
+              <label for="socialInstagramUrl">社群連結網址</label>
+              <input type="url" id="socialInstagramUrl" placeholder="https://www.instagram.com/..." autocomplete="url">
+              <label for="socialInstagramQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
+              <input type="file" id="socialInstagramQrFile" accept="image/jpeg,image/png,image/webp">
+              <input type="hidden" id="socialInstagramQrUrl">
+              <div class="social-qr-preview" id="socialInstagramQrPreview">尚未設定 QR Code</div>
+              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="instagram">移除 QR Code</button>
+            </div>
+            <div class="social-setting-item">
+              <div class="social-setting-heading"><strong>Threads</strong><span class="social-mini-icon social-threads">@</span></div>
+              <label for="socialThreadsUrl">社群連結網址</label>
+              <input type="url" id="socialThreadsUrl" placeholder="https://www.threads.net/@..." autocomplete="url">
+              <label for="socialThreadsQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
+              <input type="file" id="socialThreadsQrFile" accept="image/jpeg,image/png,image/webp">
+              <input type="hidden" id="socialThreadsQrUrl">
+              <div class="social-qr-preview" id="socialThreadsQrPreview">尚未設定 QR Code</div>
+              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="threads">移除 QR Code</button>
+            </div>
+          </div>
+          <div class="social-settings-actions">
+            <button type="button" class="admin-btn admin-btn-primary" id="saveSocialSettingsBtn">儲存社群設定</button>
+            <span id="socialSettingsStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
 </section>
 
 
@@ -1786,7 +1838,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261230-1750-registration-label-sticky"></script>
+  <script src="admin.js?v=20261230-social-settings-v2"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -6290,5 +6342,26 @@ html body.admin-body section#registrations .registration-list-table-wrapper .reg
   letter-spacing: .02em !important;
 }
 </style>
+
+<style id="xili-social-settings-style-final-20261230">
+#xiliSocialSettingsCard .social-settings-intro{margin:0 0 16px;color:#806c76;line-height:1.7}
+#xiliSocialSettingsCard .social-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#xiliSocialSettingsCard .social-setting-item{min-width:0;padding:16px;border:1px solid #ead4dd;border-radius:16px;background:#fffafd;display:flex;flex-direction:column;gap:7px}
+#xiliSocialSettingsCard .social-setting-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;color:#315d93;font-size:17px}
+#xiliSocialSettingsCard .social-mini-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:white;font-weight:900}
+#xiliSocialSettingsCard .social-mini-icon.social-line{background:#06c755;font-size:9px}
+#xiliSocialSettingsCard .social-mini-icon.social-facebook{background:#4267a9;font-size:24px}
+#xiliSocialSettingsCard .social-mini-icon.social-instagram{background:linear-gradient(35deg,#fCAF45,#dd2a7b,#8134af);font-size:24px}
+#xiliSocialSettingsCard .social-mini-icon.social-threads{background:#111;font-size:20px}
+#xiliSocialSettingsCard label{font-size:13px;font-weight:750;color:#765463}
+#xiliSocialSettingsCard input[type=url],#xiliSocialSettingsCard input[type=file]{width:100%;min-width:0;box-sizing:border-box;border:1px solid #e6d1db;border-radius:10px;background:#fff;padding:9px 10px;color:#674754}
+#xiliSocialSettingsCard .social-qr-preview{display:flex;align-items:center;justify-content:center;min-height:66px;padding:6px;border:1px dashed #dfc6d2;border-radius:10px;background:#fff;color:#a18b95;font-size:12px}
+#xiliSocialSettingsCard .social-qr-preview img{display:block;max-width:100%;max-height:110px;object-fit:contain}
+#xiliSocialSettingsCard .social-remove-qr{align-self:flex-start;padding:6px 12px!important;font-size:12px!important}
+#xiliSocialSettingsCard .social-settings-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+#xiliSocialSettingsCard #socialSettingsStatus{color:#805469;font-weight:700;font-size:13px}
+@media(max-width:760px){#xiliSocialSettingsCard .social-settings-grid{grid-template-columns:1fr}}
+</style>
+
 </body>
 </html>
