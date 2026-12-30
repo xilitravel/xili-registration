@@ -2327,6 +2327,7 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const tripId = String(selected.tripId || selected.id || "").trim();
   if (!tripId) throw new Error("這筆行程缺少行程 ID，無法安全儲存特殊上車點。");
 
+  const previousTrip = { ...selected };
   const previousPoints = Array.isArray(selected.boardingPoints)
     ? selected.boardingPoints.map(point => String(point).trim()).filter(Boolean)
     : [];
@@ -2334,54 +2335,110 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
     .map(point => String(point ?? "").replace(/\s+/g, " ").trim())
     .filter(Boolean))];
 
-  // 先向 Apps Script 寫入。只有後端回報成功才更新本機畫面。
   const updatedTrip = { ...selected, boardingPoints: points };
-  const result = await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
-  const returnedTrip = result && typeof result === "object"
-    ? (result.trip && typeof result.trip === "object" ? result.trip : result)
-    : {};
   const savedTrip = {
     ...selected,
-    ...returnedTrip,
     ...updatedTrip,
     tripId,
     id: String(updatedTrip.id || selected.id || tripId),
     boardingPoints: points
   };
 
-  // GitHub Pages/CDN 的 trips.json 可能短時間還是舊內容；以 optimisticSavedTrips 保護新值。
-  const savedIndex = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
+  // 先做樂觀更新：按下新增／刪除後畫面立即反映，不必等 Apps Script 網路往返。
+  const oldSnapshot = tripsData.slice();
+  const oldOptimistic = optimisticSavedTrips.slice();
+  const savedIndex = tripsData.findIndex(item =>
+    String(item.tripId || item.id || "") === tripId
+  );
   if (savedIndex >= 0) tripsData[savedIndex] = savedTrip;
   else tripsData.push(savedTrip);
+
   optimisticSavedTrips = optimisticSavedTrips.filter(item =>
     String(item.trip?.tripId || item.trip?.id || "") !== tripId
   );
-  optimisticSavedTrips.push({ trip: savedTrip, expiresAt: Date.now() + 30 * 60 * 1000 });
+  optimisticSavedTrips.push({
+    trip: savedTrip,
+    expiresAt: Date.now() + 30 * 60 * 1000
+  });
 
-  // 本機畫面立即更新；新增／編輯／刪除都不需要手動重整。
-  if (boardingScopeSelect) boardingScopeSelect.value = "special";
-  renderTrips();
-  updateDashboard();
-  populateTripFilters();
-  renderBoardingTripOptions(true);
-  if (boardingTripSelect) boardingTripSelect.value = tripId;
-  updateBoardingScopeUI();
-  renderBoardingLocations();
-
-  const operation = points.length > previousPoints.length ? "新增" : points.length < previousPoints.length ? "刪除" : "修改";
-  showBoardingUpdateNotice(`單團特殊上車地點已${operation}，列表已立即更新。`);
-
-  // 背景確認公開 JSON。即使暫時回傳舊資料，optimisticSavedTrips 也會保護剛才的修改。
-  loadTrips().then(() => {
+  const redraw = () => {
     if (boardingScopeSelect) boardingScopeSelect.value = "special";
+    renderTrips();
+    updateDashboard();
+    populateTripFilters();
     renderBoardingTripOptions(true);
     if (boardingTripSelect) boardingTripSelect.value = tripId;
     updateBoardingScopeUI();
     renderBoardingLocations();
-  }).catch(error => {
-    console.warn("特殊上車地點已成功寫入 Apps Script；公開 trips.json 尚在同步：", error);
-  });
-  return savedTrip;
+  };
+
+  const operation = points.length > previousPoints.length
+    ? "新增"
+    : points.length < previousPoints.length ? "刪除" : "修改";
+
+  redraw();
+  showBoardingUpdateNotice(`特殊上車地點${operation}中，畫面已先更新…`);
+
+  try {
+    // 後端仍須完成正式儲存；若失敗會還原畫面，不會假裝已成功。
+    const result = await apiPost({
+      action: "saveTrip",
+      token: adminToken,
+      trip: updatedTrip
+    });
+
+    const returnedTrip = result && typeof result === "object"
+      ? (result.trip && typeof result.trip === "object" ? result.trip : result)
+      : {};
+    const confirmedTrip = {
+      ...savedTrip,
+      ...returnedTrip,
+      ...updatedTrip,
+      tripId,
+      boardingPoints: points
+    };
+
+    const currentIndex = tripsData.findIndex(item =>
+      String(item.tripId || item.id || "") === tripId
+    );
+    if (currentIndex >= 0) tripsData[currentIndex] = confirmedTrip;
+    else tripsData.push(confirmedTrip);
+
+    optimisticSavedTrips = optimisticSavedTrips.filter(item =>
+      String(item.trip?.tripId || item.trip?.id || "") !== tripId
+    );
+    optimisticSavedTrips.push({
+      trip: confirmedTrip,
+      expiresAt: Date.now() + 30 * 60 * 1000
+    });
+
+    redraw();
+    showBoardingUpdateNotice(`單團特殊上車地點已${operation}並儲存完成。`);
+
+    // 公開 JSON 在背景追上；optimisticSavedTrips 會保護新內容，不會被舊快取蓋回。
+    loadTrips().then(() => {
+      if (boardingScopeSelect) boardingScopeSelect.value = "special";
+      renderBoardingTripOptions(true);
+      if (boardingTripSelect) boardingTripSelect.value = tripId;
+      updateBoardingScopeUI();
+      renderBoardingLocations();
+    }).catch(error => {
+      console.warn("特殊上車地點已儲存；公開行程 JSON 尚在同步：", error);
+    });
+
+    return confirmedTrip;
+  } catch (error) {
+    // API 寫入失敗就還原本頁資料與暫存，並讓呼叫端顯示具體錯誤。
+    tripsData = oldSnapshot;
+    optimisticSavedTrips = oldOptimistic;
+    const restoreIndex = tripsData.findIndex(item =>
+      String(item.tripId || item.id || "") === tripId
+    );
+    if (restoreIndex >= 0) tripsData[restoreIndex] = previousTrip;
+    redraw();
+    showBoardingUpdateNotice("特殊上車地點尚未儲存成功，已還原畫面。");
+    throw error;
+  }
 }
 function editSharedBoardingLocation(idOrLocation) {
   const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();

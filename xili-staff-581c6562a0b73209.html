@@ -1785,7 +1785,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261230-1245-final-layout"></script>
+  <script src="admin.js?v=20261230-1350-registration-boarding"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -5386,6 +5386,180 @@ html body.admin-body #boarding #boardingTripSelectGroup[hidden],
 html body.admin-body #boarding #boardingAddressGroup[hidden],
 html body.admin-body #boarding #boardingDescriptionGroup[hidden] {
   display:none!important;
+}
+</style>
+<style id="xili-registration-boarding-1350">
+/* ==========================================================
+   囍莉旅遊｜報名管理與上車地點管理尺寸修正
+   保留行程管理原樣；所有列表底部停在左側人物腳部上方。
+   ========================================================== */
+
+/* 報名列表：可視高度上限約 340px，超出的行程在列表內垂直捲動。 */
+html body.admin-body section#registrations .registration-list-table-wrapper {
+  display: block !important;
+  width: 100% !important;
+  height: min(39vh, 340px) !important;
+  min-height: 220px !important;
+  max-height: min(39vh, 340px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+  box-sizing: border-box !important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table,
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-table-aligned {
+  display: table !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  box-sizing: border-box !important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr.registration-trip-summary {
+  height: 72px !important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper > table.registration-group-table > tbody > tr.registration-trip-summary > td {
+  height: 72px !important;
+  padding: 10px 8px !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+
+/* 展開明細表：限制在容器寬度內，不再被 max-content／固定像素欄寬撐開。 */
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-row > td {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 5px 8px !important;
+  box-sizing: border-box !important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-wrap {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 8px 5px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-wrap > table.registration-detail-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  box-sizing: border-box !important;
+}
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table th,
+html body.admin-body section#registrations .registration-list-table-wrapper .registration-detail-table td {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 7px 5px !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+/* 欄寬依內容分配，9 欄合計 100%；長電話、證號和餐食允許換行。 */
+html body.admin-body section#registrations .registration-detail-table th:nth-child(1),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(1) { width: 8% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(2),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(2) { width: 10% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(3),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(3) { width: 12% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(4),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(4) { width: 11% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(5),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(5) { width: 13% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(6),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(6) { width: 13% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(7),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(7) { width: 7% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(8),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(8) { width: 11% !important; }
+html body.admin-body section#registrations .registration-detail-table th:nth-child(9),
+html body.admin-body section#registrations .registration-detail-table td:nth-child(9) { width: 15% !important; }
+
+html body.admin-body section#registrations .registration-detail-table .reg-field-pill,
+html body.admin-body section#registrations .registration-detail-table .reveal-id-btn {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  padding: 4px 5px !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  box-sizing: border-box !important;
+}
+
+/* 上車地點管理：表單卡與列表卡同高，底部停在人物腳部上方；內容在卡片內捲動。 */
+@media (min-width: 900px) {
+  html body.admin-body section#boarding .boarding-manager-layout {
+    height: min(68vh, 600px) !important;
+    min-height: 0 !important;
+    max-height: min(68vh, 600px) !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+  html body.admin-body section#boarding .boarding-editor-card,
+  html body.admin-body section#boarding .boarding-list-card {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html body.admin-body section#boarding .boarding-editor-card {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+  }
+  html body.admin-body section#boarding .boarding-list-card {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  html body.admin-body section#boarding .boarding-table-scroll {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: auto !important;
+    overscroll-behavior: contain !important;
+  }
+}
+@media (max-width: 899px) {
+  html body.admin-body section#boarding .boarding-editor-card {
+    max-height: min(65vh, 560px) !important;
+    overflow-y: auto !important;
+  }
+  html body.admin-body section#boarding .boarding-list-card {
+    max-height: min(45vh, 390px) !important;
+    overflow: hidden !important;
+  }
+  html body.admin-body section#boarding .boarding-table-scroll {
+    max-height: min(36vh, 300px) !important;
+    overflow: auto !important;
+  }
 }
 </style>
 </body>
