@@ -2407,3 +2407,136 @@ html body:not(.admin-body){background:transparent!important;background-image:non
 .xili-video-decode-fallback strong{font-size:14px;color:#8d3f5e}
 .xili-video-decode-fallback p{max-width:520px;margin:0;font-size:12px;line-height:1.65}
 .xili-video-decode-fallback a{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border:1px solid #d9afbf;border-radius:20px;background:#fff;color:#8d3f5e;font-size:12px;font-weight:800;text-decoration:none}
+
+
+/* 囍莉旅遊｜前台新背景最終校正：整張圖完整等比例貼齊視窗寬度，不使用 cover、不裁左右、不平鋪 */
+html {
+  background: #fff2f5 !important;
+  min-height: 100% !important;
+}
+html::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-image: url("xili-morning-lake-bg.webp") !important;
+  background-position: center top !important;
+  background-size: 100% auto !important;
+  background-repeat: no-repeat !important;
+}
+html body:not(.admin-body),
+html body.home-page,
+html body.inner-page {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  background-size: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+html body.home-page .home-stage,
+html body.home-page main,
+html body.inner-page main,
+html body.inner-page .page-banner {
+  background: transparent !important;
+  background-image: none !important;
+  background-size: auto !important;
+  background-repeat: no-repeat !important;
+}
+@media (max-width: 760px) {
+  html::before {
+    background-size: 100% auto !important;
+    background-position: center top !important;
+  }
+  html body:not(.admin-body) { background-attachment: scroll !important; }
+}
+
+
+/* 旅遊影音回憶館｜移除大標題後讓相簿瀏覽區上移；右側直接預覽，不開啟放大視窗。 */
+html body.album-page .xili-memory-heading { display:none!important; }
+html body.album-page .xili-memory-main {
+  width:min(1660px,98%)!important;
+  margin:10px auto 36px!important;
+  padding:0 8px!important;
+}
+html body.album-page .xili-memory-browser {
+  display:grid!important;
+  grid-template-columns:minmax(340px,.82fr) minmax(520px,1.35fr)!important;
+  gap:16px!important;
+  align-items:start!important;
+}
+html body.album-page .xili-album-detail { min-width:0!important; padding:14px!important; }
+.xili-album-detail-heading {
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 0 12px!important;color:#805064!important;
+}
+.xili-album-detail-title h2 {
+  margin:0 0 3px!important;color:#873d5b!important;
+  font-size:clamp(19px,2vw,26px)!important;font-weight:900!important;
+}
+.xili-album-detail-title p {margin:0!important;color:#9b7b89!important;font-size:12px!important}
+.xili-album-preview-stage {
+  overflow:hidden!important;width:100%!important;border:1px solid #ead5de!important;border-radius:16px!important;
+  background:#fff!important;box-shadow:0 5px 15px rgba(120,65,85,.08)!important;
+}
+.xili-album-preview-media {
+  display:grid!important;width:100%!important;height:clamp(260px,34vw,440px)!important;
+  place-items:center!important;overflow:hidden!important;background:#fbf4f7!important;
+}
+.xili-album-preview-image {
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+  background:#fbf4f7!important;user-select:none!important;-webkit-user-drag:none!important;
+}
+.xili-album-preview-video {width:100%!important;height:100%!important;min-height:0!important;background:#201a1d!important}
+.xili-album-preview-video video,.xili-album-preview-video iframe {
+  display:block!important;width:100%!important;height:100%!important;border:0!important;object-fit:contain!important;background:#201a1d!important;
+}
+.xili-album-preview-caption {
+  min-height:34px!important;padding:8px 12px!important;border-top:1px solid #f0e1e7!important;
+  color:#805064!important;font-size:13px!important;font-weight:800!important;text-align:center!important;
+}
+.xili-album-preview-empty {
+  display:grid!important;width:100%!important;height:100%!important;min-height:180px!important;place-items:center!important;
+  padding:20px!important;color:#987d89!important;background:#fff8fb!important;text-align:center!important;
+}
+.xili-album-select-tile {
+  display:flex!important;min-width:0!important;flex-direction:column!important;gap:5px!important;
+  padding:6px!important;border:1px solid #ead6df!important;border-radius:12px!important;background:#fff!important;
+  color:#80546a!important;cursor:pointer!important;box-shadow:0 3px 8px rgba(130,73,96,.06)!important;text-align:center!important;
+}
+.xili-album-select-tile.is-active {
+  border:2px solid #bd6685!important;box-shadow:0 0 0 3px rgba(189,102,133,.12)!important;
+}
+.xili-album-select-thumb {
+  position:relative!important;display:grid!important;width:100%!important;aspect-ratio:4/3!important;
+  place-items:center!important;overflow:hidden!important;border-radius:8px!important;background:#f8e8ef!important;
+}
+.xili-album-select-thumb img {
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+  user-select:none!important;-webkit-user-drag:none!important;pointer-events:none!important;
+}
+.xili-album-video-thumb-fallback {color:#9f4d70!important;font-size:28px!important}
+.xili-album-play-mark {
+  position:absolute!important;left:50%!important;top:50%!important;display:grid!important;width:38px!important;height:38px!important;
+  place-items:center!important;transform:translate(-50%,-50%)!important;border-radius:50%!important;
+  background:rgba(130,45,80,.82)!important;color:#fff!important;font-size:16px!important;pointer-events:none!important;
+}
+.xili-album-select-name {
+  display:block!important;overflow-wrap:anywhere!important;color:#80546a!important;font-size:11px!important;font-weight:800!important;line-height:1.35!important;
+}
+.xili-album-select-tile,.xili-album-card,.xili-album-preview-stage {
+  -webkit-user-select:none!important;user-select:none!important;
+}
+.xili-photo-lightbox {display:none!important}
+@media(max-width:1100px){
+  html body.album-page .xili-memory-browser{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr)!important}
+}
+@media(max-width:760px){
+  html body.album-page .xili-memory-browser{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  html body.album-page .xili-memory-main{width:100%!important;margin:6px auto 24px!important;padding:0 8px!important}
+  .xili-album-preview-media{height:clamp(210px,58vw,320px)!important}
+}

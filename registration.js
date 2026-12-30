@@ -315,7 +315,8 @@ function normalizeSelectedTrip(apiTrip) {
         status: apiTrip.status || "",
         maxPeople: apiTrip.maxPeople || 0,
         registeredPeople: apiTrip.registeredPeople || 0,
-        deadline: apiTrip.deadline || "",
+        // 此欄位代表成團確定日；優先讀取明確欄位，舊資料才回退 deadline。
+        deadline: apiTrip.formationConfirmDate || apiTrip.confirmationDate || apiTrip.formationDate || apiTrip.teamConfirmDate || apiTrip.confirmDate || apiTrip.confirmedDate || apiTrip.deadline || "",
         departure: apiTrip.departure || "台南",
         boardingPoints: apiTrip.boardingPoints || [],
         description: apiTrip.description || "",
@@ -579,7 +580,7 @@ function renderSelectedTrip() {
             </p>
 
             <p>
-                ⏰ <strong>報名截止：</strong>
+                ⏰ <strong>成團確定日：</strong>
                 ${selectedTrip.deadline || "待設定"}
             </p>
 
