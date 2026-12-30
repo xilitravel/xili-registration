@@ -54,5 +54,61 @@
     "alt": "2026 台東二日遊",
     "albumName": "2026 台東二日遊",
     "featured": true
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/af634c84-7864-4256-ae51-77b06f1c57e6_20261128_105704.jpg",
+    "name": "20261128_105704",
+    "alt": "20261128_105704",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/c3507c90-9a16-40d1-b3b0-83f6c17da34f_20261128_113106.jpg",
+    "name": "20261128_113106",
+    "alt": "20261128_113106",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/5584ac54-049f-4f3a-bd2a-eb094a60e986_20261128_131938.jpg",
+    "name": "20261128_131938",
+    "alt": "20261128_131938",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/3dfd48dd-7e5d-4a4e-af14-c1abe2b041f8_20261128_134139.jpg",
+    "name": "20261128_134139",
+    "alt": "20261128_134139",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/c63dbab8-3c40-4151-8ad6-0454c5545b35_20261128_141237.jpg",
+    "name": "20261128_141237",
+    "alt": "20261128_141237",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/0b4ae859-d8f5-412b-9ab8-b77487b0cba1_20261128_141407.jpg",
+    "name": "20261128_141407",
+    "alt": "20261128_141407",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
+  },
+  {
+    "type": "image",
+    "url": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/home/d4d0143e-71bc-486d-940a-13652425e825_20261129_113915.jpg",
+    "name": "20261129_113915",
+    "alt": "20261129_113915",
+    "albumName": "2026 小琉球二日遊",
+    "featured": false
   }
 ]
