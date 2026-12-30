@@ -3063,6 +3063,7 @@ document.addEventListener("click", event => {
   const openButton = event.target.closest("[data-reg-open]");
   if (openButton) {
     event.preventDefault();
+    event.stopPropagation();
     openRegistrationListModal(openButton.dataset.regOpen, openButton);
     return;
   }

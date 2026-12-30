@@ -2684,10 +2684,143 @@ html::before{content:none!important;display:none!important;background:none!impor
 html body:not(.admin-body){width:100%!important;max-width:none!important;min-height:100vh!important;background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:hidden!important}
 
 
-/* XILI v10: one front-end background filename, full-screen canvas, no max-width cap. */
-html{min-height:100%!important;background:#fff2f5!important}
+
+
+
+/* One fixed front-end background: the single user-approved file. Full viewport fill, no max-width cap or pseudo-layer conflicts. */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  width:100%!important;max-width:100%!important;
+  background-color:#fff2f5!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center center!important;
+  background-size:100vw 100vh!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
 html::before,html::after,body::before,body::after{content:none!important;display:none!important;background:none!important}
-html body.home-page,html body.home-page.inner-page{width:100%!important;max-width:none!important;min-height:100vh!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw 100vh no-repeat fixed!important}
-html body.home-page .home-stage,html body.home-page .home-hero,html body.home-page main,html body.home-page .page-content,html body.home-page .content-wrap{background:transparent!important;background-image:none!important}
-html body.home-page header.site-header{position:static!important;top:auto!important;background:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html body.home-page header.site-header .social-icon{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body:not(.admin-body){
+  width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  overflow-x:hidden!important;
+}
+/* Header stays in normal flow and has no full-width colour strip. */
+html body:not(.admin-body) header.site-header{
+  position:static!important;top:auto!important;right:auto!important;left:auto!important;z-index:auto!important;
+  width:100%!important;max-width:none!important;margin:0!important;transform:none!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body:not(.admin-body) header.site-header::before,
+html body:not(.admin-body) header.site-header::after,
+html body:not(.admin-body) header.site-header .header-top::before,
+html body:not(.admin-body) header.site-header .header-top::after,
+html body:not(.admin-body) header.site-header .nav-wrap::before,
+html body:not(.admin-body) header.site-header .nav-wrap::after{content:none!important;display:none!important}
+html body:not(.admin-body) header.site-header .header-top,
+html body:not(.admin-body) header.site-header .nav-wrap,
+html body:not(.admin-body) header.site-header .actions,
+html body:not(.admin-body) header.site-header .social-links{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* Brand marks only: transparent anchor and transparent SVG canvas, with no tile, border, radius or shadow. */
+html body:not(.admin-body) header.site-header .header-top .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  width:auto!important;margin:0!important;padding:0!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-icon,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-line,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-facebook,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-instagram,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-threads{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex:0 0 38px!important;
+  margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;overflow:visible!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-icon::before,
+html body:not(.admin-body) header.site-header .header-top .social-icon::after{content:none!important;display:none!important}
+html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{
+  display:block!important;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;
+  margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;object-fit:contain!important;overflow:visible!important;
+}
+@media(max-width:760px){
+  html{background-attachment:scroll!important;background-size:100vw 100vh!important}
+  html body:not(.admin-body) header.site-header .header-top .social-links{gap:7px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex-basis:32px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important}
+}
+
+
+
+
+/* One fixed front-end background: the single user-approved file. Full viewport fill, no max-width cap or pseudo-layer conflicts. */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  width:100%!important;max-width:100%!important;
+  background-color:#fff2f5!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center center!important;
+  background-size:100vw 100vh!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background:none!important}
+html body:not(.admin-body){
+  width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  overflow-x:hidden!important;
+}
+/* Header stays in normal flow and has no full-width colour strip. */
+html body:not(.admin-body) header.site-header{
+  position:static!important;top:auto!important;right:auto!important;left:auto!important;z-index:auto!important;
+  width:100%!important;max-width:none!important;margin:0!important;transform:none!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body:not(.admin-body) header.site-header::before,
+html body:not(.admin-body) header.site-header::after,
+html body:not(.admin-body) header.site-header .header-top::before,
+html body:not(.admin-body) header.site-header .header-top::after,
+html body:not(.admin-body) header.site-header .nav-wrap::before,
+html body:not(.admin-body) header.site-header .nav-wrap::after{content:none!important;display:none!important}
+html body:not(.admin-body) header.site-header .header-top,
+html body:not(.admin-body) header.site-header .nav-wrap,
+html body:not(.admin-body) header.site-header .actions,
+html body:not(.admin-body) header.site-header .social-links{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* Brand marks only: transparent anchor and transparent SVG canvas, with no tile, border, radius or shadow. */
+html body:not(.admin-body) header.site-header .header-top .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
+  width:auto!important;margin:0!important;padding:0!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-icon,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-line,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-facebook,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-instagram,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-threads{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex:0 0 38px!important;
+  margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;overflow:visible!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .header-top .social-icon::before,
+html body:not(.admin-body) header.site-header .header-top .social-icon::after{content:none!important;display:none!important}
+html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{
+  display:block!important;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;
+  margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;object-fit:contain!important;overflow:visible!important;
+}
+@media(max-width:760px){
+  html{background-attachment:scroll!important;background-size:100vw 100vh!important}
+  html body:not(.admin-body) header.site-header .header-top .social-links{gap:7px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex-basis:32px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important}
+}
+

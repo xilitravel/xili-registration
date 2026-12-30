@@ -9,7 +9,7 @@
 
     <title>行程詳細資訊｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261231-global-v8">
+    <link rel="stylesheet" href="style.css?v=20261231-xili-v11">
 
 
     <style>
@@ -659,10 +659,10 @@
       <div class="actions">
         <!-- Official brand glyph artwork: Font Awesome Free Brands 6.7.2, CC BY 4.0 (fontawesome.com) -->
       <div class="social-links" aria-label="囍莉旅遊社群平台">
-  <a class="social-icon social-line" href="#" data-social-platform="line" aria-label="LINE" title="LINE"><img class="social-brand-mark" src="https://www.line.me/favicon-32x32.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
-  <a class="social-icon social-facebook" href="#" data-social-platform="facebook" aria-label="Facebook" title="Facebook"><img class="social-brand-mark" src="https://www.facebook.com/favicon.ico" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
-  <a class="social-icon social-instagram" href="#" data-social-platform="instagram" aria-label="Instagram" title="Instagram"><img class="social-brand-mark" src="https://static.cdninstagram.com/rsrc.php/yr/r/rzWiSjZRxk5.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
-  <a class="social-icon social-threads" href="#" data-social-platform="threads" aria-label="Threads" title="Threads"><img class="social-brand-mark" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Threads_2026_app_icon.svg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
+  <a class="social-icon social-line" href="#" data-social-platform="line" aria-label="LINE" title="LINE"><svg class="social-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LINE" focusable="false"><path fill="#06C755" d="M"/></svg></a>
+  <a class="social-icon social-facebook" href="#" data-social-platform="facebook" aria-label="Facebook" title="Facebook"><svg class="social-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" role="img" aria-label="Facebook" focusable="false"><path fill="#0866FF" d="M"/></svg></a>
+  <a class="social-icon social-instagram" href="#" data-social-platform="instagram" aria-label="Instagram" title="Instagram"><svg class="social-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" role="img" aria-label="Instagram" focusable="false"><defs><linearGradient id="xiliInstagramMarkV11" x1="8%" y1="100%" x2="92%" y2="0%"><stop offset="0%" stop-color="#FEDA75"/><stop offset="32%" stop-color="#FA7E1E"/><stop offset="62%" stop-color="#D62976"/><stop offset="82%" stop-color="#962FBF"/><stop offset="100%" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#xiliInstagramMarkV11)" fill-rule="evenodd" d="M"/></svg></a>
+  <a class="social-icon social-threads" href="#" data-social-platform="threads" aria-label="Threads" title="Threads"><svg class="social-brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" role="img" aria-label="Threads" focusable="false"><path fill="#111111" d="M"/></svg></a>
 </div>
         <a class="action signup" href="registration.html" aria-label="立即報名">
           <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v8M22 3v8M5 13h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m11 21 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -1756,56 +1756,78 @@ html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
 </style>
 
 
-<style id="xili-global-final-v8">
-/* 唯一指定背景：xili-morning-lake-bg.webp。全螢幕滿寬、保持原圖比例，不裁切、不拉伸。 */
+
+
+
+
+<style id="xili-v11-real-final-public">
+/* One fixed front-end background: the single user-approved file. Full viewport fill, no max-width cap or pseudo-layer conflicts. */
 html{
-  min-height:100%!important;width:100%!important;max-width:100%!important;
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  width:100%!important;max-width:100%!important;
   background-color:#fff2f5!important;
   background-image:url("xili-morning-lake-bg.webp")!important;
-  background-position:center top!important;background-size:100vw auto!important;
-  background-repeat:no-repeat!important;background-attachment:fixed!important;
+  background-position:center center!important;
+  background-size:100vw 100vh!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
 }
-/* 關閉歷史版本留下的多層偽元素背景，避免 cover 和滿寬規則互相打架。 */
-html::before,html::after,html body::before,html body::after{content:none!important;display:none!important}
+html::before,html::after,body::before,body::after{content:none!important;display:none!important;background:none!important}
 html body:not(.admin-body){
-  min-height:100vh!important;width:100%!important;max-width:100%!important;margin:0!important;
-  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  width:100%!important;max-width:none!important;min-height:100vh!important;margin:0!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
   overflow-x:hidden!important;
 }
+/* Header stays in normal flow and has no full-width colour strip. */
 html body:not(.admin-body) header.site-header{
-  position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;
+  position:static!important;top:auto!important;right:auto!important;left:auto!important;z-index:auto!important;
+  width:100%!important;max-width:none!important;margin:0!important;transform:none!important;
   background:transparent!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
 html body:not(.admin-body) header.site-header::before,
-html body:not(.admin-body) header.site-header::after{content:none!important;display:none!important}
-/* 四個平台標誌只顯示圖檔本身，不額外畫底色或覆蓋品牌圖形。 */
+html body:not(.admin-body) header.site-header::after,
+html body:not(.admin-body) header.site-header .header-top::before,
+html body:not(.admin-body) header.site-header .header-top::after,
+html body:not(.admin-body) header.site-header .nav-wrap::before,
+html body:not(.admin-body) header.site-header .nav-wrap::after{content:none!important;display:none!important}
+html body:not(.admin-body) header.site-header .header-top,
+html body:not(.admin-body) header.site-header .nav-wrap,
+html body:not(.admin-body) header.site-header .actions,
 html body:not(.admin-body) header.site-header .social-links{
-  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* Brand marks only: transparent anchor and transparent SVG canvas, with no tile, border, radius or shadow. */
+html body:not(.admin-body) header.site-header .header-top .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;
   width:auto!important;margin:0!important;padding:0!important;line-height:0!important;
 }
-html body:not(.admin-body) header.site-header .social-icon{
+html body:not(.admin-body) header.site-header .header-top .social-icon,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-line,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-facebook,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-instagram,
+html body:not(.admin-body) header.site-header .header-top .social-icon.social-threads{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
-  flex:0 0 36px!important;margin:0!important;padding:0!important;overflow:hidden!important;
-  border:0!important;border-radius:8px!important;background:transparent!important;
-  background-image:none!important;box-shadow:none!important;line-height:0!important;
+  width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex:0 0 38px!important;
+  margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;overflow:visible!important;line-height:0!important;
 }
-html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
-  display:block!important;width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;
-  object-fit:contain!important;object-position:center!important;border:0!important;border-radius:8px!important;
-  background:transparent!important;box-shadow:none!important;filter:none!important;
+html body:not(.admin-body) header.site-header .header-top .social-icon::before,
+html body:not(.admin-body) header.site-header .header-top .social-icon::after{content:none!important;display:none!important}
+html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{
+  display:block!important;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;
+  margin:0!important;padding:0!important;background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;object-fit:contain!important;overflow:visible!important;
 }
 @media(max-width:760px){
-  html{background-attachment:scroll!important;background-size:100vw auto!important}
-  html body:not(.admin-body) header.site-header .social-links{gap:6px!important}
-  html body:not(.admin-body) header.site-header .social-icon,
-  html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
-    width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;flex-basis:31px!important;
-  }
+  html{background-attachment:scroll!important;background-size:100vw 100vh!important}
+  html body:not(.admin-body) header.site-header .header-top .social-links{gap:7px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex-basis:32px!important}
+  html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important}
 }
 </style>
-
 </body>
 
 </html>
