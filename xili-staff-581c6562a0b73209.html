@@ -10,7 +10,7 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261231-add-trip-click-hotfix-v4">
+<link rel="stylesheet" href="admin.css?v=20261231-global-v8">
 <meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
@@ -1839,45 +1839,45 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261231-add-trip-click-hotfix-v4"></script>
-<script id="xili-add-trip-click-recovery-20261231-v4">
+  <script src="admin.js?v=20261231-global-v8"></script>
+<script id="xili-add-trip-click-recovery-20261231-v8">
 (function(){
-  if (window.__xiliAddTripCaptureBound) return;
-  window.__xiliAddTripCaptureBound = true;
-  document.addEventListener("click", function(event){
-    const button = event.target && event.target.closest ? event.target.closest("#addTripBtn") : null;
-    if (!button) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    try {
-      if (typeof window.xiliOpenNewTripForm === "function") {
-        window.xiliOpenNewTripForm();
-        return;
-      }
-      // Last-resort fallback if the main admin script stopped before registering its helper.
-      const card = document.getElementById("tripFormCard");
-      const form = document.getElementById("tripForm");
-      if (!card || !form) throw new Error("找不到行程表單元件。");
-      form.reset();
-      const title = document.getElementById("tripFormTitle");
-      if (title) title.textContent = "新增行程";
-      const overlay = document.createElement("div");
-      overlay.id = "xiliAddTripFallbackOverlay";
-      overlay.className = "trip-form-editor-overlay";
-      overlay.style.cssText = "position:fixed;inset:0;z-index:25000;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;background:rgba(54,34,43,.48);";
-      const anchor = document.createComment("xili-add-trip-fallback-anchor");
-      card.parentNode.insertBefore(anchor, card);
-      overlay.appendChild(card);
-      document.body.appendChild(overlay);
-      window.__xiliAddTripFallbackAnchor = anchor;
-      card.classList.add("is-trip-form-open");
-      card.style.display = "flex";
-      document.body.classList.add("trip-form-editor-active");
-    } catch (error) {
-      console.error("新增行程按鈕無法開啟表單", error);
-      alert("新增行程無法開啟：" + (error && error.message ? error.message : "請重新整理後再試。"));
+  if(window.__xiliAddTripCaptureBoundV8)return;window.__xiliAddTripCaptureBoundV8=true;
+  function fallbackOpen(){
+    const card=document.getElementById("tripFormCard"),form=document.getElementById("tripForm");
+    if(!card||!form)throw new Error("找不到新增行程表單元件。");
+    if(form.reset)form.reset();
+    const title=document.getElementById("tripFormTitle");if(title)title.textContent="新增行程";
+    let overlay=document.getElementById("xiliAddTripFallbackOverlay");
+    if(!overlay){
+      const anchor=document.createComment("xili-add-trip-fallback-anchor");card.parentNode.insertBefore(anchor,card);
+      overlay=document.createElement("div");overlay.id="xiliAddTripFallbackOverlay";overlay.className="trip-form-editor-overlay";
+      overlay.style.cssText="position:fixed;inset:0;z-index:25000;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;background:rgba(54,34,43,.48);";
+      overlay.addEventListener("click",e=>{if(e.target===overlay)closeFallback()});document.body.appendChild(overlay);
+      window.__xiliAddTripFallbackAnchor=anchor;overlay.appendChild(card);
     }
-  }, true);
+    card.classList.add("is-trip-form-open");card.style.display="flex";document.body.classList.add("trip-form-editor-active");
+    requestAnimationFrame(()=>{const first=document.getElementById("tripTitle");first?.focus({preventScroll:true});});
+  }
+  function closeFallback(){
+    const overlay=document.getElementById("xiliAddTripFallbackOverlay"),card=document.getElementById("tripFormCard"),anchor=window.__xiliAddTripFallbackAnchor;
+    if(!overlay||!card)return;card.classList.remove("is-trip-form-open");card.style.display="none";
+    if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor);anchor.remove();}
+    overlay.remove();document.body.classList.remove("trip-form-editor-active");window.__xiliAddTripFallbackAnchor=null;
+  }
+  document.addEventListener("click",function(event){
+    const btn=event.target?.closest?.("#addTripBtn");if(!btn)return;event.preventDefault();event.stopImmediatePropagation();
+    try{
+      if(typeof window.xiliOpenNewTripForm==="function"){
+        try{window.xiliOpenNewTripForm();}catch(err){console.warn("主新增行程流程失敗，改用備援視窗",err);}
+      }
+      const card=document.getElementById("tripFormCard");
+      const opened=!!(card&&card.classList.contains("is-trip-form-open")&&(card.closest(".trip-form-editor-overlay")||card.parentElement?.id==="tripFormPortal"));
+      if(!opened)fallbackOpen();
+    }catch(err){console.error("新增行程開啟失敗",err);alert("新增行程無法開啟："+(err?.message||"請重新整理後再試。"));}
+  },true);
+  document.addEventListener("click",e=>{if(e.target?.closest?.("#cancelTripBtn,#cancelTripTopBtn")&&document.getElementById("xiliAddTripFallbackOverlay")){e.preventDefault();closeFallback();}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("xiliAddTripFallbackOverlay"))closeFallback();});
 })();
 </script>
 
@@ -6430,14 +6430,6 @@ html body.admin-body section#registrations .registration-list-table-wrapper>tabl
 </style>
 
 
-<style id="xili-admin-sticky-header-final-20261231">
-html body.admin-body header.admin-header{
-  position:sticky!important;top:0!important;z-index:9000!important;
-  width:100%!important;max-width:none!important;
-}
-</style>
-
-
 <style id="xili-admin-trip-form-and-headers-final-20261231-v2">
 /* Match registration summary header to the trip-management table header: same gradient, text and geometry. */
 html body.admin-body section#trips .trip-list-card .trip-admin-table thead th,
@@ -6476,5 +6468,77 @@ html body.admin-body section#registrations .registration-list-table-wrapper>tabl
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("xiliAddTripFallbackOverlay"))closeFallback();});
 })();
 </script>
+
+<style id="xili-registration-list-modal-v7">
+html body.admin-body.registration-list-modal-open{overflow:hidden!important}
+html body.admin-body .registration-list-modal-overlay{
+  position:fixed!important;inset:0!important;z-index:30000!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:18px!important;box-sizing:border-box!important;overflow:auto!important;
+  background:rgba(54,34,43,.48)!important;
+  -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;
+  overscroll-behavior:contain!important;
+}
+html body.admin-body .registration-list-modal-dialog{
+  display:flex!important;flex-direction:column!important;min-width:0!important;
+  width:min(1500px,calc(100vw - 36px))!important;max-width:1500px!important;
+  max-height:min(88dvh,920px)!important;min-height:220px!important;
+  margin:auto!important;padding:22px!important;box-sizing:border-box!important;overflow:hidden!important;
+  border:1px solid rgba(207,159,177,.75)!important;border-radius:22px!important;
+  background:#fffdfd!important;box-shadow:0 24px 70px rgba(46,25,35,.28)!important;
+}
+html body.admin-body .registration-list-modal-header{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;
+  flex:0 0 auto!important;margin:0 0 14px!important;padding:0 0 13px!important;
+  border-bottom:1px solid #efd9e1!important;background:#fffdfd!important;
+}
+html body.admin-body .registration-list-modal-heading{min-width:0!important}
+html body.admin-body .registration-list-modal-heading h2{margin:0!important;color:#98536d!important;font-size:23px!important;font-weight:900!important;letter-spacing:.04em!important}
+html body.admin-body .registration-list-modal-heading p{margin:4px 0 0!important;color:#806c76!important;font-size:14px!important;font-weight:700!important}
+html body.admin-body .registration-list-modal-close{
+  flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;
+  border:1px solid #e8cfda!important;border-radius:50%!important;background:#fff8fb!important;
+  color:#8e5269!important;font-size:28px!important;line-height:1!important;cursor:pointer!important;
+}
+html body.admin-body .registration-list-modal-body{
+  flex:1 1 auto!important;min-height:0!important;overflow:auto!important;
+  overscroll-behavior:contain!important;padding:2px 4px 10px 2px!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+html body.admin-body .registration-list-modal-table-wrap{width:100%!important;min-width:0!important;overflow-x:auto!important}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table{
+  width:100%!important;min-width:1120px!important;margin:0!important;
+  border-collapse:separate!important;border-spacing:0!important;
+}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table thead th{
+  position:sticky!important;top:0!important;z-index:4!important;
+  padding:12px 10px!important;background:#efb8cc!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
+  color:#784456!important;-webkit-text-fill-color:#784456!important;
+  font-size:14px!important;font-weight:850!important;line-height:1.25!important;white-space:nowrap!important;
+  border-bottom:1px solid #e7b2c3!important;
+}
+html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table tbody td{
+  padding:11px 9px!important;border-bottom:1px solid #f0e2e9!important;
+  color:#6e5962!important;font-size:13px!important;line-height:1.5!important;vertical-align:middle!important;
+  background:#fffdfd!important;
+}
+html body.admin-body .registration-list-modal-table-wrap .reg-field-pill{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){
+  html body.admin-body .registration-list-modal-overlay{padding:8px!important;align-items:stretch!important}
+  html body.admin-body .registration-list-modal-dialog{width:100%!important;max-width:none!important;max-height:calc(100dvh - 16px)!important;padding:14px!important;border-radius:16px!important}
+  html body.admin-body .registration-list-modal-heading h2{font-size:19px!important}
+  html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table{min-width:1040px!important}
+}
+</style>
+
+
+<style id="xili-admin-global-background-and-header-v8">
+/* 管理後台固定使用與前台相同的唯一背景檔，保留原圖比例及全螢幕寬度。 */
+html{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
+html body.admin-body{min-height:100vh!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
+html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important}
+html body.admin-body header.admin-header{position:static!important;top:auto!important;z-index:auto!important;background:transparent!important;box-shadow:none!important}
+</style>
+
 </body>
 </html>

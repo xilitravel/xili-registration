@@ -6,7 +6,7 @@
 
   <title>常見問題｜囍莉旅遊</title>
 
-  <link rel="stylesheet" href="style.css?v=20261231-fullwidth-bg-no-sticky-album-v5">
+  <link rel="stylesheet" href="style.css?v=20261231-global-v8">
 </head>
 
 <body class="home-page inner-page">
@@ -19,10 +19,10 @@
       <div class="actions">
         <!-- Official brand glyph artwork: Font Awesome Free Brands 6.7.2, CC BY 4.0 (fontawesome.com) -->
       <div class="social-links" aria-label="囍莉旅遊社群平台">
-  <a class="social-icon social-line" href="#" data-social-platform="line" aria-label="LINE" title="LINE"><img class="social-brand-mark" src="https://www.line.me/favicon-32x32.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></a>
-  <a class="social-icon social-facebook" href="#" data-social-platform="facebook" aria-label="Facebook" title="Facebook"><img class="social-brand-mark" src="https://www.facebook.com/favicon.ico" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></a>
-  <a class="social-icon social-instagram" href="#" data-social-platform="instagram" aria-label="Instagram" title="Instagram"><img class="social-brand-mark" src="https://static.cdninstagram.com/rsrc.php/yr/r/rzWiSjZRxk5.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></a>
-  <a class="social-icon social-threads" href="#" data-social-platform="threads" aria-label="Threads" title="Threads"><img class="social-brand-mark" src="https://threads.com/favicon.ico" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"></a>
+  <a class="social-icon social-line" href="#" data-social-platform="line" aria-label="LINE" title="LINE"><img class="social-brand-mark" src="https://www.line.me/favicon-32x32.png" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
+  <a class="social-icon social-facebook" href="#" data-social-platform="facebook" aria-label="Facebook" title="Facebook"><img class="social-brand-mark" src="https://www.facebook.com/favicon.ico" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
+  <a class="social-icon social-instagram" href="#" data-social-platform="instagram" aria-label="Instagram" title="Instagram"><img class="social-brand-mark" src="https://static.cdninstagram.com/rsrc.php/yr/r/rzWiSjZRxk5.webp" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
+  <a class="social-icon social-threads" href="#" data-social-platform="threads" aria-label="Threads" title="Threads"><img class="social-brand-mark" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Threads_2026_app_icon.svg" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('a').style.display='none'"></a>
 </div>
         <a class="action signup" href="registration.html" aria-label="立即報名">
           <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="21" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 3v8M22 3v8M5 13h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m11 21 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -534,7 +534,7 @@
 <style id="xili-front-background-full-image-v2">
 html body:not(.admin-body),html body.home-page,html body.inner-page {
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center top!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -557,7 +557,7 @@ html body:not(.admin-body).home-page,
 html body:not(.admin-body).inner-page,
 html body:not(.admin-body).registration-page{
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center center!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -572,7 +572,7 @@ html body:not(.admin-body).home-page main{
 </style>
 <style id="xili-global-single-background-v4">
 html{position:relative!important;background:transparent!important}
-html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-sakura-lake-bg.webp") center top/100% auto no-repeat!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center top/100% auto no-repeat!important}
 html body:not(.admin-body),html body.home-page,html body.inner-page{background:transparent!important;background-image:none!important;background-color:transparent!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 </style>
 <style id="xili-final-morning-bg-common-header-v6">
@@ -997,6 +997,123 @@ html body.album-page .xili-album-select-name{font-size:10px!important;line-heigh
 }
 @media(max-width:440px){
   html body.album-page .xili-album-media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
+
+
+<style id="xili-final-one-background-and-nonsticky-header-v7">
+/* 囍莉旅遊全站唯一背景：xili-morning-lake-bg.webp。依視窗寬度等比例顯示，不裁切、不拉伸、不平鋪。 */
+html{
+  position:relative!important;isolation:isolate!important;min-height:100%!important;
+  width:100%!important;max-width:100%!important;
+  background:#fff2f5!important;
+}
+html::before{
+  content:""!important;position:fixed!important;inset:0!important;
+  z-index:-1!important;pointer-events:none!important;
+  background-color:#fff2f5!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;
+  background-size:100vw auto!important;
+  background-repeat:no-repeat!important;
+}
+html body:not(.admin-body){
+  position:relative!important;min-height:100vh!important;width:100%!important;max-width:100%!important;
+  margin:0!important;background:transparent!important;background-color:transparent!important;
+  background-image:none!important;overflow-x:hidden!important;
+}
+html body.home-page .home-stage,
+html body.home-page .home-hero,
+html body.home-page main,
+html body.inner-page main{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+}
+/* 所有前台頁首都隨頁面正常捲動，不固定、不加整條底色色塊。 */
+html body:not(.admin-body) header.site-header{
+  position:relative!important;top:auto!important;z-index:20!important;
+  width:100%!important;max-width:none!important;margin:0!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;border:0!important;outline:0!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body:not(.admin-body) header.site-header::before,
+html body:not(.admin-body) header.site-header::after{content:none!important;display:none!important}
+/* 社群按鈕一致尺寸；圖檔本身保留平台原始品牌圖樣與底色。 */
+html body:not(.admin-body) header.site-header .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;width:auto!important;margin:0!important;padding:0!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .social-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  flex:0 0 36px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;border:0!important;border-radius:9px!important;
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+  line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
+  display:block!important;width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;
+  object-fit:contain!important;object-position:center!important;border:0!important;border-radius:9px!important;
+  background:transparent!important;box-shadow:none!important;
+}
+@media(max-width:760px){
+  html::before{background-size:100vw auto!important;background-position:center top!important}
+  html body:not(.admin-body) header.site-header .social-links{gap:6px!important}
+  html body:not(.admin-body) header.site-header .social-icon,
+  html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
+    width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;flex-basis:31px!important;
+  }
+}
+</style>
+
+
+<style id="xili-global-final-v8">
+/* 唯一指定背景：xili-morning-lake-bg.webp。全螢幕滿寬、保持原圖比例，不裁切、不拉伸。 */
+html{
+  min-height:100%!important;width:100%!important;max-width:100%!important;
+  background-color:#fff2f5!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-position:center top!important;background-size:100vw auto!important;
+  background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+/* 關閉歷史版本留下的多層偽元素背景，避免 cover 和滿寬規則互相打架。 */
+html::before,html::after,html body::before,html body::after{content:none!important;display:none!important}
+html body:not(.admin-body){
+  min-height:100vh!important;width:100%!important;max-width:100%!important;margin:0!important;
+  background:transparent!important;background-image:none!important;background-color:transparent!important;
+  overflow-x:hidden!important;
+}
+html body:not(.admin-body) header.site-header{
+  position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body:not(.admin-body) header.site-header::before,
+html body:not(.admin-body) header.site-header::after{content:none!important;display:none!important}
+/* 四個平台標誌只顯示圖檔本身，不額外畫底色或覆蓋品牌圖形。 */
+html body:not(.admin-body) header.site-header .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+  width:auto!important;margin:0!important;padding:0!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .social-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  flex:0 0 36px!important;margin:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:8px!important;background:transparent!important;
+  background-image:none!important;box-shadow:none!important;line-height:0!important;
+}
+html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
+  display:block!important;width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;
+  object-fit:contain!important;object-position:center!important;border:0!important;border-radius:8px!important;
+  background:transparent!important;box-shadow:none!important;filter:none!important;
+}
+@media(max-width:760px){
+  html{background-attachment:scroll!important;background-size:100vw auto!important}
+  html body:not(.admin-body) header.site-header .social-links{gap:6px!important}
+  html body:not(.admin-body) header.site-header .social-icon,
+  html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
+    width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;flex-basis:31px!important;
+  }
 }
 </style>
 

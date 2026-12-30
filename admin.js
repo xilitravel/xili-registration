@@ -2857,6 +2857,7 @@ function renderRegistrations() {
   syncRegistrationFilterOptions();
   const tbody = document.getElementById("registrationsTableBody");
   if (!tbody) return;
+  window.xiliRegistrationDetailsByGroup = new Map();
 
   // 一個行程只顯示一列摘要；旅客明細預設收合，按鈕點開才展開。
   const table = tbody.closest("table");
@@ -2976,61 +2977,76 @@ function renderRegistrations() {
         <td><span class="reg-field-pill reg-room-pill">${escapeHTML(item.room)}</span></td>
         <td class="registration-meal-cell"><span class="reg-field-pill reg-meal-pill">${escapeHTML(formatRegistrationMealText(item.meals || item.meal || "").replace(/\s*\n\s*/g, "；"))}</span></td>
       </tr>`).join("");
+    if (!window.xiliRegistrationDetailsByGroup) window.xiliRegistrationDetailsByGroup = new Map();
+    window.xiliRegistrationDetailsByGroup.set(id, {
+      name: group.name,
+      tableHtml: `<table class="registration-detail-table"><thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead><tbody>${details || '<tr><td colspan="9" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody></table>`
+    });
     return `
       <tr class="registration-trip-summary">
         <td><div class="registration-trip-main"><span class="registration-trip-name">${escapeHTML(group.name)}</span></div></td>
         <td><span class="registration-count-pill">${people} 人</span></td>
         <td><span class="registration-status-pill">${escapeHTML(paySummary)}</span></td>
-        <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-expand="${id}" aria-expanded="false">＋ 查看名單</button></div></td>
-      </tr>
-      <tr class="registration-detail-row" id="${id}" hidden>
-        <td colspan="4"><div class="registration-detail-wrap">
-          <div class="registration-detail-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.2 2.4-5 5.5-5s5.1 1.8 5.5 5"/><path d="M16 5.2a3 3 0 0 1 0 5.7M17 14c2.2.5 3.4 2.1 3.7 4.4"/></svg><strong>報名名單</strong><span class="registration-detail-trip-name">${escapeHTML(group.name)}</span></div>
-          <table class="registration-detail-table">
-            <thead><tr><th>姓名</th><th>出生年月日</th><th>身分證字號</th><th>電話</th><th>上車點1</th><th>上車點2</th><th>入鏡</th><th>房型</th><th>餐食</th></tr></thead>
-            <tbody>${details || '<tr><td colspan="9" class="empty-data">此行程尚無報名名單</td></tr>'}</tbody>
-          </table>
-        </div></td>
+        <td><div class="registration-group-actions"><button type="button" class="registration-expand-btn" data-reg-open="${id}" aria-haspopup="dialog" aria-controls="registrationListModal">＋ 查看名單</button></div></td>
       </tr>`;
   }).join("");
 }
 
-document.getElementById("registrationsTableBody")?.addEventListener("click", async event => {
-  const expand = event.target.closest("[data-reg-expand]");
-  if (expand) {
-    const row = document.getElementById(expand.dataset.regExpand);
-    if (row) {
-      const opening = row.hidden;
-      row.hidden = !opening;
-      const summaryRow = row.previousElementSibling;
-      if (summaryRow?.classList.contains("registration-trip-summary")) {
-        summaryRow.classList.toggle("is-expanded", opening);
-      }
-      expand.setAttribute("aria-expanded", String(opening));
-      expand.textContent = opening ? "－ 收合名單" : "＋ 查看名單";
-    }
+function closeRegistrationListModal() {
+  const overlay = document.getElementById("registrationListModal");
+  if (!overlay) return;
+  overlay.remove();
+  document.body.classList.remove("registration-list-modal-open");
+  const opener = window.__xiliRegistrationModalOpener;
+  window.__xiliRegistrationModalOpener = null;
+  if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+}
+
+function openRegistrationListModal(groupId, opener) {
+  const group = window.xiliRegistrationDetailsByGroup?.get(String(groupId));
+  if (!group) {
+    alert("目前找不到這個行程的報名名單，請先按「即時更新報名資料」。");
     return;
   }
-  const button = event.target.closest(".reveal-id-btn");
-  if (!button) return;
+  closeRegistrationListModal();
+  const overlay = document.createElement("div");
+  overlay.id = "registrationListModal";
+  overlay.className = "registration-list-modal-overlay";
+  overlay.setAttribute("role", "presentation");
+  overlay.innerHTML = `
+    <section class="registration-list-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="registrationListModalTitle" tabindex="-1">
+      <header class="registration-list-modal-header">
+        <div class="registration-list-modal-heading">
+          <h2 id="registrationListModalTitle">報名名單</h2>
+          <p>${escapeHTML(group.name)}</p>
+        </div>
+        <button type="button" class="registration-list-modal-close" data-reg-modal-close aria-label="關閉名單">×</button>
+      </header>
+      <div class="registration-list-modal-body">
+        <div class="registration-list-modal-table-wrap">${group.tableHtml}</div>
+      </div>
+    </section>`;
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay || event.target.closest("[data-reg-modal-close]")) closeRegistrationListModal();
+  });
+  document.body.appendChild(overlay);
+  document.body.classList.add("registration-list-modal-open");
+  window.__xiliRegistrationModalOpener = opener || null;
+  requestAnimationFrame(() => overlay.querySelector(".registration-list-modal-close")?.focus({ preventScroll: true }));
+}
+
+function toggleRegistrationIdReveal(button) {
   const span = button.closest("td")?.querySelector(".id-mask");
   if (!span) return;
-
-  // 已顯示時再次點擊，立即遮蔽；完整字號不留在 data-* 屬性。
   if (button.dataset.revealed === "true") {
     span.textContent = "＊";
     button.textContent = "查看";
     button.dataset.revealed = "false";
     return;
   }
-
   const registrationId = button.dataset.registrationId || "";
-  const record = registrationData.find(item =>
-    String(item.registrationId || "") === registrationId
-  );
+  const record = registrationData.find(item => String(item.registrationId || "") === registrationId);
   const fullId = String(record?.idNumber || "").trim();
-
-  // 名單載入時已取得資料；點擊只更新目前這一格，不再等待 Apps Script 網路請求。
   if (!fullId) {
     span.textContent = "";
     button.textContent = "查看";
@@ -3040,7 +3056,28 @@ document.getElementById("registrationsTableBody")?.addEventListener("click", asy
   span.textContent = fullId;
   button.textContent = "遮蔽";
   button.dataset.revealed = "true";
+}
+
+// 名單摘要按鈕開啟獨立彈出視窗；明細不再插入原本的報名表格。
+document.addEventListener("click", event => {
+  const openButton = event.target.closest("[data-reg-open]");
+  if (openButton) {
+    event.preventDefault();
+    openRegistrationListModal(openButton.dataset.regOpen, openButton);
+    return;
+  }
+  const revealButton = event.target.closest(".reveal-id-btn");
+  if (revealButton) {
+    event.preventDefault();
+    toggleRegistrationIdReveal(revealButton);
+    return;
+  }
+  if (event.target.id === "registrationListModal") closeRegistrationListModal();
 }, true);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && document.getElementById("registrationListModal")) closeRegistrationListModal();
+});
 
 // =====================================================
 // 繳費管理

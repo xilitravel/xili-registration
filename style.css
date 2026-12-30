@@ -1569,7 +1569,7 @@ html.xili-line-webview,html.xili-line-webview body,body.home-page{max-width:100%
 html,body{min-height:100%}
 body,body.home-page,body.inner-page{
   background-color:#faedf0!important;
-  background-image:linear-gradient(rgba(255,249,249,.30),rgba(255,249,249,.30)),url("xili-sakura-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,249,249,.30),rgba(255,249,249,.30)),url("xili-morning-lake-bg.webp")!important;
   background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
   background-attachment:fixed!important;
 }
@@ -1618,14 +1618,14 @@ body.home-page footer.home-footer,body.inner-page footer{background:rgba(116,54,
 /* ===== 囍莉旅遊｜全站指定櫻花湖畔背景（最終覆蓋） ===== */
 html{
   min-height:100%;
-  background:#faedf0 url("xili-sakura-lake-bg.webp") center top / cover fixed no-repeat!important;
+  background:#faedf0 url("xili-morning-lake-bg.webp") center top / cover fixed no-repeat!important;
 }
 html body,
 html body.home-page,
 html body.inner-page{
   min-height:100vh!important;
   background-color:rgba(255,246,247,.18)!important;
-  background-image:linear-gradient(rgba(255,247,248,.16),rgba(255,247,248,.16)),url("xili-sakura-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,247,248,.16),rgba(255,247,248,.16)),url("xili-morning-lake-bg.webp")!important;
   background-position:center top!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
@@ -1805,11 +1805,11 @@ html body.home-page .home-stage .hero-memory-card iframe{
 /* ===== 囍莉旅遊｜全站櫻花湖畔背景與首頁最後版面修正 ===== */
 html{
   min-height:100%;
-  background:#faedf0 url("xili-sakura-lake-bg.webp") center top / cover fixed no-repeat!important;
+  background:#faedf0 url("xili-morning-lake-bg.webp") center top / cover fixed no-repeat!important;
 }
 body{
   background-color:transparent!important;
-  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-sakura-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-morning-lake-bg.webp")!important;
   background-position:center top!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
@@ -1973,7 +1973,7 @@ html body.home-page .site-header{background:transparent!important;backdrop-filte
 
 /* 囍莉旅遊 2026-12-30：湖畔背景完整呈現，不再 cover 放大裁切 */
 html body:not(.admin-body){
-  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-sakura-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-morning-lake-bg.webp")!important;
   background-repeat:no-repeat!important;background-position:center top!important;
   background-size:100% 100vh!important;background-attachment:fixed!important;
   background-color:#fff1f3!important;
@@ -2200,7 +2200,7 @@ html body.home-page .home-stage{background-size:100% auto!important;background-p
 /* 囍莉旅遊｜前台完整背景：直接作用於真正的 body，不再指定不存在的 .home-stage。 */
 html body:not(.admin-body),html body.home-page,html body.inner-page{
  background-color:#fff1f4!important;
- background-image:url("xili-sakura-lake-bg.webp")!important;
+ background-image:url("xili-morning-lake-bg.webp")!important;
  background-position:center top!important;
  background-size:min(100vw,1672px) auto!important;
  background-repeat:no-repeat!important;
@@ -2221,7 +2221,7 @@ html body:not(.admin-body),
 html body.home-page,
 html body.inner-page {
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center top!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -2280,7 +2280,7 @@ html {
 }
 html body:not(.admin-body) {
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center center!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -2293,7 +2293,7 @@ html body:not(.admin-body).home-page,
 html body:not(.admin-body).inner-page,
 html body:not(.admin-body).registration-page{
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center center!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -2305,7 +2305,7 @@ html body:not(.admin-body).registration-page{
 html{background-color:#fff2f5!important;background-image:none!important}
 html body:not(.admin-body){
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center top!important;
   background-size:100% auto!important;
   background-repeat:no-repeat!important;
@@ -2328,7 +2328,7 @@ html::before {
   inset:0!important;
   z-index:-1!important;
   pointer-events:none!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-morning-lake-bg.webp")!important;
   background-position:center top!important;
   background-size:100% auto!important;
   background-repeat:no-repeat!important;
@@ -2669,3 +2669,10 @@ html body.album-page .xili-memory-heading{display:none!important}
 html body.album-page .xili-album-preview-media{width:min(100%,760px)!important;max-width:760px!important;max-height:428px!important;min-height:0!important}
 html body.album-page .xili-album-media-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;max-width:960px!important;margin:0 auto!important}
 @media(max-width:760px){html{background-attachment:scroll!important;background-size:100vw auto!important}}
+
+
+/* XILI: canonical global background final — one source file, full viewport width, preserve full image. */
+html{position:relative!important;isolation:isolate!important;min-height:100%!important;background:#fff2f5!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat!important}
+html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:hidden!important}
+html body:not(.admin-body) header.site-header{position:relative!important;top:auto!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
