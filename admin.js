@@ -2292,18 +2292,37 @@ async function persistSelectedTripBoardingPoints(nextPoints) {
   const result = await apiPost({ action: "saveTrip", token: adminToken, trip: updatedTrip });
   if (result?.success === false) throw new Error(result.message || "特殊上車點儲存失敗");
 
+  // 後端已確認 saveTrip 成功。立即更新本頁並加入樂觀同步佇列；
+  // GitHub Pages／CDN 的 trips.json 可能稍後才更新，不可立刻用舊 JSON 蓋掉新地點。
+  const savedTrip = { ...selected, ...(result?.trip || {}), ...updatedTrip, boardingPoints: points };
   const index = tripsData.findIndex(item => String(item.tripId || item.id || "") === tripId);
-  if (index >= 0) tripsData[index] = { ...tripsData[index], ...updatedTrip, ...(result.trip || {}) };
-  else tripsData.push({ ...updatedTrip, ...(result.trip || {}) });
-  // 先即時更新本頁，再從後台 API 回讀一次，避免新增／刪除後被舊快取覆蓋。
+  if (index >= 0) tripsData[index] = savedTrip;
+  else tripsData.push(savedTrip);
+
+  optimisticSavedTrips = optimisticSavedTrips.filter(item =>
+    String(item.trip?.tripId || item.trip?.id || "") !== tripId
+  );
+  optimisticSavedTrips.push({
+    trip: savedTrip,
+    expiresAt: Date.now() + 900000
+  });
+
+  // 固定停留在原行程的「單團特殊地點」頁籤，新增／編輯／刪除後馬上看到結果。
+  if (boardingScopeSelect) boardingScopeSelect.value = "special";
+  if (boardingTripSelect) boardingTripSelect.value = tripId;
   renderTrips();
+  updateDashboard();
+  populateTripFilters();
   renderBoardingTripOptions(true);
+  if (boardingTripSelect) boardingTripSelect.value = tripId;
+  updateBoardingScopeUI();
   renderBoardingLocations();
-  await loadTrips();
-  // 重新讀取行程與上車點資料，確保新增／編輯／刪除後列表不必手動重整。
-  await loadBoardingLocations();
-  renderBoardingTripOptions(true);
-  renderBoardingLocations();
+
+  // 背景確認公開 trips.json；loadTrips 會先套用 optimisticSavedTrips，
+  // 因此即使 Pages/CDN 暫時回傳舊版，也不會把剛儲存的特殊地點洗掉。
+  loadTrips().catch(error => {
+    console.warn("特殊上車地點已儲存；公開行程 JSON 正在等待同步：", error);
+  });
 }
 function editSharedBoardingLocation(idOrLocation) {
   const key = String(typeof idOrLocation === "object" ? (idOrLocation?.id || idOrLocation?.name || idOrLocation?.location || "") : (idOrLocation || "")).replace(/\s+/g, " ").trim();
