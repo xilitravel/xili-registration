@@ -2924,3 +2924,13 @@ html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-s
   html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}
   html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}
 }
+
+
+/* 社群官方識別圖示：四枚獨立連結，設定完成後清楚可點擊 */
+html body:not(.admin-body) header.site-header .header-top .social-icon{cursor:pointer!important;transition:transform .16s ease,filter .16s ease,opacity .16s ease!important;}
+html body:not(.admin-body) header.site-header .header-top .social-icon:hover{transform:translateY(-2px)!important;filter:brightness(1.05)!important;}
+html body:not(.admin-body) header.site-header .header-top .social-icon[aria-disabled="true"]{opacity:.62!important;cursor:not-allowed!important;}
+html body:not(.admin-body) header.site-header .header-top .social-icon[aria-disabled="false"]{opacity:1!important;cursor:pointer!important;}
+html body:not(.admin-body) header.site-header .header-top .social-icon:focus-visible{outline:3px solid #c65b7b!important;outline-offset:3px!important;}
+
+html body:not(.admin-body) header.site-header .header-top .social-icon{box-shadow:none!important}

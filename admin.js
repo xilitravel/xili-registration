@@ -1407,6 +1407,18 @@ const tripForm =
 const tripFormCard =
   document.getElementById("tripFormCard");
 
+// 行程編輯器固定為視窗，不佔用原列表文件流；長表單只在視窗內捲動。
+function openTripFormEditor() {
+  document.body.classList.add("trip-form-editor-active");
+  tripFormCard.classList.add("is-trip-form-open");
+  tripFormCard.style.display = "block";
+}
+
+function closeTripFormEditor() {
+  document.body.classList.remove("trip-form-editor-active");
+  tripFormCard.classList.remove("is-trip-form-open");
+  tripFormCard.style.display = "none";
+}
 
 document.getElementById("addTripBtn")
   .addEventListener("click", () => {
@@ -1433,13 +1445,7 @@ document.getElementById("addTripBtn")
     document.getElementById("tripFormTitle")
       .textContent = "新增行程";
 
-    tripFormCard.style.display = "block";
-
-    tripFormCard.scrollIntoView({
-
-      behavior: "smooth"
-
-    });
+    openTripFormEditor();
 
   });
 
@@ -1451,7 +1457,7 @@ document.getElementById("addTripBtn")
 function cancelTripEditing() {
   tripForm.reset();
   document.getElementById("tripId").value = "";
-  tripFormCard.style.display = "none";
+  closeTripFormEditor();
 }
 
 document.getElementById("cancelTripBtn")
@@ -1459,6 +1465,13 @@ document.getElementById("cancelTripBtn")
 
 document.getElementById("cancelTripTopBtn")
   ?.addEventListener("click", cancelTripEditing);
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && tripFormCard.classList.contains("is-trip-form-open")) {
+    const saving = tripForm.querySelector('button[type="submit"]')?.disabled;
+    if (!saving) cancelTripEditing();
+  }
+});
 
 
 // =====================================================
@@ -1614,7 +1627,7 @@ tripForm.addEventListener("submit", async event => {
   renderTrips();
   updateDashboard();
   populateTripFilters();
-  tripFormCard.style.display = "none";
+  closeTripFormEditor();
 
   const submitButton = tripForm.querySelector('button[type="submit"]');
   const originalButtonText = submitButton ? submitButton.textContent : "";
@@ -1702,7 +1715,7 @@ tripForm.addEventListener("submit", async event => {
     renderTrips();
     updateDashboard();
     populateTripFilters();
-    tripFormCard.style.display = "block";
+    openTripFormEditor();
     saveNotice.textContent = "同步失敗，已還原列表；表單內容仍保留，請再儲存一次。";
     alert("儲存／發布行程失敗：\n\n" + (error?.message || "未知錯誤"));
   } finally {
@@ -2019,14 +2032,7 @@ function editTrip(id) {
     .textContent = "修改行程";
 
 
-  tripFormCard.style.display = "block";
-
-
-  tripFormCard.scrollIntoView({
-
-    behavior: "smooth"
-
-  });
+  openTripFormEditor();
 
 }
 
@@ -3474,7 +3480,7 @@ function initializeAdminLock() {
 // 初始化
 // =====================================================
 
-tripFormCard.style.display = "none";
+closeTripFormEditor();
 
 // 登入前不載入任何後台資料
 initializeAdminLock();
