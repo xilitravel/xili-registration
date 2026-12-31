@@ -558,37 +558,18 @@ function renderSelectedTrip() {
 
     selectedTripContainer.innerHTML = `
         <div class="selected-trip-card">
-
-            
+            <div class="selected-trip-status-line">
+                <span class="selected-trip-status">${selectedTrip.status || "報名中"}</span>
+                <span class="selected-trip-count" aria-label="報名人數">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 4.4a3.5 3.5 0 0 1 0 6.8M17.5 15h.2a3.3 3.3 0 0 1 3.3 3.3V20"/></svg>
+                    ${selectedTrip.registeredPeople ?? 0} / ${selectedTrip.maxPeople || "不限"} 人
+                </span>
+            </div>
             <h3>🌸 ${selectedTrip.title}</h3>
-
-            <p>
-                📅 <strong>出團日期：</strong>
-                ${selectedTrip.dateText || "待設定"}
-            </p>
-
-            <p>
-                💰 <strong>團費：</strong>
-                ${selectedTrip.priceText || "待設定"}
-            </p>
-
-            <p>
-                👥 <strong>報名人數：</strong>
-                ${selectedTrip.registeredPeople || 0}
-                /
-                ${selectedTrip.maxPeople || "不限"}
-            </p>
-
-            <p>
-                ⏰ <strong>成團確定日：</strong>
-                ${selectedTrip.deadline || "待設定"}
-            </p>
-
-            <p>
-                📍 <strong>出發地：</strong>
-                ${selectedTrip.departure || "台南"}
-            </p>
-
+            <p><span class="selected-trip-meta-icon" aria-hidden="true">▦</span><strong>出團日期：</strong>${selectedTrip.dateText || "待設定"}</p>
+            <p><span class="selected-trip-meta-icon" aria-hidden="true">◇</span><strong>團費：</strong>${selectedTrip.priceText || "待設定"}</p>
+            <p><span class="selected-trip-meta-icon" aria-hidden="true">✓</span><strong>成團確定日：</strong>${selectedTrip.formationConfirmDate || selectedTrip.confirmationDate || selectedTrip.formationDate || selectedTrip.teamConfirmDate || selectedTrip.confirmDate || selectedTrip.confirmedDate || selectedTrip.deadline || "待設定"}</p>
+            <p><span class="selected-trip-meta-icon" aria-hidden="true">⌖</span><strong>出發地：</strong>${selectedTrip.departure || "台南"}</p>
         </div>
     `;
 

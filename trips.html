@@ -659,12 +659,12 @@
             ========================= -->
 
             <div class="trip-notice">
-                <h3>📢 報名前請注意</h3>
+                <h3><span class="trip-notice-mark" aria-hidden="true">✦</span> 報名前請注意</h3>
                 <ul>
                     <li>請確認出團日期及行程內容。</li>
                     <li>報名資料請務必填寫正確。</li>
-                    <li>報名完成後，請加入 LINE 聯絡阿冷確認報名資料。</li>
-                    <li>如有任何疑問，歡迎透過 LINE 聯絡阿冷。</li>
+                    <li>報名完成後，請加入 LINE 確認報名資料。</li>
+                    <li>如有任何疑問，歡迎透過 LINE 聯繫專人服務。</li>
                 </ul>
             </div>
 
@@ -804,6 +804,10 @@
             }
 
 
+            const registeredCount = trip.registeredPeople ?? 0;
+            const maxPeopleCount = trip.maxPeople || "不限";
+            const formationDate = trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.teamConfirmDate || trip.confirmDate || trip.confirmedDate || trip.deadline || "待設定";
+
             const card = document.createElement("div");
 
             card.className = "trip-card";
@@ -827,9 +831,13 @@
                 <div class="trip-content">
 
 
-                    <span class="trip-tag ${statusClass}">
-                        ${trip.status || "報名中"}
-                    </span>
+                    <div class="trip-status-line">
+                        <span class="trip-tag ${statusClass}">${trip.status || "報名中"}</span>
+                        <span class="trip-registration-count" aria-label="報名人數">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 4.4a3.5 3.5 0 0 1 0 6.8M17.5 15h.2a3.3 3.3 0 0 1 3.3 3.3V20"/></svg>
+                            <strong>${registeredCount} / ${maxPeopleCount} 人</strong>
+                        </span>
+                    </div>
 
 
                     <h3 class="trip-title">
@@ -841,32 +849,18 @@
 
 
                         <div class="trip-info-item">
-                            📅
-                            <strong>出團日期：</strong>
-                            ${trip.dateText || "待設定"}
+                            <span class="trip-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M7.5 13h3M7.5 16.5h6"/></svg></span>
+                            <strong>出團日期：</strong>${trip.dateText || "待設定"}
                         </div>
 
-
                         <div class="trip-info-item">
-                            💰
-                            <strong>團費：</strong>
-                            ${trip.priceText || "待設定"}
+                            <span class="trip-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 14h3M16 14h1"/><path d="M7 2.8v2.4M17 2.8v2.4"/></svg></span>
+                            <strong>團費：</strong>${trip.priceText || "待設定"}
                         </div>
 
-
                         <div class="trip-info-item">
-                            👥
-                            <strong>報名人數：</strong>
-                            ${trip.registeredPeople || 0}
-                            /
-                            ${trip.maxPeople || "不限"}
-                        </div>
-
-
-                        <div class="trip-info-item">
-                            ⏰
-                            <strong>成團確定日：</strong>
-                            ${trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.teamConfirmDate || trip.confirmDate || trip.confirmedDate || trip.deadline || "待設定"}
+                            <span class="trip-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="17" rx="2.5"/><path d="M7.5 2.8v3M16.5 2.8v3M3.5 9h17M8 13h3M8 16.5h7"/><path d="m15 15 1.8 1.8L20.5 13"/></svg></span>
+                            <strong>成團確定日：</strong>${formationDate}
                         </div>
 
 
@@ -2676,5 +2670,18 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 @media(max-width:620px){html body:not(.admin-body) header.site-header .header-top .actions{width:176px!important;max-width:176px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-links{gap:5px!important;min-height:36px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-icon,html body:not(.admin-body) header.site-header .header-top .actions .social-brand-mark{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important;}html body:not(.admin-body) header.site-header .header-top .actions>.action.signup{min-height:38px!important;height:38px!important;flex-basis:38px!important;}}
 </style>
 
+
+<style id="xili-trip-status-count-icons-v28">
+.trip-status-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important;margin:0 0 1px!important}
+.trip-status-line .trip-tag{margin:0!important}
+.trip-registration-count{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:29px!important;padding:4px 11px!important;border:1px solid #d9e8df!important;border-radius:999px!important;background:#f0f8f2!important;color:#527d63!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important}
+.trip-registration-count svg{display:block!important;width:16px!important;height:16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.trip-registration-count strong{color:inherit!important;font-weight:800!important}
+.trip-info-item{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:5px!important}
+.trip-info-symbol{display:inline-grid!important;place-items:center!important;flex:0 0 21px!important;width:21px!important;height:21px!important;margin-right:1px!important;color:#b47b91!important}
+.trip-info-symbol svg{display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.trip-notice-mark{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:5px;border-radius:8px;background:#f8e4eb;color:#b55d7c;font-size:15px}
+@media(max-width:720px){.trip-status-line{gap:7px!important}.trip-registration-count{font-size:12px!important}.trip-info-item{font-size:14px!important}}
+</style>
 </body>
 </html>

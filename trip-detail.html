@@ -966,11 +966,13 @@
 
                         <!-- 報名狀態 -->
 
-                        <span class="trip-tag ${statusClass}">
-
-                            ${trip.status || "報名中"}
-
-                        </span>
+                        <div class="detail-status-line">
+                            <span class="trip-tag ${statusClass}">${trip.status || "報名中"}</span>
+                            <span class="trip-registration-count" aria-label="報名人數">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 4.4a3.5 3.5 0 0 1 0 6.8M17.5 15h.2a3.3 3.3 0 0 1 3.3 3.3V20"/></svg>
+                                <strong>${trip.registeredPeople ?? 0} / ${trip.maxPeople || "不限"} 人</strong>
+                            </span>
+                        </div>
 
 
                         <!-- 行程名稱 -->
@@ -988,72 +990,28 @@
 
 
                             <div class="info-item">
-
-                                📅
-
-                                <strong>出團日期：</strong>
-
-                                ${trip.dateText || "待設定"}
-
+                                <span class="detail-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M7.5 13h3M7.5 16.5h6"/></svg></span>
+                                <strong>出團日期：</strong>${trip.dateText || "待設定"}
                             </div>
 
-
                             <div class="info-item">
-
-                                💰
-
-                                <strong>團費：</strong>
-
-                                ${trip.priceText || "待設定"}
-
+                                <span class="detail-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 14h3M16 14h1M7 2.8v2.4M17 2.8v2.4"/></svg></span>
+                                <strong>團費：</strong>${trip.priceText || "待設定"}
                             </div>
 
-
                             <div class="info-item">
-
-                                👥
-
-                                <strong>報名人數：</strong>
-
-                                ${trip.registeredPeople || 0}
-
-                                /
-
-                                ${trip.maxPeople || "不限"}
-
+                                <span class="detail-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="17" rx="2.5"/><path d="M7.5 2.8v3M16.5 2.8v3M3.5 9h17M8 13h3M8 16.5h7"/><path d="m15 15 1.8 1.8L20.5 13"/></svg></span>
+                                <strong>成團確定日：</strong>${trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.teamConfirmDate || trip.confirmDate || trip.confirmedDate || trip.deadline || "待設定"}
                             </div>
 
-
                             <div class="info-item">
-
-                                ⏰
-
-                                <strong>成團確定日：</strong>
-
-                                ${trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.teamConfirmDate || trip.confirmDate || trip.confirmedDate || trip.deadline || "待設定"}
-
+                                <span class="detail-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                                <strong>出發地：</strong>${trip.departure || "台南"}
                             </div>
 
-
                             <div class="info-item">
-
-                                📍
-
-                                <strong>出發地：</strong>
-
-                                ${trip.departure || "台南"}
-
-                            </div>
-
-
-                            <div class="info-item">
-
-                                🚌
-
-                                <strong>行程類型：</strong>
-
-                                ${trip.type || "旅遊行程"}
-
+                                <span class="detail-info-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17h18l-1.6-8.5a2 2 0 0 0-2-1.5H6.6a2 2 0 0 0-2 1.5L3 17Z"/><path d="M5 17v2M19 17v2M6 12h12M8 7l1-3h6l1 3"/><circle cx="7" cy="17" r="1"/><circle cx="17" cy="17" r="1"/></svg></span>
+                                <strong>行程類型：</strong>${trip.type || "旅遊行程"}
                             </div>
 
 
@@ -2614,5 +2572,17 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 @media(max-width:620px){html body:not(.admin-body) header.site-header .header-top .actions{width:176px!important;max-width:176px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-links{gap:5px!important;min-height:36px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-icon,html body:not(.admin-body) header.site-header .header-top .actions .social-brand-mark{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important;}html body:not(.admin-body) header.site-header .header-top .actions>.action.signup{min-height:38px!important;height:38px!important;flex-basis:38px!important;}}
 </style>
 
+
+<style id="xili-trip-detail-status-count-icons-v28">
+.detail-status-line{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 14px}
+.detail-status-line .trip-tag{margin:0!important}
+.trip-registration-count{display:inline-flex;align-items:center;gap:6px;min-height:29px;padding:4px 11px;border:1px solid #d9e8df;border-radius:999px;background:#f0f8f2;color:#527d63;font-size:13px;line-height:1.2;white-space:nowrap}
+.trip-registration-count svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.trip-registration-count strong{color:inherit;font-weight:800}
+.detail-info .info-item{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.detail-info-symbol{display:inline-grid;place-items:center;flex:0 0 22px;width:22px;height:22px;color:#b47b91}
+.detail-info-symbol svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:680px){.detail-status-line{gap:7px}.trip-registration-count{font-size:12px}.detail-info .info-item{font-size:14px}}
+</style>
 </body>
 </html>
