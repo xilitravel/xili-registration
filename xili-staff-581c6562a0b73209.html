@@ -1799,6 +1799,26 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
           </div>
         </div>
 
+        <div class="admin-card xili-extra-content-card" id="xiliFaqSettings">
+          <h3>常見問題管理</h3>
+          <p class="home-photo-help">新增的問題會依分類加入前台「常見問題」頁面；原本固定的問題會保留。答案可分段輸入，空白行會自動分段。</p>
+          <div id="siteFaqEditor" class="site-faq-editor" aria-live="polite"><span>載入常見問題設定中…</span></div>
+          <div class="home-photo-actions">
+            <button type="button" class="admin-btn admin-btn-light" id="addSiteFaqItemBtn">＋ 新增常見問題</button>
+          </div>
+        </div>
+
+        <div class="admin-card xili-extra-content-card" id="xiliBoardingContentSettings">
+          <h3>前台上車地點說明管理</h3>
+          <p class="home-photo-help">這裡可新增上車地點頁面的補充說明，例如集合原則、特殊接駁方式或注意事項。以「# 」作為段落標題、「- 」作為項目符號，空白行會分段。</p>
+          <label for="siteBoardingTitle">補充區塊標題</label>
+          <input id="siteBoardingTitle" type="text" maxlength="100" placeholder="例：其他上車與集合說明">
+          <label for="siteBoardingSubtitle">補充說明</label>
+          <input id="siteBoardingSubtitle" type="text" maxlength="240" placeholder="例：各團實際上車安排請以行程公告為準。">
+          <label for="siteBoardingBody">新增內容</label>
+          <textarea id="siteBoardingBody" rows="8" maxlength="12000" placeholder="# 特殊接駁說明&#10;輸入補充說明……&#10;&#10;# 集合提醒&#10;- 請依出發前公告的時間抵達。&#10;- 如有異動，以最新通知為準。"></textarea>
+        </div>
+
         <div class="admin-card home-photo-settings-card">
           <h3>旅遊相簿管理</h3>
           <p class="home-photo-help">先以相簿封面瀏覽；點進相簿後再管理照片與影片。相簿、照片及影片數量不限。</p>
@@ -1849,7 +1869,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20270101-settings-v41"></script>
+  <script src="admin.js?v=20270101-settings-v43"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -6375,5 +6395,6 @@ html body.admin-body section#registrations .registration-list-table-wrapper .reg
 </style>
 
 <script src="image-anti-drag.js?v=20270101-v42"></script>
+<style id="xili-admin-settings-v43-loader">@import url("admin-settings-v43.css?v=20270101-v43");</style>
 </body>
 </html>

@@ -164,10 +164,12 @@
       selectedAlbumId = list[0].id;
       selectedPreviewUrl = "";
     }
-    grid.innerHTML = list.map(album => {
+    grid.innerHTML = list.map((album, albumIndex) => {
       const counts = albumCounts(album);
+      const coverLoading = albumIndex < 6 ? "eager" : "lazy";
+      const coverPriority = albumIndex < 3 ? "high" : "auto";
       const cover = album.cover
-        ? `<img src="${esc(album.cover)}" alt="${esc(album.name)}" loading="lazy" draggable="false">`
+        ? `<img src="${esc(album.cover)}" alt="${esc(album.name)}" loading="${coverLoading}" fetchpriority="${coverPriority}" decoding="async" draggable="false">`
         : '<span class="xili-album-cover-fallback">✿</span>';
       return `<button type="button" class="xili-album-card ${album.id === selectedAlbumId ? "is-active" : ""}" data-open-album="${esc(album.id)}">
         <span class="xili-album-cover">${cover}<span class="xili-album-cover-count">${counts.photos} 張照片 · ${counts.videos} 部影片</span></span>
@@ -209,7 +211,7 @@
   function previewMarkup(item) {
     if (!item) return '<div class="xili-album-preview-empty">請從下方選擇照片或影片預覽。</div>';
     if (isVideo(item)) return `<div class="xili-album-preview-video">${videoEmbed(item)}</div>`;
-    return `<img class="xili-album-preview-image" src="${esc(item.url)}" alt="${esc(item.name)}" draggable="false">`;
+    return `<img class="xili-album-preview-image" src="${esc(item.url)}" alt="${esc(item.name)}" decoding="async" fetchpriority="high" draggable="false">`;
   }
 
   function renderAlbumDetail() {
@@ -246,12 +248,14 @@
         <button type="button" data-album-tab="videos" class="${activeTab === "videos" ? "is-active" : ""}" role="tab" aria-selected="${activeTab === "videos"}">${videoIcon}<span>旅遊影片</span><b>${counts.videos}</b></button>
       </div>
       <div class="xili-album-media-grid ${activeTab === "videos" ? "is-video-grid" : "is-photo-grid"}" id="xiliAlbumMediaGrid">
-        ${visibleItems.length ? visibleItems.map(item => {
+        ${visibleItems.length ? visibleItems.map((item, itemIndex) => {
           const active = item.url === selectedPreviewUrl;
+          const thumbLoading = itemIndex < 8 ? "eager" : "lazy";
           const poster = videoPoster(item);
+          const thumbPriority = itemIndex < 3 ? "high" : "auto";
           const thumb = isVideo(item)
-            ? (poster ? `<img src="${esc(poster)}" alt="" loading="lazy" draggable="false">` : '<span class="xili-album-video-thumb-fallback">▶</span>')
-            : `<img src="${esc(item.url)}" alt="${esc(item.name)}" loading="lazy" draggable="false">`;
+            ? (poster ? `<img src="${esc(poster)}" alt="" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">` : '<span class="xili-album-video-thumb-fallback">▶</span>')
+            : `<img src="${esc(item.url)}" alt="${esc(item.name)}" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">`;
           return `<button type="button" class="xili-album-select-tile ${active ? "is-active" : ""}" data-preview-url="${esc(item.url)}" aria-pressed="${active}">
             <span class="xili-album-select-thumb">${thumb}${isVideo(item) ? '<span class="xili-album-play-mark">▶</span>' : ""}</span>
             <span class="xili-album-select-name">${esc(item.name)}</span>

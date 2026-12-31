@@ -3333,11 +3333,36 @@ const DEFAULT_SITE_CONTENT_FOR_FORM = {
 - 活動截止日隔天會拉【臨時活動群】。
 - 活動前兩天會發布當天資訊，如上車點及時間。
 - 活動結束後可自行退出【臨時活動群】。`
-  }
+  },
+  faq:[],
+  boarding:{title:"補充上車地點說明",subtitle:"各團集合安排請以行程公告為準。",body:""}
 };
+let siteFaqItems = [];
+const SITE_FAQ_CATEGORIES = [
+  ["signup", "報名相關"], ["payment", "繳費相關"], ["seating", "座位安排"],
+  ["boarding", "上車地點"], ["trip", "行程與出團"], ["cancel", "取消與退費"]
+];
+function renderSiteFaqEditor() {
+  const root = document.getElementById("siteFaqEditor");
+  if (!root) return;
+  if (!siteFaqItems.length) {
+    root.innerHTML = '<div class="site-faq-empty">目前沒有新增問題。按「新增常見問題」即可建立第一筆。</div>';
+    return;
+  }
+  root.innerHTML = siteFaqItems.map((item, index) => `
+    <article class="site-faq-row" data-site-faq-row="${index}">
+      <div class="site-faq-row-head"><strong>新增問題 ${index + 1}</strong><button type="button" class="site-faq-delete" data-site-faq-delete="${index}">刪除</button></div>
+      <div class="site-faq-fields">
+        <label>分類<select data-site-faq-category="${index}">${SITE_FAQ_CATEGORIES.map(([value,label]) => `<option value="${value}" ${item.category===value?"selected":""}>${label}</option>`).join("")}</select></label>
+        <label class="site-faq-question">問題<input type="text" maxlength="240" data-site-faq-question="${index}" value="${escapeHTML(item.question||"")}" placeholder="輸入旅客常見問題"></label>
+        <label class="site-faq-answer">答案<textarea rows="3" maxlength="5000" data-site-faq-answer="${index}" placeholder="輸入答案，可用空白行分段">${escapeHTML(item.answer||"")}</textarea></label>
+      </div>
+    </article>`).join("");
+}
 function fillSiteContentForm(data) {
   const about = data && data.about ? data.about : {};
   const notice = data && data.notice ? data.notice : {};
+  const boarding = data && data.boarding ? data.boarding : {};
   const set = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ""; };
   set("siteAboutTitle", about.title);
   set("siteAboutSubtitle", about.subtitle);
@@ -3345,7 +3370,44 @@ function fillSiteContentForm(data) {
   set("siteNoticeTitle", notice.title);
   set("siteNoticeSubtitle", notice.subtitle);
   set("siteNoticeBody", notice.body);
+  set("siteBoardingTitle", boarding.title);
+  set("siteBoardingSubtitle", boarding.subtitle);
+  set("siteBoardingBody", boarding.body);
+  siteFaqItems = Array.isArray(data && data.faq) ? data.faq.map((item,index)=>({
+    id:String(item.id || `faq-${index+1}`),
+    category:String(item.category || "signup"),
+    question:String(item.question || ""),
+    answer:String(item.answer || ""),
+    order:Number(item.order || index+1)
+  })) : [];
+  renderSiteFaqEditor();
 }
+document.getElementById("addSiteFaqItemBtn")?.addEventListener("click", () => {
+  siteFaqItems.push({id:"faq-" + Date.now() + "-" + Math.random().toString(36).slice(2,6), category:"signup", question:"", answer:"", order:siteFaqItems.length+1});
+  renderSiteFaqEditor();
+  const last = document.querySelector('#siteFaqEditor [data-site-faq-question]:last-of-type');
+  last?.focus();
+});
+document.getElementById("siteFaqEditor")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-site-faq-delete]");
+  if (!button) return;
+  siteFaqItems.splice(Number(button.dataset.siteFaqDelete), 1);
+  renderSiteFaqEditor();
+});
+document.getElementById("siteFaqEditor")?.addEventListener("input", event => {
+  const target = event.target;
+  const index = Number(target.dataset.siteFaqQuestion ?? target.dataset.siteFaqAnswer ?? target.dataset.siteFaqCategory);
+  if (!Number.isInteger(index) || !siteFaqItems[index]) return;
+  if (target.matches("[data-site-faq-question]")) siteFaqItems[index].question = target.value;
+  if (target.matches("[data-site-faq-answer]")) siteFaqItems[index].answer = target.value;
+  if (target.matches("[data-site-faq-category]")) siteFaqItems[index].category = target.value;
+});
+document.getElementById("siteFaqEditor")?.addEventListener("change", event => {
+  const target = event.target;
+  if (!target.matches("[data-site-faq-category]")) return;
+  const index = Number(target.dataset.siteFaqCategory);
+  if (siteFaqItems[index]) siteFaqItems[index].category = target.value;
+});
 async function loadSiteContentForm() {
   const status = document.getElementById("siteContentStatus");
   try {
@@ -3377,6 +3439,12 @@ document.getElementById("saveSiteContentBtn")?.addEventListener("click", async e
         title:document.getElementById("siteNoticeTitle")?.value || "",
         subtitle:document.getElementById("siteNoticeSubtitle")?.value || "",
         body:document.getElementById("siteNoticeBody")?.value || ""
+      },
+      faq:siteFaqItems.map((item,index)=>({id:item.id,category:item.category,question:item.question,answer:item.answer,order:index+1})),
+      boarding:{
+        title:document.getElementById("siteBoardingTitle")?.value || "",
+        subtitle:document.getElementById("siteBoardingSubtitle")?.value || "",
+        body:document.getElementById("siteBoardingBody")?.value || ""
       }
     };
     const saved = await apiPost(payload);

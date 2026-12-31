@@ -1,0 +1,17 @@
+
+/* v43｜FAQ 與上車頁補充內容編輯器 */
+.xili-extra-content-card{margin-top:16px!important}
+.xili-extra-content-card>label{display:block;margin:14px 0 6px;color:#765060;font-weight:800}
+.xili-extra-content-card>input,.xili-extra-content-card>textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #e7cfd8;border-radius:12px;background:#fffdfd;padding:11px 13px;color:#684a58;font:inherit;line-height:1.65}
+.xili-extra-content-card>textarea{resize:vertical;min-height:140px}
+.site-faq-editor{display:grid;gap:12px;margin-top:14px}
+.site-faq-empty{padding:18px;border:1px dashed #dfc2ce;border-radius:14px;background:#fffafd;color:#987b87;text-align:center}
+.site-faq-row{padding:14px;border:1px solid #ead4dd;border-radius:16px;background:linear-gradient(145deg,#fffdfd,#fff8fa)}
+.site-faq-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#83536a}
+.site-faq-delete{border:1px solid #e7c6d1;border-radius:999px;padding:6px 12px;background:#fff;color:#a04462;font-weight:800;cursor:pointer}
+.site-faq-fields{display:grid;grid-template-columns:180px minmax(0,1fr);gap:10px 12px}
+.site-faq-fields label{display:flex;flex-direction:column;gap:5px;color:#80616f;font-size:13px;font-weight:800;min-width:0}
+.site-faq-fields label.site-faq-answer{grid-column:1/-1}
+.site-faq-fields input,.site-faq-fields select,.site-faq-fields textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #e7d1d9;border-radius:10px;padding:9px 11px;background:#fff;color:#644956;font:inherit;font-weight:500}
+.site-faq-fields textarea{resize:vertical;line-height:1.7}
+@media(max-width:650px){.site-faq-fields{grid-template-columns:1fr}.site-faq-fields label.site-faq-answer{grid-column:1}}
