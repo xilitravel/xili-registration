@@ -1,0 +1,13 @@
+{
+  "version": "v23",
+  "scope": "homepage hero only",
+  "preserved_header": true,
+  "changed_files": [
+    "index.html"
+  ],
+  "included_files": [
+    "index.html",
+    "更新說明_v23.txt"
+  ],
+  "notes": "Existing index-media.js remains responsible for dynamic homepage media."
+}

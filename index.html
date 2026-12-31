@@ -2200,6 +2200,335 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 @media(max-width:620px){html body:not(.admin-body) header.site-header .header-top .actions{width:176px!important;max-width:176px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-links{gap:5px!important;min-height:36px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-icon,html body:not(.admin-body) header.site-header .header-top .actions .social-brand-mark{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important;}html body:not(.admin-body) header.site-header .header-top .actions>.action.signup{min-height:38px!important;height:38px!important;flex-basis:38px!important;}}
 </style>
 
-<script src="index-media.js?v=20261231-xili-v22" defer></script>
+
+<style id="xili-v23-homepage-precision-redesign">
+/* XILI v23 — 精準還原選定示意圖。只作用於首頁主視覺，不碰 header / logo / nav / social / signup。 */
+html body.home-page .home-hero.xili-homepage-redesign{
+  display:block!important; width:100%!important; min-height:0!important; height:auto!important;
+  margin:0!important; padding:clamp(6px,.65vw,12px) clamp(26px,3.15vw,58px) 18px!important;
+  background:transparent!important; background-image:none!important; border:0!important;
+  box-shadow:none!important; overflow:visible!important; box-sizing:border-box!important;
+}
+html body.home-page .home-hero.xili-homepage-redesign .hero-layout{
+  position:relative!important; z-index:1!important; display:grid!important;
+  grid-template-columns:minmax(0,.435fr) minmax(0,.565fr)!important;
+  align-items:center!important; gap:clamp(14px,1.55vw,30px)!important;
+  width:100%!important; max-width:1740px!important; margin:0 auto!important; padding:0!important;
+  box-sizing:border-box!important;
+}
+html body.home-page .home-hero.xili-homepage-redesign .hero-copy{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  justify-content:center!important; min-width:0!important; width:100%!important; max-width:760px!important;
+  margin:0!important; padding:5px 0 0!important; text-align:left!important;
+  background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important;
+}
+html body.home-page .hero-travel-slogan{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:0!important;
+  width:100%!important; max-width:760px!important; margin:0 0 5px!important; padding:0!important;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif!important;
+  text-align:left!important; text-shadow:0 1px 2px rgba(255,255,255,.55)!important;
+}
+html body.home-page .hero-slogan-main{
+  display:block!important; width:100%!important; margin:0!important; color:#49383c!important;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif!important;
+  font-size:clamp(35px,3.1vw,61px)!important; font-weight:900!important; font-style:italic!important;
+  letter-spacing:.012em!important; line-height:1.18!important; white-space:normal!important;
+  text-align:left!important;
+}
+html body.home-page .hero-slogan-second{
+  align-self:flex-start!important; margin:0 0 0 clamp(34px,3.2vw,64px)!important;
+  color:#88727b!important; white-space:nowrap!important;
+}
+html body.home-page .hero-slogan-main em{
+  display:inline-block!important; position:relative!important; color:#c34d70!important;
+  font-family:inherit!important; font-style:italic!important; font-weight:950!important;
+  text-decoration:none!important; padding:0 .02em .12em!important;
+}
+html body.home-page .hero-slogan-main em::after{
+  content:""!important; position:absolute!important; left:0!important; right:-2%!important; bottom:0!important;
+  height:8px!important; border-bottom:4px solid #bd4a6b!important; border-radius:0 0 65% 42%!important;
+  transform:rotate(-2.4deg)!important;
+}
+html body.home-page .hero-slogan-ribbon{
+  position:relative!important; display:flex!important; align-items:center!important; justify-content:center!important;
+  width:min(100%,690px)!important; min-height:55px!important; margin:11px 0 8px!important;
+  padding:8px clamp(40px,4vw,68px)!important; box-sizing:border-box!important;
+  border-radius:8px 13px 9px 13px!important;
+  background:linear-gradient(90deg,#789a7e 0%,#87a58b 46%,#718f75 100%)!important;
+  color:#fff!important; box-shadow:0 4px 12px rgba(66,91,68,.18)!important;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif!important;
+  font-size:clamp(17px,1.45vw,26px)!important; font-weight:900!important; letter-spacing:.075em!important;
+  line-height:1.35!important; text-align:center!important;
+}
+html body.home-page .hero-slogan-ribbon span{color:#fff!important;white-space:nowrap!important;}
+html body.home-page .hero-slogan-ribbon::before,html body.home-page .hero-slogan-ribbon::after{
+  content:"✿"!important; position:absolute!important; top:50%!important; transform:translateY(-50%)!important;
+  color:rgba(255,255,255,.98)!important; font-size:19px!important; line-height:1!important;
+  text-shadow:0 0 6px rgba(255,255,255,.9)!important;
+}
+html body.home-page .hero-slogan-ribbon::before{left:-9px!important;}
+html body.home-page .hero-slogan-ribbon::after{right:-9px!important;}
+html body.home-page .ribbon-leaf{
+  position:absolute!important; top:50%!important; width:52px!important; height:36px!important;
+  transform:translateY(-50%)!important; fill:none!important; stroke:#809d56!important;
+  stroke-width:2.8!important; stroke-linecap:round!important; stroke-linejoin:round!important;
+}
+html body.home-page .ribbon-leaf-left{left:-34px!important;}
+html body.home-page .ribbon-leaf-right{right:-34px!important;}
+html body.home-page .hero-slogan-note{
+  position:relative!important; display:block!important; width:min(100%,620px)!important;
+  margin:4px auto 0 0!important; padding:0 68px 0 0!important; box-sizing:border-box!important;
+  color:#826e75!important; font-family:"Noto Serif TC","Songti TC","PMingLiU",serif!important;
+  font-size:clamp(17px,1.38vw,24px)!important; font-weight:720!important; line-height:1.52!important;
+  letter-spacing:.045em!important; text-align:center!important; text-shadow:0 1px 2px rgba(255,255,255,.72)!important;
+}
+html body.home-page .hero-slogan-note svg{
+  position:absolute!important; right:4px!important; bottom:0!important; width:56px!important; height:56px!important;
+  fill:none!important; stroke:#b78943!important; stroke-width:2.1!important;
+  stroke-linecap:round!important; stroke-linejoin:round!important;
+}
+html body.home-page .hero-cta{
+  display:flex!important; align-items:center!important; justify-content:center!important; gap:13px!important;
+  width:min(94%,570px)!important; min-height:70px!important; margin:18px auto 11px!important; padding:12px 24px!important;
+  box-sizing:border-box!important; border:3px solid rgba(255,255,255,.98)!important; border-radius:999px!important;
+  outline:1px solid rgba(177,126,91,.72)!important;
+  background:linear-gradient(105deg,#d34f7c 0%,#bd3263 55%,#a91d51 100%)!important;
+  color:#fff!important; font-size:clamp(19px,1.52vw,26px)!important; font-weight:900!important;
+  letter-spacing:.07em!important; text-decoration:none!important;
+  box-shadow:0 6px 16px rgba(124,48,75,.22)!important;
+}
+html body.home-page .hero-cta svg{width:26px!important;height:26px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;}
+html body.home-page .hero-service-list{
+  display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:8px!important;
+  width:100%!important; margin:13px 0 0!important; padding:0!important;
+}
+html body.home-page .hero-service-list>div{
+  display:grid!important; grid-template-columns:25px minmax(0,1fr)!important; align-content:center!important;
+  align-items:center!important; column-gap:6px!important; min-height:76px!important; padding:9px 8px!important;
+  box-sizing:border-box!important; background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,247,245,.9))!important;
+  border:1px solid rgba(205,177,162,.75)!important; border-radius:17px!important;
+  box-shadow:0 3px 10px rgba(110,75,84,.10),inset 0 0 0 3px rgba(255,255,255,.62)!important;
+}
+html body.home-page .hero-service-list .service-icon{grid-row:1/3!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#b18b5d!important;}
+html body.home-page .hero-service-list .service-icon svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;}
+html body.home-page .hero-service-list strong{display:block!important;color:#70545d!important;font-size:clamp(11px,.95vw,16px)!important;font-weight:850!important;line-height:1.3!important;white-space:nowrap!important;}
+html body.home-page .hero-service-list small{display:block!important;color:#9b8388!important;font-size:clamp(8px,.7vw,11px)!important;line-height:1.35!important;white-space:nowrap!important;}
+html body.home-page .hero-bottom-note{
+  margin:10px 0 0!important; text-align:center!important; color:#806b72!important;
+  font-family:"Noto Serif TC","Songti TC","PMingLiU",serif!important;
+  font-size:clamp(14px,1.12vw,20px)!important; line-height:1.5!important; font-weight:750!important;
+}
+html body.home-page .hero-bottom-note>div{display:flex!important;justify-content:center!important;align-items:center!important;gap:22px!important;}
+html body.home-page .hero-bottom-note i{font-style:normal!important;color:#bca7a8!important;font-weight:400!important;}
+
+/* Collage canvas: fixed six-slot composition, matching the chosen reference. */
+html body.home-page .hero-collage-link{
+  position:relative!important; display:block!important; width:100%!important; max-width:none!important; min-width:0!important;
+  margin:0!important; padding:0!important; background:transparent!important; border:0!important;
+  box-shadow:none!important; text-decoration:none!important; line-height:0!important; overflow:visible!important;
+}
+html body.home-page .hero-collage-link::after{
+  content:""!important; position:absolute!important; z-index:0!important; left:31%!important; right:1%!important; bottom:1.4%!important;
+  height:7%!important; border-bottom:8px solid transparent!important;
+  border-image:linear-gradient(90deg,rgba(190,137,55,0),#e9c57c 18%,#fff0c9 46%,#be893e 74%,rgba(190,137,55,0)) 1!important;
+  border-radius:50%!important; transform:rotate(-2deg)!important; filter:drop-shadow(0 3px 2px rgba(137,93,50,.18))!important;
+}
+html body.home-page .hero-memory-stage{
+  position:relative!important; z-index:1!important; display:block!important; width:100%!important; max-width:none!important;
+  min-width:0!important; min-height:0!important; height:auto!important; aspect-ratio:1.78 / 1!important;
+  margin:0!important; padding:0!important; overflow:visible!important; box-sizing:border-box!important;
+}
+/* travel ticket and circular postmark behind the photographs */
+html body.home-page .hero-memory-stage::before{
+  content:"TRAVEL TICKET  ✈"!important; position:absolute!important; z-index:0!important;
+  left:17%!important; top:1.2%!important; width:22%!important; height:8%!important;
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  color:#805f43!important; font-family:Georgia,serif!important; font-size:clamp(8px,.7vw,12px)!important;
+  font-weight:800!important; letter-spacing:.12em!important;
+  background:linear-gradient(110deg,#f3dfb8,#fff5d9 52%,#e7c98c)!important;
+  border:1px solid #c9a36b!important; box-shadow:0 3px 8px rgba(86,57,39,.16)!important;
+  transform:rotate(-5deg)!important;
+}
+html body.home-page .hero-memory-stage::after{
+  content:"XILI  •  TRAVEL"!important; position:absolute!important; z-index:0!important;
+  right:23%!important; top:1%!important; width:8.8%!important; aspect-ratio:1!important;
+  display:flex!important; align-items:center!important; justify-content:center!important; text-align:center!important;
+  color:#946d67!important; font-family:Georgia,serif!important; font-size:clamp(6px,.48vw,9px)!important;
+  font-weight:800!important; letter-spacing:.08em!important; line-height:1.25!important;
+  border:3px double rgba(161,117,107,.78)!important; border-radius:50%!important;
+  outline:1px dashed rgba(161,117,107,.72)!important; outline-offset:4px!important;
+  background:rgba(255,246,240,.34)!important; transform:rotate(8deg)!important;
+}
+html body.home-page .hero-memory-card{
+  position:absolute!important; display:block!important; box-sizing:border-box!important;
+  min-width:0!important; min-height:0!important; max-width:none!important; max-height:none!important;
+  margin:0!important; overflow:visible!important; cursor:pointer!important;
+  transition:transform .22s ease,filter .22s ease!important;
+}
+html body.home-page .hero-memory-card:hover{filter:drop-shadow(0 12px 12px rgba(100,59,68,.19))!important;z-index:9!important;}
+html body.home-page .hero-memory-card img,
+html body.home-page .hero-memory-card video,
+html body.home-page .hero-memory-card iframe,
+html body.home-page .hero-memory-card .hero-memory-player{
+  display:block!important; position:relative!important; z-index:1!important;
+  width:100%!important; height:100%!important; max-width:none!important; max-height:none!important;
+  min-height:0!important; aspect-ratio:auto!important; object-fit:cover!important;
+  background:#f6e9e8!important; border:0!important;
+}
+html body.home-page .hero-memory-card figcaption{display:none!important;}
+
+/* 1 — Polaroid photo with a brass binder clip and ticket shadow. */
+html body.home-page .hero-memory-card:nth-child(1){
+  left:3.5%!important; top:10%!important; width:29%!important; height:39%!important; z-index:3!important;
+  padding:10px 10px 26px!important; background:linear-gradient(145deg,#fff 0%,#fff 75%,#f8eee3 100%)!important;
+  border:1px solid rgba(192,157,125,.62)!important; border-radius:3px!important;
+  box-shadow:0 8px 17px rgba(65,45,42,.22),0 0 0 3px rgba(255,255,255,.85)!important;
+  transform:rotate(-3.1deg) translateY(4px)!important;
+}
+html body.home-page .hero-memory-card:nth-child(1) img,html body.home-page .hero-memory-card:nth-child(1) video{border-radius:2px!important;}
+html body.home-page .hero-memory-card:nth-child(1)::before{
+  content:""!important; position:absolute!important; z-index:3!important; top:-19px!important; left:42%!important;
+  width:34px!important; height:31px!important; border:4px solid #bd893f!important; border-bottom:0!important;
+  border-radius:16px 16px 2px 2px!important; background:linear-gradient(90deg,transparent 0 22%,rgba(255,255,255,.5) 24% 34%,transparent 36%)!important;
+  filter:drop-shadow(0 2px 2px rgba(79,47,24,.25))!important; transform:rotate(-7deg)!important;
+}
+html body.home-page .hero-memory-card:nth-child(1)::after{
+  content:""!important; position:absolute!important; z-index:2!important; left:-4px!important; right:-4px!important; bottom:-5px!important;
+  height:17px!important; background:linear-gradient(#fff,#f6eee9)!important; box-shadow:0 3px 6px rgba(65,45,42,.10)!important;
+}
+
+/* 2 — Tall gold arched frame. */
+html body.home-page .hero-memory-card:nth-child(2){
+  left:31.4%!important; top:2.4%!important; width:36%!important; height:49%!important; z-index:4!important;
+  padding:8px!important; border:5px solid #d7a74f!important;
+  border-radius:49% 49% 3% 3% / 39% 39% 3% 3%!important;
+  background:linear-gradient(135deg,#f5dfaa 0%,#fff9e7 34%,#c28e3f 70%,#f8e6bd 100%)!important;
+  box-shadow:0 0 0 3px rgba(255,255,255,.96),0 0 0 5px rgba(175,125,59,.36),0 10px 20px rgba(77,51,44,.20),inset 0 0 0 2px rgba(255,255,255,.72)!important;
+  transform:translateY(-5px)!important;
+}
+html body.home-page .hero-memory-card:nth-child(2) img,html body.home-page .hero-memory-card:nth-child(2) video{
+  border-radius:47% 47% 2% 2% / 38% 38% 2% 2%!important;
+}
+
+/* 3 — Perforated postage-stamp paper with a folded corner. */
+html body.home-page .hero-memory-card:nth-child(3){
+  left:70.2%!important; top:10%!important; width:27.2%!important; height:40%!important; z-index:3!important;
+  padding:10px!important; background:#fffdf8!important; border:7px solid #fff!important;
+  border-radius:11px!important; outline:2px dashed rgba(188,143,122,.78)!important; outline-offset:-4px!important;
+  box-shadow:0 7px 18px rgba(73,48,43,.18),inset 0 0 0 1px #e9d2bd!important;
+  transform:rotate(1.5deg) translateY(6px)!important;
+}
+html body.home-page .hero-memory-card:nth-child(3)::before{
+  content:""!important; position:absolute!important; z-index:4!important; right:-1px!important; top:-1px!important;
+  width:45px!important; height:45px!important;
+  background:linear-gradient(135deg,#fff 0 47%,#e6d1ad 49%,#fff0d0 100%)!important;
+  clip-path:polygon(0 0,100% 0,100% 100%)!important; filter:drop-shadow(-2px 3px 2px rgba(70,49,36,.15))!important;
+}
+html body.home-page .hero-memory-card:nth-child(3) img,html body.home-page .hero-memory-card:nth-child(3) video{border-radius:5px!important;}
+
+/* 4 — Scalloped blossom plate. */
+html body.home-page .hero-memory-card:nth-child(4){
+  left:8.5%!important; top:53.5%!important; width:29.5%!important; height:42%!important; z-index:5!important;
+  padding:12px!important; border:0!important;
+  background:linear-gradient(145deg,#fff8e9 0%,#e9cf9c 46%,#fff9ea 72%,#c89a55 100%)!important;
+  clip-path:polygon(50% 0%,57% 4%,64% 1%,70% 7%,79% 8%,82% 16%,91% 21%,90% 30%,98% 39%,95% 48%,100% 57%,94% 65%,92% 75%,82% 79%,77% 88%,67% 88%,59% 98%,50% 94%,41% 100%,33% 91%,23% 91%,18% 82%,8% 76%,10% 66%,1% 57%,5% 48%,0% 39%,9% 30%,9% 20%,19% 16%,23% 7%,34% 8%,42% 2%)!important;
+  filter:drop-shadow(0 8px 7px rgba(80,49,44,.22))!important;
+  transform:rotate(-1.5deg)!important;
+}
+html body.home-page .hero-memory-card:nth-child(4) img,html body.home-page .hero-memory-card:nth-child(4) video{
+  clip-path:polygon(50% 0%,57% 4%,64% 1%,70% 7%,79% 8%,82% 16%,91% 21%,90% 30%,98% 39%,95% 48%,100% 57%,94% 65%,92% 75%,82% 79%,77% 88%,67% 88%,59% 98%,50% 94%,41% 100%,33% 91%,23% 91%,18% 82%,8% 76%,10% 66%,1% 57%,5% 48%,0% 39%,9% 30%,9% 20%,19% 16%,23% 7%,34% 8%,42% 2%)!important;
+}
+
+/* 5 — Hexagonal beach frame with layered champagne-gold edges. */
+html body.home-page .hero-memory-card:nth-child(5){
+  left:38.5%!important; top:57%!important; width:32%!important; height:36.5%!important; z-index:4!important;
+  padding:10px!important; border:0!important; border-radius:0!important;
+  background:linear-gradient(135deg,#fff2d0 0%,#c99a4b 24%,#fff7df 48%,#b98537 78%,#f5dfab 100%)!important;
+  clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%)!important;
+  filter:drop-shadow(0 8px 6px rgba(83,50,43,.20))!important; transform:rotate(-1.2deg)!important;
+}
+html body.home-page .hero-memory-card:nth-child(5) img,html body.home-page .hero-memory-card:nth-child(5) video{
+  clip-path:polygon(9% 0,91% 0,99% 50%,91% 100%,9% 100%,1% 50%)!important; border-radius:0!important;
+}
+
+/* 6 — Framed travel poster with cream mat, caption and hanging tag. */
+html body.home-page .hero-memory-card:nth-child(6){
+  left:71.5%!important; top:53%!important; width:26.5%!important; height:43%!important; z-index:5!important;
+  display:grid!important; grid-template-rows:minmax(0,1fr) 22px!important; gap:5px!important;
+  padding:8px 8px 6px!important; background:linear-gradient(145deg,#fffdf7,#f8eddc)!important;
+  border:2px solid #cda262!important; border-radius:5px!important;
+  box-shadow:0 7px 18px rgba(72,46,42,.2),inset 0 0 0 3px rgba(255,255,255,.85)!important;
+  transform:rotate(1.5deg)!important;
+}
+html body.home-page .hero-memory-card:nth-child(6) img,html body.home-page .hero-memory-card:nth-child(6) video{
+  width:100%!important; height:100%!important; border:0!important; border-radius:3px!important;
+}
+html body.home-page .hero-memory-card:nth-child(6) figcaption{
+  display:block!important; min-height:0!important; padding:2px 3px 0!important; overflow:hidden!important;
+  color:#885f58!important; font-family:"Noto Serif TC","PMingLiU",serif!important;
+  font-size:clamp(8px,.58vw,11px)!important; font-weight:850!important; letter-spacing:.13em!important;
+  line-height:1.3!important; text-align:center!important; white-space:nowrap!important; text-overflow:ellipsis!important;
+}
+html body.home-page .hero-memory-card:nth-child(6)::before{
+  content:"台東"!important; position:absolute!important; z-index:4!important; right:-20px!important; top:-14px!important;
+  display:flex!important; align-items:center!important; justify-content:center!important; width:46px!important; height:34px!important;
+  color:#825c34!important; font-family:"Noto Serif TC",serif!important; font-size:12px!important; font-weight:900!important;
+  background:linear-gradient(135deg,#fff4d4,#dcb66e)!important; border:1px solid #b88a45!important;
+  clip-path:polygon(12% 0,100% 0,88% 100%,0 82%)!important; transform:rotate(12deg)!important;
+}
+html body.home-page .hero-memory-card:nth-child(6)::after{
+  content:""!important; position:absolute!important; z-index:3!important; right:-24px!important; top:-5px!important;
+  width:35px!important; height:35px!important; border:3px solid #c18d3f!important; border-left-color:transparent!important;
+  border-bottom-color:transparent!important; border-radius:50%!important; transform:rotate(35deg)!important;
+}
+html body.home-page .hero-memory-card.is-video::after{
+  content:"▶"!important; position:absolute!important; z-index:7!important; left:50%!important; top:48%!important;
+  transform:translate(-50%,-50%)!important; display:flex!important; align-items:center!important; justify-content:center!important;
+  width:49px!important; height:49px!important; border:2px solid rgba(255,255,255,.96)!important; border-radius:50%!important;
+  background:rgba(178,42,86,.84)!important; color:#fff!important; font-size:20px!important; line-height:1!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.22)!important;
+}
+html body.home-page .hero-memory-card.is-placeholder{
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  color:#b68a94!important; font-family:"Noto Serif TC","PMingLiU",serif!important;
+  font-size:14px!important; text-align:center!important; background:linear-gradient(135deg,#fff9f8,#f8e4e7)!important;
+}
+html body.home-page .hero-memory-card.is-unavailable{background:linear-gradient(135deg,#fff9f8,#f8e4e7)!important;}
+
+@media(max-width:1200px) and (min-width:901px){
+  html body.home-page .home-hero.xili-homepage-redesign .hero-layout{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr)!important;gap:12px!important;}
+  html body.home-page .hero-memory-stage{aspect-ratio:1.62/1!important;}
+  html body.home-page .hero-slogan-main{font-size:clamp(31px,3.2vw,43px)!important;}
+  html body.home-page .hero-service-list{gap:5px!important;}
+  html body.home-page .hero-service-list>div{grid-template-columns:21px minmax(0,1fr)!important;padding:7px 5px!important;}
+}
+@media(max-width:900px){
+  html body.home-page .home-hero.xili-homepage-redesign{padding:10px 18px 24px!important;}
+  html body.home-page .home-hero.xili-homepage-redesign .hero-layout{grid-template-columns:1fr!important;gap:18px!important;}
+  html body.home-page .home-hero.xili-homepage-redesign .hero-copy{max-width:760px!important;margin:0 auto!important;}
+  html body.home-page .hero-memory-stage{width:100%!important;aspect-ratio:1.72/1!important;max-width:980px!important;margin:0 auto!important;}
+}
+@media(max-width:620px){
+  html body.home-page .home-hero.xili-homepage-redesign{padding:8px 12px 22px!important;}
+  html body.home-page .hero-slogan-main{font-size:clamp(29px,7.2vw,42px)!important;}
+  html body.home-page .hero-slogan-second{margin-left:18px!important;}
+  html body.home-page .hero-slogan-ribbon{min-height:45px!important;padding:6px 34px!important;font-size:16px!important;}
+  html body.home-page .ribbon-leaf{width:30px!important;height:24px!important;}
+  html body.home-page .ribbon-leaf-left{left:-17px!important;}
+  html body.home-page .ribbon-leaf-right{right:-17px!important;}
+  html body.home-page .hero-slogan-note{font-size:15px!important;padding-right:54px!important;}
+  html body.home-page .hero-slogan-note svg{width:40px!important;height:40px!important;}
+  html body.home-page .hero-cta{width:95%!important;min-height:54px!important;font-size:17px!important;margin:12px auto 10px!important;}
+  html body.home-page .hero-service-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  html body.home-page .hero-service-list>div{min-height:64px!important;}
+  html body.home-page .hero-memory-stage{display:grid!important;position:relative!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;aspect-ratio:auto!important;min-height:0!important;gap:12px!important;padding:12px 0 20px!important;}
+  html body.home-page .hero-memory-stage::before,html body.home-page .hero-memory-stage::after,html body.home-page .hero-collage-link::after{display:none!important;}
+  html body.home-page .hero-memory-card:nth-child(n){position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:150px!important;aspect-ratio:1.18/1!important;transform:none!important;clip-path:none!important;}
+  html body.home-page .hero-memory-card:nth-child(2){border-radius:42% 42% 4% 4% / 34% 34% 4% 4%!important;}
+  html body.home-page .hero-memory-card:nth-child(6){display:grid!important;grid-template-rows:minmax(0,1fr) 20px!important;}
+}
+</style>
+
+<script src="index-media.js?v=20261231-xili-v23" defer></script>
 </body>
 </html>
