@@ -1,0 +1,13 @@
+{
+  "version": "v25",
+  "scope": "homepage-right-photo-video-collage-only",
+  "files": [
+    "index.html",
+    "index-media.js",
+    "更新說明_v25.txt"
+  ],
+  "header_html_unchanged": true,
+  "left_hero_copy_unchanged": true,
+  "media_source": "existing Apps Script homePhotos endpoint",
+  "inline_video_playback": true
+}
