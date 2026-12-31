@@ -100,9 +100,9 @@
     root.classList.toggle("has-multiple-social", items.length > 4);
   }
   function addStyles() {
-    if (document.getElementById("xili-social-qr-style-v42")) return;
+    if (document.getElementById("xili-social-qr-style-v44")) return;
     const style = document.createElement("style");
-    style.id = "xili-social-qr-style-v42";
+    style.id = "xili-social-qr-style-v44";
     style.textContent = `
       .xili-social-qr-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(54,31,42,.52)}
       .xili-social-qr-dialog{position:relative;width:min(420px,92vw);max-height:90vh;overflow:auto;box-sizing:border-box;padding:28px 24px 24px;border:1px solid #e7cbd5;border-radius:24px;background:#fffafb;box-shadow:0 20px 60px rgba(53,28,41,.28);text-align:center;color:#694957}
@@ -111,8 +111,8 @@
       .xili-social-qr-image{display:block;width:min(280px,100%);max-height:58vh;object-fit:contain;margin:0 auto;padding:8px;border:1px solid #eddce3;border-radius:14px;background:#fff}
       .xili-social-qr-hint{margin:12px 0;color:#8d7780;font-size:13px}
       .xili-social-qr-open-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:12px;padding:8px 22px;border-radius:999px;background:linear-gradient(120deg,#c54e73,#9e3155);color:#fff;text-decoration:none;font-weight:800}
-      .social-links.has-multiple-social{flex-wrap:wrap!important;max-width:220px!important;max-height:76px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin!important;justify-content:center!important}
-      .social-links.has-multiple-social .social-icon{flex:0 0 30px!important}
+      .social-links.has-multiple-social{flex-wrap:wrap!important;max-width:100%!important;max-height:none!important;overflow:visible!important;scrollbar-width:none!important;justify-content:center!important;align-content:center!important}
+      .social-links.has-multiple-social .social-icon{flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
 
       /* V42：官方白色品牌圖形必須搭配品牌底色，不能白圖放透明底。 */
       html body:not(.admin-body) header.site-header .header-top .actions .social-icon.social-line{background:#06C755!important;background-color:#06C755!important;background-image:none!important;border:1px solid rgba(0,0,0,.04)!important;border-radius:9px!important;box-shadow:0 2px 6px rgba(42,84,57,.16)!important;}

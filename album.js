@@ -28,6 +28,7 @@
     let match = path.match(/^([^/]+)\/([^/]+)\/(?:blob|raw)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
     if (url.hostname.toLowerCase() === "github.com" && match) {
       const [, owner, repo, branch, assetPath] = match;
+      add(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${encodePath(assetPath)}`);
       add(`https://${owner}.github.io/${repo}/${encodePath(assetPath)}`);
       add(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${encodePath(assetPath)}`);
       add(original);
@@ -37,6 +38,7 @@
     if (url.hostname.toLowerCase() === "api.github.com" && match) {
       const [, owner, repo, assetPath] = match;
       const branch = url.searchParams.get("ref") || "main";
+      add(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${encodePath(assetPath)}`);
       add(`https://${owner}.github.io/${repo}/${encodePath(assetPath)}`);
       add(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${encodePath(assetPath)}`);
       add(original);
@@ -45,6 +47,7 @@
     match = path.match(/^([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
     if (url.hostname.toLowerCase() === "raw.githubusercontent.com" && match) {
       const [, owner, repo, branch, assetPath] = match;
+      add(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@${branch}/${encodePath(assetPath)}`);
       add(`https://${owner}.github.io/${repo}/${encodePath(assetPath)}`);
       add(original);
       return results;
@@ -54,6 +57,7 @@
       const segments = path.split("/");
       if (segments.length >= 3) {
         const owner = match[1], repo = segments.shift(), assetPath = segments.join("/");
+        add(`https://cdn.jsdelivr.net/gh/${owner}/${repo}@main/${encodePath(assetPath)}`);
         add(original);
         add(`https://raw.githubusercontent.com/${owner}/${repo}/main/${encodePath(assetPath)}`);
         return results;
@@ -110,6 +114,7 @@
     items.forEach((raw, index) => {
       const item = {
         ...raw,
+        sourceUrl: String(raw.url || raw.fileUrl || "").trim(),
         url: normalizedUrl(raw.url || raw.fileUrl),
         name: String(raw.name || raw.alt || `旅途回憶 ${index + 1}`).trim(),
         albumName: String(raw.albumName || raw.album || raw.tripName || "未分類回憶").trim() || "未分類回憶"
@@ -166,10 +171,10 @@
     }
     grid.innerHTML = list.map((album, albumIndex) => {
       const counts = albumCounts(album);
-      const coverLoading = albumIndex < 6 ? "eager" : "lazy";
-      const coverPriority = albumIndex < 3 ? "high" : "auto";
+      const coverLoading = albumIndex < 4 ? "eager" : "lazy";
+      const coverPriority = albumIndex < 2 ? "high" : "auto";
       const cover = album.cover
-        ? `<img src="${esc(album.cover)}" alt="${esc(album.name)}" loading="${coverLoading}" fetchpriority="${coverPriority}" decoding="async" draggable="false">`
+        ? `<img src="${esc(album.cover)}" data-source-url="${esc(album.items.find(item => item.url === album.cover)?.sourceUrl || album.cover)}" alt="${esc(album.name)}" loading="${coverLoading}" fetchpriority="${coverPriority}" decoding="async" draggable="false">`
         : '<span class="xili-album-cover-fallback">✿</span>';
       return `<button type="button" class="xili-album-card ${album.id === selectedAlbumId ? "is-active" : ""}" data-open-album="${esc(album.id)}">
         <span class="xili-album-cover">${cover}<span class="xili-album-cover-count">${counts.photos} 張照片 · ${counts.videos} 部影片</span></span>
@@ -189,7 +194,7 @@
       });
     });
     grid.querySelectorAll(".xili-album-cover img").forEach(img => {
-      bindImageFallback(img, img.getAttribute("src"), () => {
+      bindImageFallback(img, img.dataset.sourceUrl || img.getAttribute("src"), () => {
         const cover = img.closest(".xili-album-cover");
         if (cover) cover.innerHTML = '<span class="xili-album-cover-fallback">✿</span>';
       });
@@ -211,7 +216,7 @@
   function previewMarkup(item) {
     if (!item) return '<div class="xili-album-preview-empty">請從下方選擇照片或影片預覽。</div>';
     if (isVideo(item)) return `<div class="xili-album-preview-video">${videoEmbed(item)}</div>`;
-    return `<img class="xili-album-preview-image" src="${esc(item.url)}" alt="${esc(item.name)}" decoding="async" fetchpriority="high" draggable="false">`;
+    return `<img class="xili-album-preview-image" src="${esc(item.url)}" data-source-url="${esc(item.sourceUrl || item.url)}" alt="${esc(item.name)}" decoding="async" fetchpriority="high" draggable="false">`;
   }
 
   function renderAlbumDetail() {
@@ -250,12 +255,12 @@
       <div class="xili-album-media-grid ${activeTab === "videos" ? "is-video-grid" : "is-photo-grid"}" id="xiliAlbumMediaGrid">
         ${visibleItems.length ? visibleItems.map((item, itemIndex) => {
           const active = item.url === selectedPreviewUrl;
-          const thumbLoading = itemIndex < 8 ? "eager" : "lazy";
+          const thumbLoading = itemIndex < 4 ? "eager" : "lazy";
           const poster = videoPoster(item);
-          const thumbPriority = itemIndex < 3 ? "high" : "auto";
+          const thumbPriority = itemIndex < 2 ? "high" : "auto";
           const thumb = isVideo(item)
             ? (poster ? `<img src="${esc(poster)}" alt="" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">` : '<span class="xili-album-video-thumb-fallback">▶</span>')
-            : `<img src="${esc(item.url)}" alt="${esc(item.name)}" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">`;
+            : `<img src="${esc(item.url)}" data-source-url="${esc(item.sourceUrl || item.url)}" alt="${esc(item.name)}" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">`;
           return `<button type="button" class="xili-album-select-tile ${active ? "is-active" : ""}" data-preview-url="${esc(item.url)}" aria-pressed="${active}">
             <span class="xili-album-select-thumb">${thumb}${isVideo(item) ? '<span class="xili-album-play-mark">▶</span>' : ""}</span>
             <span class="xili-album-select-name">${esc(item.name)}</span>
@@ -279,13 +284,13 @@
 
     const previewImage = root.querySelector(".xili-album-preview-image");
     if (previewImage) {
-      bindImageFallback(previewImage, previewImage.getAttribute("src"), () => {
+      bindImageFallback(previewImage, previewImage.dataset.sourceUrl || previewImage.getAttribute("src"), () => {
         const stage = root.querySelector(".xili-album-preview-media");
         if (stage) stage.innerHTML = '<div class="xili-album-preview-empty">這張照片目前無法載入，請檢查圖片網址。</div>';
       });
     }
     root.querySelectorAll(".xili-album-select-thumb img").forEach(img => {
-      bindImageFallback(img, img.getAttribute("src"), () => {
+      bindImageFallback(img, img.dataset.sourceUrl || img.getAttribute("src"), () => {
         const thumb = img.closest(".xili-album-select-thumb");
         if (thumb) thumb.innerHTML = '<span class="xili-album-video-thumb-fallback">✿</span>';
       });
