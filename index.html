@@ -2519,7 +2519,7 @@ html body.home-page .hero-memory-card.is-unavailable{background:linear-gradient(
 }
 </style>
 
-<script src="index-media.js?v=20261231-xili-v34-media-url-repair" defer></script>
+<script src="index-media.js?v=20261231-xili-v35-reference-collage" defer></script>
 <style id="xili-v25-right-collage-reference">
 /* v25｜首頁右半部照片／影片拼貼：依「傾斜金夾與圖書館照片」參考圖重整。 */
 @media (min-width:1201px){
@@ -3264,6 +3264,84 @@ html body.home-page .hero-memory-card.is-placeholder .hero-memory-frame{opacity:
 html body.home-page .hero-memory-card.is-unavailable .hero-memory-media{display:none!important;}
 </style>
 
+
+<style id="xili-v35-reference-collage">
+/* v35：依 2026-12-31 使用者提供的首頁參考圖，恢復寬幅、六張不規則拼貼。 */
+@media (min-width:1201px){
+  html body.home-page .home-hero.xili-homepage-redesign .hero-layout{
+    grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
+    gap:clamp(16px,1.7vw,30px)!important;
+    width:calc(100% - 8px)!important;max-width:1760px!important;
+    align-items:center!important;
+  }
+  html body.home-page .home-hero.xili-homepage-redesign .hero-copy{
+    max-width:690px!important;z-index:3!important;
+  }
+  html body.home-page .hero-collage-link{
+    width:116%!important;max-width:1170px!important;
+    margin-left:-13.5%!important;margin-right:0!important;
+    position:relative!important;z-index:1!important;
+  }
+  html body.home-page .hero-memory-stage{
+    width:100%!important;aspect-ratio:1.90/1!important;
+    overflow:visible!important;
+  }
+  html body.home-page .hero-memory-card-1{
+    left:.5%!important;top:8%!important;width:35%!important;height:48%!important;
+    transform:rotate(-3.8deg)!important;
+    --photo-left:17.1%;--photo-top:19.3%;--photo-width:63.6%;--photo-height:59.5%;
+  }
+  html body.home-page .hero-memory-card-2{
+    left:32%!important;top:4%!important;width:36%!important;height:43%!important;
+    transform:rotate(.5deg)!important;
+    --photo-left:7.2%;--photo-top:12.5%;--photo-width:85.1%;--photo-height:77.8%;
+  }
+  html body.home-page .hero-memory-card-3{
+    left:68%!important;top:14%!important;width:31%!important;height:38%!important;
+    transform:rotate(1.1deg)!important;
+    --photo-left:11.8%;--photo-top:17.6%;--photo-width:76.4%;--photo-height:68%;
+  }
+  html body.home-page .hero-memory-card-4{
+    left:7%!important;top:55%!important;width:29%!important;height:39%!important;
+    transform:rotate(-1.2deg)!important;
+    --photo-left:8.3%;--photo-top:12.5%;--photo-width:82.8%;--photo-height:76.2%;
+  }
+  html body.home-page .hero-memory-card-5{
+    left:36%!important;top:55%!important;width:30%!important;height:41%!important;
+    transform:rotate(-2.5deg)!important;
+    --photo-left:16.9%;--photo-top:8.8%;--photo-width:64.5%;--photo-height:68.2%;
+    --photo-clip:none;
+  }
+  html body.home-page .hero-memory-card-6{
+    left:68%!important;top:55%!important;width:31%!important;height:40%!important;
+    transform:rotate(1deg)!important;
+    --photo-left:12.2%;--photo-top:17%;--photo-width:75.7%;--photo-height:67.4%;
+  }
+}
+@media (min-width:901px) and (max-width:1200px){
+  html body.home-page .home-hero.xili-homepage-redesign .hero-layout{
+    grid-template-columns:minmax(0,40fr) minmax(0,60fr)!important;
+    gap:12px!important;width:calc(100% - 24px)!important;
+  }
+  html body.home-page .hero-copy{max-width:100%!important;z-index:3!important;}
+  html body.home-page .hero-collage-link{
+    width:116%!important;max-width:none!important;margin-left:-12%!important;
+    position:relative!important;z-index:1!important;
+  }
+  html body.home-page .hero-memory-stage{aspect-ratio:1.76/1!important;}
+  html body.home-page .hero-memory-card-1{left:.5%!important;top:8%!important;width:35%!important;height:48%!important;}
+  html body.home-page .hero-memory-card-2{left:32%!important;top:4%!important;width:36%!important;height:43%!important;}
+  html body.home-page .hero-memory-card-3{left:68%!important;top:14%!important;width:31%!important;height:38%!important;}
+  html body.home-page .hero-memory-card-4{left:7%!important;top:55%!important;width:29%!important;height:39%!important;}
+  html body.home-page .hero-memory-card-5{left:36%!important;top:55%!important;width:30%!important;height:41%!important;}
+  html body.home-page .hero-memory-card-6{left:68%!important;top:55%!important;width:31%!important;height:40%!important;}
+}
+@media (min-width:621px) and (max-width:900px){
+  html body.home-page .hero-memory-stage{aspect-ratio:1.68/1!important;}
+  html body.home-page .hero-collage-link{width:100%!important;margin:0 auto!important;}
+}
+
+</style>
 </body>
 </html>
 
