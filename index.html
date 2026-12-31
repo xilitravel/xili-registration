@@ -3342,6 +3342,98 @@ html body.home-page .hero-memory-card.is-unavailable .hero-memory-media{display:
 }
 
 </style>
+
+
+<style id="xili-v36-use-only-supplied-frame-art">
+/* v36：六格只使用使用者提供的完整相框素材；移除舊版 CSS 額外畫出的第二層框。 */
+html body.home-page .hero-memory-card,
+html body.home-page .hero-memory-card:nth-child(n){
+  padding:0!important;margin:0!important;border:0!important;outline:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  clip-path:none!important;mask:none!important;-webkit-mask:none!important;
+  overflow:visible!important;filter:drop-shadow(0 7px 10px rgba(84,55,55,.15))!important;
+}
+/* 舊版曾用 pseudo-element 另外繪製相紙白邊、郵票齒孔、摺角、夾子與底板；
+   這些都已經包含在六張正式素材裡，不可再疊第二次。 */
+html body.home-page .hero-memory-card::before,
+html body.home-page .hero-memory-card::after,
+html body.home-page .hero-memory-card:nth-child(n)::before,
+html body.home-page .hero-memory-card:nth-child(n)::after{
+  content:none!important;display:none!important;background:none!important;
+  border:0!important;outline:0!important;box-shadow:none!important;filter:none!important;
+}
+html body.home-page .hero-memory-card .hero-memory-media{
+  position:absolute!important;z-index:1!important;display:block!important;
+  left:var(--photo-left)!important;top:var(--photo-top)!important;
+  width:var(--photo-width)!important;height:var(--photo-height)!important;
+  max-width:none!important;max-height:none!important;min-height:0!important;
+  object-fit:cover!important;object-position:center!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;clip-path:none!important;
+}
+html body.home-page .hero-memory-card .hero-memory-frame{
+  position:absolute!important;z-index:8!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:fill!important;object-position:center!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important;
+}
+html body.home-page .hero-memory-card figcaption{display:none!important;}
+html body.home-page .hero-memory-card.is-video .hero-memory-play{
+  position:absolute!important;z-index:12!important;left:50%!important;top:49%!important;
+  transform:translate(-50%,-50%)!important;width:46px!important;height:46px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:2px solid rgba(255,255,255,.96)!important;border-radius:50%!important;
+  background:rgba(177,45,86,.9)!important;color:#fff!important;font-size:18px!important;
+  line-height:1!important;box-shadow:0 3px 12px rgba(0,0,0,.2)!important;
+}
+html body.home-page .hero-memory-card.is-playing .hero-memory-play{display:none!important;}
+
+/* 票券與郵戳直接使用提供的透明素材，取消舊版 CSS 字樣、邊框與底色疊畫，並微調角度。 */
+html body.home-page .hero-memory-stage::before{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  left:8%!important;top:-8%!important;width:29%!important;height:24%!important;
+  margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;
+  color:transparent!important;font-size:0!important;line-height:0!important;
+  background:transparent url("home-gallery-assets/decor-travel-ticket.webp?v=20261231-v36") center/contain no-repeat!important;
+  box-shadow:none!important;filter:drop-shadow(0 3px 4px rgba(110,75,46,.12))!important;
+  transform:rotate(-7deg)!important;pointer-events:none!important;
+}
+html body.home-page .hero-memory-stage::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  right:12%!important;top:-7%!important;width:18%!important;height:23%!important;
+  margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;
+  color:transparent!important;font-size:0!important;line-height:0!important;
+  background:transparent url("home-gallery-assets/decor-taiwan-postmark.webp?v=20261231-v36") center/contain no-repeat!important;
+  box-shadow:none!important;filter:none!important;transform:rotate(-7deg)!important;
+  pointer-events:none!important;
+}
+
+/* 緞帶原圖有透明上下留白，已裁掉留白；依原始比例顯示，不能再把它壓扁成長橫條。 */
+html body.home-page .hero-collage-link::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+  left:0%!important;right:auto!important;bottom:-9%!important;width:100%!important;
+  height:auto!important;aspect-ratio:6.46 / 1!important;
+  margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;
+  background:transparent url("home-gallery-assets/decor-sakura-ribbon-tag.png?v=20261231-v36") center/100% 100% no-repeat!important;
+  box-shadow:none!important;filter:drop-shadow(0 3px 5px rgba(118,77,62,.11))!important;
+  transform:rotate(-1.2deg)!important;transform-origin:center center!important;pointer-events:none!important;
+}
+
+/* 平板仍維持六格拼貼；裝飾不壓到文字。 */
+@media(max-width:1200px) and (min-width:901px){
+  html body.home-page .hero-memory-stage{aspect-ratio:1.76/1!important;}
+  html body.home-page .hero-memory-stage::before{left:7%!important;top:-7%!important;width:28%!important;height:22%!important;}
+  html body.home-page .hero-memory-stage::after{right:10%!important;top:-6%!important;width:17%!important;height:21%!important;}
+  html body.home-page .hero-collage-link::after{width:100%!important;bottom:-8%!important;}
+}
+@media(max-width:620px){
+  html body.home-page .hero-memory-stage::before,
+  html body.home-page .hero-memory-stage::after,
+  html body.home-page .hero-collage-link::after{display:none!important;}
+}
+</style>
+
 </body>
 </html>
 
