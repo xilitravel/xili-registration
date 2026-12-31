@@ -3456,6 +3456,234 @@ html body.home-page .hero-slogan-art{
 }
 </style>
 
+
+
+<style id="xili-v38-ribbon-position-correction">
+/* v38: keep the provided ribbon/tag artwork as a small lower-right accent.
+   The v37 rule incorrectly used width:100%, stretching it across the whole collage/page. */
+html body.home-page .hero-collage-link{
+  position:relative!important;
+}
+html body.home-page .hero-collage-link::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:auto!important;
+  right:0!important;
+  bottom:-7.5%!important;
+  width:min(53%,620px)!important;
+  max-width:620px!important;
+  height:auto!important;
+  aspect-ratio:6.46 / 1!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent url("home-gallery-assets/decor-sakura-ribbon-tag.png?v=20270101-v38") center/100% 100% no-repeat!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 3px 5px rgba(118,77,62,.11))!important;
+  transform:rotate(-.8deg)!important;
+  transform-origin:right center!important;
+  pointer-events:none!important;
+}
+@media (max-width:1200px) and (min-width:901px){
+  html body.home-page .hero-collage-link::after{
+    width:min(50%,560px)!important;
+    right:0!important;
+    bottom:-7%!important;
+  }
+}
+@media (max-width:900px) and (min-width:621px){
+  html body.home-page .hero-collage-link::after{
+    width:min(46%,460px)!important;
+    right:1%!important;
+    bottom:-5%!important;
+  }
+}
+@media (max-width:620px){
+  html body.home-page .hero-collage-link::after{display:none!important;content:none!important;}
+}
+</style>
+
+
+
+<style id="xili-v39-photo-frame-layering-fix">
+/* v39: Use only the six uploaded artwork frames. Legacy CSS had styled every direct
+   child IMG alike, so the frame overlay was shrunk into the photo aperture and
+   old pseudo-elements drew a second frame. Explicitly separate media and frame. */
+@media (min-width:621px) {
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n) {
+    box-sizing:border-box!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    outline:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    clip-path:none!important;
+    -webkit-mask:none!important;
+    mask:none!important;
+    overflow:visible!important;
+  }
+
+  /* Remove all CSS-drawn mats, folded corners, cloud edges, faux perforations,
+     and faux clips. Those details already exist in the supplied transparent PNG/WebP. */
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n)::before,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n)::after {
+    content:none!important;
+    display:none!important;
+  }
+  html body.home-page .hero-memory-stage .hero-memory-clip,
+  html body.home-page .hero-memory-stage .hero-memory-hanging-tag {
+    display:none!important;
+  }
+
+  /* Photo sits only inside the frame's intended aperture; the PNG mask trims its edge. */
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(1) > img.hero-memory-media,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(2) > img.hero-memory-media,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(3) > img.hero-memory-media,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(4) > img.hero-memory-media,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(5) > img.hero-memory-media,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(6) > img.hero-memory-media,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n) > video.hero-memory-media {
+    position:absolute!important;
+    inset:auto!important;
+    left:var(--photo-left)!important;
+    top:var(--photo-top)!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:var(--photo-width)!important;
+    height:var(--photo-height)!important;
+    max-width:none!important;
+    max-height:none!important;
+    min-width:0!important;
+    min-height:0!important;
+    display:block!important;
+    z-index:2!important;
+    object-fit:cover!important;
+    object-position:center!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    outline:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    clip-path:none!important;
+    transform:none!important;
+  }
+
+  /* The uploaded frame is a full-card overlay, not a second photo-sized image. */
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(1) > img.hero-memory-frame,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(2) > img.hero-memory-frame,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(3) > img.hero-memory-frame,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(4) > img.hero-memory-frame,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(5) > img.hero-memory-frame,
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(6) > img.hero-memory-frame {
+    position:absolute!important;
+    inset:0!important;
+    left:0!important;
+    top:0!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    max-height:none!important;
+    min-width:0!important;
+    min-height:0!important;
+    display:block!important;
+    z-index:8!important;
+    object-fit:fill!important;
+    object-position:center!important;
+    padding:0!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    outline:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    clip-path:none!important;
+    -webkit-mask:none!important;
+    mask:none!important;
+    transform:none!important;
+    pointer-events:none!important;
+  }
+
+  /* Preserve the transparent aperture masks at the actual photo aperture. */
+  html body.home-page .hero-memory-card-1 > img.hero-memory-media {
+    -webkit-mask-image:url("home-gallery-assets/frame-01-aperture-mask.png?v=20270101-v39")!important;
+    mask-image:url("home-gallery-assets/frame-01-aperture-mask.png?v=20270101-v39")!important;
+  }
+  html body.home-page .hero-memory-card-2 > img.hero-memory-media {
+    -webkit-mask-image:url("home-gallery-assets/frame-02-aperture-mask.png?v=20270101-v39")!important;
+    mask-image:url("home-gallery-assets/frame-02-aperture-mask.png?v=20270101-v39")!important;
+  }
+  html body.home-page .hero-memory-card-3 > img.hero-memory-media {
+    -webkit-mask-image:url("home-gallery-assets/frame-03-aperture-mask.png?v=20270101-v39")!important;
+    mask-image:url("home-gallery-assets/frame-03-aperture-mask.png?v=20270101-v39")!important;
+  }
+  html body.home-page .hero-memory-card-4 > img.hero-memory-media {
+    -webkit-mask-image:url("home-gallery-assets/frame-04-aperture-mask.png?v=20270101-v39")!important;
+    mask-image:url("home-gallery-assets/frame-04-aperture-mask.png?v=20270101-v39")!important;
+  }
+  html body.home-page .hero-memory-card-5 > img.hero-memory-media {
+    -webkit-mask-image:url("home-gallery-assets/frame-05-aperture-mask.png?v=20270101-v39")!important;
+    mask-image:url("home-gallery-assets/frame-05-aperture-mask.png?v=20270101-v39")!important;
+  }
+  html body.home-page .hero-memory-card-6 > img.hero-memory-media {
+    -webkit-mask-image:url("home-gallery-assets/frame-06-aperture-mask.png?v=20270101-v39")!important;
+    mask-image:url("home-gallery-assets/frame-06-aperture-mask.png?v=20270101-v39")!important;
+  }
+  html body.home-page .hero-memory-card .hero-memory-media {
+    -webkit-mask-mode:alpha!important;
+    mask-mode:alpha!important;
+    -webkit-mask-size:100% 100%!important;
+    mask-size:100% 100%!important;
+    -webkit-mask-position:center!important;
+    mask-position:center!important;
+    -webkit-mask-repeat:no-repeat!important;
+    mask-repeat:no-repeat!important;
+  }
+
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n) > figcaption {
+    display:none!important;
+  }
+  html body.home-page .hero-memory-stage > figure.hero-memory-card.is-video > .hero-memory-play {
+    z-index:12!important;
+  }
+}
+
+/* Mobile: keep the same supplied frame artwork, but let the cards flow in two columns. */
+@media (max-width:620px) {
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n) {
+    position:relative!important;
+    left:auto!important;
+    top:auto!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:1.42/1!important;
+    transform:none!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n) > img.hero-memory-media {
+    left:var(--photo-left)!important;
+    top:var(--photo-top)!important;
+    width:var(--photo-width)!important;
+    height:var(--photo-height)!important;
+  }
+  html body.home-page .hero-memory-stage > figure.hero-memory-card:nth-child(n) > img.hero-memory-frame {
+    inset:0!important;width:100%!important;height:100%!important;z-index:8!important;
+  }
+}
+</style>
+
 </body>
 </html>
 
