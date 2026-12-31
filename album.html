@@ -167,7 +167,7 @@ html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}}
 </style>
-<script src="social-settings.js?v=20261231-xili-v33-official-icon-sources"></script>
+<script src="social-settings.js?v=20270101-v40"></script>
 
 <style id="xili-final-social-background-footer-20261230-v2">
 /* 全站背景使用完整原圖填滿可視畫面：不裁左右、不重複、不上下接圖。 */
@@ -1485,5 +1485,20 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 </style>
 
   <script src="xili-image-behavior.js?v=20261231-v33" defer></script>
+
+<style id="xili-album-scroll-grid-v40">
+html body.album-page .xili-memory-main{min-height:0!important;align-items:start!important}
+html body.album-page .xili-album-sidebar{min-height:0!important;max-height:calc(100vh - 190px)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+html body.album-page .xili-album-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;max-height:calc(100vh - 310px)!important;min-height:120px!important;overflow-y:auto!important;overflow-x:hidden!important;align-content:start!important;padding:3px 7px 8px 2px!important;scrollbar-width:thin!important;overscroll-behavior:contain!important}
+html body.album-page .xili-album-detail{min-height:0!important;max-height:calc(100vh - 190px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important}
+html body.album-page .xili-album-detail .xili-album-media-grid{max-height:none!important;overflow:visible!important}
+@media(max-width:760px){
+ html body.album-page .xili-memory-main{display:block!important}
+ html body.album-page .xili-album-sidebar{max-height:none!important;overflow:visible!important}
+ html body.album-page .xili-album-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:42vh!important}
+ html body.album-page .xili-album-detail{max-height:56vh!important;overflow-y:auto!important}
+}
+</style>
+
 </body>
 </html>

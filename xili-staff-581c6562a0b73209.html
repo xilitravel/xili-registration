@@ -10,8 +10,9 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261231-registration-modal-center-v14">
-<meta name="xili-admin-build" content="v14-separated-hitboxes-v74"><meta name="xili-admin-build-v13" content="2026-12-31-v13">
+<link rel="stylesheet" href="admin.css?v=20261230-official-brand-icons-home-bg-modal-v4">
+<link rel="stylesheet" href="admin-settings-v40.css?v=20270101-v40">
+<meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
 
 
   <!-- V14：以整組按鈕總寬度定位，兩個透明點擊區分開且對齊底圖 -->
@@ -1768,68 +1769,77 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
 <button type="button" class="section-refresh-button" id="refreshDataBtn-settings" data-refresh-data><svg class="section-refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.5L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L21 14"/><path d="M21 19v-5h-5"/></svg><span>即時更新報名資料</span></button></div></div>
 
         
-        <div class="admin-card home-photo-settings-card">
-          <h3>旅遊相簿管理</h3>
-          
-          <div class="admin-form-group"><label for="homeAlbumName">相簿名稱／所屬旅程</label><input type="text" id="homeAlbumName" maxlength="60" placeholder="例：2027 台東二日遊；留空會歸入未分類回憶"><small class="home-photo-help">接下來上傳的照片與影片會歸入這本相簿；每個媒體項目之後也可以各自修改相簿名稱。</small></div>
-           <div class="admin-form-group"><label for="homePhotoFiles">批次新增圖片（可一次多選；JPG／PNG／WebP，單張 30MB 內）</label><input type="file" id="homePhotoFiles" accept="image/jpeg,image/png,image/webp" multiple><small class="home-photo-help">圖片上傳後可自行輸入顯示名稱；媒體項目不限數量。</small></div>
-          <div class="admin-form-group"><label for="homeVideoFiles">直接上傳短影片檔（可一次多選；MP4／WebM／Ogg，單支 30MB 內）</label><input type="file" id="homeVideoFiles" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg" multiple><small class="home-photo-help">可直接選取手機或電腦中的影片檔，會上傳到 GitHub assets/home，並同步顯示於完整旅遊相簿；首頁僅取前六項作為預覽。</small></div>
-          <div class="admin-form-group"><label for="homeVideoUrl">或新增短影片網址</label><input type="url" id="homeVideoUrl" placeholder="https://... MP4／WebM／YouTube／Vimeo"><input type="text" id="homeVideoName" maxlength="60" placeholder="影片顯示名稱（可自行輸入）" style="margin-top:8px"><button type="button" class="admin-btn admin-btn-light" id="addHomeVideoBtn" style="margin-top:8px">加入短影片網址</button><small class="home-photo-help">網址支援 MP4、WebM、Ogg、YouTube 或 Vimeo。</small></div>
-          <div id="homePhotoPreview" class="home-photo-preview" aria-live="polite"><span>讀取首頁照片中…</span></div>
-          <div class="home-photo-actions"><button type="button" class="admin-btn admin-btn-primary" id="saveHomePhotosBtn">儲存旅遊相簿</button><span id="homePhotoStatus" role="status"></span></div>
+
+        <div class="admin-card xili-site-content-card" id="xiliSiteContentSettings">
+          <h3>前台頁面文字設定</h3>
+          <p class="home-photo-help">這裡儲存的內容會同步顯示在前台「關於我們」及「報名須知」。每一行會依空行分段；以「# 」開頭的行會成為小標題。</p>
+          <div class="xili-site-content-grid">
+            <section class="xili-site-content-panel">
+              <h4>關於我們</h4>
+              <label for="siteAboutTitle">頁面標題</label>
+              <input id="siteAboutTitle" type="text" maxlength="100" placeholder="關於囍莉旅遊">
+              <label for="siteAboutSubtitle">副標題</label>
+              <input id="siteAboutSubtitle" type="text" maxlength="240" placeholder="以喜悅為名，分享每一段值得收藏的旅程。">
+              <label for="siteAboutBody">內容</label>
+              <textarea id="siteAboutBody" rows="9" maxlength="12000" placeholder="# 我們的理念&#10;輸入關於我們的介紹……&#10;&#10;# 服務特色&#10;輸入更多內容……"></textarea>
+            </section>
+            <section class="xili-site-content-panel">
+              <h4>報名須知</h4>
+              <label for="siteNoticeTitle">頁面標題</label>
+              <input id="siteNoticeTitle" type="text" maxlength="100" placeholder="報名須知">
+              <label for="siteNoticeSubtitle">副標題</label>
+              <input id="siteNoticeSubtitle" type="text" maxlength="240" placeholder="報名前請先閱讀，讓旅程更安心。">
+              <label for="siteNoticeBody">內容</label>
+              <textarea id="siteNoticeBody" rows="9" maxlength="12000" placeholder="# 報名方式&#10;輸入報名方式……&#10;&#10;# 取消與退費&#10;輸入退費說明……"></textarea>
+            </section>
+          </div>
+          <div class="home-photo-actions">
+            <button type="button" class="admin-btn admin-btn-primary" id="saveSiteContentBtn">儲存前台文字設定</button>
+            <span id="siteContentStatus" role="status" aria-live="polite"></span>
+          </div>
         </div>
 
-        <!-- Official brand glyph artwork: Font Awesome Free Brands 6.7.2, CC BY 4.0 (fontawesome.com) -->
-<div class="admin-card xili-social-settings-card" id="xiliSocialSettingsCard">
-          <h3>社群平台設定</h3>
-          <p class="social-settings-intro">設定前台右上角 LINE、Facebook、Instagram、Threads 四個圖示。每個平台可設定連結網址，也可上傳 QR Code；若同時設定網址與 QR Code，訪客點圖示會先看到 QR Code，並可選擇前往社群。</p>
-          <div class="social-settings-grid">
-            <div class="social-setting-item">
-              <div class="social-setting-heading"><strong>LINE</strong><span class="social-mini-icon social-line" aria-label="LINE 官方圖示"><svg class="social-brand-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M311 196.8v81.3c0 2.1-1.6 3.7-3.7 3.7h-13c-1.3 0-2.4-.7-3-1.5l-37.3-50.3v48.2c0 2.1-1.6 3.7-3.7 3.7h-13c-2.1 0-3.7-1.6-3.7-3.7V196.9c0-2.1 1.6-3.7 3.7-3.7h12.9c1.1 0 2.4 .6 3 1.6l37.3 50.3V196.9c0-2.1 1.6-3.7 3.7-3.7h13c2.1-.1 3.8 1.6 3.8 3.5zm-93.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 2.1 1.6 3.7 3.7 3.7h13c2.1 0 3.7-1.6 3.7-3.7V196.8c0-1.9-1.6-3.7-3.7-3.7zm-31.4 68.1H150.3V196.8c0-2.1-1.6-3.7-3.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 1 .3 1.8 1 2.5c.7 .6 1.5 1 2.5 1h52.2c2.1 0 3.7-1.6 3.7-3.7v-13c0-1.9-1.6-3.7-3.5-3.7zm193.7-68.1H327.3c-1.9 0-3.7 1.6-3.7 3.7v81.3c0 1.9 1.6 3.7 3.7 3.7h52.2c2.1 0 3.7-1.6 3.7-3.7V265c0-2.1-1.6-3.7-3.7-3.7H344V247.7h35.5c2.1 0 3.7-1.6 3.7-3.7V230.9c0-2.1-1.6-3.7-3.7-3.7H344V213.5h35.5c2.1 0 3.7-1.6 3.7-3.7v-13c-.1-1.9-1.7-3.7-3.7-3.7zM512 93.4V419.4c-.1 51.2-42.1 92.7-93.4 92.6H92.6C41.4 511.9-.1 469.8 0 418.6V92.6C.1 41.4 42.2-.1 93.4 0H419.4c51.2 .1 92.7 42.1 92.6 93.4zM441.6 233.5c0-83.4-83.7-151.3-186.4-151.3s-186.4 67.9-186.4 151.3c0 74.7 66.3 137.4 155.9 149.3c21.8 4.7 19.3 12.7 14.4 42.1c-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1z" fill="#fff"/></svg></span></div>
-              <label for="socialLineUrl">社群連結網址</label>
-              <input type="url" id="socialLineUrl" placeholder="https://line.me/ti/p/..." autocomplete="url">
-              <label for="socialLineQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
-              <input type="file" id="socialLineQrFile" accept="image/jpeg,image/png,image/webp">
-              <input type="hidden" id="socialLineQrUrl">
-              <div class="social-qr-preview" id="socialLineQrPreview">尚未設定 QR Code</div>
-              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="line">移除 QR Code</button>
-            </div>
-            <div class="social-setting-item">
-              <div class="social-setting-heading"><strong>Facebook</strong><span class="social-mini-icon social-facebook" aria-label="Facebook 官方圖示"><svg class="social-brand-mark" viewBox="0 0 320 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z" fill="#fff"/></svg></span></div>
-              <label for="socialFacebookUrl">社群連結網址</label>
-              <input type="url" id="socialFacebookUrl" placeholder="https://www.facebook.com/..." autocomplete="url">
-              <label for="socialFacebookQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
-              <input type="file" id="socialFacebookQrFile" accept="image/jpeg,image/png,image/webp">
-              <input type="hidden" id="socialFacebookQrUrl">
-              <div class="social-qr-preview" id="socialFacebookQrPreview">尚未設定 QR Code</div>
-              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="facebook">移除 QR Code</button>
-            </div>
-            <div class="social-setting-item">
-              <div class="social-setting-heading"><strong>Instagram</strong><span class="social-mini-icon social-instagram" aria-label="Instagram 官方圖示"><svg class="social-brand-mark" viewBox="0 0 448 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" fill="#fff"/></svg></span></div>
-              <label for="socialInstagramUrl">社群連結網址</label>
-              <input type="url" id="socialInstagramUrl" placeholder="https://www.instagram.com/..." autocomplete="url">
-              <label for="socialInstagramQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
-              <input type="file" id="socialInstagramQrFile" accept="image/jpeg,image/png,image/webp">
-              <input type="hidden" id="socialInstagramQrUrl">
-              <div class="social-qr-preview" id="socialInstagramQrPreview">尚未設定 QR Code</div>
-              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="instagram">移除 QR Code</button>
-            </div>
-            <div class="social-setting-item">
-              <div class="social-setting-heading"><strong>Threads</strong><span class="social-mini-icon social-threads" aria-label="Threads 官方圖示"><svg class="social-brand-mark" viewBox="0 0 448 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M331.5 235.7c2.2 .9 4.2 1.9 6.3 2.8c29.2 14.1 50.6 35.2 61.8 61.4c15.7 36.5 17.2 95.8-30.3 143.2c-36.2 36.2-80.3 52.5-142.6 53h-.3c-70.2-.5-124.1-24.1-160.4-70.2c-32.3-41-48.9-98.1-49.5-169.6V256v-.2C17 184.3 33.6 127.2 65.9 86.2C102.2 40.1 156.2 16.5 226.4 16h.3c70.3 .5 124.9 24 162.3 69.9c18.4 22.7 32 50 40.6 81.7l-40.4 10.8c-7.1-25.8-17.8-47.8-32.2-65.4c-29.2-35.8-73-54.2-130.5-54.6c-57 .5-100.1 18.8-128.2 54.4C72.1 146.1 58.5 194.3 58 256c.5 61.7 14.1 109.9 40.3 143.3c28 35.6 71.2 53.9 128.2 54.4c51.4-.4 85.4-12.6 113.7-40.9c32.3-32.2 31.7-71.8 21.4-95.9c-6.1-14.2-17.1-26-31.9-34.9c-3.7 26.9-11.8 48.3-24.7 64.8c-17.1 21.8-41.4 33.6-72.7 35.3c-23.6 1.3-46.3-4.4-63.9-16c-20.8-13.8-33-34.8-34.3-59.3c-2.5-48.3 35.7-83 95.2-86.4c21.1-1.2 40.9-.3 59.2 2.8c-2.4-14.8-7.3-26.6-14.6-35.2c-10-11.7-25.6-17.7-46.2-17.8H227c-16.6 0-39 4.6-53.3 26.3l-34.4-23.6c19.2-29.1 50.3-45.1 87.8-45.1h.8c62.6 .4 99.9 39.5 103.7 107.7l-.2 .2zm-156 68.8c1.3 25.1 28.4 36.8 54.6 35.3c25.6-1.4 54.6-11.4 59.5-73.2c-13.2-2.9-27.8-4.4-43.4-4.4c-4.8 0-9.6 .1-14.4 .4c-42.9 2.4-57.2 23.2-56.2 41.8l-.1 .1z" fill="#fff"/></svg></span></div>
-              <label for="socialThreadsUrl">社群連結網址</label>
-              <input type="url" id="socialThreadsUrl" placeholder="https://www.threads.net/@..." autocomplete="url">
-              <label for="socialThreadsQrFile">QR Code 圖片（JPG／PNG／WebP，5MB 內）</label>
-              <input type="file" id="socialThreadsQrFile" accept="image/jpeg,image/png,image/webp">
-              <input type="hidden" id="socialThreadsQrUrl">
-              <div class="social-qr-preview" id="socialThreadsQrPreview">尚未設定 QR Code</div>
-              <button type="button" class="admin-btn admin-btn-light social-remove-qr" data-remove-social-qr="threads">移除 QR Code</button>
-            </div>
+        <div class="admin-card home-photo-settings-card">
+          <h3>旅遊相簿管理</h3>
+          <p class="home-photo-help">先以相簿封面瀏覽；點進相簿後再管理照片與影片。相簿、照片及影片數量不限。</p>
+          <div class="admin-form-group">
+            <label for="homeAlbumName">新增媒體要放入的相簿名稱</label>
+            <input type="text" id="homeAlbumName" maxlength="60" placeholder="例：2027 台東二日遊；留空會歸入未分類回憶">
           </div>
+          <div class="admin-form-group">
+            <label for="homePhotoFiles">批次新增照片（JPG／PNG／WebP，單張 30MB 內，可多選）</label>
+            <input type="file" id="homePhotoFiles" accept="image/jpeg,image/png,image/webp" multiple>
+          </div>
+          <div class="admin-form-group">
+            <label for="homeVideoFiles">批次新增影片（MP4／WebM／Ogg，單支 30MB 內，可多選）</label>
+            <input type="file" id="homeVideoFiles" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg" multiple>
+          </div>
+          <div class="admin-form-group">
+            <label for="homeVideoUrl">或新增外部短影片網址</label>
+            <input type="url" id="homeVideoUrl" placeholder="https://... MP4／WebM／YouTube／Vimeo">
+            <input type="text" id="homeVideoName" maxlength="60" placeholder="影片顯示名稱（可自行輸入）" style="margin-top:8px">
+            <button type="button" class="admin-btn admin-btn-light" id="addHomeVideoBtn" style="margin-top:8px">加入短影片網址</button>
+          </div>
+          <div id="homePhotoPreview" class="home-album-grid" aria-live="polite"><span>讀取相簿中…</span></div>
+          <div class="home-photo-actions">
+            <button type="button" class="admin-btn admin-btn-primary" id="saveHomePhotosBtn">上傳並儲存媒體</button>
+            <span id="homePhotoStatus" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="admin-card xili-social-settings-card" id="xiliSocialSettingsCard">
+          <h3>社群聯絡服務設定</h3>
+          <p class="social-settings-intro">可新增多筆 LINE、Facebook、Instagram 或 Threads 聯絡服務，例如同時放置 2～3 個 LINE 聯絡帳號。可調整名稱、連結、QR Code 與顯示順序。</p>
+          <div class="social-settings-actions">
+            <button type="button" class="admin-btn admin-btn-light" id="addSocialContactBtn">＋ 新增聯絡服務</button>
+          </div>
+          <div id="socialContactsEditor" class="social-contacts-editor"><span>讀取社群設定中…</span></div>
           <div class="social-settings-actions">
             <button type="button" class="admin-btn admin-btn-primary" id="saveSocialSettingsBtn">儲存社群設定</button>
             <span id="socialSettingsStatus" role="status" aria-live="polite"></span>
           </div>
         </div>
+
 
 </section>
 
@@ -1839,9 +1849,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261231-admin-v13"></script>
-
-
+  <script src="admin.js?v=20270101-settings-v40"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -6364,331 +6372,6 @@ html body.admin-body section#registrations .registration-list-table-wrapper .reg
 #xiliSocialSettingsCard .social-settings-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 #xiliSocialSettingsCard #socialSettingsStatus{color:#805469;font-weight:700;font-size:13px}
 @media(max-width:760px){#xiliSocialSettingsCard .social-settings-grid{grid-template-columns:1fr}}
-</style>
-
-
-<style id="xili-registration-list-header-match-trip-management-20261230">
-/* 報名資料列表主表頭：直接沿用行程管理表頭的同款色碼、字重、欄位間距與圓角。 */
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead,
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead>tr{
-  background:#efb8cc!important;background-color:#efb8cc!important;background-image:none!important;
-}
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead>tr>th,
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead>tr>th:nth-child(n){
-  height:44px!important;min-height:44px!important;padding:7px 12px!important;
-  background:#efb8cc!important;background-color:#efb8cc!important;background-image:none!important;
-  color:#805064!important;-webkit-text-fill-color:#805064!important;
-  border:0!important;border-bottom:1px solid #EAB2C5!important;
-  font-size:15px!important;font-weight:800!important;line-height:1.18!important;
-  letter-spacing:.025em!important;text-align:center!important;vertical-align:middle!important;
-  white-space:nowrap!important;box-shadow:none!important;
-}
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead>tr>th:first-child{border-radius:15px 0 0 0!important}
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead>tr>th:last-child{border-radius:0 15px 0 0!important}
-@media(max-width:760px){
- html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table>thead>tr>th{height:46px!important;min-height:46px!important;padding:9px 5px!important;font-size:14px!important}
-}
-</style>
-
-
-<style id="xili-admin-sticky-header-final-20261231">
-html body.admin-body header.admin-header{
-  position:sticky!important;top:0!important;z-index:9000!important;
-  width:100%!important;max-width:none!important;
-}
-</style>
-
-
-<style id="xili-admin-trip-form-and-headers-final-20261231-v2">
-/* Match registration summary header to the trip-management table header: same gradient, text and geometry. */
-html body.admin-body section#trips .trip-list-card .trip-admin-table thead th,
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th{
-  background:#eeb5c8!important;
-  background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
-  color:#784456!important;border-color:#e7b2c3!important;
-  font-size:18px!important;font-weight:800!important;line-height:1.25!important;
-  text-align:center!important;vertical-align:middle!important;
-  padding:12px 12px!important;box-shadow:none!important;
-}
-html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:first-child,
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th:first-child{
-  border-top-left-radius:12px!important;
-}
-html body.admin-body section#trips .trip-list-card .trip-admin-table thead th:last-child,
-html body.admin-body section#registrations .registration-list-table-wrapper>table.registration-group-table thead th:last-child{
-  border-top-right-radius:12px!important;
-}
-</style>
-
-
-<script id="xili-add-trip-fallback-close-20261231-v1">
-(function(){
-  function closeFallback(){
-    const overlay=document.getElementById("xiliAddTripFallbackOverlay");
-    const card=document.getElementById("tripFormCard");
-    const anchor=window.__xiliAddTripFallbackAnchor;
-    if(!overlay||!card)return;
-    card.classList.remove("is-trip-form-open");card.style.display="none";
-    if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor);anchor.remove();}
-    overlay.remove();document.body.classList.remove("trip-form-editor-active");
-    window.__xiliAddTripFallbackAnchor=null;
-  }
-  document.addEventListener("click",function(e){if(e.target.closest("#cancelTripBtn,#cancelTripTopBtn")){if(document.getElementById("xiliAddTripFallbackOverlay")){e.preventDefault();closeFallback();}}});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("xiliAddTripFallbackOverlay"))closeFallback();});
-})();
-</script>
-
-<style id="xili-registration-list-modal-v7">
-html body.admin-body.registration-list-modal-open{overflow:hidden!important}
-html body.admin-body .registration-list-modal-overlay{
-  position:fixed!important;inset:0!important;z-index:30000!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  padding:18px!important;box-sizing:border-box!important;overflow:auto!important;
-  background:rgba(54,34,43,.48)!important;
-  -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;
-  overscroll-behavior:contain!important;
-}
-html body.admin-body .registration-list-modal-dialog{
-  display:flex!important;flex-direction:column!important;min-width:0!important;
-  width:min(1500px,calc(100vw - 36px))!important;max-width:1500px!important;
-  max-height:min(88dvh,920px)!important;min-height:220px!important;
-  margin:auto!important;padding:22px!important;box-sizing:border-box!important;overflow:hidden!important;
-  border:1px solid rgba(207,159,177,.75)!important;border-radius:22px!important;
-  background:#fffdfd!important;box-shadow:0 24px 70px rgba(46,25,35,.28)!important;
-}
-html body.admin-body .registration-list-modal-header{
-  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;
-  flex:0 0 auto!important;margin:0 0 14px!important;padding:0 0 13px!important;
-  border-bottom:1px solid #efd9e1!important;background:#fffdfd!important;
-}
-html body.admin-body .registration-list-modal-heading{min-width:0!important}
-html body.admin-body .registration-list-modal-heading h2{margin:0!important;color:#98536d!important;font-size:23px!important;font-weight:900!important;letter-spacing:.04em!important}
-html body.admin-body .registration-list-modal-heading p{margin:4px 0 0!important;color:#806c76!important;font-size:14px!important;font-weight:700!important}
-html body.admin-body .registration-list-modal-close{
-  flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;
-  border:1px solid #e8cfda!important;border-radius:50%!important;background:#fff8fb!important;
-  color:#8e5269!important;font-size:28px!important;line-height:1!important;cursor:pointer!important;
-}
-html body.admin-body .registration-list-modal-body{
-  flex:1 1 auto!important;min-height:0!important;overflow:auto!important;
-  overscroll-behavior:contain!important;padding:2px 4px 10px 2px!important;
-  -webkit-overflow-scrolling:touch!important;
-}
-html body.admin-body .registration-list-modal-table-wrap{width:100%!important;min-width:0!important;overflow-x:auto!important}
-html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table{
-  width:100%!important;min-width:1120px!important;margin:0!important;
-  border-collapse:separate!important;border-spacing:0!important;
-}
-html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table thead th{
-  position:sticky!important;top:0!important;z-index:4!important;
-  padding:12px 10px!important;background:#efb8cc!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
-  color:#784456!important;-webkit-text-fill-color:#784456!important;
-  font-size:14px!important;font-weight:850!important;line-height:1.25!important;white-space:nowrap!important;
-  border-bottom:1px solid #e7b2c3!important;
-}
-html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table tbody td{
-  padding:11px 9px!important;border-bottom:1px solid #f0e2e9!important;
-  color:#6e5962!important;font-size:13px!important;line-height:1.5!important;vertical-align:middle!important;
-  background:#fffdfd!important;
-}
-html body.admin-body .registration-list-modal-table-wrap .reg-field-pill{max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important}
-@media(max-width:760px){
-  html body.admin-body .registration-list-modal-overlay{padding:8px!important;align-items:stretch!important}
-  html body.admin-body .registration-list-modal-dialog{width:100%!important;max-width:none!important;max-height:calc(100dvh - 16px)!important;padding:14px!important;border-radius:16px!important}
-  html body.admin-body .registration-list-modal-heading h2{font-size:19px!important}
-  html body.admin-body .registration-list-modal-table-wrap table.registration-detail-table{min-width:1040px!important}
-}
-</style>
-
-
-
-
-<style id="xili-v11-registration-list-reference-palette">
-/* 報名名單色彩依參考圖：粉色行程分組表頭、淺藍旅客欄位表頭、白色資料列與淡色欄位膠囊。 */
-html body.admin-body #registrations table.registration-group-table thead th{
-  background:#efbfd0!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
-  background-color:#efbfd0!important;color:#784456!important;-webkit-text-fill-color:#784456!important;
-  border-color:#e7b2c3!important;font-weight:850!important;
-}
-html body.admin-body #registrations table.registration-group-table tbody tr.registration-trip-summary td,
-html body.admin-body #registrations table.registration-group-table tbody tr.registration-trip-summary:hover td{
-  background:#fff!important;background-image:none!important;color:#6e5962!important;
-  border-bottom:1px solid #eadde3!important;box-shadow:none!important;
-}
-html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table{
-  width:100%!important;min-width:1040px!important;border-collapse:separate!important;border-spacing:0!important;background:#fff!important;
-}
-html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table thead th{
-  position:sticky!important;top:0!important;z-index:5!important;
-  background:#CAD9F0!important;background-color:#CAD9F0!important;background-image:none!important;
-  color:#31547C!important;-webkit-text-fill-color:#31547C!important;
-  border:0!important;border-bottom:1px solid #B8CAE5!important;
-  padding:10px 8px!important;font-size:14px!important;font-weight:850!important;text-align:center!important;white-space:nowrap!important;
-}
-html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td{
-  background:#fff!important;background-color:#fff!important;background-image:none!important;
-  color:#6e5962!important;border-bottom:1px solid #e8eaf0!important;
-  padding:10px 8px!important;vertical-align:middle!important;
-}
-html body.admin-body #registrationListModal .reg-field-pill{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  max-width:100%!important;min-height:30px!important;padding:5px 9px!important;
-  border:1px solid rgba(125,105,115,.10)!important;border-radius:999px!important;
-  font-weight:750!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important;
-}
-html body.admin-body #registrationListModal .reg-name-pill{color:#875F45!important;-webkit-text-fill-color:#875F45!important;background:#F3E8DF!important}
-html body.admin-body #registrationListModal .reg-birthday-pill{color:#7B8FB7!important;-webkit-text-fill-color:#7B8FB7!important;background:#EDEFF9!important}
-html body.admin-body #registrationListModal .reg-id-pill,html body.admin-body #registrationListModal .reg-id-pill .id-mask{color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important}
-html body.admin-body #registrationListModal .reg-phone-pill{color:#C49A35!important;-webkit-text-fill-color:#C49A35!important;background:#FFF4CF!important}
-html body.admin-body #registrationListModal .reg-boarding1-pill{color:#C97892!important;-webkit-text-fill-color:#C97892!important;background:#FEEBF1!important}
-html body.admin-body #registrationListModal .reg-boarding2-pill{color:#C97842!important;-webkit-text-fill-color:#C97842!important;background:#FFF0E4!important}
-html body.admin-body #registrationListModal .reg-consent-pill{color:#6E9F87!important;-webkit-text-fill-color:#6E9F87!important;background:#EEF6F1!important}
-html body.admin-body #registrationListModal .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important}
-html body.admin-body #registrationListModal .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;border-radius:9px!important}
-</style>
-
-<style id="xili-v12-admin-background-trip-modal-registration-palette">
-/* ADMIN BACKGROUND v13: the exact red/marble header image is painted directly on the admin body. */
-html{background:#fff7f8!important;background-image:none!important;}
-html::before,html::after{content:none!important;display:none!important;background:none!important;}
-html body.admin-body{position:relative!important;isolation:isolate!important;min-height:100vh!important;background-color:#fff7f8!important;background-image:url("admin-page-background-v19.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important;}
-html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important;background:none!important;}
-html body.admin-body header.admin-header{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;}
-html body.admin-body header.admin-header::before,html body.admin-body header.admin-header::after{content:none!important;display:none!important;background:none!important;}
-
-/* New/edit trip window: centered white card, fixed actions, inner form scroll. */
-html body.admin-body.trip-form-editor-active{overflow:hidden!important;}
-html body.admin-body .trip-form-editor-overlay{
- position:fixed!important;inset:0!important;z-index:25000!important;display:flex!important;align-items:center!important;justify-content:center!important;
- box-sizing:border-box!important;padding:18px!important;overflow:auto!important;background:rgba(48,31,40,.48)!important;
- -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;overscroll-behavior:contain!important;
-}
-html body.admin-body .trip-form-editor-overlay #tripFormCard{
- display:flex!important;flex-direction:column!important;position:relative!important;box-sizing:border-box!important;
- width:min(1320px,calc(100vw - 36px))!important;max-width:1320px!important;min-width:0!important;
- max-height:min(92vh,940px)!important;max-height:min(92dvh,940px)!important;min-height:260px!important;
- margin:auto!important;padding:22px 26px 18px!important;overflow:hidden!important;
- border:1px solid rgba(211,169,184,.76)!important;border-radius:22px!important;background:#fffdfd!important;
- box-shadow:0 24px 72px rgba(46,25,35,.30)!important;
-}
-html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex:0 0 auto!important;
- position:relative!important;z-index:5!important;margin:0 0 14px!important;padding:0 0 14px!important;
- border-bottom:1px solid #efdde4!important;background:#fffdfd!important;
-}
-html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading h3{color:#98536d!important;font-size:22px!important;font-weight:900!important;}
-html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm{
- display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
- padding:0 4px 0 0!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
-}
-html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm .admin-form-grid{flex:1 0 auto!important;min-height:0!important;align-content:start!important;}
-html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm .admin-form-actions{
- position:sticky!important;bottom:0!important;z-index:6!important;display:flex!important;justify-content:flex-end!important;gap:10px!important;
- flex:0 0 auto!important;margin:16px -4px 0 0!important;padding:13px 4px 3px 0!important;
- border-top:1px solid #f0e1e7!important;background:rgba(255,253,253,.98)!important;
- box-shadow:0 -8px 16px rgba(120,73,90,.05)!important;
-}
-html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading-actions .admin-btn,
-html body.admin-body .trip-form-editor-overlay #tripFormCard .admin-form-actions .admin-btn{min-height:44px!important;padding:9px 20px!important;border-radius:999px!important;font-weight:850!important;}
-@media(max-width:760px){
- html body.admin-body .trip-form-editor-overlay{align-items:stretch!important;padding:8px!important;}
- html body.admin-body .trip-form-editor-overlay #tripFormCard{width:100%!important;max-width:none!important;max-height:calc(100dvh - 16px)!important;padding:14px!important;border-radius:16px!important;}
- html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading{align-items:flex-start!important;flex-wrap:wrap!important;}
- html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading-actions{width:100%!important;justify-content:flex-end!important;}
-}
-
-/* Registration detail list exactly follows the reference: pink group header, blue detail header, white rows and pastel pills. */
-html body.admin-body #registrationListModal .registration-list-modal-dialog{background:#fffdfd!important;}
-html body.admin-body #registrations table.registration-group-table thead th{background:#efbfd0!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;color:#784456!important;-webkit-text-fill-color:#784456!important;border-color:#e7b2c3!important;font-weight:850!important;}
-html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table thead th{background:#CAD9F0!important;background-color:#CAD9F0!important;background-image:none!important;color:#31547C!important;-webkit-text-fill-color:#31547C!important;border:0!important;border-bottom:1px solid #B8CAE5!important;text-align:center!important;font-size:14px!important;font-weight:850!important;}
-html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td{background:#fff!important;color:#6e5962!important;border-bottom:1px solid #e8eaf0!important;}
-html body.admin-body #registrationListModal .reg-field-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:100%!important;min-height:30px!important;padding:5px 9px!important;border:1px solid rgba(125,105,115,.10)!important;border-radius:999px!important;font-weight:750!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important;}
-html body.admin-body #registrationListModal .reg-name-pill{color:#875F45!important;-webkit-text-fill-color:#875F45!important;background:#F3E8DF!important;}
-html body.admin-body #registrationListModal .reg-birthday-pill{color:#7B8FB7!important;-webkit-text-fill-color:#7B8FB7!important;background:#EDEFF9!important;}
-html body.admin-body #registrationListModal .reg-id-pill,html body.admin-body #registrationListModal .reg-id-pill .id-mask{color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important;}
-html body.admin-body #registrationListModal .reg-phone-pill{color:#C49A35!important;-webkit-text-fill-color:#C49A35!important;background:#FFF4CF!important;}
-html body.admin-body #registrationListModal .reg-boarding1-pill{color:#C97892!important;-webkit-text-fill-color:#C97892!important;background:#FEEBF1!important;}
-html body.admin-body #registrationListModal .reg-boarding2-pill{color:#C97842!important;-webkit-text-fill-color:#C97842!important;background:#FFF0E4!important;}
-html body.admin-body #registrationListModal .reg-consent-pill{color:#6E9F87!important;-webkit-text-fill-color:#6E9F87!important;background:#EEF6F1!important;}
-html body.admin-body #registrationListModal .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important;}
-html body.admin-body #registrationListModal .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;border-radius:9px!important;}
-</style>
-
-
-<script id="xili-v13-single-add-trip-entry">
-(function(){
-  function forceOpen(event){
-    if(event){event.preventDefault();}
-    var card=document.getElementById('tripFormCard');
-    var form=document.getElementById('tripForm');
-    if(!card||!form){alert('找不到新增行程表單，請重新整理後台頁面。');return false;}
-    try{
-      if(typeof window.xiliOpenNewTripForm==='function'){
-        window.xiliOpenNewTripForm();
-      }else{
-        form.reset();
-        var title=document.getElementById('tripFormTitle');if(title)title.textContent='新增行程';
-      }
-    }catch(err){console.error('新增行程主流程發生錯誤，改用彈窗備援。',err);}
-    var overlay=document.getElementById('tripFormPortal');
-    if(!overlay||!overlay.contains(card)){
-      // Main admin.js may not have finished initializing. Create one stable portal instead of leaving the form in the table.
-      if(!window.__xiliTripFormV13Anchor&&card.parentNode){
-        window.__xiliTripFormV13Anchor=document.createComment('xili-trip-form-v13-anchor');
-        card.parentNode.insertBefore(window.__xiliTripFormV13Anchor,card);
-      }
-      if(!overlay){
-        overlay=document.createElement('div');
-        overlay.id='tripFormPortal';
-        overlay.className='trip-form-editor-overlay';
-        overlay.setAttribute('role','presentation');
-        document.body.appendChild(overlay);
-      }
-      overlay.appendChild(card);
-    }
-    card.style.setProperty('display','flex','important');
-    card.classList.add('is-trip-form-open');
-    card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','tripFormTitle');
-    document.body.classList.add('trip-form-editor-active');
-    requestAnimationFrame(function(){var first=document.getElementById('tripTitle');if(first)first.focus({preventScroll:true});if(form)form.scrollTop=0;});
-    return false;
-  }
-  function forceClose(){
-    try{if(typeof window.cancelTripEditing==='function')window.cancelTripEditing();}catch(err){console.warn('表單原生關閉流程略過。',err);}
-    var card=document.getElementById('tripFormCard');
-    var overlay=document.getElementById('tripFormPortal');
-    var anchor=window.__xiliTripFormV13Anchor;
-    if(card&&anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor);anchor.remove();}
-    if(overlay)overlay.remove();
-    if(card){card.classList.remove('is-trip-form-open');card.removeAttribute('role');card.removeAttribute('aria-modal');card.removeAttribute('aria-labelledby');card.style.setProperty('display','none');}
-    document.body.classList.remove('trip-form-editor-active');
-    window.__xiliTripFormV13Anchor=null;
-  }
-  window.xiliForceOpenTripForm=forceOpen;
-  window.xiliForceCloseTripForm=forceClose;
-  var button=document.getElementById('addTripBtn');
-  if(button){button.addEventListener('click',forceOpen);button.setAttribute('aria-haspopup','dialog');}
-  document.addEventListener('click',function(event){
-    if(event.target&&event.target.closest&&event.target.closest('#cancelTripTopBtn,#cancelTripBtn')){
-      setTimeout(forceClose,0);
-    }
-    var overlay=document.getElementById('tripFormPortal');
-    if(overlay&&event.target===overlay)forceClose();
-  });
-  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&document.body.classList.contains('trip-form-editor-active'))forceClose();});
-})();
-</script>
-
-
-<style id="xili-v13-admin-last-word">
-html:root{background:#fff7f8!important;background-image:none!important;}
-html body.admin-body{background-color:#fff7f8!important;background-image:url("admin-page-background-v19.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh!important;}
-html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important;background:none!important;}
-html body.admin-body header.admin-header,html body.admin-body header.admin-header .admin-header-inner{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
-html body.admin-body .trip-form-editor-overlay{position:fixed!important;inset:0!important;z-index:30000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;overflow:auto!important;background:rgba(48,31,40,.48)!important;backdrop-filter:blur(3px)!important;}
-html body.admin-body .trip-form-editor-overlay #tripFormCard{display:flex!important;flex-direction:column!important;width:min(1320px,calc(100vw - 36px))!important;max-width:1320px!important;max-height:min(92vh,940px)!important;max-height:min(92dvh,940px)!important;min-height:260px!important;margin:auto!important;padding:22px 26px 18px!important;overflow:hidden!important;background:#fffdfd!important;border:1px solid rgba(211,169,184,.76)!important;border-radius:22px!important;box-shadow:0 24px 72px rgba(46,25,35,.30)!important;}
-html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;}
-html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm .admin-form-actions{position:sticky!important;bottom:0!important;z-index:6!important;display:flex!important;justify-content:flex-end!important;gap:10px!important;background:rgba(255,253,253,.98)!important;border-top:1px solid #f0e1e7!important;padding:13px 4px 3px 0!important;}
 </style>
 
 </body>

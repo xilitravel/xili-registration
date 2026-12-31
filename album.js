@@ -127,7 +127,8 @@
       album.items.push(item);
       const date = dateFromText(item.albumDate || item.date || item.name);
       if (date && (!album.date || date < album.date)) album.date = date;
-      if (!album.cover && (!isVideo(item) || videoPoster(item))) album.cover = isVideo(item) ? videoPoster(item) : item.url;
+      if (item.albumCover === true && (!isVideo(item) || videoPoster(item))) { album.cover = isVideo(item) ? videoPoster(item) : item.url; album.coverExplicit = true; }
+      else if (!album.coverExplicit && !album.cover && (!isVideo(item) || videoPoster(item))) album.cover = isVideo(item) ? videoPoster(item) : item.url;
     });
     return [...map.values()].sort((a, b) =>
       (b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name, "zh-Hant")

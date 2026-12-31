@@ -1,8 +1,7 @@
 (function () {
   "use strict";
   const API = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
-  const PLATFORMS = ["line", "facebook", "instagram", "threads"];
-  const LABELS = { line: "LINE", facebook: "Facebook", instagram: "Instagram", threads: "Threads" };
+  const LABELS = {line:"LINE", facebook:"Facebook", instagram:"Instagram", threads:"Threads"};
   let activeDialog = null;
 
   function closeQrDialog() {
@@ -11,107 +10,99 @@
     activeDialog = null;
     document.removeEventListener("keydown", onKeyDown);
   }
-  function onKeyDown(event) {
-    if (event.key === "Escape") closeQrDialog();
-  }
-  function showQrDialog(platform, settings) {
+  function onKeyDown(event) { if (event.key === "Escape") closeQrDialog(); }
+  function showQrDialog(item) {
     closeQrDialog();
     const overlay = document.createElement("div");
     overlay.className = "xili-social-qr-overlay";
-    overlay.setAttribute("role", "presentation");
     const dialog = document.createElement("section");
     dialog.className = "xili-social-qr-dialog";
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-label", LABELS[platform] + " 社群 QR Code");
+    dialog.setAttribute("aria-label", (item.label || LABELS[item.platform] || "社群") + " QR Code");
     const close = document.createElement("button");
-    close.type = "button";
-    close.className = "xili-social-qr-close";
-    close.setAttribute("aria-label", "關閉");
-    close.textContent = "×";
+    close.type = "button"; close.className = "xili-social-qr-close";
+    close.setAttribute("aria-label", "關閉"); close.textContent = "×";
     close.addEventListener("click", closeQrDialog);
     const title = document.createElement("h2");
-    title.textContent = LABELS[platform] + " 社群";
+    title.textContent = item.label || LABELS[item.platform] || "社群聯絡";
     dialog.append(close, title);
-    if (settings.qrUrl) {
+    if (item.qrUrl) {
       const img = document.createElement("img");
-      img.className = "xili-social-qr-image";
-      img.src = settings.qrUrl;
-      img.alt = LABELS[platform] + " QR Code";
-      img.addEventListener("error", () => {
-        img.replaceWith(Object.assign(document.createElement("p"), { textContent: "QR Code 圖片目前無法載入，請稍後再試。" }));
-      });
+      img.className = "xili-social-qr-image"; img.src = item.qrUrl;
+      img.alt = (item.label || "社群") + " QR Code";
+      img.addEventListener("error", () => img.replaceWith(Object.assign(document.createElement("p"), {textContent:"QR Code 圖片目前無法載入，請稍後再試。"})));
       dialog.appendChild(img);
-      const hint = document.createElement("p");
-      hint.className = "xili-social-qr-hint";
-      hint.textContent = "使用手機相機掃描 QR Code 加入／追蹤。";
-      dialog.appendChild(hint);
+      const hint = document.createElement("p"); hint.className = "xili-social-qr-hint";
+      hint.textContent = "使用手機相機掃描 QR Code 加入／追蹤。"; dialog.appendChild(hint);
     }
-    if (settings.url) {
+    if (item.url) {
       const link = document.createElement("a");
-      link.className = "xili-social-qr-open-link";
-      link.href = settings.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "前往 " + LABELS[platform];
+      link.className = "xili-social-qr-open-link"; link.href = item.url;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "前往 " + (item.label || LABELS[item.platform] || "社群");
       dialog.appendChild(link);
     }
     overlay.appendChild(dialog);
-    overlay.addEventListener("click", event => {
-      if (event.target === overlay) closeQrDialog();
-    });
-    document.body.appendChild(overlay);
-    activeDialog = overlay;
-    document.addEventListener("keydown", onKeyDown);
-    close.focus?.();
+    overlay.addEventListener("click", event => { if (event.target === overlay) closeQrDialog(); });
+    document.body.appendChild(overlay); activeDialog = overlay;
+    document.addEventListener("keydown", onKeyDown); close.focus?.();
   }
-
+  function normalizeItems(data) {
+    if (Array.isArray(data && data.items)) {
+      return data.items.filter(item => item && item.enabled !== false && (item.url || item.qrUrl))
+        .sort((a,b) => Number(a.order || 0) - Number(b.order || 0))
+        .map((item,index) => ({
+          id:String(item.id || "social-" + index),
+          platform:LABELS[item.platform] ? item.platform : "line",
+          label:String(item.label || LABELS[item.platform] || "LINE"),
+          url:String(item.url || "").trim(), qrUrl:String(item.qrUrl || "").trim()
+        }));
+    }
+    return Object.keys(LABELS).map(platform => {
+      const value = data && data[platform] || {};
+      return {id:platform,platform,label:LABELS[platform],url:String(value.url||"").trim(),qrUrl:String(value.qrUrl||"").trim()};
+    }).filter(item => item.url || item.qrUrl);
+  }
   function applySocialSettings(data) {
-    PLATFORMS.forEach(platform => {
-      const settings = data && data[platform] ? data[platform] : {};
-      const url = String(settings.url || "").trim();
-      const qrUrl = String(settings.qrUrl || "").trim();
-      document.querySelectorAll('[data-social-platform="' + platform + '"]').forEach(anchor => {
-        anchor.href = url || qrUrl || "#";
-        anchor.dataset.socialUrl = url;
-        anchor.dataset.socialQr = qrUrl;
-        anchor.setAttribute("aria-disabled", String(!url && !qrUrl));
-        anchor.setAttribute("aria-label", LABELS[platform] + (url || qrUrl ? " 社群連結" : " 尚未設定連結"));
-        anchor.title = LABELS[platform] + (url || qrUrl ? "｜開啟社群" : "｜請至後台設定連結或 QR Code");
-        if (url && !qrUrl) {
-          anchor.target = "_blank";
-          anchor.rel = "noopener noreferrer";
-          anchor.dataset.socialMode = "link";
-        } else if (qrUrl) {
-          anchor.removeAttribute("target");
-          anchor.removeAttribute("rel");
-          anchor.dataset.socialMode = "qr";
-        } else {
-          anchor.removeAttribute("target");
-          anchor.removeAttribute("rel");
-          anchor.dataset.socialMode = "disabled";
-        }
-        if (!anchor.dataset.socialBound) {
-          anchor.addEventListener("click", event => {
-            const currentUrl = String(anchor.dataset.socialUrl || "").trim();
-            const currentQr = String(anchor.dataset.socialQr || "").trim();
-            if (currentQr) {
-              event.preventDefault();
-              showQrDialog(platform, {url: currentUrl, qrUrl: currentQr});
-            } else if (!currentUrl) {
-              event.preventDefault();
-            }
-          });
-          anchor.dataset.socialBound = "true";
-        }
-      });
+    const root = document.getElementById("xiliSocialLinks") || document.querySelector(".social-links");
+    if (!root) return;
+    const templates = {};
+    root.querySelectorAll("[data-social-platform]").forEach(anchor => {
+      if (!templates[anchor.dataset.socialPlatform]) templates[anchor.dataset.socialPlatform] = anchor.cloneNode(true);
     });
+    const items = normalizeItems(data);
+    root.innerHTML = "";
+    items.forEach(item => {
+      const anchor = (templates[item.platform] || templates.line || Object.values(templates)[0]);
+      if (!anchor) return;
+      const copy = anchor.cloneNode(true);
+      copy.href = item.url || item.qrUrl || "#";
+      copy.dataset.socialPlatform = item.platform;
+      copy.dataset.socialId = item.id;
+      copy.dataset.socialUrl = item.url;
+      copy.dataset.socialQr = item.qrUrl;
+      copy.dataset.socialLabel = item.label;
+      copy.setAttribute("aria-label", item.label);
+      copy.title = item.label + ((item.url || item.qrUrl) ? "｜開啟聯絡服務" : "｜尚未設定");
+      copy.setAttribute("aria-disabled", String(!item.url && !item.qrUrl));
+      copy.removeAttribute("target"); copy.removeAttribute("rel");
+      if (item.url && !item.qrUrl) {
+        copy.target = "_blank"; copy.rel = "noopener noreferrer"; copy.dataset.socialMode = "link";
+      } else if (item.qrUrl) copy.dataset.socialMode = "qr";
+      else copy.dataset.socialMode = "disabled";
+      copy.addEventListener("click", event => {
+        if (item.qrUrl) { event.preventDefault(); showQrDialog(item); }
+        else if (!item.url) event.preventDefault();
+      });
+      root.appendChild(copy);
+    });
+    root.classList.toggle("has-multiple-social", items.length > 4);
   }
-
-  function addDialogStyles() {
-    if (document.getElementById("xili-social-qr-style")) return;
+  function addStyles() {
+    if (document.getElementById("xili-social-qr-style-v40")) return;
     const style = document.createElement("style");
-    style.id = "xili-social-qr-style";
+    style.id = "xili-social-qr-style-v40";
     style.textContent = `
       .xili-social-qr-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(54,31,42,.52)}
       .xili-social-qr-dialog{position:relative;width:min(420px,92vw);max-height:90vh;overflow:auto;box-sizing:border-box;padding:28px 24px 24px;border:1px solid #e7cbd5;border-radius:24px;background:#fffafb;box-shadow:0 20px 60px rgba(53,28,41,.28);text-align:center;color:#694957}
@@ -120,26 +111,19 @@
       .xili-social-qr-image{display:block;width:min(280px,100%);max-height:58vh;object-fit:contain;margin:0 auto;padding:8px;border:1px solid #eddce3;border-radius:14px;background:#fff}
       .xili-social-qr-hint{margin:12px 0;color:#8d7780;font-size:13px}
       .xili-social-qr-open-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:12px;padding:8px 22px;border-radius:999px;background:linear-gradient(120deg,#c54e73,#9e3155);color:#fff;text-decoration:none;font-weight:800}
+      .social-links.has-multiple-social{flex-wrap:wrap!important;max-width:220px!important;max-height:76px!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin!important;justify-content:center!important}
+      .social-links.has-multiple-social .social-icon{flex:0 0 30px!important}
       @media(max-width:620px){.xili-social-qr-dialog{padding:26px 18px 20px}.xili-social-qr-image{max-height:52vh}}
     `;
     document.head.appendChild(style);
   }
-
   function init() {
-    addDialogStyles();
-    fetch(API + "?action=siteSocials&_=" + Date.now(), {cache: "no-store"})
-      .then(response => {
-        if (!response.ok) throw new Error("社群設定讀取失敗");
-        return response.json();
-      })
+    addStyles();
+    fetch(API + "?action=siteSocials&_=" + Date.now(), {cache:"no-store"})
+      .then(response => { if (!response.ok) throw new Error("社群設定讀取失敗"); return response.json(); })
       .then(payload => applySocialSettings(payload && payload.data ? payload.data : {}))
-      .catch(error => {
-        console.warn("社群設定尚未載入：", error);
-        // Keep the visible icons but disable navigation until a valid URL/QR is available.
-        applySocialSettings({});
-      });
+      .catch(error => console.warn("社群設定尚未載入：", error));
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once: true});
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
   else init();
 })();

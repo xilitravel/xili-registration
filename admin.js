@@ -3252,216 +3252,584 @@ document.getElementById("exportRegistrationBtn")
 
 
 // =====================================================
-// 首頁照片／影片與旅程相簿管理
 // =====================================================
+// 前台文字設定（關於我們／報名須知）
+// =====================================================
+const DEFAULT_SITE_CONTENT_FOR_FORM = {
+  about:{
+    title:"🌸 關於囍莉旅遊",
+    subtitle:"以喜悅為名，分享每一段值得收藏的旅程。",
+    body:`# 囍莉旅遊
+囍莉旅遊以「囍悅」為初衷，從台南出發，規劃輕鬆自在的旅程，陪伴旅客收藏沿途風景與相聚時光。
 
-let homePhotoItems=[];
-function renderHomePhotoPreview(){
-  const root=document.getElementById("homePhotoPreview");if(!root)return;
-  const featuredCount=homePhotoItems.filter(item=>item.featured===true).length;
-  const albumCount=new Set(homePhotoItems.map(item=>String(item.albumName||"未分類回憶").trim()||"未分類回憶")).size;
-  const countLabel=`<div class="home-photo-count">目前共 ${homePhotoItems.length} 項媒體、${albumCount} 本旅程相簿｜首頁精選 ${featuredCount}／6 項；可自行指定</div>`;
-  const itemsHtml=homePhotoItems.length?homePhotoItems.map((item,i)=>`<div class="home-photo-item ${item.featured===true?"is-home-featured":""}">${item.type==="video"?`<video src="${escapeHTML(item.url)}" muted playsinline controls controlsList="nodownload noplaybackrate" preload="metadata"></video>`:`<img src="${escapeHTML(item.url)}" alt="旅遊相簿圖片 ${i+1}" draggable="false">`}<small>${item.type==="video"?"影片":"圖片"} · 第 ${i+1} 項</small><input class="home-photo-name" type="text" maxlength="60" data-home-photo-name="${i}" value="${escapeHTML(item.name||item.alt||"")}" placeholder="輸入顯示名稱"><input class="home-photo-album-name" type="text" maxlength="60" data-home-photo-album="${i}" value="${escapeHTML(item.albumName||"未分類回憶")}" placeholder="所屬旅程／相簿名稱"><label class="home-photo-featured-toggle"><input type="checkbox" data-home-photo-featured="${i}" ${item.featured===true?"checked":""}><span>設為首頁精選</span></label><button type="button" data-remove-home-photo="${i}">移除此項目</button></div>`).join(""):'<span>目前尚未設定旅遊照片／影片</span>';
-  root.innerHTML=countLabel+itemsHtml;
+# 我們想帶給您的旅行
+我們重視每一趟旅程的安全，也在乎您在這趟旅程的感受。希望共同創造出一段值得您回味的時光。
+
+## 一個人出發，也能自在成行
+希望您不要因為「找不到旅伴」而放棄旅行。一個人來，也不會尷尬；不用刻意融入，也能好好享受這趟旅程。一起看風景、一起聊天、一起笑，讓彼此成為旅途中美好的相遇。
+
+## 少一點趕路，多一點旅行
+不過度追求一天要走多少景點，我們更在意您有沒有真正享受這趟旅程。讓我們放慢腳步，看風景、享受美食，感受當地的人文風情。
+
+## 不閉關，把旅遊的時間還給您
+出來旅行，我們希望大家是真的來玩。不會塞滿一堆購物行程，不去教室「上課」；每個景點提早結束，就提早出發前往下一站。
+
+## 團費清楚，讓旅途中少一份擔心
+我們希望您報名之前就先知道：「這趟旅程，到底要花多少？」行程所需費用清楚說明，不用出門才在想：「會不會有其他隱藏費用要收？」費用透明，讓您安心出門、放心享受。
+
+## 該退的，囍莉主動算、車上退
+旅途中如果產生可退還的費用，如門票差額，囍莉旅遊會主動核算，確認後直接車上退現。
+
+## 不只是帶您到景點，而是帶您真正認識它
+大部分景點，都有冷冷親自帶隊、專業導覽。不是走馬看花，而是真正陪您走進去，看風景、聽故事，認識這個有意思的地方。讓您不只是「來過」，而是真的「感受過」。
+
+## 替您留下當下
+旅途中，囍莉旅遊會沿途幫大家拍照、製作影片，希望讓您留下的，不只是照片，而是那次旅程裡的笑容與回憶。
+
+## 五年內新車為主
+車輛以五年內新車為主，以每個座位都能充電為目標。讓您放心一路拍、盡情記錄，再也不怕玩到一半手機沒電。※短程接駁及旅遊旺季等遇車輛預約限制，車齡可能有所調整。
+
+# 期待與您一起出發
+囍莉旅遊｜LINE 諮詢：0909686339`
+  },
+  notice:{
+    title:"報名須知",
+    subtitle:"出發前先掌握付款、取消與旅遊提醒，讓每一趟旅程更安心。",
+    body:`# 報名流程
+四個步驟完成報名，記得在保留時間內完成繳費。
+
+## 挑選喜歡的行程
+確認行程內容、出發日期、價格及注意事項，再選擇適合自己的旅程。
+
+## 填寫報名資料
+依照報名表填寫每位旅客的資料，送出前請再次確認內容正確。
+
+## 完成繳費
+依行程公告的方式完成付款，以利保留報名名額。
+
+## 加入右上角 LINE 確認資訊
+加入 LINE，確認報名資料是否正確，以及是否已收到資料與繳費資訊。
+
+# 繳費規定
+請依各行程公告選擇付款方式。
+
+# 取消與退費
+報名前請先了解取消規則。
+
+- 根據國內外定型化契約辦理。
+- 出發當天取消訂單、集合逾時、因個人因素私自脫隊，及未通知不參加者，恕不退費。
+- 取消達三次，將列入黑名單，不再受理報名。
+
+# 旅遊期間須知
+一起維護舒適、安全的旅遊品質。
+
+- 為維護旅遊期間品質，請勿在活動中飲酒。
+- 請遵守上車時間，請勿遲到，逾時不候。
+- 請衡量自身狀況再進行報名。
+
+# 第一次報名要知道
+報名截止後與出發前，請留意以下時間安排。
+
+- 活動截止日隔天會拉【臨時活動群】。
+- 活動前兩天會發布當天資訊，如上車點及時間。
+- 活動結束後可自行退出【臨時活動群】。`
+  }
+};
+function fillSiteContentForm(data) {
+  const about = data && data.about ? data.about : {};
+  const notice = data && data.notice ? data.notice : {};
+  const set = (id, value) => { const el = document.getElementById(id); if (el) el.value = value || ""; };
+  set("siteAboutTitle", about.title);
+  set("siteAboutSubtitle", about.subtitle);
+  set("siteAboutBody", about.body);
+  set("siteNoticeTitle", notice.title);
+  set("siteNoticeSubtitle", notice.subtitle);
+  set("siteNoticeBody", notice.body);
 }
-async function loadHomePhotos(){
-  try{
-    const res=await fetch(API_URL+"?action=homePhotos&_="+Date.now(),{cache:"no-store"});
-    const data=await res.json();
-    const raw=Array.isArray(data.data)?data.data:[];
-    const hasSavedSelection=raw.some(x=>Object.prototype.hasOwnProperty.call(x,"featured"));
-    homePhotoItems=raw.map((x,i)=>({...x,name:x.name||x.alt||"",albumName:String(x.albumName||x.album||"未分類回憶"),featured:hasSavedSelection?x.featured===true:i<6}));
-    renderHomePhotoPreview();
-  }catch(e){console.warn("讀取旅遊相簿失敗",e);}
-}
-document.getElementById("homePhotoPreview")?.addEventListener("change",event=>{
-  const checkbox=event.target.closest("[data-home-photo-featured]");if(!checkbox)return;
-  const index=Number(checkbox.dataset.homePhotoFeatured),item=homePhotoItems[index];if(!item)return;
-  const selectedCount=homePhotoItems.filter(x=>x.featured===true).length;
-  if(checkbox.checked&&selectedCount>=6){checkbox.checked=false;alert("首頁精選最多只能選擇 6 項，請先取消其他項目。");return;}
-  item.featured=checkbox.checked;renderHomePhotoPreview();
-});
-document.getElementById("homePhotoPreview")?.addEventListener("input",event=>{
-  const nameInput=event.target.closest("[data-home-photo-name]");
-  const albumInput=event.target.closest("[data-home-photo-album]");
-  if(nameInput){const item=homePhotoItems[Number(nameInput.dataset.homePhotoName)];if(item)item.name=nameInput.value;}
-  if(albumInput){const item=homePhotoItems[Number(albumInput.dataset.homePhotoAlbum)];if(item)item.albumName=albumInput.value;}
-});
-document.getElementById("homePhotoPreview")?.addEventListener("click", async event => {
-  const btn = event.target.closest("[data-remove-home-photo]");
-  if (!btn) return;
-  const index = Number(btn.dataset.removeHomePhoto);
-  const item = homePhotoItems[index];
-  if (!item) return;
-  const displayName = String(item.name || item.alt || (item.type === "video" ? "這支影片" : "這張照片"));
-  if (!confirm(`確定刪除「${displayName}」？\n\n若是上傳到 GitHub 的檔案，會同步刪除 assets/home/ 裡的實體檔案。`)) return;
-  const status = document.getElementById("homePhotoStatus");
-  btn.disabled = true;
-  if (status) status.textContent = "正在從 GitHub 移除媒體…";
+async function loadSiteContentForm() {
+  const status = document.getElementById("siteContentStatus");
   try {
-    const result = await apiPost({action:"adminDeleteHomeMedia", token:adminToken, url:item.url});
-    homePhotoItems.splice(index, 1);
-    renderHomePhotoPreview();
-    if (status) status.textContent = result.fileDeleted
-      ? `已刪除「${displayName}」，GitHub 實體檔案也已刪除。`
-      : `已從相簿移除「${displayName}」；此項為外部網址，未刪除外部網站檔案。`;
+    const data = await apiGet("siteContent");
+    const value = data && data.configured ? data : DEFAULT_SITE_CONTENT_FOR_FORM;
+    fillSiteContentForm(value);
+    if (status) status.textContent = data && data.configured
+      ? "已載入已儲存的前台文字設定。"
+      : "目前尚未建立自訂文字；已帶入現有頁面內容作為初始稿，修改後按儲存即可啟用後台編輯。";
   } catch (error) {
-    if (status) status.textContent = "刪除失敗，原項目已保留：" + (error?.message || "請稍後再試");
-    btn.disabled = false;
+    if (status) status.textContent = "讀取失敗：" + (error?.message || "請稍後重試");
+  }
+}
+document.getElementById("saveSiteContentBtn")?.addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const status = document.getElementById("siteContentStatus");
+  if (button.disabled) return;
+  button.disabled = true;
+  if (status) status.textContent = "正在儲存至 GitHub…";
+  try {
+    const payload = {
+      action:"adminSaveSiteContent", token:adminToken,
+      about:{
+        title:document.getElementById("siteAboutTitle")?.value || "",
+        subtitle:document.getElementById("siteAboutSubtitle")?.value || "",
+        body:document.getElementById("siteAboutBody")?.value || ""
+      },
+      notice:{
+        title:document.getElementById("siteNoticeTitle")?.value || "",
+        subtitle:document.getElementById("siteNoticeSubtitle")?.value || "",
+        body:document.getElementById("siteNoticeBody")?.value || ""
+      }
+    };
+    const saved = await apiPost(payload);
+    fillSiteContentForm(saved.data || payload);
+    if (status) status.textContent = "已儲存；前台重新整理後會顯示新內容。";
+  } catch (error) {
+    if (status) status.textContent = "儲存失敗：" + (error?.message || "請稍後再試");
+  } finally { button.disabled = false; }
+});
+loadSiteContentForm();
+
+
+// =====================================================
+// 旅遊相簿管理：先列相簿，點選後管理照片／影片
+// =====================================================
+let homePhotoItems = [];
+let activeHomeAlbumName = "";
+let homeAlbumModal = null;
+
+function homeAlbumKey(value) {
+  return String(value || "未分類回憶").trim().toLocaleLowerCase();
+}
+function getHomeAlbums() {
+  const groups = new Map();
+  homePhotoItems.forEach((item, index) => {
+    const name = String(item.albumName || "未分類回憶").trim() || "未分類回憶";
+    const key = homeAlbumKey(name);
+    if (!groups.has(key)) groups.set(key, {key, name, items:[]});
+    groups.get(key).items.push({...item, _index:index});
+  });
+  return [...groups.values()].sort((a,b) => a.name.localeCompare(b.name, "zh-Hant"));
+}
+function renderHomePhotoPreview() {
+  const root = document.getElementById("homePhotoPreview");
+  if (!root) return;
+  const albums = getHomeAlbums();
+  const photoCount = homePhotoItems.filter(x => x.type !== "video").length;
+  const videoCount = homePhotoItems.filter(x => x.type === "video").length;
+  const featuredCount = homePhotoItems.filter(x => x.featured === true).length;
+  const heading = `<div class="home-album-summary"><strong>${albums.length} 本相簿</strong><span>${photoCount} 張照片</span><span>${videoCount} 部影片</span><span>首頁精選 ${featuredCount}／6</span></div>`;
+  const cards = albums.map(album => {
+    const coverItem = album.items.find(x => x.albumCover === true) || album.items[0];
+    let cover = "";
+    if (coverItem && coverItem.type === "video") {
+      cover = coverItem.poster
+        ? `<img src="${escapeHTML(coverItem.poster)}" alt="" loading="lazy">`
+        : `<div class="home-album-video-cover"><span>▶</span><small>影片相簿</small></div>`;
+    } else if (coverItem) {
+      cover = `<img src="${escapeHTML(coverItem.url)}" alt="${escapeHTML(album.name)}" loading="lazy">`;
+    } else {
+      cover = `<div class="home-album-empty-cover">✿</div>`;
+    }
+    return `<button type="button" class="home-album-card" data-open-home-album="${escapeHTML(album.name)}">
+      <span class="home-album-cover">${cover}<span class="home-album-cover-count">${album.items.length} 項媒體</span></span>
+      <strong>${escapeHTML(album.name)}</strong>
+      <small>${album.items.filter(x=>x.type!=="video").length} 張照片・${album.items.filter(x=>x.type==="video").length} 部影片</small>
+      <span class="home-album-open">管理相簿　›</span>
+    </button>`;
+  }).join("");
+  root.innerHTML = heading + (cards || '<div class="home-album-empty-state">目前尚無相簿，請先新增照片或影片。</div>');
+  root.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
+    img.replaceWith(Object.assign(document.createElement("span"), {className:"home-album-empty-cover", textContent:"✿"}));
+  }));
+}
+async function loadHomePhotos() {
+  try {
+    const data = await apiGet("homePhotos");
+    const raw = Array.isArray(data) ? data : [];
+    const hasSavedFeatured = raw.some(x => Object.prototype.hasOwnProperty.call(x, "featured"));
+    homePhotoItems = raw.map((x,i) => ({
+      ...x,
+      type: x.type === "video" ? "video" : "image",
+      name: x.name || x.alt || "",
+      albumName: String(x.albumName || x.album || "未分類回憶"),
+      featured: hasSavedFeatured ? x.featured === true : i < 6,
+      albumCover: x.albumCover === true
+    }));
+    // 相容舊相簿：每本相簿若尚未指定封面，預設使用第一項。
+    getHomeAlbums().forEach(album => {
+      if (!album.items.some(x => x.albumCover)) {
+        const first = homePhotoItems.find(x => homeAlbumKey(x.albumName) === album.key);
+        if (first) first.albumCover = true;
+      }
+    });
+    renderHomePhotoPreview();
+  } catch (error) {
+    const root = document.getElementById("homePhotoPreview");
+    if (root) root.innerHTML = `<div class="home-album-empty-state">讀取相簿失敗：${escapeHTML(error?.message || "請重新整理")}</div>`;
+  }
+}
+async function saveHomePhotoManifest(statusText) {
+  const status = document.getElementById("homePhotoStatus");
+  const payload = homePhotoItems.map(item => ({
+    ...item,
+    name:String(item.name || item.alt || "").trim(),
+    albumName:String(item.albumName || "未分類回憶").trim() || "未分類回憶"
+  }));
+  const saved = await apiPost({action:"adminSaveHomePhotos", token:adminToken, photos:payload});
+  homePhotoItems = payload;
+  renderHomePhotoPreview();
+  if (status) status.textContent = statusText || `已儲存 ${saved?.count ?? homePhotoItems.length} 項媒體。`;
+  return saved;
+}
+function closeHomeAlbumModal() {
+  if (homeAlbumModal) homeAlbumModal.remove();
+  homeAlbumModal = null;
+}
+function renderHomeAlbumModal(albumName) {
+  closeHomeAlbumModal();
+  activeHomeAlbumName = albumName;
+  const group = getHomeAlbums().find(x => x.key === homeAlbumKey(albumName));
+  if (!group) return;
+  const modal = document.createElement("div");
+  modal.className = "home-album-modal";
+  modal.innerHTML = `
+    <div class="home-album-dialog" role="dialog" aria-modal="true" aria-label="${escapeHTML(group.name)}相簿管理">
+      <header class="home-album-dialog-head">
+        <div><small>ALBUM MANAGEMENT</small><h3>${escapeHTML(group.name)}</h3><p>${group.items.length} 項照片／影片</p></div>
+        <button type="button" class="home-album-close" data-close-home-album aria-label="關閉">×</button>
+      </header>
+      <div class="home-album-rename-row">
+        <label>相簿名稱</label><input type="text" id="homeAlbumRenameInput" maxlength="60" value="${escapeHTML(group.name)}">
+        <button type="button" class="admin-btn admin-btn-light" data-save-home-album-name>儲存名稱</button>
+      </div>
+      <div class="home-album-media-grid">
+        ${group.items.map(item => `
+          <article class="home-album-media-card" data-home-media-url="${escapeHTML(item.url)}">
+            <div class="home-album-media-thumb">
+              ${item.type === "video"
+                ? (item.poster ? `<img src="${escapeHTML(item.poster)}" alt="" loading="lazy">` : `<video src="${escapeHTML(item.url)}" muted playsinline preload="metadata"></video>`)
+                : `<img src="${escapeHTML(item.url)}" alt="" loading="lazy">`}
+              ${item.albumCover ? '<span class="home-media-cover-badge">相簿封面</span>' : ""}
+              ${item.featured ? '<span class="home-media-featured-badge">首頁精選</span>' : ""}
+            </div>
+            <label>顯示名稱<input type="text" maxlength="60" data-home-media-name value="${escapeHTML(item.name || "")}"></label>
+            <div class="home-album-media-actions">
+              <button type="button" data-set-home-cover="${escapeHTML(item.url)}">設為封面</button>
+              <label class="home-media-featured-label"><input type="checkbox" data-home-featured-url="${escapeHTML(item.url)}" ${item.featured ? "checked" : ""}>首頁精選</label>
+              <button type="button" class="danger" data-delete-home-media="${escapeHTML(item.url)}">刪除媒體</button>
+            </div>
+          </article>`).join("")}
+      </div>
+      <footer class="home-album-dialog-footer">
+        <button type="button" class="admin-btn admin-btn-primary" data-save-home-album-items>儲存相簿內容</button>
+        <span id="homeAlbumModalStatus" role="status"></span>
+      </footer>
+    </div>`;
+  modal.addEventListener("click", event => {
+    if (event.target === modal || event.target.closest("[data-close-home-album]")) closeHomeAlbumModal();
+  });
+  document.body.appendChild(modal);
+  homeAlbumModal = modal;
+  modal.querySelectorAll(".home-album-media-thumb img").forEach(img => {
+    img.addEventListener("error", () => img.replaceWith(Object.assign(document.createElement("span"), {className:"home-album-empty-cover", textContent:"✿"})));
+  });
+}
+async function deleteHomeMediaByUrl(url, label) {
+  const status = document.getElementById("homePhotoStatus");
+  const item = homePhotoItems.find(x => x.url === url);
+  if (!item) return;
+  const name = label || item.name || (item.type === "video" ? "這支影片" : "這張照片");
+  if (!confirm(`確定刪除「${name}」？\n這會同步從 GitHub assets/home/ 與所有相簿清單移除，無法復原。`)) return;
+  if (status) status.textContent = "正在從 GitHub 刪除媒體…";
+  try {
+    const result = await apiPost({action:"adminDeleteHomeMedia", token:adminToken, url:url});
+    homePhotoItems = homePhotoItems.filter(x => x.url !== url);
+    renderHomePhotoPreview();
+    if (homeAlbumModal) renderHomeAlbumModal(activeHomeAlbumName);
+    if (status) status.textContent = result.fileDeleted
+      ? "媒體及 GitHub 實體檔案已刪除。"
+      : "已從相簿清單移除；外部影片網址不會刪除來源網站檔案。";
+  } catch (error) {
+    if (status) status.textContent = "刪除失敗，原檔案已保留：" + (error?.message || "請稍後重試");
+  }
+}
+
+document.getElementById("homePhotoPreview")?.addEventListener("click", event => {
+  const card = event.target.closest("[data-open-home-album]");
+  if (card) renderHomeAlbumModal(card.dataset.openHomeAlbum);
+});
+document.addEventListener("click", async event => {
+  if (event.target.closest("[data-close-home-album]")) { closeHomeAlbumModal(); return; }
+  const coverBtn = event.target.closest("[data-set-home-cover]");
+  if (coverBtn) {
+    const url = coverBtn.dataset.setHomeCover;
+    const item = homePhotoItems.find(x => x.url === url);
+    if (!item) return;
+    homePhotoItems.forEach(x => { if (homeAlbumKey(x.albumName) === homeAlbumKey(item.albumName)) x.albumCover = x.url === url; });
+    try {
+      await saveHomePhotoManifest("已更新相簿封面。");
+      renderHomeAlbumModal(item.albumName);
+    } catch (error) {
+      const status = document.getElementById("homeAlbumModalStatus");
+      if (status) status.textContent = "封面儲存失敗：" + (error?.message || "請重試");
+    }
+    return;
+  }
+  const delBtn = event.target.closest("[data-delete-home-media]");
+  if (delBtn) { await deleteHomeMediaByUrl(delBtn.dataset.deleteHomeMedia); return; }
+
+  const saveNameBtn = event.target.closest("[data-save-home-album-name]");
+  if (saveNameBtn) {
+    const newName = String(document.getElementById("homeAlbumRenameInput")?.value || "").trim();
+    if (!newName) { alert("相簿名稱不可空白"); return; }
+    const oldKey = homeAlbumKey(activeHomeAlbumName);
+    homePhotoItems.forEach(item => { if (homeAlbumKey(item.albumName) === oldKey) item.albumName = newName; });
+    activeHomeAlbumName = newName;
+    try {
+      await saveHomePhotoManifest("已更新相簿名稱。");
+      renderHomeAlbumModal(newName);
+    } catch (error) { alert("相簿名稱儲存失敗：" + (error?.message || "請重試")); }
+    return;
+  }
+
+  const saveItemsBtn = event.target.closest("[data-save-home-album-items]");
+  if (saveItemsBtn) {
+    const modal = homeAlbumModal;
+    if (!modal) return;
+    modal.querySelectorAll("[data-home-media-name]").forEach(input => {
+      const url = input.closest("[data-home-media-url]")?.dataset.homeMediaUrl;
+      const item = homePhotoItems.find(x => x.url === url);
+      if (item) item.name = input.value;
+    });
+    try {
+      await saveHomePhotoManifest("已儲存相簿媒體名稱。");
+      renderHomeAlbumModal(activeHomeAlbumName);
+    } catch (error) {
+      const status = document.getElementById("homeAlbumModalStatus");
+      if (status) status.textContent = "儲存失敗：" + (error?.message || "請重試");
+    }
   }
 });
-document.getElementById("addHomeVideoBtn")?.addEventListener("click",()=>{
-  const input=document.getElementById("homeVideoUrl"),nameInput=document.getElementById("homeVideoName"),url=String(input?.value||"").trim();
-  if(!/^https:\/\//i.test(url)){alert("請輸入 https:// 開頭的 MP4／WebM／YouTube／Vimeo 影片網址");return;}
-  if(!(/\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url)||/(youtube\.com|youtu\.be|vimeo\.com)/i.test(url))){alert("目前支援 MP4、WebM、Ogg、YouTube 或 Vimeo 影片網址");return;}
-  const name=String(nameInput?.value||"").trim()||"旅途短影片";
-  const albumName=String(document.getElementById("homeAlbumName")?.value||"").trim()||"未分類回憶";
-  homePhotoItems.push({type:"video",url,name,alt:name,albumName,featured:false});if(input)input.value="";if(nameInput)nameInput.value="";renderHomePhotoPreview();
+document.addEventListener("change", async event => {
+  const checkbox = event.target.closest("[data-home-featured-url]");
+  if (!checkbox) return;
+  const url = checkbox.dataset.homeFeaturedUrl;
+  const item = homePhotoItems.find(x => x.url === url);
+  if (!item) return;
+  if (checkbox.checked) {
+    const count = homePhotoItems.filter(x => x.featured).length;
+    if (count >= 6) {
+      checkbox.checked = false;
+      alert("首頁展示固定六格，最多只能選 6 項。");
+      return;
+    }
+    item.featured = true;
+    try {
+      await saveHomePhotoManifest("已加入首頁精選。");
+      renderHomeAlbumModal(activeHomeAlbumName);
+    } catch (error) {
+      item.featured = false;
+      checkbox.checked = false;
+      const status = document.getElementById("homeAlbumModalStatus");
+      if (status) status.textContent = "設定首頁精選失敗：" + (error?.message || "請重試");
+    }
+  } else {
+    // 使用者取消首頁精選即依需求刪除該媒體，避免 GitHub assets 持續累積。
+    await deleteHomeMediaByUrl(url, "已取消首頁精選的媒體");
+    if (homeAlbumModal) renderHomeAlbumModal(activeHomeAlbumName);
+  }
 });
-document.getElementById("saveHomePhotosBtn")?.addEventListener("click",async event=>{
-  const button=event.currentTarget,status=document.getElementById("homePhotoStatus"),photoInput=document.getElementById("homePhotoFiles"),videoInput=document.getElementById("homeVideoFiles");
-  const files=[...(photoInput?.files||[])],videoFiles=[...(videoInput?.files||[])];
-  const uploadAlbumName=String(document.getElementById("homeAlbumName")?.value||"").trim()||"未分類回憶";
-  button.disabled=true;if(status)status.textContent="旅遊相簿媒體上傳中…";
-  try{
-    for(const file of files){
-      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("照片僅支援 JPG、PNG、WebP");
-      if(file.size>30*1024*1024)throw new Error("單張照片不可超過 30MB");
-      const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
-      const uploaded=await apiPost({action:"adminUploadHomePhoto",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});
-      const defaultName=file.name.replace(/\.[^.]+$/ ,"");homePhotoItems.push({type:"image",url:uploaded.url,name:defaultName,alt:defaultName,albumName:uploadAlbumName,featured:false});
+
+document.getElementById("addHomeVideoBtn")?.addEventListener("click", () => {
+  const input = document.getElementById("homeVideoUrl");
+  const nameInput = document.getElementById("homeVideoName");
+  const url = String(input?.value || "").trim();
+  if (!/^https:\/\//i.test(url) || !(/\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(url) || /(youtube\.com|youtu\.be|vimeo\.com)/i.test(url))) {
+    alert("請輸入支援的 HTTPS MP4／WebM／Ogg／YouTube／Vimeo 影片網址");
+    return;
+  }
+  const name = String(nameInput?.value || "").trim() || "旅途短影片";
+  const albumName = String(document.getElementById("homeAlbumName")?.value || "").trim() || "未分類回憶";
+  homePhotoItems.push({type:"video", url:url, name:name, alt:name, albumName:albumName, featured:false, albumCover:!homePhotoItems.some(x=>homeAlbumKey(x.albumName)===homeAlbumKey(albumName))});
+  if (input) input.value = "";
+  if (nameInput) nameInput.value = "";
+  renderHomePhotoPreview();
+});
+
+document.getElementById("saveHomePhotosBtn")?.addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const status = document.getElementById("homePhotoStatus");
+  const photoInput = document.getElementById("homePhotoFiles");
+  const videoInput = document.getElementById("homeVideoFiles");
+  const files = [...(photoInput?.files || [])];
+  const videoFiles = [...(videoInput?.files || [])];
+  const uploadAlbumName = String(document.getElementById("homeAlbumName")?.value || "").trim() || "未分類回憶";
+  button.disabled = true;
+  if (status) status.textContent = "正在上傳照片／影片…";
+  const uploadedUrls = [];
+  try {
+    for (const file of files) {
+      if (!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("照片僅支援 JPG、PNG、WebP");
+      if (file.size > 30 * 1024 * 1024) throw new Error("單張照片不可超過 30MB");
+      const dataUrl = await new Promise((resolve,reject) => { const reader = new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file); });
+      const uploaded = await apiPost({action:"adminUploadHomePhoto", token:adminToken, fileName:file.name, mimeType:file.type, data:String(dataUrl).split(",")[1]});
+      const name = file.name.replace(/\.[^.]+$/, "");
+      uploadedUrls.push(uploaded.url);
+      const firstInAlbum = !homePhotoItems.some(x => homeAlbumKey(x.albumName) === homeAlbumKey(uploadAlbumName));
+      homePhotoItems.push({type:"image", url:uploaded.url, name:name, alt:name, albumName:uploadAlbumName, featured:false, albumCover:firstInAlbum});
     }
-    for(const file of videoFiles){
-      if(!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type))throw new Error("短影片僅支援 MP4、WebM、Ogg；HEVC/H.265 請先轉成 H.264/AVC。注意：副檔名是 MP4 不代表編碼一定是 H.264。");
-      if(file.size>30*1024*1024)throw new Error("單支影片不可超過 30MB");
-      const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
-      const uploaded=await apiPost({action:"adminUploadHomeVideo",token:adminToken,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});
-      const defaultName=file.name.replace(/\.[^.]+$/ ,"");homePhotoItems.push({type:"video",url:uploaded.url,name:defaultName,alt:defaultName,albumName:uploadAlbumName,featured:false});
+    for (const file of videoFiles) {
+      if (!["video/mp4","video/webm","video/ogg","application/ogg"].includes(file.type)) throw new Error("短影片僅支援 MP4、WebM、Ogg");
+      if (file.size > 30 * 1024 * 1024) throw new Error("單支影片不可超過 30MB");
+      const dataUrl = await new Promise((resolve,reject) => { const reader = new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file); });
+      const uploaded = await apiPost({action:"adminUploadHomeVideo", token:adminToken, fileName:file.name, mimeType:file.type, data:String(dataUrl).split(",")[1]});
+      const name = file.name.replace(/\.[^.]+$/, "");
+      uploadedUrls.push(uploaded.url);
+      const firstInAlbum = !homePhotoItems.some(x => homeAlbumKey(x.albumName) === homeAlbumKey(uploadAlbumName));
+      homePhotoItems.push({type:"video", url:uploaded.url, name:name, alt:name, albumName:uploadAlbumName, featured:false, albumCover:firstInAlbum});
     }
-    const saved = await apiPost({action:"adminSaveHomePhotos",token:adminToken,photos:homePhotoItems.map(x=>({...x,name:String(x.name||x.alt||"").trim(),albumName:String(x.albumName||"未分類回憶").trim()||"未分類回憶"}))});
-    if(photoInput)photoInput.value="";if(videoInput)videoInput.value="";
-    if(status)status.textContent = saved?.deleteFailures?.length
-      ? `相簿已儲存；有 ${saved.deleteFailures.length} 個舊檔未能從 GitHub 刪除，請檢查後重試。`
-      : `已儲存 ${saved?.count ?? homePhotoItems.length} 項媒體；移除的 GitHub 舊檔已同步清理。`;
+    await saveHomePhotoManifest(`已上傳並儲存 ${files.length} 張照片、${videoFiles.length} 部影片。`);
+    if (photoInput) photoInput.value = "";
+    if (videoInput) videoInput.value = "";
+  } catch (error) {
+    // 若批次中途失敗，清理剛上傳但尚未寫入清單的檔案，避免孤兒檔留在 assets。
+    for (const url of uploadedUrls) {
+      try { await apiPost({action:"adminDeleteHomeMedia", token:adminToken, url:url}); } catch (_) {}
+    }
+    homePhotoItems = homePhotoItems.filter(x => !uploadedUrls.includes(x.url));
+    if (status) status.textContent = "上傳／儲存失敗：" + (error?.message || "請稍後重試");
+  } finally {
+    button.disabled = false;
     renderHomePhotoPreview();
-  }catch(error){if(status)status.textContent="上傳／儲存失敗："+(error?.message||"請稍後再試");}
-  finally{button.disabled=false;}
+  }
 });
 
 loadHomePhotos();
 
-// =====================================================
-// 社群平台連結與 QR Code 設定
-// =====================================================
-const XILI_SOCIAL_KEYS = ["line", "facebook", "instagram", "threads"];
-const XILI_SOCIAL_LABELS = {line:"LINE", facebook:"Facebook", instagram:"Instagram", threads:"Threads"};
 
-function socialFieldId(platform, kind) {
-  const cap = platform.charAt(0).toUpperCase() + platform.slice(1);
-  return "social" + cap + (kind === "url" ? "Url" : kind === "qr" ? "QrUrl" : "QrFile");
+// =====================================================
+// 社群聯絡服務管理：可新增多筆 LINE／FB／IG／Threads
+// =====================================================
+const XILI_SOCIAL_TYPES = ["line","facebook","instagram","threads"];
+const XILI_SOCIAL_TYPE_LABELS = {line:"LINE", facebook:"Facebook", instagram:"Instagram", threads:"Threads"};
+let socialContactItems = [];
+
+function socialQrPreviewMarkup(url) {
+  return url ? `<img src="${escapeHTML(url)}" alt="QR Code 預覽" loading="lazy">` : "尚未設定 QR Code";
 }
-function renderSocialQrPreview(platform, url) {
-  const preview = document.getElementById("social" + platform.charAt(0).toUpperCase() + platform.slice(1) + "QrPreview");
-  if (!preview) return;
-  if (!url) {
-    preview.textContent = "尚未設定 QR Code";
+function renderSocialContacts() {
+  const root = document.getElementById("socialContactsEditor");
+  if (!root) return;
+  if (!socialContactItems.length) {
+    root.innerHTML = '<div class="social-contact-empty">目前尚未新增社群聯絡服務。</div>';
     return;
   }
-  preview.innerHTML = `<img src="${escapeHTML(url)}" alt="${escapeHTML(XILI_SOCIAL_LABELS[platform])} QR Code" loading="lazy">`;
+  root.innerHTML = socialContactItems.map((item,index) => `
+    <article class="social-contact-row" data-social-row="${index}">
+      <div class="social-contact-row-head">
+        <strong>聯絡服務 ${index+1}</strong>
+        <div class="social-contact-row-actions">
+          <button type="button" data-social-move="-1" data-social-index="${index}" ${index===0?"disabled":""}>↑</button>
+          <button type="button" data-social-move="1" data-social-index="${index}" ${index===socialContactItems.length-1?"disabled":""}>↓</button>
+          <button type="button" class="danger" data-social-remove="${index}">刪除</button>
+        </div>
+      </div>
+      <div class="social-contact-fields">
+        <label>平台圖示<select data-social-platform="${index}">
+          ${XILI_SOCIAL_TYPES.map(type=>`<option value="${type}" ${item.platform===type?"selected":""}>${XILI_SOCIAL_TYPE_LABELS[type]}</option>`).join("")}
+        </select></label>
+        <label>顯示名稱<input type="text" maxlength="40" data-social-label="${index}" value="${escapeHTML(item.label||"")}"></label>
+        <label class="wide">聯絡連結<input type="url" data-social-url="${index}" value="${escapeHTML(item.url||"")}" placeholder="https://..."></label>
+        <label class="wide">QR Code 圖片（JPG／PNG／WebP，5MB 內）<input type="file" accept="image/jpeg,image/png,image/webp" data-social-qr-file="${index}"></label>
+      </div>
+      <div class="social-contact-qr" data-social-qr-preview="${index}">${socialQrPreviewMarkup(item.qrUrl)}</div>
+    </article>`).join("");
 }
 async function loadSocialSettings() {
+  const status = document.getElementById("socialSettingsStatus");
   try {
-    const settings = await apiGet("siteSocials");
-    XILI_SOCIAL_KEYS.forEach(platform => {
-      const item = settings?.[platform] || {};
-      const urlInput = document.getElementById(socialFieldId(platform, "url"));
-      const qrInput = document.getElementById(socialFieldId(platform, "qr"));
-      if (urlInput) urlInput.value = item.url || "";
-      if (qrInput) qrInput.value = item.qrUrl || "";
-      renderSocialQrPreview(platform, item.qrUrl || "");
-    });
+    const data = await apiGet("siteSocials");
+    socialContactItems = Array.isArray(data?.items) ? data.items.map((x,i)=>({
+      id:String(x.id || `social-${i+1}`), platform:String(x.platform||"line"),
+      label:String(x.label || XILI_SOCIAL_TYPE_LABELS[x.platform] || "LINE"),
+      url:String(x.url||""), qrUrl:String(x.qrUrl||""), enabled:x.enabled !== false
+    })) : XILI_SOCIAL_TYPES.map(type => data?.[type] && (data[type].url || data[type].qrUrl)
+      ? ({id:type+"-legacy",platform:type,label:XILI_SOCIAL_TYPE_LABELS[type],url:data[type].url||"",qrUrl:data[type].qrUrl||"",enabled:true}) : null).filter(Boolean);
+    renderSocialContacts();
+    if (status) status.textContent = `已載入 ${socialContactItems.length} 筆聯絡服務。`;
   } catch (error) {
-    const status = document.getElementById("socialSettingsStatus");
     if (status) status.textContent = "讀取社群設定失敗：" + (error?.message || "請重新整理後再試");
+    renderSocialContacts();
   }
 }
-function readSocialImageAsBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = String(reader.result || "");
-      resolve(result.includes(",") ? result.split(",")[1] : result);
-    };
-    reader.onerror = () => reject(new Error("讀取 QR Code 圖片失敗"));
-    reader.readAsDataURL(file);
+document.getElementById("addSocialContactBtn")?.addEventListener("click", () => {
+  const count = socialContactItems.filter(x => x.platform === "line").length;
+  socialContactItems.push({
+    id:"social-" + Date.now() + "-" + Math.random().toString(36).slice(2,7),
+    platform:"line", label:`LINE 聯繫服務${count ? " " + (count+1) : ""}`,
+    url:"", qrUrl:"", enabled:true
   });
-}
-document.getElementById("xiliSocialSettingsCard")?.addEventListener("click", event => {
-  const remove = event.target.closest("[data-remove-social-qr]");
-  if (!remove) return;
-  const platform = remove.dataset.removeSocialQr;
-  const qrInput = document.getElementById(socialFieldId(platform, "qr"));
-  const fileInput = document.getElementById(socialFieldId(platform, "file"));
-  if (qrInput) qrInput.value = "";
-  if (fileInput) fileInput.value = "";
-  renderSocialQrPreview(platform, "");
+  renderSocialContacts();
+});
+document.getElementById("socialContactsEditor")?.addEventListener("click", event => {
+  const remove = event.target.closest("[data-social-remove]");
+  if (remove) {
+    socialContactItems.splice(Number(remove.dataset.socialRemove),1);
+    renderSocialContacts();
+    return;
+  }
+  const move = event.target.closest("[data-social-move]");
+  if (move) {
+    const index = Number(move.dataset.socialIndex), next = index + Number(move.dataset.socialMove);
+    if (next < 0 || next >= socialContactItems.length) return;
+    const [item] = socialContactItems.splice(index,1);
+    socialContactItems.splice(next,0,item);
+    renderSocialContacts();
+  }
+});
+document.getElementById("socialContactsEditor")?.addEventListener("input", event => {
+  const platform = event.target.closest("[data-social-platform]");
+  const label = event.target.closest("[data-social-label]");
+  const url = event.target.closest("[data-social-url]");
+  if (platform) socialContactItems[Number(platform.dataset.socialPlatform)].platform = platform.value;
+  if (label) socialContactItems[Number(label.dataset.socialLabel)].label = label.value;
+  if (url) socialContactItems[Number(url.dataset.socialUrl)].url = url.value;
 });
 document.getElementById("saveSocialSettingsBtn")?.addEventListener("click", async event => {
-  const button = event.currentTarget;
-  const status = document.getElementById("socialSettingsStatus");
+  const button = event.currentTarget, status = document.getElementById("socialSettingsStatus");
   if (button.disabled) return;
   button.disabled = true;
-  const originalText = button.textContent;
-  button.textContent = "儲存中…";
-  if (status) status.textContent = "正在儲存社群連結與 QR Code…";
+  if (status) status.textContent = "正在上傳 QR Code 並儲存聯絡服務…";
   try {
-    const payload = {action:"adminSaveSocialSettings", token:adminToken};
-    for (const platform of XILI_SOCIAL_KEYS) {
-      const urlInput = document.getElementById(socialFieldId(platform, "url"));
-      const qrInput = document.getElementById(socialFieldId(platform, "qr"));
-      const fileInput = document.getElementById(socialFieldId(platform, "file"));
-      let qrUrl = String(qrInput?.value || "").trim();
-      const file = fileInput?.files?.[0];
+    const rows = [...document.querySelectorAll("#socialContactsEditor .social-contact-row")];
+    for (const row of rows) {
+      const index = Number(row.dataset.socialRow);
+      const platform = row.querySelector("[data-social-platform]")?.value || socialContactItems[index].platform;
+      const file = row.querySelector("[data-social-qr-file]")?.files?.[0];
       if (file) {
-        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
-          throw new Error(XILI_SOCIAL_LABELS[platform] + " QR Code 僅支援 JPG、PNG、WebP");
-        }
-        if (file.size > 5 * 1024 * 1024) {
-          throw new Error(XILI_SOCIAL_LABELS[platform] + " QR Code 不可超過 5MB");
-        }
-        const uploaded = await apiPost({
-          action:"adminUploadSocialQr", token:adminToken, platform:platform,
-          fileName:file.name, mimeType:file.type, data:await readSocialImageAsBase64(file)
-        });
-        qrUrl = String(uploaded?.url || "");
-        if (!qrUrl) throw new Error(XILI_SOCIAL_LABELS[platform] + " QR Code 上傳後沒有取得網址");
-        if (qrInput) qrInput.value = qrUrl;
-        renderSocialQrPreview(platform, qrUrl);
+        if (!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("QR Code 僅支援 JPG、PNG、WebP");
+        if (file.size > 5*1024*1024) throw new Error("QR Code 圖片不可超過 5MB");
+        const dataUrl = await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+        const uploaded = await apiPost({action:"adminUploadSocialQr",token:adminToken,platform:platform,fileName:file.name,mimeType:file.type,data:String(dataUrl).split(",")[1]});
+        socialContactItems[index].qrUrl = String(uploaded.url || "");
       }
-      payload[platform + "Url"] = String(urlInput?.value || "").trim();
-      payload[platform + "QrUrl"] = qrUrl;
     }
-    const saved = await apiPost(payload);
-    if (status) {
-      status.textContent = saved?.warnings?.length
-        ? "社群設定已儲存；" + saved.warnings.join("；")
-        : "社群連結與 QR Code 已儲存，前台重新整理後會套用。";
-    }
-    XILI_SOCIAL_KEYS.forEach(platform => {
-      const fileInput = document.getElementById(socialFieldId(platform, "file"));
-      if (fileInput) fileInput.value = "";
-    });
+    socialContactItems = socialContactItems.map((item,index)=>({
+      ...item,
+      platform:String(document.querySelector(`[data-social-platform="${index}"]`)?.value || item.platform),
+      label:String(document.querySelector(`[data-social-label="${index}"]`)?.value || item.label).trim(),
+      url:String(document.querySelector(`[data-social-url="${index}"]`)?.value || "").trim(),
+      order:index, enabled:true
+    }));
+    const saved = await apiPost({action:"adminSaveSocialSettings",token:adminToken,items:socialContactItems});
+    socialContactItems = Array.isArray(saved.items) ? saved.items : socialContactItems;
+    renderSocialContacts();
+    if (status) status.textContent = saved.warnings?.length ? "已儲存；" + saved.warnings.join("；") : `已儲存 ${socialContactItems.length} 筆聯絡服務，前台重新整理後套用。`;
   } catch (error) {
-    if (status) status.textContent = "儲存失敗：" + (error?.message || "請稍後再試");
-  } finally {
-    button.disabled = false;
-    button.textContent = originalText;
-  }
+    if (status) status.textContent = "儲存失敗：" + (error?.message || "請稍後重試");
+  } finally { button.disabled = false; }
 });
 loadSocialSettings();
 
-
-// =====================================================
 // 登出
 // =====================================================
 
