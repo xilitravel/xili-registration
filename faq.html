@@ -6,7 +6,7 @@
 
   <title>常見問題｜囍莉旅遊</title>
 
-  <link rel="stylesheet" href="style.css?v=20261231-xili-v13">
+  <link rel="stylesheet" href="style.css?v=20261231-xili-v16">
 </head>
 
 <body class="home-page inner-page">
@@ -691,7 +691,7 @@ html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}}
 </style>
-<script src="social-settings.js?v=20261231-xili-social-v13"></script>
+<script src="social-settings.js?v=20261231-xili-v16"></script>
 
 <style id="xili-final-social-background-footer-20261230-v2">
 /* 全站背景使用完整原圖填滿可視畫面：不裁左右、不重複、不上下接圖。 */
@@ -1494,5 +1494,239 @@ html body.home-page .hero-memory-card figcaption{display:none!important;}
 }
 
 </style>
+
+
+<style id="xili-v16-unified-header-social-cards">
+/* v16｜前台頁首統一：Logo 左、七個導覽置中、社群與報名按鈕置右。 */
+@media (min-width: 1101px) {
+  html body:not(.admin-body) header.site-header {
+    display: grid !important;
+    grid-template-columns: minmax(220px, clamp(245px, 22vw, 350px)) minmax(0, 1fr) minmax(174px, 205px) !important;
+    grid-template-rows: auto !important;
+    align-items: center !important;
+    column-gap: clamp(8px, 1vw, 18px) !important;
+    row-gap: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 142px !important;
+    margin: 0 !important;
+    padding: 8px clamp(14px, 2.2vw, 34px) !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html body:not(.admin-body) header.site-header > .header-top { display: contents !important; }
+  html body:not(.admin-body) header.site-header > .header-top > a {
+    grid-column: 1 !important; grid-row: 1 !important;
+    justify-self: start !important; align-self: center !important;
+    display: block !important; width: 100% !important; max-width: 350px !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+  }
+  html body:not(.admin-body) header.site-header .brand {
+    display: block !important; width: 100% !important; max-width: 350px !important;
+    max-height: 168px !important; height: auto !important; object-fit: contain !important;
+  }
+  html body:not(.admin-body) header.site-header > .nav-wrap {
+    grid-column: 2 !important; grid-row: 1 !important;
+    display: block !important; width: 100% !important; max-width: none !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+    overflow: visible !important; justify-self: stretch !important;
+  }
+  html body:not(.admin-body) header.site-header .nav {
+    display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    align-items: center !important; justify-items: center !important;
+    gap: clamp(2px, .35vw, 7px) !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+  }
+  html body:not(.admin-body) header.site-header .nav a {
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    width: 100% !important; max-width: 118px !important; min-width: 0 !important;
+    margin: 0 auto !important; padding: 0 !important;
+  }
+  html body:not(.admin-body) header.site-header .nav a img {
+    display: block !important; width: 100% !important; max-width: 118px !important;
+    max-height: 118px !important; height: auto !important; object-fit: contain !important;
+  }
+  html body:not(.admin-body) header.site-header > .header-top > .actions {
+    grid-column: 3 !important; grid-row: 1 !important;
+    display: flex !important; flex-direction: column !important;
+    align-items: flex-end !important; justify-content: center !important;
+    gap: 8px !important; width: 100% !important; max-width: 205px !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+  }
+}
+
+/* 中小螢幕：Logo 與社群在第一列，導覽獨立放第二列，不互相覆蓋。 */
+@media (max-width: 1100px) {
+  html body:not(.admin-body) header.site-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important; gap: 8px 12px !important;
+    width: 100% !important; max-width: none !important; min-height: 0 !important;
+    margin: 0 !important; padding: 8px 14px 10px !important; box-sizing: border-box !important;
+  }
+  html body:not(.admin-body) header.site-header > .header-top { display: contents !important; }
+  html body:not(.admin-body) header.site-header > .header-top > a {
+    grid-column: 1 !important; grid-row: 1 !important; justify-self: start !important;
+    display: block !important; width: min(42vw, 300px) !important; max-width: 300px !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+  }
+  html body:not(.admin-body) header.site-header .brand {
+    display: block !important; width: 100% !important; max-width: 300px !important;
+    max-height: 120px !important; height: auto !important; object-fit: contain !important;
+  }
+  html body:not(.admin-body) header.site-header > .header-top > .actions {
+    grid-column: 2 !important; grid-row: 1 !important;
+    display: flex !important; flex-direction: column !important; align-items: flex-end !important;
+    justify-content: center !important; gap: 6px !important; width: auto !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+  }
+  html body:not(.admin-body) header.site-header > .nav-wrap {
+    grid-column: 1 / -1 !important; grid-row: 2 !important;
+    display: block !important; width: 100% !important; max-width: none !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important;
+  }
+  html body:not(.admin-body) header.site-header .nav {
+    display: grid !important; grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 5px !important; justify-items: center !important; align-items: center !important;
+    width: 100% !important; margin: 0 !important; padding: 0 !important;
+  }
+  html body:not(.admin-body) header.site-header .nav a { width: 100% !important; max-width: 100px !important; min-width: 0 !important; margin: 0 auto !important; }
+  html body:not(.admin-body) header.site-header .nav a img { display: block !important; width: 100% !important; max-width: 100px !important; height: auto !important; object-fit: contain !important; }
+}
+@media (max-width: 520px) {
+  html body:not(.admin-body) header.site-header { padding: 7px 8px 9px !important; gap: 6px !important; }
+  html body:not(.admin-body) header.site-header > .header-top > a { width: min(45vw, 215px) !important; }
+  html body:not(.admin-body) header.site-header .brand { max-height: 86px !important; }
+  html body:not(.admin-body) header.site-header > .header-top > .actions { gap: 5px !important; }
+  html body:not(.admin-body) header.site-header .nav { gap: 2px !important; }
+  html body:not(.admin-body) header.site-header .nav a { max-width: 62px !important; }
+  html body:not(.admin-body) header.site-header .nav a img { max-width: 62px !important; }
+}
+
+/* 四個社群按鈕改為不透明白色底板，所有前台頁面同尺寸、同間距。 */
+html body:not(.admin-body) header.site-header .header-top .actions .social-links {
+  display: flex !important; visibility: visible !important; opacity: 1 !important;
+  align-items: center !important; justify-content: flex-end !important;
+  gap: 8px !important; width: auto !important; min-height: 38px !important;
+  margin: 0 !important; padding: 0 !important; background: transparent !important;
+  line-height: 0 !important;
+}
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon.social-line,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon.social-facebook,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon.social-instagram,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon.social-threads {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  flex: 0 0 36px !important; width: 36px !important; height: 36px !important;
+  min-width: 36px !important; min-height: 36px !important; margin: 0 !important; padding: 3px !important;
+  background: #fff !important; background-color: #fff !important; background-image: none !important;
+  border: 1px solid #e8cbd5 !important; border-radius: 9px !important;
+  box-shadow: 0 2px 7px rgba(113, 66, 82, .16) !important;
+  opacity: 1 !important; visibility: visible !important; overflow: hidden !important;
+  line-height: 0 !important; text-decoration: none !important; box-sizing: border-box !important;
+}
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon .social-brand-mark {
+  display: block !important; width: 27px !important; height: 27px !important;
+  max-width: 27px !important; max-height: 27px !important; margin: 0 !important; padding: 0 !important;
+  background: transparent !important; background-color: transparent !important; border: 0 !important;
+  border-radius: 0 !important; box-shadow: none !important; opacity: 1 !important;
+  visibility: visible !important; object-fit: contain !important; filter: none !important;
+}
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon::before,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon::after { content: none !important; display: none !important; }
+html body:not(.admin-body) header.site-header .header-top .actions .action.signup {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 100% !important; max-width: 190px !important; min-height: 42px !important;
+  margin: 0 !important; padding: 8px 14px !important; border-radius: 999px !important;
+  background: linear-gradient(135deg, #d77a9b, #a93b63) !important; color: #fff !important;
+  border: 1px solid rgba(255,255,255,.75) !important; box-shadow: 0 4px 12px rgba(139,54,84,.18) !important;
+  white-space: nowrap !important; box-sizing: border-box !important;
+}
+@media(max-width:760px){
+  html body:not(.admin-body) header.site-header .header-top .actions .social-links { gap: 5px !important; min-height: 30px !important; }
+  html body:not(.admin-body) header.site-header .header-top .actions .social-icon { width: 29px !important; height: 29px !important; min-width:29px!important;min-height:29px!important;flex-basis:29px!important;padding:2px!important;border-radius:7px!important }
+  html body:not(.admin-body) header.site-header .header-top .actions .social-icon .social-brand-mark { width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important }
+  html body:not(.admin-body) header.site-header .header-top .actions .action.signup { max-width:150px!important;min-height:34px!important;padding:5px 9px!important;font-size:12px!important }
+}
+
+/* v16｜前台各頁的內容卡片統一柔霧粉白底、淡粉邊框與柔和陰影。 */
+:root {
+  --xili-panel-bg: rgba(255, 250, 252, .96);
+  --xili-panel-border: #ecd5de;
+  --xili-panel-shadow: 0 5px 18px rgba(122, 69, 91, .075);
+  --xili-text-main: #694455;
+}
+html body:not(.admin-body) main .card,
+html body:not(.admin-body) main .boarding-location-card,
+html body:not(.admin-body) main .boarding-intro-card,
+html body:not(.admin-body) main .boarding-rule-panel,
+html body:not(.admin-body) main .boarding-steps-card,
+html body:not(.admin-body) main .boarding-choice-card,
+html body:not(.admin-body) main .boarding-reminder-card,
+html body:not(.admin-body) main .process-step,
+html body:not(.admin-body) main .faq-item,
+html body:not(.admin-body) main .xili-info-card,
+html body:not(.admin-body) main .contact-box,
+html body:not(.admin-body) main .warning-box,
+html body:not(.admin-body) main .detail-card,
+html body:not(.admin-body) main .detail-section,
+html body:not(.admin-body) main .trip-card,
+html body:not(.admin-body) main .trip-notice,
+html body:not(.admin-body) main .selected-trip-card,
+html body:not(.admin-body) main .xili-album-card,
+html body:not(.admin-body) main .xili-album-preview-stage,
+html body:not(.admin-body) main .xili-album-select-tile,
+html body:not(.admin-body) main .xili-album-media-card,
+html body:not(.admin-body) main .detail-section,
+html body:not(.admin-body) main .detail-card,
+html body:not(.admin-body) main .cta-card {
+  background: var(--xili-panel-bg) !important;
+  background-image: none !important;
+  border-color: var(--xili-panel-border) !important;
+  box-shadow: var(--xili-panel-shadow) !important;
+}
+html body:not(.admin-body) main .boarding-item,
+html body:not(.admin-body) main .itinerary-item,
+html body:not(.admin-body) main .info-item {
+  background: #fff6f9 !important; border-color: #efdae2 !important; color: #6d5961 !important;
+}
+html body:not(.admin-body) main .trip-notice {
+  border: 1px solid var(--xili-panel-border) !important;
+  border-left: 5px solid #d77a9b !important;
+  color: var(--xili-text-main) !important;
+}
+html body:not(.admin-body) main .trip-notice h3 { color: #a84b6c !important; }
+html body:not(.admin-body) main .trip-notice ul { color: #715d65 !important; }
+@media(max-width:760px){
+  html body:not(.admin-body) main .card,
+  html body:not(.admin-body) main .boarding-location-card,
+  html body:not(.admin-body) main .boarding-intro-card,
+  html body:not(.admin-body) main .boarding-rule-panel,
+  html body:not(.admin-body) main .boarding-steps-card,
+  html body:not(.admin-body) main .boarding-choice-card,
+  html body:not(.admin-body) main .boarding-reminder-card,
+  html body:not(.admin-body) main .process-step,
+  html body:not(.admin-body) main .faq-item,
+  html body:not(.admin-body) main .xili-info-card,
+  html body:not(.admin-body) main .contact-box,
+  html body:not(.admin-body) main .warning-box,
+  html body:not(.admin-body) main .detail-card,
+  html body:not(.admin-body) main .detail-section,
+  html body:not(.admin-body) main .trip-card,
+  html body:not(.admin-body) main .trip-notice,
+  html body:not(.admin-body) main .selected-trip-card,
+html body:not(.admin-body) main .xili-album-card,
+html body:not(.admin-body) main .xili-album-preview-stage,
+html body:not(.admin-body) main .xili-album-select-tile,
+html body:not(.admin-body) main .xili-album-media-card,
+html body:not(.admin-body) main .detail-section,
+html body:not(.admin-body) main .detail-card,
+html body:not(.admin-body) main .cta-card { border-color: var(--xili-panel-border) !important; }
+}
+/* 報名行程卡僅顯示行程文字資訊，不顯示海報圖。 */
+html body.registration-page #selectedTrip .selected-trip-poster { display: none !important; }
+</style>
+
 </body>
 </html>

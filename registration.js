@@ -559,7 +559,7 @@ function renderSelectedTrip() {
     selectedTripContainer.innerHTML = `
         <div class="selected-trip-card">
 
-            ${selectedTrip.image ? `<img class="selected-trip-poster" src="${selectedTrip.image}" alt="${selectedTrip.title} 行程海報">` : ""}
+            
             <h3>🌸 ${selectedTrip.title}</h3>
 
             <p>
