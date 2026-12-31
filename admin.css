@@ -13401,3 +13401,21 @@ html body.admin-body #registrationListModal .reg-consent-pill{color:#6E9F87!impo
 html body.admin-body #registrationListModal .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important;background-color:#F4F0F8!important;}
 html body.admin-body #registrationListModal .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;background-color:#F2F2F4!important;border-radius:9px!important;}
 @media(max-width:760px){html body.admin-body .trip-form-editor-overlay,html body.admin-body #xiliTripFormDirectOverlay{align-items:stretch!important;padding:8px!important;}html body.admin-body .trip-form-editor-overlay #tripFormCard,html body.admin-body #xiliTripFormDirectOverlay #tripFormCard{width:100%!important;max-width:none!important;max-height:calc(100dvh - 16px)!important;padding:14px!important;border-radius:16px!important;}}
+
+
+/* v14: Registration modal — align every column heading and cell to the column center. */
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table thead th,
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td{
+  text-align:center!important;
+  vertical-align:middle!important;
+}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td .reg-field-pill,
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td .reveal-id-btn,
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td .registration-meal-line{
+  margin-left:auto!important;
+  margin-right:auto!important;
+  text-align:center!important;
+}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td .reg-field-pill{
+  justify-content:center!important;
+}
