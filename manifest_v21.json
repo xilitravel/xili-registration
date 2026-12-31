@@ -1,0 +1,34 @@
+{
+  "version": "v21",
+  "scope": "Restore original uploaded logo/nav artwork; official platform-hosted social marks; high-end icon-card notice page only.",
+  "front_pages": [
+    "index.html",
+    "trips.html",
+    "notice.html",
+    "boarding.html",
+    "album.html",
+    "faq.html",
+    "about.html",
+    "process.html",
+    "registration.html",
+    "trip-detail.html"
+  ],
+  "header_icons": {
+    "LINE": "https://www.line.me/favicon.ico",
+    "Facebook": "https://lookaside.fbsbx.com/elementpath/media/?media_id=264184529902911&version=1796847658",
+    "Instagram": "https://lookaside.fbsbx.com/elementpath/media/?media_id=1695254501677636&version=1796847658",
+    "Threads": "https://lookaside.fbsbx.com/elementpath/media/?media_id=1331420402240215&version=1796847658"
+  },
+  "restored_assets": [
+    "xili-logo.webp",
+    "01-home.webp",
+    "02-itinerary.webp",
+    "03-registration-notes.webp",
+    "05-boarding-points.webp",
+    "06-travel-album.webp",
+    "07-faq.webp",
+    "08-about-us.webp"
+  ],
+  "unchanged_global_stylesheet": "style.css",
+  "notice_page": "notice.html"
+}
