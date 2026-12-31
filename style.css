@@ -1116,7 +1116,7 @@ html body.home-page footer.home-footer{
 html body.home-page .home-stage,
 body.home-page .home-stage {
   background-color: #fff2f5 !important;
-  background-image: url("./home-sakura-lake.webp") !important;
+  background-image: url("./xili-fullpage-background.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center top !important;
   background-size: 100% auto !important;
@@ -1142,7 +1142,7 @@ html body.home-page footer.home-footer small { color: #87445b !important; }
 /* XILI｜最新指定背景與縮短酒紅頁尾 */
 html body.home-page .home-stage {
  background-color:#fff2f5!important;
- background-image:url("./home-sakura-lake.webp")!important;
+ background-image:url("./xili-fullpage-background.webp")!important;
  background-repeat:no-repeat!important;
  background-position:center top!important;
  background-size:100% auto!important;
@@ -1569,7 +1569,7 @@ html.xili-line-webview,html.xili-line-webview body,body.home-page{max-width:100%
 html,body{min-height:100%}
 body,body.home-page,body.inner-page{
   background-color:#faedf0!important;
-  background-image:linear-gradient(rgba(255,249,249,.30),rgba(255,249,249,.30)),url("xili-morning-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,249,249,.30),rgba(255,249,249,.30)),url("xili-fullpage-background.webp")!important;
   background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
   background-attachment:fixed!important;
 }
@@ -1618,14 +1618,14 @@ body.home-page footer.home-footer,body.inner-page footer{background:rgba(116,54,
 /* ===== 囍莉旅遊｜全站指定櫻花湖畔背景（最終覆蓋） ===== */
 html{
   min-height:100%;
-  background:#faedf0 url("xili-morning-lake-bg.webp") center top / cover fixed no-repeat!important;
+  background:#faedf0 url("xili-fullpage-background.webp") center top / cover fixed no-repeat!important;
 }
 html body,
 html body.home-page,
 html body.inner-page{
   min-height:100vh!important;
   background-color:rgba(255,246,247,.18)!important;
-  background-image:linear-gradient(rgba(255,247,248,.16),rgba(255,247,248,.16)),url("xili-morning-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,247,248,.16),rgba(255,247,248,.16)),url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
@@ -1805,11 +1805,11 @@ html body.home-page .home-stage .hero-memory-card iframe{
 /* ===== 囍莉旅遊｜全站櫻花湖畔背景與首頁最後版面修正 ===== */
 html{
   min-height:100%;
-  background:#faedf0 url("xili-morning-lake-bg.webp") center top / cover fixed no-repeat!important;
+  background:#faedf0 url("xili-fullpage-background.webp") center top / cover fixed no-repeat!important;
 }
 body{
   background-color:transparent!important;
-  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-morning-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
@@ -1973,7 +1973,7 @@ html body.home-page .site-header{background:transparent!important;backdrop-filte
 
 /* 囍莉旅遊 2026-12-30：湖畔背景完整呈現，不再 cover 放大裁切 */
 html body:not(.admin-body){
-  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-morning-lake-bg.webp")!important;
+  background-image:linear-gradient(rgba(255,247,248,.10),rgba(255,247,248,.10)),url("xili-fullpage-background.webp")!important;
   background-repeat:no-repeat!important;background-position:center top!important;
   background-size:100% 100vh!important;background-attachment:fixed!important;
   background-color:#fff1f3!important;
@@ -2200,7 +2200,7 @@ html body.home-page .home-stage{background-size:100% auto!important;background-p
 /* 囍莉旅遊｜前台完整背景：直接作用於真正的 body，不再指定不存在的 .home-stage。 */
 html body:not(.admin-body),html body.home-page,html body.inner-page{
  background-color:#fff1f4!important;
- background-image:url("xili-morning-lake-bg.webp")!important;
+ background-image:url("xili-fullpage-background.webp")!important;
  background-position:center top!important;
  background-size:min(100vw,1672px) auto!important;
  background-repeat:no-repeat!important;
@@ -2221,7 +2221,7 @@ html body:not(.admin-body),
 html body.home-page,
 html body.inner-page {
   background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -2280,7 +2280,7 @@ html {
 }
 html body:not(.admin-body) {
   background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -2293,7 +2293,7 @@ html body:not(.admin-body).home-page,
 html body:not(.admin-body).inner-page,
 html body:not(.admin-body).registration-page{
   background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -2305,7 +2305,7 @@ html body:not(.admin-body).registration-page{
 html{background-color:#fff2f5!important;background-image:none!important}
 html body:not(.admin-body){
   background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:100% auto!important;
   background-repeat:no-repeat!important;
@@ -2328,7 +2328,7 @@ html::before {
   inset:0!important;
   z-index:-1!important;
   pointer-events:none!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:100% auto!important;
   background-repeat:no-repeat!important;
@@ -2641,7 +2641,7 @@ html body.album-page .xili-video-decode-fallback a{color:#ffd5e2!important;text-
 
 /* XILI global background + sticky header fallback for new public pages. */
 html{position:relative!important;isolation:isolate!important;min-height:100%!important;background-color:#fff2f5!important}
-html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background:url("xili-fullpage-background.webp") center top/100vw auto no-repeat!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:clip!important}
 html body:not(.admin-body) header.site-header{position:sticky!important;top:0!important;z-index:12000!important;background:rgba(255,247,249,.58)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
 
@@ -2651,7 +2651,7 @@ html body:not(.admin-body) header.site-header{position:sticky!important;top:0!im
 
 
 /* XILI 2026-12-31 final override: restore the supplied lake background at full viewport width. */
-html:root{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top / 100vw auto no-repeat fixed!important}
+html:root{min-height:100%!important;background:#fff2f5 url("xili-fullpage-background.webp") center top / 100vw auto no-repeat fixed!important}
 html::before{content:none!important;display:none!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important}
 /* Official platform favicons/images are used as supplied; do not redraw or restyle the marks. */
@@ -2661,7 +2661,7 @@ html body:not(.admin-body) header.site-header .header-top .social-icon .social-b
 
 
 /* XILI 2026-12-31 final correction: natural full-viewport width background, normal-flow page headers. */
-html{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
+html{min-height:100%!important;background:#fff2f5 url("xili-fullpage-background.webp") center top/100vw auto no-repeat fixed!important}
 html::before,html::after,body::before,body::after{content:none!important;display:none!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:clip!important}
 html body:not(.admin-body) header.site-header{position:static!important;top:auto!important;z-index:auto!important;transform:none!important}
@@ -2673,13 +2673,13 @@ html body.album-page .xili-album-media-grid{grid-template-columns:repeat(auto-fi
 
 /* XILI: canonical global background final — one source file, full viewport width, preserve full image. */
 html{position:relative!important;isolation:isolate!important;min-height:100%!important;background:#fff2f5!important}
-html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:#fff2f5 url("xili-fullpage-background.webp") center top/100vw auto no-repeat!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:hidden!important}
 html body:not(.admin-body) header.site-header{position:relative!important;top:auto!important;background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 
 
 /* XILI v9: single full-viewport front-end background source; preserve the complete source image. */
-html{position:relative!important;isolation:isolate!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw 100vh no-repeat fixed!important}
+html{position:relative!important;isolation:isolate!important;background:#fff2f5 url("xili-fullpage-background.webp") center top/100vw 100vh no-repeat fixed!important}
 html::before{content:none!important;display:none!important;background:none!important}
 html body:not(.admin-body){width:100%!important;max-width:none!important;min-height:100vh!important;background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:hidden!important}
 
@@ -2692,7 +2692,7 @@ html{
   position:relative!important;isolation:isolate!important;min-height:100%!important;
   width:100%!important;max-width:100%!important;
   background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;
   background-size:100vw 100vh!important;
   background-repeat:no-repeat!important;
@@ -2762,7 +2762,7 @@ html{
   position:relative!important;isolation:isolate!important;min-height:100%!important;
   width:100%!important;max-width:100%!important;
   background-color:#fff2f5!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;
   background-size:100vw 100vh!important;
   background-repeat:no-repeat!important;
@@ -2828,7 +2828,7 @@ html body:not(.admin-body) header.site-header .header-top .social-icon .social-b
 
 /* v13 final cache-busted shared rule; per-page inline block has same settings. */
 
-html:root{background-color:#fff2f5!important;background-image:url("xili-morning-lake-bg.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+html:root{background-color:#fff2f5!important;background-image:url("xili-fullpage-background.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;min-height:100vh!important}
 html body:not(.admin-body) .header-top .actions{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:auto!important;margin-left:auto!important}
 html body:not(.admin-body) .header-top .social-links{display:flex!important;visibility:visible!important;opacity:1!important;width:auto!important;min-height:34px!important;gap:9px!important;align-items:center!important;justify-content:center!important}
@@ -2838,7 +2838,7 @@ html body:not(.admin-body) .header-top .social-brand-mark{display:block!importan
 
 /* v14 homepage viewport fill and stable header columns */
 html:has(body.home-page){position:relative!important;isolation:isolate!important;background:transparent!important;}
-html:has(body.home-page)::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center center/100% 100% no-repeat!important;}
+html:has(body.home-page)::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:url("xili-fullpage-background.webp") center center/100% 100% no-repeat!important;}
 html body.home-page{position:relative!important;z-index:1!important;min-height:100vh!important;background:transparent!important;background-image:none!important;}
 html body.home-page header.site-header{display:grid!important;grid-template-columns:minmax(300px,1fr) minmax(0,auto) minmax(180px,1fr)!important;grid-template-rows:minmax(150px,auto)!important;align-items:center!important;column-gap:clamp(10px,1.2vw,22px)!important;width:100%!important;max-width:none!important;margin:0!important;padding:8px clamp(18px,2.2vw,42px)!important;box-sizing:border-box!important;background:transparent!important;border:0!important;box-shadow:none!important;}
 html body.home-page header.site-header>.header-top{display:contents!important;}
@@ -2866,7 +2866,7 @@ html:has(body:not(.admin-body)){
 html:has(body:not(.admin-body))::before{
   content:""!important;display:block!important;position:fixed!important;inset:0!important;
   z-index:-1!important;pointer-events:none!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;background-size:100% 100%!important;
   background-repeat:no-repeat!important;
 }
@@ -3088,3 +3088,16 @@ html body.home-page .hero-memory-card figcaption{display:none!important;}
   html body.home-page .hero-memory-card img,html body.home-page .hero-memory-card video,html body.home-page .hero-memory-card iframe{max-height:150px!important;}
 }
 
+
+
+/* v17 canonical front-end background and no-card official-style social image marks */
+html { min-height:100% !important; background:#fff2f5 !important; }
+html body:not(.admin-body) { position:relative !important; z-index:0 !important; isolation:isolate !important; width:100% !important; max-width:none !important; min-height:100vh !important; margin:0 !important; background:transparent !important; background-image:none !important; }
+html body:not(.admin-body)::before { content:"" !important; display:block !important; position:fixed !important; inset:0 !important; z-index:-1 !important; width:100vw !important; height:100vh !important; pointer-events:none !important; background:url("xili-fullpage-background.webp") center center / 100% 100% no-repeat !important; }
+html body:not(.admin-body)::after { content:none !important; display:none !important; }
+html body.home-page .home-stage, html body.home-page .home-stage > main, html body.home-page footer, html body.home-page footer.home-footer { background:transparent !important; background-color:transparent !important; background-image:none !important; }
+html body:not(.admin-body) header.site-header .social-links { display:flex !important; align-items:center !important; justify-content:center !important; gap:7px !important; width:100% !important; min-height:40px !important; margin:0 !important; padding:0 !important; background:transparent !important; }
+html body:not(.admin-body) header.site-header .social-icon { display:inline-flex !important; align-items:center !important; justify-content:center !important; flex:0 0 36px !important; width:36px !important; height:36px !important; min-width:36px !important; min-height:36px !important; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+html body:not(.admin-body) header.site-header .social-icon::before, html body:not(.admin-body) header.site-header .social-icon::after { content:none !important; display:none !important; }
+html body:not(.admin-body) header.site-header .social-brand-mark { display:block !important; width:36px !important; height:36px !important; max-width:36px !important; max-height:36px !important; object-fit:contain !important; margin:0 !important; padding:0 !important; background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+@media(max-width:620px){ html body:not(.admin-body) header.site-header .social-links{gap:5px!important;min-height:34px!important} html body:not(.admin-body) header.site-header .social-icon, html body:not(.admin-body) header.site-header .social-brand-mark{flex-basis:31px!important;width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;max-width:31px!important;max-height:31px!important} }
