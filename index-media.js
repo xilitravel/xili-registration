@@ -16,7 +16,7 @@
      if(String(p.type||p.mediaType||"").toLowerCase()==="placeholder") return `<figure class="hero-memory-card is-placeholder"><span>${esc(p.name||"旅途照片")}</span></figure>`;
      const url=normalize(p.url||p.fileUrl),title=p.name||p.alt||p.albumName||"囍莉旅遊出遊照片";
      const video=String(p.type||p.mediaType||"").toLowerCase()==="video";
-     const y=ytId(url),thumb=y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:String(p.poster||p.thumbnail||"");
+     const y=ytId(url),thumb=String(p.poster||p.thumbnail||p.cover||"")||(y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:"");
      const media=video?(thumb?`<img src="${esc(thumb)}" alt="${esc(title)}" loading="lazy" draggable="false">`:`<video src="${esc(url)}" muted playsinline preload="metadata"></video>`):`<img src="${esc(url)}" alt="${esc(title)}" loading="lazy" draggable="false">`;
      const posterTag = i===5 ? `<span class="hero-memory-hanging-tag" aria-hidden="true">囍莉旅遊<br><small>XILI TRAVEL</small></span>` : "";
      const clip = i===0 ? `<span class="hero-memory-clip" aria-hidden="true"></span>` : "";

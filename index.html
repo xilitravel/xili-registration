@@ -2529,7 +2529,7 @@ html body.home-page .hero-memory-card.is-unavailable{background:linear-gradient(
 }
 </style>
 
-<script src="index-media.js?v=20261231-xili-v25-reference-collage" defer></script>
+<script src="index-media.js?v=20261231-xili-v26-collage-precision" defer></script>
 <style id="xili-v25-right-collage-reference">
 /* v25｜首頁右半部照片／影片拼貼：依「傾斜金夾與圖書館照片」參考圖重整。 */
 @media (min-width:1201px){
@@ -2764,5 +2764,125 @@ html body.home-page .hero-memory-card.is-unavailable{background:linear-gradient(
   html body.home-page .hero-memory-card:nth-child(5)>figcaption{display:none!important;}
 }
 </style>
+
+<style id="xili-v26-right-collage-precision">
+/* v26: correct only the six photo/video frames on the homepage. Header and left copy stay unchanged. */
+@media (min-width:1201px){
+  html body.home-page .hero-collage-link{left:32.5%!important;top:0!important;width:min(66%,1180px)!important;max-width:1180px!important;overflow:visible!important;}
+  html body.home-page .hero-memory-stage{aspect-ratio:1.92/1!important;overflow:visible!important;}
+  html body.home-page .hero-memory-card{overflow:visible!important;clip-path:none!important;}
+  html body.home-page .hero-memory-card>img,
+  html body.home-page .hero-memory-card>video,
+  html body.home-page .hero-memory-card>iframe,
+  html body.home-page .hero-memory-card>.hero-memory-player{position:absolute!important;object-fit:cover!important;}
+
+  /* 1 — Library Polaroid: slight left tilt, wide white lower margin and brass clip. */
+  html body.home-page .hero-memory-card:nth-child(1){
+    left:2.1%!important;top:10.2%!important;width:32.4%!important;height:45.5%!important;z-index:8!important;
+    display:block!important;padding:11px 11px 34px!important;background:linear-gradient(145deg,#fff 0%,#fff 78%,#f3e9df 100%)!important;
+    border:1px solid rgba(192,157,125,.72)!important;border-radius:3px!important;clip-path:none!important;
+    box-shadow:0 11px 20px rgba(65,45,42,.22),0 0 0 3px rgba(255,255,255,.94),0 0 0 4px rgba(185,145,112,.20)!important;
+    transform:rotate(-5.6deg) translateY(2px)!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(1)>img,
+  html body.home-page .hero-memory-card:nth-child(1)>video{inset:11px 11px 34px!important;width:calc(100% - 22px)!important;height:calc(100% - 45px)!important;clip-path:none!important;border-radius:2px!important;object-position:center!important;}
+  html body.home-page .hero-memory-clip{left:40%!important;top:-38px!important;width:58px!important;height:52px!important;transform:rotate(-8deg)!important;}
+  html body.home-page .hero-memory-clip::before{border-color:#b98132!important;border-width:4px!important;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,221,151,.46) 50%,rgba(151,96,35,.25))!important;}
+  html body.home-page .hero-memory-clip::after{background:linear-gradient(145deg,#ffe4a0,#bd8431 44%,#f4c66b 72%,#fff2c9)!important;}
+  html body.home-page .hero-memory-card:nth-child(1)::before{content:none!important;}
+  html body.home-page .hero-memory-card:nth-child(1)::after{content:""!important;position:absolute!important;z-index:2!important;left:-3px!important;right:-3px!important;bottom:-5px!important;height:18px!important;background:linear-gradient(#fff,#f7eee8)!important;box-shadow:0 3px 6px rgba(65,45,42,.10)!important;}
+
+  /* 2 — Broad torn landscape: white ragged print and soft orange/gold brush strokes. */
+  html body.home-page .hero-memory-card:nth-child(2){
+    left:33.0%!important;top:5.8%!important;width:35.0%!important;height:43.0%!important;z-index:6!important;
+    display:block!important;padding:0!important;background:transparent!important;
+    border:0!important;border-radius:0!important;clip-path:none!important;
+    box-shadow:none!important;transform:rotate(.2deg)!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(2)>img,
+  html body.home-page .hero-memory-card:nth-child(2)>video{
+    inset:15px!important;width:calc(100% - 30px)!important;height:calc(100% - 30px)!important;
+    clip-path:polygon(1% 7%,6% 4%,12% 6%,18% 3%,25% 5%,32% 3%,40% 5%,48% 2%,56% 4%,64% 3%,72% 5%,80% 3%,88% 5%,96% 4%,99% 11%,97% 22%,99% 34%,97% 46%,99% 58%,97% 70%,99% 82%,96% 94%,88% 96%,80% 94%,72% 97%,64% 95%,56% 98%,48% 96%,40% 98%,32% 95%,24% 97%,16% 94%,8% 96%,1% 89%,3% 77%,1% 65%,3% 53%,1% 41%,3% 29%,1% 17%)!important;
+    border-radius:0!important;object-position:center!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(2)::before{
+    content:""!important;position:absolute!important;z-index:0!important;inset:0!important;pointer-events:none!important;
+    background:linear-gradient(145deg,#fffefb,#fff8ee)!important;
+    clip-path:polygon(1% 7%,6% 4%,12% 6%,18% 3%,25% 5%,32% 3%,40% 5%,48% 2%,56% 4%,64% 3%,72% 5%,80% 3%,88% 5%,96% 4%,99% 11%,97% 22%,99% 34%,97% 46%,99% 58%,97% 70%,99% 82%,96% 94%,88% 96%,80% 94%,72% 97%,64% 95%,56% 98%,48% 96%,40% 98%,32% 95%,24% 97%,16% 94%,8% 96%,1% 89%,3% 77%,1% 65%,3% 53%,1% 41%,3% 29%,1% 17%)!important;
+    filter:drop-shadow(0 7px 8px rgba(83,54,45,.17))!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(2)::after{
+    content:""!important;position:absolute!important;z-index:3!important;pointer-events:none!important;
+    left:-4.5%!important;right:-4.5%!important;top:-7.5%!important;bottom:-7.5%!important;
+    background:url("home-decor/brush-strokes.svg") center/100% 100% no-repeat!important;
+    filter:drop-shadow(0 2px 2px rgba(168,116,44,.13))!important;
+  }
+
+  /* 3 — Upper-right torn postcard with folded paper corner. */
+  html body.home-page .hero-memory-card:nth-child(3){
+    left:69.1%!important;top:14.8%!important;width:28.2%!important;height:35.6%!important;z-index:4!important;
+    display:block!important;padding:11px!important;background:linear-gradient(145deg,#fffefa,#fff7ed)!important;
+    border:7px solid #fff!important;border-radius:13px!important;outline:2px dashed rgba(188,143,122,.76)!important;outline-offset:-4px!important;
+    clip-path:none!important;box-shadow:0 8px 19px rgba(73,48,43,.16),inset 0 0 0 1px #e9d2bd!important;transform:rotate(1.1deg)!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(3)>img,
+  html body.home-page .hero-memory-card:nth-child(3)>video{inset:11px!important;width:calc(100% - 22px)!important;height:calc(100% - 22px)!important;clip-path:none!important;border-radius:5px!important;}
+  html body.home-page .hero-memory-card:nth-child(3)::before{content:""!important;position:absolute!important;z-index:4!important;right:-1px!important;top:-1px!important;width:54px!important;height:54px!important;background:linear-gradient(135deg,#fff 0 47%,#e6d1ad 49%,#fff0d0 100%)!important;clip-path:polygon(0 0,100% 0,100% 100%)!important;filter:drop-shadow(-2px 3px 2px rgba(70,49,36,.14))!important;}
+
+  /* 4 — Food image in a rounded 8-petal platter, with a thick champagne rim. */
+  html body.home-page .hero-memory-card:nth-child(4){
+    left:9.0%!important;top:53.5%!important;width:29.0%!important;height:35.5%!important;z-index:5!important;
+    display:block!important;padding:0!important;border:9px solid #f9edcf!important;
+    background:linear-gradient(145deg,#fffaf0,#dcbf82 45%,#fff8e8 74%,#c4944e)!important;
+    border-radius:0!important;clip-path:none!important;
+    mask-image:url("home-decor/flower-mask.svg")!important;mask-size:100% 100%!important;mask-repeat:no-repeat!important;
+    -webkit-mask-image:url("home-decor/flower-mask.svg")!important;-webkit-mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;
+    filter:drop-shadow(0 8px 8px rgba(80,49,44,.20))!important;transform:rotate(-1.2deg)!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(4)>img,
+  html body.home-page .hero-memory-card:nth-child(4)>video{
+    inset:10px!important;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important;
+    clip-path:none!important;border-radius:0!important;
+    mask-image:url("home-decor/flower-mask.svg")!important;mask-size:100% 100%!important;mask-repeat:no-repeat!important;
+    -webkit-mask-image:url("home-decor/flower-mask.svg")!important;-webkit-mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;
+  }
+
+  /* 5 — White Polaroid beach photo with a deep clean caption strip. Explicitly remove the old hexagon clip. */
+  html body.home-page .hero-memory-card:nth-child(5){
+    left:37.0%!important;top:53.0%!important;width:29.4%!important;height:38.5%!important;z-index:5!important;
+    display:block!important;padding:10px 10px 39px!important;background:linear-gradient(145deg,#fff 0%,#fff 80%,#f3eae2 100%)!important;
+    border:1px solid rgba(206,183,159,.82)!important;border-radius:3px!important;clip-path:none!important;
+    box-shadow:0 8px 18px rgba(77,55,54,.18),0 0 0 3px rgba(255,255,255,.88)!important;
+    transform:rotate(-3.0deg) translateY(1px)!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(5)>img,
+  html body.home-page .hero-memory-card:nth-child(5)>video{
+    inset:10px 10px 39px!important;width:calc(100% - 20px)!important;height:calc(100% - 49px)!important;
+    clip-path:none!important;border-radius:1px!important;object-fit:cover!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(5)>figcaption{display:block!important;position:absolute!important;z-index:4!important;left:0!important;right:0!important;bottom:4px!important;height:28px!important;margin:0!important;padding:0!important;color:transparent!important;font-size:0!important;text-align:center!important;overflow:visible!important;white-space:nowrap!important;}
+  html body.home-page .hero-memory-card:nth-child(5)>figcaption::after{content:"Travel  ♡"!important;display:block!important;color:#403a36!important;font-family:"Segoe Script","Brush Script MT",cursive!important;font-size:clamp(15px,1.12vw,21px)!important;font-style:italic!important;font-weight:600!important;line-height:1.3!important;transform:rotate(-4deg)!important;}
+
+  /* 6 — Perforated travel-poster stamp with a separate hanging tag and clean play control. */
+  html body.home-page .hero-memory-card:nth-child(6){
+    left:68.3%!important;top:53.0%!important;width:29.0%!important;height:38.0%!important;z-index:7!important;
+    display:block!important;padding:10px 10px 34px!important;background:linear-gradient(145deg,#fffdf7,#f8eddc)!important;
+    border:2px solid #d2b47c!important;border-radius:7px!important;clip-path:none!important;
+    outline:2px dashed rgba(198,154,98,.72)!important;outline-offset:-5px!important;
+    box-shadow:0 8px 18px rgba(72,46,42,.18),inset 0 0 0 4px rgba(255,255,255,.85)!important;transform:rotate(1.1deg)!important;
+  }
+  html body.home-page .hero-memory-card:nth-child(6)>img,
+  html body.home-page .hero-memory-card:nth-child(6)>video{inset:10px 10px 34px!important;width:calc(100% - 20px)!important;height:calc(100% - 44px)!important;clip-path:none!important;border:0!important;border-radius:3px!important;object-fit:cover!important;}
+  html body.home-page .hero-memory-card:nth-child(6)>figcaption{display:none!important;}
+  html body.home-page .hero-memory-hanging-tag{right:-24px!important;bottom:-24px!important;width:62px!important;height:70px!important;z-index:12!important;}
+  html body.home-page .hero-memory-card:nth-child(6)::before,html body.home-page .hero-memory-card:nth-child(6)::after{content:none!important;}
+  html body.home-page .hero-memory-card.is-video .hero-memory-play{position:absolute!important;z-index:13!important;left:50%!important;top:47%!important;transform:translate(-50%,-50%)!important;width:48px!important;height:48px!important;border:2px solid rgba(255,255,255,.96)!important;border-radius:50%!important;background:rgba(178,42,86,.88)!important;color:#fff!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important;}
+}
+@media (max-width:1200px) and (min-width:901px){
+ html body.home-page .hero-memory-card:nth-child(5){clip-path:none!important;}
+ html body.home-page .hero-memory-card:nth-child(5)>img{clip-path:none!important;}
+}
+</style>
+
 </body>
 </html>
