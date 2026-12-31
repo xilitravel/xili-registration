@@ -2519,7 +2519,7 @@ html body.home-page .hero-memory-card.is-unavailable{background:linear-gradient(
 }
 </style>
 
-<script src="index-media.js?v=20261231-xili-v33-user-frame-masks" defer></script>
+<script src="index-media.js?v=20261231-xili-v34-media-url-repair" defer></script>
 <style id="xili-v25-right-collage-reference">
 /* v25｜首頁右半部照片／影片拼貼：依「傾斜金夾與圖書館照片」參考圖重整。 */
 @media (min-width:1201px){
@@ -3248,6 +3248,22 @@ html body.home-page .hero-memory-card-4 .hero-memory-media{mask-image:url("home-
 html body.home-page .hero-memory-card-5 .hero-memory-media{mask-image:url("home-gallery-assets/frame-05-aperture-mask.png?v=20261231-v33")!important;-webkit-mask-image:url("home-gallery-assets/frame-05-aperture-mask.png?v=20261231-v33")!important;mask-mode:alpha!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;mask-position:center!important;-webkit-mask-position:center!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important;}
 html body.home-page .hero-memory-card-6 .hero-memory-media{mask-image:url("home-gallery-assets/frame-06-aperture-mask.png?v=20261231-v33")!important;-webkit-mask-image:url("home-gallery-assets/frame-06-aperture-mask.png?v=20261231-v33")!important;mask-mode:alpha!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;mask-position:center!important;-webkit-mask-position:center!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important;}
 </style>
+
+<style id="xili-v34-home-media-fallback">
+/* v34：媒體網址失效時保留六個相框，不呈現瀏覽器破圖圖示。 */
+html body.home-page .hero-memory-card .hero-memory-fallback{
+  position:absolute!important;z-index:2!important;left:12%!important;top:40%!important;width:76%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;
+  min-height:26px!important;padding:7px 9px!important;box-sizing:border-box!important;
+  color:#997984!important;background:rgba(255,249,247,.82)!important;
+  border:1px solid rgba(196,157,151,.32)!important;border-radius:8px!important;
+  font:600 clamp(9px,.72vw,13px)/1.35 "Noto Serif TC",serif!important;
+  letter-spacing:.04em!important;pointer-events:none!important;
+}
+html body.home-page .hero-memory-card.is-placeholder .hero-memory-frame{opacity:1!important;}
+html body.home-page .hero-memory-card.is-unavailable .hero-memory-media{display:none!important;}
+</style>
+
 </body>
 </html>
 

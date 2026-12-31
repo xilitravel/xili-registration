@@ -13,16 +13,73 @@
   let searchText = "";
   let selectedPreviewUrl = "";
 
+  function mediaUrlCandidates(value) {
+    const original = String(value || "").trim();
+    if (!original) return [];
+    let url;
+    try { url = new URL(original, document.baseURI); } catch (_) { return [original]; }
+    const results = [];
+    const add = item => { if (item && !results.includes(item)) results.push(item); };
+    const path = url.pathname.replace(/^\/+/, "");
+    const encodePath = value => String(value || "").split("/").map(part => {
+      try { return encodeURIComponent(decodeURIComponent(part)); }
+      catch (_) { return encodeURIComponent(part); }
+    }).join("/");
+    let match = path.match(/^([^/]+)\/([^/]+)\/(?:blob|raw)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
+    if (url.hostname.toLowerCase() === "github.com" && match) {
+      const [, owner, repo, branch, assetPath] = match;
+      add(`https://${owner}.github.io/${repo}/${encodePath(assetPath)}`);
+      add(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${encodePath(assetPath)}`);
+      add(original);
+      return results;
+    }
+    match = path.match(/^repos\/([^/]+)\/([^/]+)\/contents\/(.+)$/i);
+    if (url.hostname.toLowerCase() === "api.github.com" && match) {
+      const [, owner, repo, assetPath] = match;
+      const branch = url.searchParams.get("ref") || "main";
+      add(`https://${owner}.github.io/${repo}/${encodePath(assetPath)}`);
+      add(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${encodePath(assetPath)}`);
+      add(original);
+      return results;
+    }
+    match = path.match(/^([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+    if (url.hostname.toLowerCase() === "raw.githubusercontent.com" && match) {
+      const [, owner, repo, branch, assetPath] = match;
+      add(`https://${owner}.github.io/${repo}/${encodePath(assetPath)}`);
+      add(original);
+      return results;
+    }
+    match = url.hostname.toLowerCase().match(/^([^.]+)\.github\.io$/);
+    if (match) {
+      const segments = path.split("/");
+      if (segments.length >= 3) {
+        const owner = match[1], repo = segments.shift(), assetPath = segments.join("/");
+        add(original);
+        add(`https://raw.githubusercontent.com/${owner}/${repo}/main/${encodePath(assetPath)}`);
+        return results;
+      }
+    }
+    const drive = original.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([A-Za-z0-9_-]+)/i);
+    if (drive) add(`https://drive.google.com/uc?export=view&id=${drive[1]}`);
+    add(original);
+    return results;
+  }
+
   function normalizedUrl(value) {
-    let url = String(value || "").trim();
-    if (!url) return "";
-    const blob = url.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+)$/i);
-    if (blob) url = `https://raw.githubusercontent.com/${blob[1]}/${blob[2]}/${blob[3]}`;
-    const githubRaw = url.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/raw\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
-    if (githubRaw) url = `https://raw.githubusercontent.com/${githubRaw[1]}/${githubRaw[2]}/${githubRaw[3]}`;
-    const drive = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([A-Za-z0-9_-]+)/i);
-    if (drive) url = `https://drive.google.com/uc?export=download&id=${drive[1]}`;
-    return url;
+    return mediaUrlCandidates(value)[0] || "";
+  }
+
+  function bindImageFallback(img, originalValue, onFinalError) {
+    if (!img) return;
+    const candidates = mediaUrlCandidates(originalValue);
+    let next = Math.max(0, candidates.indexOf(img.getAttribute("src"))) + 1;
+    img.addEventListener("error", function () {
+      if (next < candidates.length) {
+        const alternate = candidates[next++];
+        if (alternate && alternate !== img.src) { img.src = alternate; return; }
+      }
+      if (typeof onFinalError === "function") onFinalError();
+    });
   }
 
   function isVideo(item) {
@@ -129,10 +186,10 @@
       });
     });
     grid.querySelectorAll(".xili-album-cover img").forEach(img => {
-      img.addEventListener("error", () => {
+      bindImageFallback(img, img.getAttribute("src"), () => {
         const cover = img.closest(".xili-album-cover");
         if (cover) cover.innerHTML = '<span class="xili-album-cover-fallback">✿</span>';
-      }, { once: true });
+      });
     });
   }
 
@@ -217,11 +274,17 @@
 
     const previewImage = root.querySelector(".xili-album-preview-image");
     if (previewImage) {
-      previewImage.addEventListener("error", () => {
+      bindImageFallback(previewImage, previewImage.getAttribute("src"), () => {
         const stage = root.querySelector(".xili-album-preview-media");
         if (stage) stage.innerHTML = '<div class="xili-album-preview-empty">這張照片目前無法載入，請檢查圖片網址。</div>';
-      }, { once: true });
+      });
     }
+    root.querySelectorAll(".xili-album-select-thumb img").forEach(img => {
+      bindImageFallback(img, img.getAttribute("src"), () => {
+        const thumb = img.closest(".xili-album-select-thumb");
+        if (thumb) thumb.innerHTML = '<span class="xili-album-video-thumb-fallback">✿</span>';
+      });
+    });
     root.querySelectorAll(".xili-album-preview-video video").forEach(video => {
       video.addEventListener("error", () => {
         const stage = video.closest(".xili-album-preview-video");
