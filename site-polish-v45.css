@@ -1,0 +1,320 @@
+/* 囍莉旅遊 v45｜社群官方品牌圖示一致、首頁六格放大、玻璃霧面頁尾、相簿及內頁修正 */
+
+/* 1. 全站社群圖示：相同官方品牌向量、品牌底色、同尺寸 */
+html body:not(.admin-body) header.site-header .header-top .actions .social-links,
+html body:not(.admin-body) header.site-header .social-links{
+  display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;
+  gap:7px!important;width:100%!important;max-width:none!important;max-height:none!important;min-height:38px!important;
+  margin:0 0 2px!important;padding:0!important;overflow:visible!important;background:transparent!important;
+}
+html body:not(.admin-body) header.site-header .social-icon,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;flex:0 0 34px!important;
+  margin:0!important;padding:0!important;border:1px solid rgba(70,45,54,.09)!important;border-radius:9px!important;
+  opacity:1!important;filter:none!important;box-shadow:0 2px 7px rgba(79,48,61,.13)!important;overflow:hidden!important;
+  line-height:0!important;text-decoration:none!important;
+}
+html body:not(.admin-body) header.site-header .social-icon.social-line{background:#06C755!important;background-color:#06C755!important}
+html body:not(.admin-body) header.site-header .social-icon.social-facebook{background:#1877F2!important;background-color:#1877F2!important}
+html body:not(.admin-body) header.site-header .social-icon.social-instagram{background:linear-gradient(135deg,#833AB4 0%,#C13584 48%,#F77737 100%)!important;background-color:#C13584!important}
+html body:not(.admin-body) header.site-header .social-icon.social-threads{background:#111!important;background-color:#111!important}
+html body:not(.admin-body) header.site-header .social-icon .social-brand-mark{
+  display:block!important;width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;
+  max-width:23px!important;max-height:23px!important;object-fit:contain!important;opacity:1!important;filter:none!important;
+  margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+html body:not(.admin-body) header.site-header .social-icon[aria-disabled="true"]{opacity:1!important;filter:none!important}
+@media(max-width:1100px){html body:not(.admin-body) header.site-header .social-links{gap:6px!important}html body:not(.admin-body) header.site-header .social-icon{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;flex-basis:31px!important}html body:not(.admin-body) header.site-header .social-brand-mark{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important}}
+@media(max-width:620px){html body:not(.admin-body) header.site-header .social-links{gap:4px!important;min-height:27px!important}html body:not(.admin-body) header.site-header .social-icon{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;flex-basis:25px!important;border-radius:7px!important}html body:not(.admin-body) header.site-header .social-brand-mark{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}}
+
+/* 2. 首頁右側六張拼貼：整個展示區更往右，六個框更大、縫隙更緊 */
+@media(min-width:1201px){
+  html body.home-page .home-hero.xili-homepage-redesign .hero-layout{
+    grid-template-columns:minmax(0,34fr) minmax(0,66fr)!important;
+    gap:clamp(6px,.55vw,11px)!important;width:min(1760px,calc(100% - 30px))!important;
+  }
+  html body.home-page .hero-copy{min-width:0!important}
+  html body.home-page .hero-collage-link{
+    width:106%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+    transform:translateX(18px)!important;transform-origin:right center!important;
+    position:relative!important;z-index:1!important;
+  }
+  html body.home-page .hero-memory-stage{width:100%!important;aspect-ratio:1.76/1!important;overflow:visible!important}
+  html body.home-page .hero-memory-card-1{left:0%!important;top:7%!important;width:38%!important;height:49%!important}
+  html body.home-page .hero-memory-card-2{left:32.5%!important;top:3%!important;width:38.5%!important;height:45%!important}
+  html body.home-page .hero-memory-card-3{left:68%!important;top:13%!important;width:32%!important;height:40%!important}
+  html body.home-page .hero-memory-card-4{left:5%!important;top:55%!important;width:32.5%!important;height:41%!important}
+  html body.home-page .hero-memory-card-5{left:35%!important;top:54%!important;width:33.5%!important;height:43%!important}
+  html body.home-page .hero-memory-card-6{left:68%!important;top:54%!important;width:32%!important;height:42%!important}
+}
+@media(min-width:901px) and (max-width:1200px){
+  html body.home-page .home-hero.xili-homepage-redesign .hero-layout{grid-template-columns:minmax(0,36fr) minmax(0,64fr)!important;gap:8px!important;width:calc(100% - 24px)!important}
+  html body.home-page .hero-collage-link{width:104%!important;margin:0!important;transform:translateX(10px)!important}
+  html body.home-page .hero-memory-stage{aspect-ratio:1.68/1!important}
+  html body.home-page .hero-memory-card-1{left:0%!important;width:38%!important}
+  html body.home-page .hero-memory-card-2{left:32.5%!important;width:38.5%!important}
+  html body.home-page .hero-memory-card-3{left:68%!important;width:32%!important}
+  html body.home-page .hero-memory-card-4{left:5%!important;width:32.5%!important}
+  html body.home-page .hero-memory-card-5{left:35%!important;width:33.5%!important}
+  html body.home-page .hero-memory-card-6{left:68%!important;width:32%!important}
+}
+@media(max-width:900px){html body.home-page .hero-memory-stage{gap:6px!important}html body.home-page .hero-memory-card{margin:0!important}}
+
+/* 3. 頁尾改為透霧玻璃感，背景櫻花湖畔能微微透出 */
+html body:not(.admin-body) footer.xili-site-footer{
+  position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;
+  min-height:116px!important;margin:26px 0 0!important;padding:19px 16px 16px!important;gap:5px!important;
+  box-sizing:border-box!important;background:rgba(255,250,252,.46)!important;background-image:none!important;
+  -webkit-backdrop-filter:blur(13px) saturate(1.08)!important;backdrop-filter:blur(13px) saturate(1.08)!important;
+  border-top:1px solid rgba(255,255,255,.68)!important;border-radius:0!important;
+  box-shadow:0 -5px 22px rgba(130,89,105,.045)!important;color:#66545c!important;text-align:center!important;
+}
+html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{color:#765461!important}
+html body:not(.admin-body) footer.xili-site-footer p{color:#6f6067!important}
+html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{color:#927f87!important}
+
+/* 4. 一日遊／多日遊：同一套字色、圖示線條與選取狀態，不再一粉一藍 */
+html body:not(.admin-body) .trip-type-switch{display:flex!important;align-items:center!important;justify-content:center!important;gap:13px!important;margin:13px auto 20px!important}
+html body:not(.admin-body) .trip-type-tab{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;
+  min-width:218px!important;min-height:60px!important;padding:10px 23px!important;
+  border:1px solid #dfcbd1!important;border-radius:999px!important;background:rgba(255,253,253,.92)!important;
+  color:#74525e!important;box-shadow:0 4px 13px rgba(91,65,75,.075)!important;
+  font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:17px!important;font-weight:900!important;
+  letter-spacing:.045em!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+html body:not(.admin-body) .trip-type-tab strong{color:inherit!important;font-size:17px!important;font-weight:900!important;letter-spacing:.045em!important}
+html body:not(.admin-body) .trip-type-tab .trip-tab-symbol{
+  display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;
+  min-width:34px!important;min-height:34px!important;margin:0!important;padding:7px!important;
+  border:1px solid #ead9de!important;border-radius:11px!important;background:#f8edf0!important;color:#9c5d73!important;
+  box-sizing:border-box!important;
+}
+html body:not(.admin-body) .trip-type-tab .trip-tab-symbol svg{display:block!important;width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body:not(.admin-body) .trip-type-tab .trip-tab-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:28px!important;height:28px!important;margin:0!important;padding:0 7px!important;border-radius:50%!important;background:#f2e7ea!important;color:#795764!important;font-size:12px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+html body:not(.admin-body) .trip-type-tab[data-trip-type="一日遊"].is-active,
+html body:not(.admin-body) .trip-type-tab[data-trip-type="多日遊"].is-active{
+  border-color:#aa4b6d!important;background:linear-gradient(120deg,#c46685,#a83a61)!important;color:#fff!important;
+  box-shadow:0 6px 17px rgba(153,67,99,.18)!important;
+}
+html body:not(.admin-body) .trip-type-tab.is-active strong{color:#fff!important}
+html body:not(.admin-body) .trip-type-tab.is-active .trip-tab-symbol{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.46)!important;color:#fff!important}
+html body:not(.admin-body) .trip-type-tab.is-active .trip-tab-count{background:#fff!important;color:#a83a61!important}
+html body:not(.admin-body) .trip-type-tab:hover{transform:translateY(-1px)!important}
+@media(max-width:620px){
+  html body:not(.admin-body) .trip-type-switch{gap:8px!important}
+  html body:not(.admin-body) .trip-type-tab{flex:1 1 0!important;min-width:0!important;min-height:51px!important;padding:8px 9px!important;gap:7px!important;font-size:15px!important}
+  html body:not(.admin-body) .trip-type-tab strong{font-size:15px!important}
+  html body:not(.admin-body) .trip-type-tab .trip-tab-symbol{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:6px!important}
+  html body:not(.admin-body) .trip-type-tab .trip-tab-count{min-width:24px!important;height:24px!important;font-size:11px!important}
+}
+
+/* 5. 相簿清單：封面完整顯示，名稱與日期分列，禁止文字垂直擠壓 */
+html body.album-page .xili-album-card-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+html body.album-page #albumCardGrid .xili-album-card{
+  display:grid!important;grid-template-columns:132px minmax(0,1fr)!important;
+  grid-template-rows:auto auto 1fr!important;grid-template-areas:"cover title" "cover meta" "cover link"!important;
+  align-items:start!important;justify-items:stretch!important;column-gap:13px!important;row-gap:4px!important;
+  width:100%!important;min-width:0!important;min-height:110px!important;height:auto!important;padding:9px!important;
+  direction:ltr!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;white-space:normal!important;
+  word-break:normal!important;transform:none!important;box-sizing:border-box!important;text-align:left!important;overflow:hidden!important;
+  border:1px solid rgba(215,191,197,.82)!important;border-radius:15px!important;background:rgba(255,253,252,.94)!important;
+  color:#70545f!important;box-shadow:0 3px 10px rgba(94,67,77,.055)!important;
+}
+html body.album-page #albumCardGrid .xili-album-card.is-active{border-color:#b96f88!important;background:#fffafb!important;box-shadow:0 5px 14px rgba(134,79,99,.12)!important}
+html body.album-page #albumCardGrid .xili-album-cover{
+  grid-area:cover!important;position:relative!important;display:block!important;width:132px!important;height:92px!important;
+  min-width:132px!important;max-width:132px!important;min-height:92px!important;max-height:92px!important;
+  overflow:hidden!important;border-radius:9px!important;background:#f1e7e9!important;align-self:center!important;
+}
+html body.album-page #albumCardGrid .xili-album-cover>img{
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center!important;border:0!important;border-radius:9px!important;
+  opacity:1!important;visibility:visible!important;transform:none!important;
+}
+html body.album-page #albumCardGrid .xili-album-card-title{
+  grid-area:title!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+  align-self:start!important;min-width:0!important;width:100%!important;margin:2px 0 0!important;padding:0!important;
+  overflow:hidden!important;overflow-wrap:anywhere!important;word-break:normal!important;white-space:normal!important;
+  writing-mode:horizontal-tb!important;text-orientation:mixed!important;transform:none!important;
+  color:#684b57!important;font-size:14px!important;font-weight:850!important;line-height:1.5!important;text-align:left!important;
+}
+html body.album-page #albumCardGrid .xili-album-card-meta{
+  grid-area:meta!important;display:block!important;align-self:start!important;min-width:0!important;width:100%!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  writing-mode:horizontal-tb!important;transform:none!important;color:#8d7880!important;font-size:12px!important;line-height:1.45!important;
+  font-variant-numeric:tabular-nums!important;text-align:left!important;
+}
+html body.album-page #albumCardGrid .xili-album-card-link{grid-area:link!important;display:block!important;align-self:end!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important;color:#a55b74!important;font-size:12px!important;font-weight:850!important;line-height:1.4!important;white-space:nowrap!important;text-align:left!important}
+html body.album-page #albumDetail .xili-album-preview-media{
+  position:relative!important;display:block!important;width:min(100%,980px)!important;max-width:980px!important;
+  height:auto!important;aspect-ratio:16/9!important;max-height:none!important;min-height:0!important;overflow:hidden!important;
+}
+html body.album-page #albumDetail .xili-album-preview-media>.xili-album-preview-image,
+html body.album-page #albumDetail .xili-album-preview-media>img{
+  position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+  min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+}
+html body.album-page #albumDetail .xili-album-select-thumb{position:relative!important;display:block!important;width:100%!important;aspect-ratio:4/3!important;max-height:none!important;overflow:hidden!important}
+html body.album-page #albumDetail .xili-album-select-thumb img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+@media(max-width:600px){
+  html body.album-page #albumCardGrid .xili-album-card{grid-template-columns:104px minmax(0,1fr)!important;min-height:94px!important;column-gap:10px!important;padding:8px!important}
+  html body.album-page #albumCardGrid .xili-album-cover{width:104px!important;min-width:104px!important;height:76px!important;min-height:76px!important;max-height:76px!important}
+  html body.album-page #albumCardGrid .xili-album-card-title{font-size:13px!important}
+  html body.album-page #albumCardGrid .xili-album-card-meta{font-size:11px!important}
+}
+
+/* 6. 報名須知使用原本粉霧粉金精品樣式；後台文字變更時也不切換成黃版 */
+html body.inner-page main.xili-notice-v21.xili-managed-notice-v45{display:block!important;width:min(100% - 40px,1480px)!important;max-width:1480px!important;margin:0 auto!important;padding:22px 0 58px!important;background:transparent!important;}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-intro{display:flex!important;align-items:center!important;gap:22px!important;margin:0 0 23px!important;padding:24px 30px!important;border:1px solid rgba(224,188,200,.72)!important;border-radius:26px!important;background:linear-gradient(115deg,rgba(255,251,252,.97),rgba(255,242,247,.94))!important;box-shadow:0 10px 28px rgba(111,70,85,.055)!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-intro-mark{display:grid!important;place-items:center!important;flex:0 0 62px!important;width:62px!important;height:62px!important;border-radius:20px!important;background:linear-gradient(145deg,#f8e8ed,#f0d4de)!important;color:#b76684!important;font-family:Georgia,serif!important;font-size:30px!important;font-weight:700!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-intro-copy{min-width:0!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-eyebrow{display:block!important;margin:0 0 6px!important;color:#b18794!important;font-size:10px!important;font-weight:900!important;letter-spacing:.18em!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-intro h2{margin:0!important;color:#694956!important;font-family:"Noto Serif TC","Songti TC",serif!important;font-size:clamp(24px,2.2vw,32px)!important;font-weight:850!important;letter-spacing:.06em!important;line-height:1.3!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-intro p{margin:8px 0 0!important;color:#89757d!important;font-size:14px!important;line-height:1.7!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:19px!important;margin:0!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-section{min-width:0!important;padding:22px 23px!important;border:1px solid rgba(224,192,202,.75)!important;border-radius:23px!important;background:rgba(255,252,253,.92)!important;box-shadow:0 8px 21px rgba(111,70,85,.045)!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-section-head{display:flex!important;align-items:center!important;gap:13px!important;margin:0 0 15px!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-section-no{display:grid!important;place-items:center!important;flex:0 0 43px!important;width:43px!important;height:43px!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:14px!important;background:linear-gradient(145deg,#d985a1,#b65c7b)!important;color:#fff!important;font:800 16px/1 Georgia,serif!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-section-head h2{margin:0!important;color:#6f4655!important;font-family:"Noto Serif TC","Songti TC",serif!important;font-size:clamp(19px,1.6vw,23px)!important;font-weight:850!important;letter-spacing:.055em!important;line-height:1.35!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-rules{display:grid!important;gap:9px!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-rule{display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;align-items:center!important;gap:11px!important;min-height:60px!important;padding:10px 12px!important;border:1px solid rgba(226,198,207,.72)!important;border-radius:15px!important;background:rgba(255,249,251,.9)!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-rule-icon{display:grid!important;place-items:center!important;width:39px!important;height:39px!important;border:1px solid rgba(219,183,196,.62)!important;border-radius:13px!important;background:#f8eaf0!important;color:#a96880!important;font-family:Georgia,serif!important;font-size:12px!important;font-weight:800!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-rule p{margin:0!important;color:#806d75!important;font-size:13px!important;line-height:1.75!important;overflow-wrap:anywhere!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-sub{min-width:0!important;padding:13px 15px!important;border:1px solid rgba(226,198,207,.72)!important;border-radius:15px!important;background:linear-gradient(150deg,#fff,#fff8fa)!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-sub h3{margin:0 0 6px!important;color:#754a59!important;font-size:15px!important;font-weight:850!important}
+html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-sub p,html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-sub li{margin:3px 0!important;color:#87747b!important;font-size:13px!important;line-height:1.75!important}
+@media(max-width:760px){html body.inner-page main.xili-notice-v21.xili-managed-notice-v45{width:calc(100% - 24px)!important;padding:15px 0 36px!important}html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-grid{grid-template-columns:1fr!important}html body.inner-page .xili-managed-notice-v45 .notice-premium-intro{padding:17px 16px!important;gap:13px!important;border-radius:20px!important}html body.inner-page .xili-managed-notice-v45 .notice-premium-intro-mark{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:15px!important;font-size:23px!important}html body.inner-page .xili-managed-notice-v45 .notice-premium-intro h2{font-size:22px!important}html body.inner-page .xili-managed-notice-v45 .notice-premium-managed-section{padding:17px 15px!important}}
+
+/* 7. 上車地點補充說明沿用原本 Boarding 頁的粉金卡片，不使用通用新版黃卡 */
+html body.inner-page .xili-managed-boarding-v45{margin:28px 0 34px!important}
+html body.inner-page .xili-managed-boarding-v45 .section-title{display:flex!important;align-items:center!important;gap:10px!important;color:#704654!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:clamp(21px,2vw,27px)!important;font-weight:900!important;letter-spacing:.04em!important;line-height:1.4!important}
+html body.inner-page .xili-managed-boarding-v45 .boarding-title-icon{display:inline-grid!important;place-items:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;border:1px solid rgba(216,176,191,.84)!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f5e4eb)!important;color:#a84e70!important;font-family:Georgia,serif!important;font-size:22px!important}
+html body.inner-page .xili-managed-boarding-v45 .boarding-rule-panel{padding:22px 25px!important;border:1px solid rgba(224,192,202,.75)!important;border-radius:22px!important;background:rgba(255,252,252,.93)!important;box-shadow:0 8px 21px rgba(111,70,85,.045)!important}
+html body.inner-page .xili-managed-boarding-v45 .xili-boarding-managed-heading{margin:17px 0 8px!important;color:#754b5a!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:17px!important;font-weight:850!important;line-height:1.5!important}
+html body.inner-page .xili-managed-boarding-v45 .xili-boarding-managed-copy{margin:5px 0!important;color:#715862!important;font-size:14px!important;line-height:1.85!important;overflow-wrap:anywhere!important}
+html body.inner-page .xili-managed-boarding-v45 .boarding-reminder-list{margin:8px 0!important;color:#70545e!important;font-size:14px!important;line-height:1.9!important}
+html body.inner-page .xili-managed-boarding-v45 .boarding-location-card{margin:10px 0!important}
+@media(max-width:620px){html body.inner-page .xili-managed-boarding-v45 .boarding-rule-panel{padding:16px!important}}
+
+
+/* v45 final override — unified header/social marks, tighter home collage, mist footer,
+   paired tab icons, robust album cards and original pink notice/boarding styling. */
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-links,
+html body:not(.admin-body) header.site-header .header-top .actions .social-links,
+html body:not(.admin-body) header.site-header .social-links{
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:nowrap!important;gap:7px!important;width:100%!important;max-width:none!important;min-height:36px!important;
+  height:auto!important;margin:0 0 2px!important;padding:0!important;overflow:visible!important;background:transparent!important;
+}
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-icon,
+html body:not(.admin-body) header.site-header .header-top .actions .social-icon,
+html body:not(.admin-body) header.site-header .social-links .social-icon{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;
+  width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
+  flex:0 0 34px!important;margin:0!important;padding:0!important;border:1px solid rgba(72,48,58,.11)!important;border-radius:9px!important;
+  box-sizing:border-box!important;overflow:hidden!important;background-image:none!important;filter:none!important;box-shadow:0 2px 7px rgba(79,48,61,.13)!important;
+  line-height:0!important;text-decoration:none!important;
+}
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-icon.social-line,
+html body:not(.admin-body) header.site-header .social-icon.social-line{background:#06C755!important;background-color:#06C755!important}
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-icon.social-facebook,
+html body:not(.admin-body) header.site-header .social-icon.social-facebook{background:#1877F2!important;background-color:#1877F2!important}
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-icon.social-instagram,
+html body:not(.admin-body) header.site-header .social-icon.social-instagram{background:linear-gradient(135deg,#833AB4 0%,#C13584 48%,#F77737 100%)!important;background-color:#C13584!important}
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-icon.social-threads,
+html body:not(.admin-body) header.site-header .social-icon.social-threads{background:#111!important;background-color:#111!important}
+html body:not(.admin-body) header.site-header>.header-top>.actions .social-icon .social-brand-mark,
+html body:not(.admin-body) header.site-header .social-icon .social-brand-mark,
+html body:not(.admin-body) header.site-header .social-icon svg{
+  display:block!important;visibility:visible!important;opacity:1!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+  max-width:22px!important;max-height:22px!important;object-fit:contain!important;object-position:center!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;
+}
+html body:not(.admin-body) header.site-header .social-icon svg.social-brand-mark path{fill:#fff!important}
+@media(max-width:1100px){html body:not(.admin-body) header.site-header .social-links{gap:5px!important}html body:not(.admin-body) header.site-header .social-icon{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;flex-basis:30px!important}html body:not(.admin-body) header.site-header .social-brand-mark{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important}}
+@media(max-width:620px){html body:not(.admin-body) header.site-header .social-links{gap:4px!important;min-height:27px!important}html body:not(.admin-body) header.site-header .social-icon{width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;flex-basis:25px!important;border-radius:7px!important}html body:not(.admin-body) header.site-header .social-brand-mark{width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important}}
+
+/* Home collage: reclaim a little width from the copy column and move the complete cluster right. */
+@media(min-width:1201px){
+ html body.home-page .home-hero.xili-homepage-redesign .hero-layout{grid-template-columns:minmax(0,32fr) minmax(0,68fr)!important;gap:clamp(8px,.6vw,12px)!important;width:min(1760px,calc(100% - 24px))!important;}
+ html body.home-page .hero-collage-link{left:auto!important;right:auto!important;inset-inline-start:auto!important;width:103%!important;max-width:none!important;margin:0!important;transform:translateX(17px)!important;transform-origin:center center!important;}
+ html body.home-page .hero-memory-stage{width:100%!important;aspect-ratio:1.68/1!important;overflow:visible!important;}
+ html body.home-page .hero-memory-card-1{left:0%!important;top:6%!important;width:37%!important;height:50%!important;}
+ html body.home-page .hero-memory-card-2{left:30.5%!important;top:2%!important;width:42%!important;height:47%!important;}
+ html body.home-page .hero-memory-card-3{left:67%!important;top:12%!important;width:32.5%!important;height:41%!important;}
+ html body.home-page .hero-memory-card-4{left:3.5%!important;top:54%!important;width:34%!important;height:43%!important;}
+ html body.home-page .hero-memory-card-5{left:34%!important;top:53%!important;width:35.5%!important;height:45%!important;}
+ html body.home-page .hero-memory-card-6{left:67.5%!important;top:53%!important;width:32%!important;height:44%!important;}
+}
+@media(min-width:901px) and (max-width:1200px){
+ html body.home-page .home-hero.xili-homepage-redesign .hero-layout{grid-template-columns:minmax(0,34fr) minmax(0,66fr)!important;gap:9px!important;width:calc(100% - 22px)!important}
+ html body.home-page .hero-collage-link{left:auto!important;right:auto!important;width:102%!important;transform:translateX(10px)!important;margin:0!important}
+ html body.home-page .hero-memory-stage{aspect-ratio:1.58/1!important}
+}
+@media(max-width:900px){html body.home-page .hero-collage-link{left:auto!important;right:auto!important;width:100%!important;transform:none!important;margin:0 auto!important}}
+
+/* Footer — translucent mist layer; background image remains visible through it. */
+html body:not(.admin-body) footer.xili-site-footer,
+html body.home-page footer.xili-site-footer,
+html body.inner-page footer.xili-site-footer{
+  position:relative!important;isolation:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;min-height:112px!important;margin:24px 0 0!important;padding:17px 16px!important;gap:5px!important;
+  box-sizing:border-box!important;background:rgba(255,248,251,.24)!important;background-color:rgba(255,248,251,.24)!important;background-image:none!important;
+  -webkit-backdrop-filter:blur(17px) saturate(1.12)!important;backdrop-filter:blur(17px) saturate(1.12)!important;
+  border-top:1px solid rgba(255,255,255,.48)!important;border-radius:0!important;box-shadow:0 -5px 22px rgba(130,89,105,.035)!important;text-align:center!important;
+}
+html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{color:#765461!important}
+html body:not(.admin-body) footer.xili-site-footer p{color:#71616a!important}
+html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{color:#99858d!important}
+
+/* Paired date icons and identical typography/colors for both trip categories. */
+html body:not(.admin-body) .trip-type-switch{display:flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;margin:14px auto 20px!important}
+html body:not(.admin-body) .trip-type-tab{display:flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;min-width:218px!important;min-height:58px!important;padding:9px 22px!important;border:1px solid #dfcbd1!important;border-radius:999px!important;background:rgba(255,253,253,.94)!important;color:#785a65!important;box-shadow:0 4px 13px rgba(91,65,75,.075)!important;font-family:"Noto Serif TC","Microsoft JhengHei",serif!important;font-size:17px!important;font-weight:900!important;letter-spacing:.04em!important;}
+html body:not(.admin-body) .trip-type-tab strong{color:inherit!important;font-size:17px!important;font-weight:900!important;letter-spacing:.04em!important}
+html body:not(.admin-body) .trip-type-tab .trip-tab-symbol{display:grid!important;place-items:center!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;margin:0!important;padding:7px!important;border:1px solid #ead9de!important;border-radius:12px!important;background:#f8edf0!important;color:#a15f77!important;box-sizing:border-box!important}
+html body:not(.admin-body) .trip-type-tab .trip-tab-symbol svg{display:block!important;width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body:not(.admin-body) .trip-type-tab .trip-tab-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:28px!important;height:28px!important;margin:0!important;padding:0 7px!important;border-radius:50%!important;background:#f1e4e9!important;color:#795764!important;font-size:12px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+html body:not(.admin-body) .trip-type-tab[data-trip-type="一日遊"].is-active,html body:not(.admin-body) .trip-type-tab[data-trip-type="多日遊"].is-active{border-color:#aa4b6d!important;background:linear-gradient(120deg,#c46685,#a83a61)!important;color:#fff!important;box-shadow:0 6px 17px rgba(153,67,99,.18)!important}
+html body:not(.admin-body) .trip-type-tab.is-active strong{color:#fff!important}
+html body:not(.admin-body) .trip-type-tab.is-active .trip-tab-symbol{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.46)!important;color:#fff!important}
+html body:not(.admin-body) .trip-type-tab.is-active .trip-tab-count{background:#fff!important;color:#a83a61!important}
+@media(max-width:620px){html body:not(.admin-body) .trip-type-switch{gap:8px!important}html body:not(.admin-body) .trip-type-tab{flex:1 1 0!important;min-width:0!important;min-height:50px!important;padding:8px!important;gap:7px!important;font-size:15px!important}html body:not(.admin-body) .trip-type-tab strong{font-size:15px!important}html body:not(.admin-body) .trip-type-tab .trip-tab-symbol{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:6px!important}html body:not(.admin-body) .trip-type-tab .trip-tab-count{min-width:24px!important;height:24px!important;font-size:11px!important}}
+
+/* Album list: one column, full-width horizontal cards, titles and dates on separate lines. */
+html body.album-page .xili-album-card-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;max-height:calc(100vh - 300px)!important;overflow-y:auto!important;overflow-x:hidden!important;align-content:start!important;padding:3px 7px 8px 2px!important}
+html body.album-page #albumCardGrid button.xili-album-card{
+ display:grid!important;grid-template-columns:150px minmax(0,1fr)!important;grid-template-rows:min-content min-content 1fr!important;grid-template-areas:"cover title" "cover meta" "cover link"!important;
+ align-items:start!important;justify-items:stretch!important;column-gap:14px!important;row-gap:5px!important;width:100%!important;min-width:0!important;min-height:116px!important;height:auto!important;padding:9px!important;
+ direction:ltr!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;white-space:normal!important;text-align:left!important;box-sizing:border-box!important;overflow:hidden!important;
+ border:1px solid rgba(215,191,197,.82)!important;border-radius:15px!important;background:rgba(255,253,252,.94)!important;color:#70545f!important;box-shadow:0 3px 10px rgba(94,67,77,.055)!important;
+}
+html body.album-page #albumCardGrid button.xili-album-card .xili-album-cover{grid-area:cover!important;position:relative!important;display:block!important;width:150px!important;height:98px!important;min-width:150px!important;max-width:150px!important;min-height:98px!important;max-height:98px!important;overflow:hidden!important;border-radius:10px!important;background:#f3e9ed!important;align-self:center!important}
+html body.album-page #albumCardGrid button.xili-album-card .xili-album-cover>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;opacity:1!important;visibility:visible!important;border:0!important;border-radius:10px!important}
+html body.album-page #albumCardGrid button.xili-album-card .xili-album-card-title{grid-area:title!important;display:block!important;min-width:0!important;width:100%!important;margin:2px 0 0!important;padding:0!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:anywhere!important;white-space:normal!important;word-break:normal!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;transform:none!important;color:#684b57!important;font-size:15px!important;font-weight:850!important;line-height:1.45!important;text-align:left!important}
+html body.album-page #albumCardGrid button.xili-album-card .xili-album-card-meta{grid-area:meta!important;display:block!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important;transform:none!important;color:#8d7880!important;font-size:12px!important;line-height:1.5!important;font-variant-numeric:tabular-nums!important;text-align:left!important}
+html body.album-page #albumCardGrid button.xili-album-card .xili-album-card-link{grid-area:link!important;display:block!important;align-self:end!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important;color:#a55b74!important;font-size:12px!important;font-weight:850!important;line-height:1.4!important;white-space:nowrap!important;text-align:left!important}
+html body.album-page #albumCardGrid button.xili-album-card .xili-album-cover-count{position:absolute!important;left:0!important;right:0!important;bottom:0!important;padding:4px 6px!important;background:rgba(45,34,39,.66)!important;color:#fff!important;font-size:10px!important;font-weight:750!important;line-height:1.3!important;text-align:center!important;white-space:nowrap!important}
+html body.album-page #albumDetail .xili-album-preview-media{position:relative!important;display:block!important;width:min(100%,1020px)!important;max-width:1020px!important;height:auto!important;aspect-ratio:16/9!important;max-height:none!important;min-height:0!important;overflow:hidden!important}
+html body.album-page #albumDetail .xili-album-preview-media>.xili-album-preview-image,html body.album-page #albumDetail .xili-album-preview-media>img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+html body.album-page #albumDetail .xili-album-select-thumb{position:relative!important;display:block!important;width:100%!important;aspect-ratio:4/3!important;max-height:none!important;overflow:hidden!important}
+html body.album-page #albumDetail .xili-album-select-thumb img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important}
+@media(max-width:620px){html body.album-page .xili-album-card-grid{grid-template-columns:1fr!important;max-height:44vh!important}html body.album-page #albumCardGrid button.xili-album-card{grid-template-columns:106px minmax(0,1fr)!important;min-height:92px!important;column-gap:10px!important;padding:7px!important}html body.album-page #albumCardGrid button.xili-album-card .xili-album-cover{width:106px!important;min-width:106px!important;height:78px!important;min-height:78px!important;max-height:78px!important}html body.album-page #albumCardGrid button.xili-album-card .xili-album-card-title{font-size:13px!important}html body.album-page #albumCardGrid button.xili-album-card .xili-album-card-meta{font-size:11px!important}}
+
+/* Notice / boarding managed content keeps the original v21 pink layout family. */
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-content{display:contents!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-rule-stack{display:grid!important;gap:10px!important;margin:0!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-rule-stack .notice-v21-rule{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;align-items:center!important;gap:12px!important;min-height:68px!important;padding:12px 14px!important;border:1px solid rgba(226,198,207,.78)!important;border-radius:17px!important;background:rgba(255,249,251,.94)!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-rule-icon{display:grid!important;place-items:center!important;width:44px!important;height:44px!important;border-radius:15px!important;background:#f7e8ed!important;color:#aa6d81!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-rule-icon i{font-size:22px!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-rule-stack small{display:block!important;margin-bottom:3px!important;color:#af7890!important;font-size:11px!important;font-weight:850!important;letter-spacing:.06em!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-rule-stack p{margin:0!important;color:#806d75!important;font-size:13px!important;line-height:1.72!important;overflow-wrap:anywhere!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-featured{margin-bottom:20px!important}
+html body.inner-page main.xili-notice-v21 .notice-v21-managed-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:19px!important;margin:0!important}
+html body.inner-page .xili-managed-boarding-v46 .boarding-managed-note-card{padding:22px 25px!important;border:1px solid #ead2da!important;border-radius:22px!important;background:rgba(255,252,252,.94)!important;box-shadow:0 7px 20px rgba(130,72,91,.06)!important}
+html body.inner-page .xili-managed-boarding-v46 .boarding-managed-heading{margin:16px 0 8px!important;color:#7d3e55!important;font-size:17px!important;font-weight:850!important}
+html body.inner-page .xili-managed-boarding-v46 .boarding-managed-copy{margin:5px 0!important;color:#715862!important;font-size:14px!important;line-height:1.85!important;overflow-wrap:anywhere!important}
+@media(max-width:760px){html body.inner-page main.xili-notice-v21 .notice-v21-managed-grid{grid-template-columns:1fr!important}html body.inner-page .xili-managed-boarding-v46 .boarding-managed-note-card{padding:17px!important}}

@@ -12,6 +12,12 @@
   let selectedYear = "all";
   let searchText = "";
   let selectedPreviewUrl = "";
+  // Keep image URLs stable so the browser/CDN can cache large travel photos.
+  // homePhotos metadata itself is fetched with no-store + a unique request query.
+  function freshImageUrl(value) { return String(value || "").trim(); }
+  function isCoverFlag(value) {
+    return value === true || value === 1 || ["true", "1", "yes", "selected", "cover"].includes(String(value).trim().toLowerCase());
+  }
 
   function mediaUrlCandidates(value) {
     const original = String(value || "").trim();
@@ -132,8 +138,17 @@
       album.items.push(item);
       const date = dateFromText(item.albumDate || item.date || item.name);
       if (date && (!album.date || date < album.date)) album.date = date;
-      if (item.albumCover === true && (!isVideo(item) || videoPoster(item))) { album.cover = isVideo(item) ? videoPoster(item) : item.url; album.coverExplicit = true; }
-      else if (!album.coverExplicit && !album.cover && (!isVideo(item) || videoPoster(item))) album.cover = isVideo(item) ? videoPoster(item) : item.url;
+      if ((isCoverFlag(item.albumCover) || isCoverFlag(item.isAlbumCover) || isCoverFlag(item.isCover) || isCoverFlag(item.coverSelected)) && (!isVideo(item) || videoPoster(item))) {
+        album.explicitCoverItem = item;
+      }
+    });
+    // Resolve the selected cover only after the full manifest is grouped, so a later
+    // item marked albumCover wins even when it is not the first media in that album.
+    map.forEach(album => {
+      const coverItem = album.explicitCoverItem || album.items.find(item => !isVideo(item) || videoPoster(item));
+      album.coverItem = coverItem || null;
+      album.cover = coverItem ? (isVideo(coverItem) ? videoPoster(coverItem) : coverItem.url) : "";
+      album.coverSourceUrl = coverItem ? (isVideo(coverItem) ? videoPoster(coverItem) : coverItem.sourceUrl || coverItem.url) : "";
     });
     return [...map.values()].sort((a, b) =>
       (b.date || "").localeCompare(a.date || "") || a.name.localeCompare(b.name, "zh-Hant")
@@ -171,10 +186,10 @@
     }
     grid.innerHTML = list.map((album, albumIndex) => {
       const counts = albumCounts(album);
-      const coverLoading = albumIndex < 4 ? "eager" : "lazy";
-      const coverPriority = albumIndex < 2 ? "high" : "auto";
+      const coverLoading = albumIndex < 8 ? "eager" : "lazy";
+      const coverPriority = albumIndex < 4 ? "high" : "auto";
       const cover = album.cover
-        ? `<img src="${esc(album.cover)}" data-source-url="${esc(album.items.find(item => item.url === album.cover)?.sourceUrl || album.cover)}" alt="${esc(album.name)}" loading="${coverLoading}" fetchpriority="${coverPriority}" decoding="async" draggable="false">`
+        ? `<img src="${esc(freshImageUrl(album.cover))}" data-source-url="${esc(album.coverSourceUrl || album.cover)}" alt="${esc(album.name)}" loading="${coverLoading}" fetchpriority="${coverPriority}" decoding="async" draggable="false">`
         : '<span class="xili-album-cover-fallback">✿</span>';
       return `<button type="button" class="xili-album-card ${album.id === selectedAlbumId ? "is-active" : ""}" data-open-album="${esc(album.id)}">
         <span class="xili-album-cover">${cover}<span class="xili-album-cover-count">${counts.photos} 張照片 · ${counts.videos} 部影片</span></span>
@@ -216,7 +231,7 @@
   function previewMarkup(item) {
     if (!item) return '<div class="xili-album-preview-empty">請從下方選擇照片或影片預覽。</div>';
     if (isVideo(item)) return `<div class="xili-album-preview-video">${videoEmbed(item)}</div>`;
-    return `<img class="xili-album-preview-image" src="${esc(item.url)}" data-source-url="${esc(item.sourceUrl || item.url)}" alt="${esc(item.name)}" decoding="async" fetchpriority="high" draggable="false">`;
+    return `<img class="xili-album-preview-image" src="${esc(freshImageUrl(item.url))}" data-source-url="${esc(item.sourceUrl || item.url)}" alt="${esc(item.name)}" loading="eager" decoding="async" fetchpriority="high" draggable="false">`;
   }
 
   function renderAlbumDetail() {
@@ -255,12 +270,12 @@
       <div class="xili-album-media-grid ${activeTab === "videos" ? "is-video-grid" : "is-photo-grid"}" id="xiliAlbumMediaGrid">
         ${visibleItems.length ? visibleItems.map((item, itemIndex) => {
           const active = item.url === selectedPreviewUrl;
-          const thumbLoading = itemIndex < 4 ? "eager" : "lazy";
+          const thumbLoading = itemIndex < 8 ? "eager" : "lazy";
           const poster = videoPoster(item);
-          const thumbPriority = itemIndex < 2 ? "high" : "auto";
+          const thumbPriority = itemIndex < 4 ? "high" : "auto";
           const thumb = isVideo(item)
-            ? (poster ? `<img src="${esc(poster)}" alt="" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">` : '<span class="xili-album-video-thumb-fallback">▶</span>')
-            : `<img src="${esc(item.url)}" data-source-url="${esc(item.sourceUrl || item.url)}" alt="${esc(item.name)}" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">`;
+            ? (poster ? `<img src="${esc(freshImageUrl(poster))}" alt="" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">` : '<span class="xili-album-video-thumb-fallback">▶</span>')
+            : `<img src="${esc(freshImageUrl(item.url))}" data-source-url="${esc(item.sourceUrl || item.url)}" alt="${esc(item.name)}" loading="${thumbLoading}" fetchpriority="${thumbPriority}" decoding="async" draggable="false">`;
           return `<button type="button" class="xili-album-select-tile ${active ? "is-active" : ""}" data-preview-url="${esc(item.url)}" aria-pressed="${active}">
             <span class="xili-album-select-thumb">${thumb}${isVideo(item) ? '<span class="xili-album-play-mark">▶</span>' : ""}</span>
             <span class="xili-album-select-name">${esc(item.name)}</span>
@@ -328,7 +343,7 @@
     renderAlbumDetail();
   });
 
-  fetch(API + "?action=homePhotos&_=" + Date.now(), { cache: "no-store" })
+  fetch(API + "?action=homePhotos&_=" + Date.now() + "&v=20270101-v45f", { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
