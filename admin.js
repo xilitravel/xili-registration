@@ -821,27 +821,27 @@ function renderDashboardDetailStats(trip) {
 
   root.innerHTML = `
     <div class="dashboard-detail-grid">
-      <article class="dashboard-detail-card boarding-detail"><h4 class="dashboard-detail-heading-art"><img src="01_boarding-point.webp?v=20270101-v39" alt="上車地點" draggable="false"></h4>
+      <article class="dashboard-detail-card boarding-detail"><h4 class="dashboard-detail-heading-art"><img src="01_boarding-point.webp?v=20270101-v41" alt="上車地點" draggable="false"></h4>
         ${barRows(boarding,boardingTotal)}
         ${boarding.length?`<div class="dashboard-detail-total"><b>合計</b><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${boardingTotal} 人次</strong></div>`:""}
       </article>
-${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="02_room-type.webp?v=20270101-v39" alt="房型" draggable="false"></h4>
+${showRoomStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="02_room-type.webp?v=20270101-v41" alt="房型" draggable="false"></h4>
         ${roomsForDisplay.length?`<div class="dashboard-room-head"><span>房型</span><span>房間數*</span><span>入住人數</span></div>${roomsForDisplay.map(([name,count])=>{const m=name.match(/(\d+)\s*人/);const cap=m?Number(m[1]):(name.includes("雙")?2:name.includes("三")?3:name.includes("四")?4:1);return `<div class="dashboard-room-row"><span>${escapeHTML(name)}</span><b>${Math.ceil(count/Math.max(1,cap))} 間</b><b>${count} 人</b></div>`}).join("")}<div class="dashboard-detail-total"><b>合計</b><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${roomCount} 間　${roomTotalPeople} 人</strong></div><small class="dashboard-stat-footnote">* 房間數依房型人數估算</small>`:'<div class="dashboard-stat-empty">此行程尚無房型／住宿資料</div>'}
       </article>` : ""}
-${showMealStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.webp?v=20270101-v39" alt="餐食" draggable="false"></h4>
+${showMealStatsCard ? `      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="03_meal.webp?v=20270101-v41" alt="餐食" draggable="false"></h4>
         <div class="dashboard-meal-row"><span>葷食</span><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${meat} 人</strong></div>
         <div class="dashboard-meal-row"><span>素食</span><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${vegetarian} 人</strong></div>
         ${mealOther?`<div class="dashboard-meal-row muted"><span>未填／其他</span><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${mealOther} 人</strong></div>`:""}
         <div class="dashboard-detail-total"><b>合計</b><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${meat+vegetarian+mealOther} 人</strong></div>
       </article>` : ""}
-      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_payment-method.webp?v=20270101-v39" alt="付款方式" draggable="false"></h4>
+      <article class="dashboard-detail-card"><h4 class="dashboard-detail-heading-art"><img src="04_payment-method.webp?v=20270101-v41" alt="付款方式" draggable="false"></h4>
         ${payGroups.size?[...payGroups.entries()].map(([name,count])=>`<div class="dashboard-meal-row"><span>${escapeHTML(name)}</span><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${count} 人</strong></div>`).join(""):'<div class="dashboard-stat-empty">目前沒有付款資料</div>'}
         ${payGroups.size?`<div class="dashboard-detail-total"><b>合計</b><strong style="color:#6689AC!important;-webkit-text-fill-color:#6689AC!important;background:transparent!important;background-color:transparent!important;">${payTotal} 人</strong></div>`:""}
       </article>
     </div>
     <article class="dashboard-detail-card dashboard-reminder-card">
       <div class="dashboard-reminder-heading-row" style="display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;flex-wrap:nowrap!important;width:100%;min-width:0">
-        <h4 class="dashboard-detail-heading-art" style="margin:0!important;flex:0 0 auto!important;width:auto!important"><img src="05_important-reminder.webp?v=20270101-v39" alt="重點提醒" draggable="false"></h4>
+        <h4 class="dashboard-detail-heading-art" style="margin:0!important;flex:0 0 auto!important;width:auto!important"><img src="05_important-reminder.webp?v=20270101-v41" alt="重點提醒" draggable="false"></h4>
         <button type="button" class="dashboard-reminder-add-btn" data-reminder-add="${escapeHTML(tripId)}" style="flex:0 0 auto;border:1px solid #d99ab0;background:#fff0f5;color:#9c3f63;border-radius:18px;padding:7px 13px;font-weight:700;cursor:pointer;white-space:nowrap">＋ 新增提醒</button>
       </div>
       <div class="dashboard-reminder-list" data-reminder-list="${escapeHTML(tripId)}">${(dashboardReminderCache[String(tripId)]||[]).length?(dashboardReminderCache[String(tripId)]||[]).map(item=>`<div class="dashboard-reminder-item" style="display:flex;align-items:center;gap:10px;padding:9px 12px;margin:7px 0;background:#fff7fa;border:1px solid #f0d4df;border-radius:12px"><span style="flex:1;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(item.content)}</span><button type="button" data-reminder-edit="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#f6e3ec;color:#91415f;border-radius:12px;padding:5px 9px;cursor:pointer">編輯</button><button type="button" data-reminder-delete="${escapeHTML(item.id)}" data-trip-id="${escapeHTML(tripId)}" style="border:0;background:#fbe3e5;color:#a43e50;border-radius:12px;padding:5px 9px;cursor:pointer">刪除</button></div>`).join(""):'<div class="dashboard-stat-empty">此行程尚未新增管理員提醒</div>'}</div>

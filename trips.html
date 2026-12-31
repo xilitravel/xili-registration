@@ -673,8 +673,14 @@
 
             <div class="trip-browser" id="tripBrowser">
                 <div class="trip-type-switch" role="tablist" aria-label="選擇行程類型">
-                    <button type="button" class="trip-type-tab is-active" data-trip-type="一日遊" role="tab" aria-selected="true"><span class="trip-tab-symbol" aria-hidden="true">☀</span><strong>一日遊</strong><span class="trip-tab-count" id="oneDayCount">0</span></button>
-                    <button type="button" class="trip-type-tab" data-trip-type="多日遊" role="tab" aria-selected="false"><span class="trip-tab-symbol" aria-hidden="true">☾</span><strong>多日遊</strong><span class="trip-tab-count" id="multiDayCount">0</span></button>
+                    <button type="button" class="trip-type-tab is-active" data-trip-type="一日遊" role="tab" aria-selected="true">
+                      <span class="trip-tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="3.6"/><path d="M12 1.8v2.1M12 20.1v2.1M1.8 12h2.1M20.1 12h2.1M4.8 4.8l1.5 1.5M17.7 17.7l1.5 1.5M19.2 4.8l-1.5 1.5M6.3 17.7l-1.5 1.5"/></svg></span>
+                      <strong>一日遊</strong><span class="trip-tab-count" id="oneDayCount">0</span>
+                    </button>
+                    <button type="button" class="trip-type-tab" data-trip-type="多日遊" role="tab" aria-selected="false">
+                      <span class="trip-tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M18.8 15.6A8.2 8.2 0 0 1 8.4 5.2a8.6 8.6 0 1 0 10.4 10.4Z"/><path d="M17.5 3.1v3.2M15.9 4.7h3.2M21 9v2.2M19.9 10.1h2.2"/></svg></span>
+                      <strong>多日遊</strong><span class="trip-tab-count" id="multiDayCount">0</span>
+                    </button>
                 </div>
                 <div class="trip-browser-tools">
                     <p id="tripBrowserHint">挑選喜歡的日期，輕鬆安排下一趟旅行。</p>
@@ -831,64 +837,39 @@
             card.innerHTML = `
 
                 <div class="trip-photo">
-
                     ${
                         (trip.image || trip.posterUrl || trip.poster || trip.imageUrl)
                         ?
-                        `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${String(trip.title || "行程海報").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth){this.closest('.trip-photo')?.classList.add('is-portrait')}" onerror="this.hidden=true">`
+                        `<img src="${String(trip.image || trip.posterUrl || trip.poster || trip.imageUrl).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${String(trip.title || "行程海報").replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" loading="lazy" draggable="false" onload="if(this.naturalHeight>this.naturalWidth){this.closest('.trip-photo')?.classList.add('is-portrait')}" onerror="this.hidden=true">`
                         :
-                        "🌸"
+                        `<div class="trip-photo-placeholder" aria-label="尚未設定行程海報"><span class="trip-photo-placeholder-mark">✿</span><span>行程照片</span></div>`
                     }
-
                 </div>
 
-
                 <div class="trip-content">
+                    <div class="trip-status-row">
+                        <span class="trip-tag ${statusClass}">${trip.status || "報名中"}</span>
+                        <span class="trip-registration-count" aria-label="報名人數 ${trip.registeredPeople || 0} / ${trip.maxPeople || "不限"}">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 20v-1.4a3.6 3.6 0 0 0-3.6-3.6H6.6A3.6 3.6 0 0 0 3 18.6V20M9.5 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2ZM17 4.4a3.5 3.5 0 0 1 0 6.8M17 15h.4a3.6 3.6 0 0 1 3.6 3.6V20"/></svg>
+                            <span>報名人數</span><strong>${trip.registeredPeople || 0} / ${trip.maxPeople || "不限"}</strong>
+                        </span>
+                    </div>
 
-
-                    <span class="trip-tag ${statusClass}">
-                        ${trip.status || "報名中"}
-                    </span>
-
-
-                    <h3 class="trip-title">
-                        ${trip.title}
-                    </h3>
-
+                    <h3 class="trip-title">${trip.title}</h3>
 
                     <div class="trip-info">
-
-
                         <div class="trip-info-item">
-                            📅
-                            <strong>出團日期：</strong>
-                            ${trip.dateText || "待設定"}
+                            <svg class="trip-meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2.4"/><path d="M7 2.8v4.4M17 2.8v4.4M3 9.5h18"/></svg>
+                            <strong>出團日期：</strong><span class="trip-meta-value trip-date-value">${trip.dateText || "待設定"}</span>
                         </div>
-
-
                         <div class="trip-info-item">
-                            💰
-                            <strong>團費：</strong>
-                            ${trip.priceText || "待設定"}
+                            <svg class="trip-meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="5" width="18.4" height="14" rx="2.3"/><path d="M3 9.2h18M7 15h4"/></svg>
+                            <strong>團費：</strong><span class="trip-meta-value">${trip.priceText || "待設定"}</span>
                         </div>
-
-
                         <div class="trip-info-item">
-                            👥
-                            <strong>報名人數：</strong>
-                            ${trip.registeredPeople || 0}
-                            /
-                            ${trip.maxPeople || "不限"}
+                            <svg class="trip-meta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="2.4"/><path d="M7.5 2.8v4M16.5 2.8v4M3 9h18M8 14l2.2 2.2L16.5 10"/></svg>
+                            <strong>成團確定日：</strong><span class="trip-meta-value trip-date-value">${trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.teamConfirmDate || trip.confirmDate || trip.confirmedDate || trip.deadline || "待設定"}</span>
                         </div>
-
-
-                        <div class="trip-info-item">
-                            ⏰
-                            <strong>成團確定日：</strong>
-                            ${trip.formationConfirmDate || trip.confirmationDate || trip.formationDate || trip.teamConfirmDate || trip.confirmDate || trip.confirmedDate || trip.deadline || "待設定"}
-                        </div>
-
-
                     </div>
 
 
@@ -1193,7 +1174,7 @@
 <style id="xili-front-background-full-image-v2">
 html body:not(.admin-body),html body.home-page,html body.inner-page {
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -1383,7 +1364,7 @@ html body:not(.admin-body).home-page,
 html body:not(.admin-body).inner-page,
 html body:not(.admin-body).registration-page{
   background-color:#fff2f5!important;
-  background-image:url("xili-sakura-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;
   background-size:min(100vw,calc(100vh * 1.777),1672px) auto!important;
   background-repeat:no-repeat!important;
@@ -1398,14 +1379,14 @@ html body:not(.admin-body).home-page main{
 </style>
 <style id="xili-global-single-background-v4">
 html{position:relative!important;background:transparent!important}
-html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-sakura-lake-bg.webp") center top/100% auto no-repeat!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-fullpage-background.webp") center top/100% auto no-repeat!important}
 html body:not(.admin-body),html body.home-page,html body.inner-page{background:transparent!important;background-image:none!important;background-color:transparent!important;background-size:auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
 </style>
 <style id="xili-final-morning-bg-common-header-v6">
 /* 新上傳的粉櫻湖畔晨霧圖：全站每頁同一張固定背景，不接續、不平鋪。 */
 html{min-height:100%!important;background:#f9edf0!important}
 html body:not(.admin-body){position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important;background-image:none!important;background-color:transparent!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
-html body:not(.admin-body)::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-morning-lake-bg.webp") center center/cover no-repeat!important}
+html body:not(.admin-body)::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;background:url("xili-fullpage-background.webp") center center/cover no-repeat!important}
 /* 報名頁也使用共用頁首，不受舊的 home-page / inner-page 專屬排版影響。 */
 html body.home-page.inner-page.registration-page header.site-header{display:grid!important;grid-template-columns:minmax(190px,1fr) auto minmax(180px,1fr)!important;grid-template-rows:auto!important;align-items:center!important;gap:8px 14px!important;width:100%!important;max-width:none!important;margin:0!important;padding:10px clamp(12px,2vw,30px) 8px!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important}
 html body.home-page.inner-page.registration-page header.site-header>.header-top{display:contents!important;max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
@@ -1438,7 +1419,7 @@ html body.home-page.inner-page.registration-page header.site-header .actions .ac
 /* 全站背景：完整顯示原圖，不用 cover，不裁掉左右櫻花樹，不重複平鋪。 */
 html{position:relative!important;min-height:100%!important;background:#fff2f5!important}
 html::before{content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center top!important;
   background-size:min(100vw,2004px) auto!important;
   background-repeat:no-repeat!important;
@@ -1488,7 +1469,7 @@ html body.home-page .hero-memory-card figcaption{min-height:24px!important;paddi
 </style>
 <style id="xili-final-background-and-home-style-20261230">
 html{position:relative!important;min-height:100%!important;background:#fff2f5!important}
-html::before{content:""!important;position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:100vw!important;height:min(100vh,calc(100vw * 941 / 1672))!important;z-index:-1!important;pointer-events:none!important;background-image:url("xili-morning-lake-bg.webp")!important;background-position:center top!important;background-size:min(100vw,calc(100vh * 1.777)) auto!important;background-repeat:no-repeat!important}
+html::before{content:""!important;position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;width:100vw!important;height:min(100vh,calc(100vw * 941 / 1672))!important;z-index:-1!important;pointer-events:none!important;background-image:url("xili-fullpage-background.webp")!important;background-position:center top!important;background-size:min(100vw,calc(100vh * 1.777)) auto!important;background-repeat:no-repeat!important}
 html body:not(.admin-body),html body.home-page,html body.inner-page{position:relative!important;isolation:isolate!important;min-height:100vh!important;max-width:100%!important;background:transparent!important;background-color:transparent!important;background-image:none!important;background-repeat:no-repeat!important;background-attachment:fixed!important;overflow-x:clip!important}
 @media(max-width:760px){html::before{height:min(100vh,calc(100vw * 941 / 1672))!important;background-size:min(100vw,calc(100vh * 1.777)) auto!important;background-position:center top!important}html body:not(.admin-body){background-attachment:scroll!important}}
 </style>
@@ -1500,13 +1481,13 @@ html body:not(.admin-body),html body.home-page,html body.inner-page{position:rel
 </style>
 <style id="xili-full-original-background-v3">
 html{position:relative!important;isolation:isolate!important;background:#fff3f6!important}
-html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background-image:url("xili-morning-lake-bg.webp")!important;background-position:center top!important;background-size:min(100vw,calc(100vh * 2.552866)) auto!important;background-repeat:no-repeat!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background-image:url("xili-fullpage-background.webp")!important;background-position:center top!important;background-size:min(100vw,calc(100vh * 2.552866)) auto!important;background-repeat:no-repeat!important}
 html body:not(.admin-body){background:transparent!important;background-image:none!important;background-color:transparent!important;background-repeat:no-repeat!important;overflow-x:clip!important}
 @media(max-width:760px){html::before{background-size:min(100vw,calc(100vh * 2.552866)) auto!important}}
 </style>
 <style id="xili-social-footer-background-final-v3">
 html{position:relative!important;isolation:isolate!important;background:#fff3f6!important}
-html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background-image:url("xili-morning-lake-bg.webp")!important;background-position:center top!important;background-size:min(100vw,calc(100vh * 2.552866)) auto!important;background-repeat:no-repeat!important}
+html::before{content:""!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;background-image:url("xili-fullpage-background.webp")!important;background-position:center top!important;background-size:min(100vw,calc(100vh * 2.552866)) auto!important;background-repeat:no-repeat!important}
 html body:not(.admin-body){position:relative!important;background:transparent!important;background-image:none!important;background-color:transparent!important;overflow-x:clip!important}
 html body:not(.admin-body) header.site-header .header-top .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:7px!important;width:clamp(156px,11.5vw,194px)!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;transform:none!important;box-sizing:border-box!important}
 html body:not(.admin-body) header.site-header .header-top .social-links{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:100%!important;margin:0 0 1px!important;padding:0!important;line-height:0!important}
@@ -1523,7 +1504,7 @@ html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}}
 </style>
-<script src="social-settings.js?v=20270101-v40"></script>
+<script src="social-settings.js?v=20270101-v42"></script>
 
 <style id="xili-final-social-background-footer-20261230-v2">
 /* 全站背景使用完整原圖填滿可視畫面：不裁左右、不重複、不上下接圖。 */
@@ -1534,7 +1515,7 @@ html{
 html::before{
   content:""!important;position:fixed!important;inset:0!important;
   width:100vw!important;height:100vh!important;z-index:-1!important;pointer-events:none!important;
-  background-image:url("xili-morning-lake-bg.webp")!important;
+  background-image:url("xili-fullpage-background.webp")!important;
   background-position:center center!important;background-size:100% 100%!important;
   background-repeat:no-repeat!important;
 }
@@ -1607,5 +1588,89 @@ html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-s
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:76px!important;margin-top:12px!important;padding:9px 8px!important;gap:2px!important;background:rgba(255,250,252,.40)!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:14px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:11px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:10px!important}}
 </style>
 
+
+<style id="xili-v42-trips-final-layout">
+/* V42：桌機兩欄大卡，避免四欄時只顯示兩張小卡、右側大片留白。 */
+.trip-browser{width:min(1440px,calc(100% - 44px))!important;max-width:1440px!important;margin-left:auto!important;margin-right:auto!important}
+.trip-list.trip-card-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+.trip-list.trip-card-grid .trip-card{display:grid!important;grid-template-columns:minmax(0,35%) minmax(0,1fr)!important;min-width:0!important;max-width:100%!important;min-height:270px!important;height:100%!important;overflow:hidden!important;border:1px solid rgba(216,174,190,.78)!important;border-radius:20px!important;background:rgba(255,252,253,.96)!important;box-shadow:0 8px 22px rgba(117,62,83,.10)!important}
+.trip-list.trip-card-grid .trip-photo{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:270px!important;height:100%!important;padding:10px!important;overflow:hidden!important;box-sizing:border-box!important;background:linear-gradient(145deg,#f5e0e8,#fff4f7)!important}
+.trip-list.trip-card-grid .trip-photo img{display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:360px!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border-radius:10px!important}
+.trip-photo-placeholder{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:100%!important;min-height:235px!important;border:1px dashed rgba(190,126,151,.40)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(255,255,255,.44),rgba(247,222,232,.58))!important;color:#a66a82!important;font-size:13px!important;font-weight:750!important;letter-spacing:.08em!important}
+.trip-photo-placeholder-mark{display:grid!important;place-items:center!important;width:48px!important;height:48px!important;border-radius:50%!important;background:rgba(255,255,255,.65)!important;color:#cb6c91!important;font-size:25px!important}
+.trip-list.trip-card-grid .trip-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;padding:17px 18px!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}
+.trip-content .trip-status-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important;width:100%!important}
+.trip-content .trip-tag{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:30px!important;margin:0!important;padding:5px 13px!important;border:1px solid #eccbd8!important;border-radius:999px!important;background:#f9e9ef!important;color:#8d3e5d!important;font-size:13px!important;font-weight:850!important;white-space:nowrap!important}
+.trip-content .trip-tag.full{background:#ededed!important;border-color:#d9d9d9!important;color:#656565!important}
+.trip-content .trip-tag.coming{background:#fff2df!important;border-color:#edd3a7!important;color:#96652b!important}
+.trip-content .trip-registration-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:30px!important;padding:5px 10px!important;border:1px solid #e6cad5!important;border-radius:999px!important;background:#fff9fb!important;color:#82455c!important;font-size:12px!important;font-weight:750!important;white-space:nowrap!important}
+.trip-content .trip-registration-count svg{width:16px!important;height:16px!important;flex:0 0 16px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.trip-content .trip-registration-count strong{color:#a52f60!important;font-size:13px!important;font-weight:900!important}
+.trip-list.trip-card-grid .trip-content .trip-title{margin:0!important;color:#71364e!important;font-size:clamp(19px,1.5vw,23px)!important;line-height:1.35!important;font-weight:900!important}
+.trip-list.trip-card-grid .trip-content .trip-info{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px 12px!important;width:100%!important;margin:0!important;padding:12px 13px!important;border-radius:13px!important;background:#fff4f7!important;box-sizing:border-box!important}
+.trip-list.trip-card-grid .trip-content .trip-info-item{display:flex!important;align-items:flex-start!important;gap:6px!important;min-width:0!important;color:#69515c!important;font-size:13px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+.trip-list.trip-card-grid .trip-content .trip-info-item strong{flex:0 0 auto!important;color:#9b4162!important;font-weight:850!important}
+.trip-meta-icon{display:block!important;width:17px!important;height:17px!important;flex:0 0 17px!important;margin-top:1px!important;fill:none!important;stroke:#aa6480!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.trip-meta-value{min-width:0!important;color:#57464e!important;font-weight:650!important}
+.trip-meta-value.trip-date-value{white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
+.trip-list.trip-card-grid .trip-content .trip-description{display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;color:#77656d!important;font-size:13px!important;line-height:1.65!important}
+.trip-list.trip-card-grid .trip-content .trip-buttons{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:100%!important;margin-top:auto!important;padding-top:2px!important}
+.trip-list.trip-card-grid .trip-content .trip-button,.trip-list.trip-card-grid .trip-content .registration-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;min-width:0!important;flex:1 1 130px!important;margin:0!important;padding:9px 13px!important;border-radius:999px!important;box-sizing:border-box!important;white-space:nowrap!important;font-size:13px!important;font-weight:850!important}
+.trip-list.trip-card-grid .trip-content .detail-button{border:1px solid #d8b2c0!important;background:#fff!important;color:#85455e!important}
+.trip-list.trip-card-grid .trip-content .registration-button{border:1px solid #a92c5b!important;background:linear-gradient(120deg,#c9517b,#a52258)!important;color:#fff!important;box-shadow:0 4px 10px rgba(164,40,88,.18)!important}
+
+/* V42：一日遊／多日遊使用清楚的線條圖示與強對比狀態，不再用星號、月牙字元。 */
+.trip-type-switch{display:flex!important;justify-content:center!important;align-items:center!important;gap:16px!important;margin:12px auto 20px!important}
+.trip-type-tab{display:flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;min-width:220px!important;min-height:62px!important;padding:12px 25px!important;border:1.5px solid #c99cad!important;border-radius:999px!important;background:linear-gradient(145deg,#fff 0%,#fff9fb 100%)!important;color:#713b53!important;box-shadow:0 5px 15px rgba(111,58,79,.11)!important;font-size:18px!important;font-weight:900!important;cursor:pointer!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important}
+.trip-type-tab:hover{transform:translateY(-2px)!important;box-shadow:0 8px 20px rgba(111,58,79,.17)!important}
+.trip-type-tab:focus-visible{outline:3px solid rgba(177,66,111,.35)!important;outline-offset:3px!important}
+.trip-type-tab .trip-tab-symbol{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;margin:0!important;padding:6px!important;border-radius:50%!important;background:#f8e7ee!important;color:#a43e68!important;box-sizing:border-box!important}
+.trip-type-tab .trip-tab-symbol svg{display:block!important;width:100%!important;height:100%!important;fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.trip-type-tab strong{font-size:18px!important;font-weight:900!important;letter-spacing:.04em!important}
+.trip-type-tab .trip-tab-count{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:30px!important;height:30px!important;margin:0!important;padding:0 7px!important;border-radius:50%!important;background:#f1dce4!important;color:#793b55!important;font-size:13px!important;font-weight:950!important;box-sizing:border-box!important}
+.trip-type-tab[data-trip-type="一日遊"] .trip-tab-symbol{background:#f7e1ea!important;color:#a92d60!important}
+.trip-type-tab[data-trip-type="多日遊"] .trip-tab-symbol{background:#e3f0f2!important;color:#286d7d!important}
+.trip-type-tab[data-trip-type="一日遊"].is-active{border-color:#a51f57!important;background:linear-gradient(135deg,#c94f7b 0%,#a51f57 100%)!important;color:#fff!important;box-shadow:0 8px 22px rgba(165,31,87,.30)!important}
+.trip-type-tab[data-trip-type="一日遊"].is-active .trip-tab-symbol{background:rgba(255,255,255,.20)!important;color:#fff!important}
+.trip-type-tab[data-trip-type="一日遊"].is-active .trip-tab-count{background:#fff!important;color:#a51f57!important}
+.trip-type-tab[data-trip-type="多日遊"].is-active{border-color:#286b7d!important;background:linear-gradient(135deg,#4a91a3 0%,#286b7d 100%)!important;color:#fff!important;box-shadow:0 8px 22px rgba(40,107,125,.28)!important}
+.trip-type-tab[data-trip-type="多日遊"].is-active .trip-tab-symbol{background:rgba(255,255,255,.19)!important;color:#fff!important}
+.trip-type-tab[data-trip-type="多日遊"].is-active .trip-tab-count{background:#fff!important;color:#286b7d!important}
+
+/* V42：用真正存在的全站背景圖，取消引用不存在的舊檔名。 */
+html{min-height:100%!important;background:#fff2f5!important}
+html::before,html body:not(.admin-body)::before{content:none!important;display:none!important;background-image:none!important}
+html body:not(.admin-body).home-page,
+html body:not(.admin-body).inner-page,
+html body:not(.admin-body){position:relative!important;min-height:100vh!important;background-color:#fff2f5!important;background-image:url("xili-fullpage-background.webp")!important;background-position:center top!important;background-size:100% auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important;overflow-x:hidden!important}
+html body:not(.admin-body) header.site-header,
+html body:not(.admin-body) .trip-section,
+html body:not(.admin-body) main{background-color:transparent!important;background-image:none!important}
+
+@media(max-width:980px){.trip-list.trip-card-grid{grid-template-columns:1fr!important}.trip-list.trip-card-grid .trip-card{grid-template-columns:minmax(190px,32%) minmax(0,1fr)!important}}
+@media(max-width:760px){
+ .trip-browser{width:calc(100% - 24px)!important}
+ .trip-list.trip-card-grid{grid-template-columns:1fr!important;gap:14px!important}
+ .trip-list.trip-card-grid .trip-card{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}
+ .trip-list.trip-card-grid .trip-photo{min-height:0!important;height:auto!important;aspect-ratio:16/9!important;padding:8px!important}
+ .trip-list.trip-card-grid .trip-photo img{max-height:none!important;min-height:0!important;object-fit:contain!important}
+ .trip-photo-placeholder{min-height:145px!important}
+ .trip-list.trip-card-grid .trip-content{padding:14px!important;gap:9px!important}
+ .trip-list.trip-card-grid .trip-content .trip-title{font-size:20px!important}
+ .trip-list.trip-card-grid .trip-content .trip-info{grid-template-columns:1fr!important;gap:7px!important;padding:10px 12px!important}
+ .trip-list.trip-card-grid .trip-content .trip-info-item{font-size:13px!important;align-items:center!important}
+ .trip-meta-value.trip-date-value{white-space:nowrap!important}
+ .trip-type-switch{gap:9px!important;margin:10px auto 16px!important}
+ .trip-type-tab{flex:1 1 0!important;min-width:0!important;min-height:52px!important;padding:8px 10px!important;gap:7px!important}
+ .trip-type-tab strong{font-size:15px!important}
+ .trip-type-tab .trip-tab-symbol{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:5px!important}
+ .trip-type-tab .trip-tab-count{min-width:25px!important;height:25px!important;font-size:11px!important}
+ .trip-list.trip-card-grid .trip-content .trip-buttons{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .trip-list.trip-card-grid .trip-content .trip-button,.trip-list.trip-card-grid .trip-content .registration-button{font-size:12px!important;padding:9px 7px!important}
+}
+@media(max-width:390px){.trip-type-tab{gap:5px!important;padding:7px 6px!important}.trip-type-tab strong{font-size:14px!important}.trip-type-tab .trip-tab-count{min-width:23px!important;height:23px!important}.trip-list.trip-card-grid .trip-content .trip-buttons{grid-template-columns:1fr!important}}
+</style>
+
+<script src="image-anti-drag.js?v=20270101-v42"></script>
 </body>
 </html>
