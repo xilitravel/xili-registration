@@ -3319,3 +3319,16 @@ html body.home-page .hero-memory-card:nth-child(3)::before{
   color:#b17b75!important;background:#fff8f4!important;border:2px solid #d8b9aa!important;border-radius:50%!important;
   box-shadow:0 2px 6px rgba(90,57,67,.13)!important;font-size:17px!important;transform:rotate(-12deg)!important;
 }
+
+
+/* v29 — Website media is decorative/content media, not draggable objects. */
+html body img,
+html body picture,
+html body picture img,
+html body .hero-memory-card img,
+html body .site-header img {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
