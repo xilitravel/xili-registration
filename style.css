@@ -2824,3 +2824,13 @@ html body:not(.admin-body) header.site-header .header-top .social-icon .social-b
   html body:not(.admin-body) header.site-header .header-top .social-icon .social-brand-mark{width:29px!important;height:29px!important;max-width:29px!important;max-height:29px!important}
 }
 
+
+
+/* v13 final cache-busted shared rule; per-page inline block has same settings. */
+
+html:root{background-color:#fff2f5!important;background-image:url("xili-morning-lake-bg.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+html body:not(.admin-body){background:transparent!important;background-image:none!important;min-height:100vh!important}
+html body:not(.admin-body) .header-top .actions{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;width:auto!important;margin-left:auto!important}
+html body:not(.admin-body) .header-top .social-links{display:flex!important;visibility:visible!important;opacity:1!important;width:auto!important;min-height:34px!important;gap:9px!important;align-items:center!important;justify-content:center!important}
+html body:not(.admin-body) .header-top .social-icon{display:inline-flex!important;visibility:visible!important;opacity:1!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;flex:0 0 34px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body:not(.admin-body) .header-top .social-brand-mark{display:block!important;width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important}

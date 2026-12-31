@@ -1517,14 +1517,7 @@ function xiliOpenNewTripForm() {
 }
 window.xiliOpenNewTripForm = xiliOpenNewTripForm;
 
-document.getElementById("addTripBtn")?.addEventListener("click", event => {
-  event.preventDefault();
-  try { xiliOpenNewTripForm(); }
-  catch (error) {
-    console.error("開啟新增行程表單失敗", error);
-    alert("新增行程視窗開啟失敗：" + (error?.message || "請重新整理後台再試一次。"));
-  }
-});
+// v13: click binding is owned by the final page bootstrap so it also works if this script is cached/partially unavailable.
 
 
 // =====================================================

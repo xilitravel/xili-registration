@@ -10,8 +10,8 @@
 
   <title>管理後台｜囍莉旅遊</title>
   
-<link rel="stylesheet" href="admin.css?v=20261231-global-v8">
-<meta name="xili-admin-build" content="v14-separated-hitboxes-v74">
+<link rel="stylesheet" href="admin.css?v=20261231-admin-v13">
+<meta name="xili-admin-build" content="v14-separated-hitboxes-v74"><meta name="xili-admin-build-v13" content="2026-12-31-v13">
 
 
   <!-- V14：以整組按鈕總寬度定位，兩個透明點擊區分開且對齊底圖 -->
@@ -1839,47 +1839,8 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20261231-global-v8"></script>
-<script id="xili-add-trip-click-recovery-20261231-v8">
-(function(){
-  if(window.__xiliAddTripCaptureBoundV8)return;window.__xiliAddTripCaptureBoundV8=true;
-  function fallbackOpen(){
-    const card=document.getElementById("tripFormCard"),form=document.getElementById("tripForm");
-    if(!card||!form)throw new Error("找不到新增行程表單元件。");
-    if(form.reset)form.reset();
-    const title=document.getElementById("tripFormTitle");if(title)title.textContent="新增行程";
-    let overlay=document.getElementById("xiliAddTripFallbackOverlay");
-    if(!overlay){
-      const anchor=document.createComment("xili-add-trip-fallback-anchor");card.parentNode.insertBefore(anchor,card);
-      overlay=document.createElement("div");overlay.id="xiliAddTripFallbackOverlay";overlay.className="trip-form-editor-overlay";
-      overlay.style.cssText="position:fixed;inset:0;z-index:25000;display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto;background:rgba(54,34,43,.48);";
-      overlay.addEventListener("click",e=>{if(e.target===overlay)closeFallback()});document.body.appendChild(overlay);
-      window.__xiliAddTripFallbackAnchor=anchor;overlay.appendChild(card);
-    }
-    card.classList.add("is-trip-form-open");card.style.display="flex";document.body.classList.add("trip-form-editor-active");
-    requestAnimationFrame(()=>{const first=document.getElementById("tripTitle");first?.focus({preventScroll:true});});
-  }
-  function closeFallback(){
-    const overlay=document.getElementById("xiliAddTripFallbackOverlay"),card=document.getElementById("tripFormCard"),anchor=window.__xiliAddTripFallbackAnchor;
-    if(!overlay||!card)return;card.classList.remove("is-trip-form-open");card.style.display="none";
-    if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor);anchor.remove();}
-    overlay.remove();document.body.classList.remove("trip-form-editor-active");window.__xiliAddTripFallbackAnchor=null;
-  }
-  document.addEventListener("click",function(event){
-    const btn=event.target?.closest?.("#addTripBtn");if(!btn)return;event.preventDefault();event.stopImmediatePropagation();
-    try{
-      if(typeof window.xiliOpenNewTripForm==="function"){
-        try{window.xiliOpenNewTripForm();}catch(err){console.warn("主新增行程流程失敗，改用備援視窗",err);}
-      }
-      const card=document.getElementById("tripFormCard");
-      const opened=!!(card&&card.classList.contains("is-trip-form-open")&&(card.closest(".trip-form-editor-overlay")||card.parentElement?.id==="tripFormPortal"));
-      if(!opened)fallbackOpen();
-    }catch(err){console.error("新增行程開啟失敗",err);alert("新增行程無法開啟："+(err?.message||"請重新整理後再試。"));}
-  },true);
-  document.addEventListener("click",e=>{if(e.target?.closest?.("#cancelTripBtn,#cancelTripTopBtn")&&document.getElementById("xiliAddTripFallbackOverlay")){e.preventDefault();closeFallback();}});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("xiliAddTripFallbackOverlay"))closeFallback();});
-})();
-</script>
+  <script src="admin.js?v=20261231-admin-v13"></script>
+
 
 
 
@@ -6430,6 +6391,14 @@ html body.admin-body section#registrations .registration-list-table-wrapper>tabl
 </style>
 
 
+<style id="xili-admin-sticky-header-final-20261231">
+html body.admin-body header.admin-header{
+  position:sticky!important;top:0!important;z-index:9000!important;
+  width:100%!important;max-width:none!important;
+}
+</style>
+
+
 <style id="xili-admin-trip-form-and-headers-final-20261231-v2">
 /* Match registration summary header to the trip-management table header: same gradient, text and geometry. */
 html body.admin-body section#trips .trip-list-card .trip-admin-table thead th,
@@ -6532,12 +6501,194 @@ html body.admin-body .registration-list-modal-table-wrap .reg-field-pill{max-wid
 </style>
 
 
-<style id="xili-admin-global-background-and-header-v8">
-/* 管理後台固定使用與前台相同的唯一背景檔，保留原圖比例及全螢幕寬度。 */
-html{min-height:100%!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
-html body.admin-body{min-height:100vh!important;background:#fff2f5 url("xili-morning-lake-bg.webp") center top/100vw auto no-repeat fixed!important}
-html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important}
-html body.admin-body header.admin-header{position:static!important;top:auto!important;z-index:auto!important;background:transparent!important;box-shadow:none!important}
+
+
+<style id="xili-v11-registration-list-reference-palette">
+/* 報名名單色彩依參考圖：粉色行程分組表頭、淺藍旅客欄位表頭、白色資料列與淡色欄位膠囊。 */
+html body.admin-body #registrations table.registration-group-table thead th{
+  background:#efbfd0!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;
+  background-color:#efbfd0!important;color:#784456!important;-webkit-text-fill-color:#784456!important;
+  border-color:#e7b2c3!important;font-weight:850!important;
+}
+html body.admin-body #registrations table.registration-group-table tbody tr.registration-trip-summary td,
+html body.admin-body #registrations table.registration-group-table tbody tr.registration-trip-summary:hover td{
+  background:#fff!important;background-image:none!important;color:#6e5962!important;
+  border-bottom:1px solid #eadde3!important;box-shadow:none!important;
+}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table{
+  width:100%!important;min-width:1040px!important;border-collapse:separate!important;border-spacing:0!important;background:#fff!important;
+}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table thead th{
+  position:sticky!important;top:0!important;z-index:5!important;
+  background:#CAD9F0!important;background-color:#CAD9F0!important;background-image:none!important;
+  color:#31547C!important;-webkit-text-fill-color:#31547C!important;
+  border:0!important;border-bottom:1px solid #B8CAE5!important;
+  padding:10px 8px!important;font-size:14px!important;font-weight:850!important;text-align:center!important;white-space:nowrap!important;
+}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+  color:#6e5962!important;border-bottom:1px solid #e8eaf0!important;
+  padding:10px 8px!important;vertical-align:middle!important;
+}
+html body.admin-body #registrationListModal .reg-field-pill{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  max-width:100%!important;min-height:30px!important;padding:5px 9px!important;
+  border:1px solid rgba(125,105,115,.10)!important;border-radius:999px!important;
+  font-weight:750!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important;
+}
+html body.admin-body #registrationListModal .reg-name-pill{color:#875F45!important;-webkit-text-fill-color:#875F45!important;background:#F3E8DF!important}
+html body.admin-body #registrationListModal .reg-birthday-pill{color:#7B8FB7!important;-webkit-text-fill-color:#7B8FB7!important;background:#EDEFF9!important}
+html body.admin-body #registrationListModal .reg-id-pill,html body.admin-body #registrationListModal .reg-id-pill .id-mask{color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important}
+html body.admin-body #registrationListModal .reg-phone-pill{color:#C49A35!important;-webkit-text-fill-color:#C49A35!important;background:#FFF4CF!important}
+html body.admin-body #registrationListModal .reg-boarding1-pill{color:#C97892!important;-webkit-text-fill-color:#C97892!important;background:#FEEBF1!important}
+html body.admin-body #registrationListModal .reg-boarding2-pill{color:#C97842!important;-webkit-text-fill-color:#C97842!important;background:#FFF0E4!important}
+html body.admin-body #registrationListModal .reg-consent-pill{color:#6E9F87!important;-webkit-text-fill-color:#6E9F87!important;background:#EEF6F1!important}
+html body.admin-body #registrationListModal .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important}
+html body.admin-body #registrationListModal .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;border-radius:9px!important}
+</style>
+
+<style id="xili-v12-admin-background-trip-modal-registration-palette">
+/* ADMIN BACKGROUND v13: the exact red/marble header image is painted directly on the admin body. */
+html{background:#fff7f8!important;background-image:none!important;}
+html::before,html::after{content:none!important;display:none!important;background:none!important;}
+html body.admin-body{position:relative!important;isolation:isolate!important;min-height:100vh!important;background-color:#fff7f8!important;background-image:url("admin-page-background-v19.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important;}
+html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important;background:none!important;}
+html body.admin-body header.admin-header{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;}
+html body.admin-body header.admin-header::before,html body.admin-body header.admin-header::after{content:none!important;display:none!important;background:none!important;}
+
+/* New/edit trip window: centered white card, fixed actions, inner form scroll. */
+html body.admin-body.trip-form-editor-active{overflow:hidden!important;}
+html body.admin-body .trip-form-editor-overlay{
+ position:fixed!important;inset:0!important;z-index:25000!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;padding:18px!important;overflow:auto!important;background:rgba(48,31,40,.48)!important;
+ -webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;overscroll-behavior:contain!important;
+}
+html body.admin-body .trip-form-editor-overlay #tripFormCard{
+ display:flex!important;flex-direction:column!important;position:relative!important;box-sizing:border-box!important;
+ width:min(1320px,calc(100vw - 36px))!important;max-width:1320px!important;min-width:0!important;
+ max-height:min(92vh,940px)!important;max-height:min(92dvh,940px)!important;min-height:260px!important;
+ margin:auto!important;padding:22px 26px 18px!important;overflow:hidden!important;
+ border:1px solid rgba(211,169,184,.76)!important;border-radius:22px!important;background:#fffdfd!important;
+ box-shadow:0 24px 72px rgba(46,25,35,.30)!important;
+}
+html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex:0 0 auto!important;
+ position:relative!important;z-index:5!important;margin:0 0 14px!important;padding:0 0 14px!important;
+ border-bottom:1px solid #efdde4!important;background:#fffdfd!important;
+}
+html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading h3{color:#98536d!important;font-size:22px!important;font-weight:900!important;}
+html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+ padding:0 4px 0 0!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm .admin-form-grid{flex:1 0 auto!important;min-height:0!important;align-content:start!important;}
+html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm .admin-form-actions{
+ position:sticky!important;bottom:0!important;z-index:6!important;display:flex!important;justify-content:flex-end!important;gap:10px!important;
+ flex:0 0 auto!important;margin:16px -4px 0 0!important;padding:13px 4px 3px 0!important;
+ border-top:1px solid #f0e1e7!important;background:rgba(255,253,253,.98)!important;
+ box-shadow:0 -8px 16px rgba(120,73,90,.05)!important;
+}
+html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading-actions .admin-btn,
+html body.admin-body .trip-form-editor-overlay #tripFormCard .admin-form-actions .admin-btn{min-height:44px!important;padding:9px 20px!important;border-radius:999px!important;font-weight:850!important;}
+@media(max-width:760px){
+ html body.admin-body .trip-form-editor-overlay{align-items:stretch!important;padding:8px!important;}
+ html body.admin-body .trip-form-editor-overlay #tripFormCard{width:100%!important;max-width:none!important;max-height:calc(100dvh - 16px)!important;padding:14px!important;border-radius:16px!important;}
+ html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading{align-items:flex-start!important;flex-wrap:wrap!important;}
+ html body.admin-body .trip-form-editor-overlay #tripFormCard .trip-form-heading-actions{width:100%!important;justify-content:flex-end!important;}
+}
+
+/* Registration detail list exactly follows the reference: pink group header, blue detail header, white rows and pastel pills. */
+html body.admin-body #registrationListModal .registration-list-modal-dialog{background:#fffdfd!important;}
+html body.admin-body #registrations table.registration-group-table thead th{background:#efbfd0!important;background-image:linear-gradient(90deg,#efbfd0 0%,#e9a9bf 100%)!important;color:#784456!important;-webkit-text-fill-color:#784456!important;border-color:#e7b2c3!important;font-weight:850!important;}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table thead th{background:#CAD9F0!important;background-color:#CAD9F0!important;background-image:none!important;color:#31547C!important;-webkit-text-fill-color:#31547C!important;border:0!important;border-bottom:1px solid #B8CAE5!important;text-align:center!important;font-size:14px!important;font-weight:850!important;}
+html body.admin-body #registrationListModal .registration-list-modal-table-wrap table.registration-detail-table tbody td{background:#fff!important;color:#6e5962!important;border-bottom:1px solid #e8eaf0!important;}
+html body.admin-body #registrationListModal .reg-field-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:100%!important;min-height:30px!important;padding:5px 9px!important;border:1px solid rgba(125,105,115,.10)!important;border-radius:999px!important;font-weight:750!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important;}
+html body.admin-body #registrationListModal .reg-name-pill{color:#875F45!important;-webkit-text-fill-color:#875F45!important;background:#F3E8DF!important;}
+html body.admin-body #registrationListModal .reg-birthday-pill{color:#7B8FB7!important;-webkit-text-fill-color:#7B8FB7!important;background:#EDEFF9!important;}
+html body.admin-body #registrationListModal .reg-id-pill,html body.admin-body #registrationListModal .reg-id-pill .id-mask{color:#648F91!important;-webkit-text-fill-color:#648F91!important;background:#EAF2F1!important;}
+html body.admin-body #registrationListModal .reg-phone-pill{color:#C49A35!important;-webkit-text-fill-color:#C49A35!important;background:#FFF4CF!important;}
+html body.admin-body #registrationListModal .reg-boarding1-pill{color:#C97892!important;-webkit-text-fill-color:#C97892!important;background:#FEEBF1!important;}
+html body.admin-body #registrationListModal .reg-boarding2-pill{color:#C97842!important;-webkit-text-fill-color:#C97842!important;background:#FFF0E4!important;}
+html body.admin-body #registrationListModal .reg-consent-pill{color:#6E9F87!important;-webkit-text-fill-color:#6E9F87!important;background:#EEF6F1!important;}
+html body.admin-body #registrationListModal .reg-room-pill{color:#9A86B6!important;-webkit-text-fill-color:#9A86B6!important;background:#F4F0F8!important;}
+html body.admin-body #registrationListModal .reg-meal-pill{color:#8F8E94!important;-webkit-text-fill-color:#8F8E94!important;background:#F2F2F4!important;border-radius:9px!important;}
+</style>
+
+
+<script id="xili-v13-single-add-trip-entry">
+(function(){
+  function forceOpen(event){
+    if(event){event.preventDefault();}
+    var card=document.getElementById('tripFormCard');
+    var form=document.getElementById('tripForm');
+    if(!card||!form){alert('找不到新增行程表單，請重新整理後台頁面。');return false;}
+    try{
+      if(typeof window.xiliOpenNewTripForm==='function'){
+        window.xiliOpenNewTripForm();
+      }else{
+        form.reset();
+        var title=document.getElementById('tripFormTitle');if(title)title.textContent='新增行程';
+      }
+    }catch(err){console.error('新增行程主流程發生錯誤，改用彈窗備援。',err);}
+    var overlay=document.getElementById('tripFormPortal');
+    if(!overlay||!overlay.contains(card)){
+      // Main admin.js may not have finished initializing. Create one stable portal instead of leaving the form in the table.
+      if(!window.__xiliTripFormV13Anchor&&card.parentNode){
+        window.__xiliTripFormV13Anchor=document.createComment('xili-trip-form-v13-anchor');
+        card.parentNode.insertBefore(window.__xiliTripFormV13Anchor,card);
+      }
+      if(!overlay){
+        overlay=document.createElement('div');
+        overlay.id='tripFormPortal';
+        overlay.className='trip-form-editor-overlay';
+        overlay.setAttribute('role','presentation');
+        document.body.appendChild(overlay);
+      }
+      overlay.appendChild(card);
+    }
+    card.style.setProperty('display','flex','important');
+    card.classList.add('is-trip-form-open');
+    card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-labelledby','tripFormTitle');
+    document.body.classList.add('trip-form-editor-active');
+    requestAnimationFrame(function(){var first=document.getElementById('tripTitle');if(first)first.focus({preventScroll:true});if(form)form.scrollTop=0;});
+    return false;
+  }
+  function forceClose(){
+    try{if(typeof window.cancelTripEditing==='function')window.cancelTripEditing();}catch(err){console.warn('表單原生關閉流程略過。',err);}
+    var card=document.getElementById('tripFormCard');
+    var overlay=document.getElementById('tripFormPortal');
+    var anchor=window.__xiliTripFormV13Anchor;
+    if(card&&anchor&&anchor.parentNode){anchor.parentNode.insertBefore(card,anchor);anchor.remove();}
+    if(overlay)overlay.remove();
+    if(card){card.classList.remove('is-trip-form-open');card.removeAttribute('role');card.removeAttribute('aria-modal');card.removeAttribute('aria-labelledby');card.style.setProperty('display','none');}
+    document.body.classList.remove('trip-form-editor-active');
+    window.__xiliTripFormV13Anchor=null;
+  }
+  window.xiliForceOpenTripForm=forceOpen;
+  window.xiliForceCloseTripForm=forceClose;
+  var button=document.getElementById('addTripBtn');
+  if(button){button.addEventListener('click',forceOpen);button.setAttribute('aria-haspopup','dialog');}
+  document.addEventListener('click',function(event){
+    if(event.target&&event.target.closest&&event.target.closest('#cancelTripTopBtn,#cancelTripBtn')){
+      setTimeout(forceClose,0);
+    }
+    var overlay=document.getElementById('tripFormPortal');
+    if(overlay&&event.target===overlay)forceClose();
+  });
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&document.body.classList.contains('trip-form-editor-active'))forceClose();});
+})();
+</script>
+
+
+<style id="xili-v13-admin-last-word">
+html:root{background:#fff7f8!important;background-image:none!important;}
+html body.admin-body{background-color:#fff7f8!important;background-image:url("admin-page-background-v19.webp")!important;background-position:center top!important;background-size:100vw 100vh!important;background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh!important;}
+html body.admin-body::before,html body.admin-body::after{content:none!important;display:none!important;background:none!important;}
+html body.admin-body header.admin-header,html body.admin-body header.admin-header .admin-header-inner{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}
+html body.admin-body .trip-form-editor-overlay{position:fixed!important;inset:0!important;z-index:30000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;overflow:auto!important;background:rgba(48,31,40,.48)!important;backdrop-filter:blur(3px)!important;}
+html body.admin-body .trip-form-editor-overlay #tripFormCard{display:flex!important;flex-direction:column!important;width:min(1320px,calc(100vw - 36px))!important;max-width:1320px!important;max-height:min(92vh,940px)!important;max-height:min(92dvh,940px)!important;min-height:260px!important;margin:auto!important;padding:22px 26px 18px!important;overflow:hidden!important;background:#fffdfd!important;border:1px solid rgba(211,169,184,.76)!important;border-radius:22px!important;box-shadow:0 24px 72px rgba(46,25,35,.30)!important;}
+html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;}
+html body.admin-body .trip-form-editor-overlay #tripFormCard #tripForm .admin-form-actions{position:sticky!important;bottom:0!important;z-index:6!important;display:flex!important;justify-content:flex-end!important;gap:10px!important;background:rgba(255,253,253,.98)!important;border-top:1px solid #f0e1e7!important;padding:13px 4px 3px 0!important;}
 </style>
 
 </body>
