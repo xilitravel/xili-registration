@@ -76,7 +76,11 @@
     "posterUrl": "https://raw.githubusercontent.com/xilitravel/xili-registration/main/assets/posters/5decf026-fe56-47be-9d2f-066190aeb23e_unnamed__2_.png",
     "days": 2,
     "lodging": true,
-    "roomTypes": [],
+    "roomTypes": [
+      "單人房",
+      "雙人房（一大床）",
+      "三人房"
+    ],
     "meals": [
       {
         "kind": "schedule",
