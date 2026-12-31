@@ -8,7 +8,8 @@
 
     <title>旅遊行程｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261231-xili-v29-refined">
+    <link rel="stylesheet" href="style.css?v=20261231-xili-v33-premium-consistency">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
 
@@ -637,10 +638,10 @@
 
     <section class="page-banner">
 
-        <h1>🌸 最新旅遊行程</h1>
+        <h1><span class="xili-heading-symbol" aria-hidden="true"><i class="bi bi-compass-fill"></i></span>最新旅遊行程</h1>
 
         <p>
-            跟著阿冷四處玩吧！！
+            和囍莉旅遊一起收藏每一段美好旅程。
         </p>
 
     </section>
@@ -659,19 +660,19 @@
             ========================= -->
 
             <div class="trip-notice">
-                <h3><span class="trip-notice-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l8 4V6l-8 4H4Z"/><path d="M7 14l1.7 5h3.2L10 15"/><path d="M18 9.2a4 4 0 0 1 0 5.6M20 6.8a7.3 7.3 0 0 1 0 10.4"/></svg></span> 報名前請注意</h3>
+                <h3><span class="trip-notice-mark" aria-hidden="true"><i class="bi bi-megaphone-fill"></i></span> 報名前請注意</h3>
                 <ul>
                     <li>請確認出團日期及行程內容。</li>
                     <li>報名資料請務必填寫正確。</li>
                     <li>報名完成後，請加入 LINE 確認報名資料。</li>
-                    <li>如有任何疑問，歡迎透過 LINE 聯繫專人服務。</li>
+                    <li>如有任何疑問，可透過右上角 LINE 留言詢問。</li>
                 </ul>
             </div>
 
             <div class="trip-browser" id="tripBrowser">
                 <div class="trip-type-switch" role="tablist" aria-label="選擇行程類型">
-                    <button type="button" class="trip-type-tab is-active" data-trip-type="一日遊" role="tab" aria-selected="true">☀️ 一日遊 <span id="oneDayCount">0</span></button>
-                    <button type="button" class="trip-type-tab" data-trip-type="多日遊" role="tab" aria-selected="false">🌙 多日遊 <span id="multiDayCount">0</span></button>
+                    <button type="button" class="trip-type-tab is-active" data-trip-type="一日遊" role="tab" aria-selected="true"><i class="bi bi-brightness-high-fill" aria-hidden="true"></i> 一日遊 <span id="oneDayCount">0</span></button>
+                    <button type="button" class="trip-type-tab" data-trip-type="多日遊" role="tab" aria-selected="false"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i> 多日遊 <span id="multiDayCount">0</span></button>
                 </div>
                 <div class="trip-browser-tools">
                     <p id="tripBrowserHint">挑選喜歡的日期，輕鬆安排下一趟旅行。</p>
@@ -849,17 +850,17 @@
 
 
                         <div class="trip-info-item premium-info-card">
-                            <span class="trip-info-symbol premium-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17"/><path d="m8 14 2.2 2.2 5-5"/></svg></span>
+                            <span class="trip-info-symbol premium-info-icon" aria-hidden="true"><i class="bi bi-calendar-event-fill"></i></span>
                             <strong>出團日期</strong><span class="premium-info-value">${trip.dateText || "待設定"}</span>
                         </div>
 
                         <div class="trip-info-item premium-info-card">
-                            <span class="trip-info-symbol premium-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 14.5h4"/><circle cx="17" cy="14.5" r="1"/></svg></span>
+                            <span class="trip-info-symbol premium-info-icon" aria-hidden="true"><i class="bi bi-wallet2"></i></span>
                             <strong>團費</strong><span class="premium-info-value">${trip.priceText || "待設定"}</span>
                         </div>
 
                         <div class="trip-info-item premium-info-card">
-                            <span class="trip-info-symbol premium-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="17" rx="3"/><path d="M7.5 3v3M16.5 3v3M3.5 9h17"/><path d="m8.5 15 2.1 2.1 5-5"/></svg></span>
+                            <span class="trip-info-symbol premium-info-icon" aria-hidden="true"><i class="bi bi-calendar-check-fill"></i></span>
                             <strong>成團確定日</strong><span class="premium-info-value">${formationDate}</span>
                         </div>
 
@@ -1498,7 +1499,7 @@ html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}}
 </style>
-<script src="social-settings.js?v=20261231-xili-v16"></script>
+<script src="social-settings.js?v=20261231-xili-v33-official-icon-sources"></script>
 
 <style id="xili-final-social-background-footer-20261230-v2">
 /* 全站背景使用完整原圖填滿可視畫面：不裁左右、不重複、不上下接圖。 */
@@ -2683,9 +2684,37 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 .trip-notice-mark{display:inline-grid;place-items:center;width:25px;height:25px;margin-right:5px;border-radius:8px;background:#f8e4eb;color:#b55d7c;font-size:15px}
 @media(max-width:720px){.trip-status-line{gap:7px!important}.trip-registration-count{font-size:12px!important}.trip-info-item{font-size:14px!important}}
 </style>
-  <script src="xili-image-behavior.js?v=20261231-v29" defer></script>
-</body>
-</html>
+  <script src="xili-image-behavior.js?v=20261231-v33" defer></script>
+
+<style id="xili-v31-trip-info-compact">
+html body.inner-page .trip-info{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+html body.inner-page .trip-info .premium-info-card{
+  grid-template-columns:29px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:8px!important;row-gap:2px!important;
+  min-height:68px!important;height:auto!important;padding:8px 10px!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#fffdfd,#fff7fa)!important;border-color:rgba(220,190,201,.75)!important;
+  box-shadow:0 3px 10px rgba(118,75,92,.045)!important;
+}
+html body.inner-page .trip-info .premium-info-icon{width:27px!important;height:27px!important;min-width:27px!important;border-radius:9px!important;background:#f6e5ec!important;color:#a84f72!important;}
+html body.inner-page .trip-info .premium-info-icon i{font-size:17px!important;line-height:1!important;}
+html body.inner-page .trip-info .premium-info-card>strong{font-size:11px!important;letter-spacing:.04em!important;color:#a45c76!important;}
+html body.inner-page .trip-info .premium-info-value{font-size:15px!important;line-height:1.25!important;color:#59434d!important;font-weight:800!important;}
+html body.inner-page .trip-notice{padding:15px 18px!important;margin-top:18px!important;border-radius:16px!important;}
+html body.inner-page .trip-notice h3{font-size:18px!important;gap:9px!important;}
+html body.inner-page .trip-notice-mark{width:32px!important;height:32px!important;flex-basis:32px!important;border-radius:10px!important;color:#a94e72!important;background:#f6e6ed!important;}
+html body.inner-page .trip-notice-mark i{font-size:18px!important;line-height:1!important;}
+html body.inner-page .trip-notice ul{font-size:14px!important;line-height:1.72!important;}
+@media(max-width:720px){html body.inner-page .trip-info{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:390px){html body.inner-page .trip-info{grid-template-columns:1fr!important;}}
+</style>
+
+
+<style id="xili-v31-shared-clear-page-titles">
+html body.inner-page .page-banner h1{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;font-weight:900!important;letter-spacing:.045em!important;color:#704654!important;}
+html body.inner-page .page-banner h1 .xili-heading-symbol{width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;}
+html body.inner-page .page-banner h1 .xili-heading-symbol i{font-size:21px!important;}
+html body.inner-page .section-title{color:#704654!important;font-weight:900!important;letter-spacing:.045em!important;}
+html body.inner-page .trip-info-symbol i,html body.inner-page .detail-info-symbol i{font-size:18px!important;line-height:1!important;}
+</style>
 
 
 <style id="xili-v29-premium-trip-info">
@@ -2725,3 +2754,63 @@ html body.inner-page .trip-notice ul{color:#75646b!important;font-size:15px!impo
 @media(max-width:820px){html body.inner-page .trip-info{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){html body.inner-page .trip-info{grid-template-columns:1fr!important}html body.inner-page .trip-info .premium-info-card{min-height:78px!important;padding:12px 14px!important}html body.inner-page .trip-info .premium-info-value{font-size:17px!important}}
 </style>
+
+<style id="xili-v32-compact-trip-metadata">
+/* Three key trip facts use small horizontal pills instead of large cards. */
+html body.inner-page .trip-content .trip-info,
+html body.inner-page .trip-card .trip-info{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:7px!important;width:100%!important;margin:0!important;padding:0!important;
+}
+html body.inner-page .trip-info .premium-info-card{
+  display:inline-flex!important;flex:1 1 0!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+  min-width:0!important;min-height:39px!important;height:auto!important;margin:0!important;padding:6px 9px!important;
+  border:1px solid rgba(220,190,201,.72)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#fffefe,#fff7fa)!important;box-shadow:0 2px 8px rgba(118,75,92,.035)!important;
+}
+html body.inner-page .trip-info .premium-info-icon{display:grid!important;place-items:center!important;flex:0 0 23px!important;width:23px!important;height:23px!important;min-width:23px!important;margin:0!important;border:0!important;border-radius:8px!important;background:#f5e4eb!important;color:#a84e70!important;}
+html body.inner-page .trip-info .premium-info-icon i{font-size:15px!important;line-height:1!important;}
+html body.inner-page .trip-info .premium-info-card>strong{display:inline!important;margin:0!important;color:#a35f77!important;font-size:11px!important;font-weight:850!important;letter-spacing:.025em!important;line-height:1.3!important;white-space:nowrap!important;}
+html body.inner-page .trip-info .premium-info-value{display:inline!important;min-width:0!important;margin-left:auto!important;color:#59434d!important;font-size:13px!important;font-weight:850!important;line-height:1.3!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;}
+html body.inner-page .trip-status-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin-bottom:2px!important;}
+html body.inner-page .trip-registration-count{display:inline-flex!important;align-items:center!important;gap:5px!important;min-height:26px!important;padding:4px 9px!important;border:1px solid rgba(205,161,178,.65)!important;border-radius:999px!important;background:#fff6f9!important;color:#9f526e!important;font-size:12px!important;font-weight:850!important;}
+html body.inner-page .trip-registration-count i,html body.inner-page .trip-registration-count svg{width:15px!important;height:15px!important;font-size:14px!important;color:#a84e70!important;}
+html body.inner-page .detail-info{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin:10px 0 14px!important;}
+html body.inner-page .detail-info .premium-info-card{display:inline-flex!important;flex:1 1 145px!important;align-items:center!important;gap:7px!important;min-width:0!important;min-height:40px!important;height:auto!important;margin:0!important;padding:6px 9px!important;border:1px solid rgba(220,190,201,.72)!important;border-radius:12px!important;background:linear-gradient(145deg,#fffefe,#fff7fa)!important;box-shadow:0 2px 8px rgba(118,75,92,.035)!important;}
+html body.inner-page .detail-info .premium-info-icon{display:grid!important;place-items:center!important;flex:0 0 23px!important;width:23px!important;height:23px!important;min-width:23px!important;margin:0!important;border:0!important;border-radius:8px!important;background:#f5e4eb!important;color:#a84e70!important;}
+html body.inner-page .detail-info .premium-info-icon i{font-size:15px!important;line-height:1!important;}
+html body.inner-page .detail-info .premium-info-card>strong{display:inline!important;margin:0!important;color:#a35f77!important;font-size:11px!important;font-weight:850!important;letter-spacing:.025em!important;white-space:nowrap!important;}
+html body.inner-page .detail-info .premium-info-value{display:inline!important;min-width:0!important;margin-left:auto!important;color:#59434d!important;font-size:13px!important;font-weight:850!important;line-height:1.3!important;white-space:nowrap!important;}
+html body.inner-page .trip-notice{padding:14px 17px!important;margin-top:16px!important;border-radius:15px!important;}
+html body.inner-page .trip-notice h3{font-size:17px!important;gap:8px!important;}
+html body.inner-page .trip-notice-mark{width:29px!important;height:29px!important;flex-basis:29px!important;border-radius:9px!important;}
+html body.inner-page .trip-notice-mark i{font-size:16px!important;}
+html body.inner-page .trip-notice ul{font-size:13px!important;line-height:1.68!important;}
+@media(max-width:720px){html body.inner-page .trip-info .premium-info-card{flex:1 1 calc(50% - 5px)!important;min-height:37px!important;padding:6px 8px!important;}html body.inner-page .trip-info .premium-info-value{font-size:12px!important;}html body.inner-page .detail-info .premium-info-card{flex:1 1 calc(50% - 5px)!important;}}
+@media(max-width:420px){html body.inner-page .trip-info .premium-info-card,html body.inner-page .detail-info .premium-info-card{flex:1 1 100%!important;}}
+</style>
+
+<style id="xili-v32-trip-tab-icons">
+html body.inner-page .trip-type-tab i{font-size:15px!important;margin-right:5px!important;vertical-align:-1px!important;color:#a84e70!important;}
+</style>
+
+<style id="xili-v32-trip-metadata-premium-compact">
+html body.inner-page .trip-content .trip-info{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;margin:0!important;padding:0!important;}
+html body.inner-page .trip-content .trip-info .premium-info-card{display:inline-flex!important;flex:1 1 0!important;align-items:center!important;gap:7px!important;min-width:0!important;min-height:37px!important;padding:5px 8px!important;border:1px solid rgba(218,184,198,.76)!important;border-radius:11px!important;background:linear-gradient(145deg,#fff,#fff7fa)!important;box-shadow:0 2px 7px rgba(118,75,92,.035)!important;}
+html body.inner-page .trip-content .trip-info .premium-info-icon{display:grid!important;place-items:center!important;flex:0 0 25px!important;width:25px!important;height:25px!important;min-width:25px!important;margin:0!important;border-radius:9px!important;background:#f4e0e9!important;color:#a14268!important;}
+html body.inner-page .trip-content .trip-info .premium-info-icon i{font-size:16px!important;line-height:1!important;}
+html body.inner-page .trip-content .trip-info .premium-info-card>strong{color:#99506d!important;font-size:10px!important;font-weight:900!important;letter-spacing:.02em!important;white-space:nowrap!important;}
+html body.inner-page .trip-content .trip-info .premium-info-value{color:#56424b!important;font-size:13px!important;font-weight:900!important;line-height:1.2!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;}
+html body.inner-page .trip-status-line,html body.inner-page .detail-status-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 5px!important;}
+html body.inner-page .trip-registration-count{display:inline-flex!important;align-items:center!important;gap:5px!important;min-height:27px!important;padding:4px 10px!important;border:1px solid rgba(203,161,179,.72)!important;border-radius:999px!important;background:linear-gradient(135deg,#fff5f8,#f8e8ef)!important;color:#984b69!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important;}
+html body.inner-page .trip-registration-count i,html body.inner-page .trip-registration-count svg{width:15px!important;height:15px!important;font-size:15px!important;color:#a34269!important;}
+html body.inner-page .detail-info{display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin:8px 0 12px!important;}
+html body.inner-page .detail-info .premium-info-card{display:inline-flex!important;flex:1 1 145px!important;align-items:center!important;gap:7px!important;min-width:0!important;min-height:38px!important;padding:5px 8px!important;border:1px solid rgba(218,184,198,.76)!important;border-radius:11px!important;background:linear-gradient(145deg,#fff,#fff7fa)!important;box-shadow:0 2px 7px rgba(118,75,92,.035)!important;}
+html body.inner-page .detail-info .premium-info-icon{display:grid!important;place-items:center!important;flex:0 0 25px!important;width:25px!important;height:25px!important;min-width:25px!important;margin:0!important;border-radius:9px!important;background:#f4e0e9!important;color:#a14268!important;}
+html body.inner-page .detail-info .premium-info-icon i{font-size:16px!important;line-height:1!important;}
+html body.inner-page .detail-info .premium-info-card>strong{color:#99506d!important;font-size:10px!important;font-weight:900!important;letter-spacing:.02em!important;white-space:nowrap!important;}
+html body.inner-page .detail-info .premium-info-value{color:#56424b!important;font-size:13px!important;font-weight:900!important;line-height:1.2!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important;}
+@media(max-width:720px){html body.inner-page .trip-content .trip-info .premium-info-card{flex:1 1 calc(50% - 4px)!important;}html body.inner-page .detail-info .premium-info-card{flex:1 1 calc(50% - 4px)!important;}}
+@media(max-width:420px){html body.inner-page .trip-content .trip-info .premium-info-card,html body.inner-page .detail-info .premium-info-card{flex:1 1 100%!important;}}
+</style>
+</body>
+</html>

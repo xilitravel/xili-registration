@@ -176,7 +176,8 @@
     const previewItem = visibleItems.find(item => item.url === selectedPreviewUrl) || null;
 
     root.innerHTML = `<div class="xili-album-detail-heading">
-        <div class="xili-album-detail-title"><h2>${esc(album.name)}</h2></div>
+        <div class="xili-album-detail-title"><h2>${esc(album.name)}</h2><p>${esc(album.date || "旅途回憶")}${album.location ? "　·　" + esc(album.location) : ""}</p></div>
+        <div class="xili-album-stats"><span>${photoIcon}${counts.photos} 張照片</span><span>${videoIcon}${counts.videos} 部影片</span></div>
       </div>
       <div class="xili-album-preview-stage" id="xiliAlbumPreviewStage">
         <div class="xili-album-preview-media">${previewMarkup(previewItem)}</div>

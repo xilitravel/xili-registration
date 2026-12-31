@@ -6,7 +6,8 @@
 
   <title>常見問題｜囍莉旅遊</title>
 
-  <link rel="stylesheet" href="style.css?v=20261231-xili-v19-home-notice-icons">
+  <link rel="stylesheet" href="style.css?v=20261231-xili-v33-premium-consistency">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body class="home-page inner-page">
@@ -37,7 +38,7 @@
   <!-- 頁面標題 -->
   <section class="page-banner">
     <div class="container">
-      <h1>❓ 常見問題</h1>
+      <h1><span class="xili-heading-symbol" aria-hidden="true"><i class="bi bi-patch-question-fill"></i></span>常見問題</h1>
       <p>有疑問嗎？這裡整理了大家最常詢問的問題。</p>
     </div>
   </section>
@@ -45,11 +46,22 @@
 
   <main class="container">
 
+    <nav class="faq-category-grid" aria-label="常見問題分類">
+      <button type="button" class="faq-category-card is-active" data-faq-target="signup" aria-pressed="true"><span class="faq-category-icon"><i class="bi bi-clipboard-check-fill"></i></span><span class="faq-category-title">報名相關</span><small>選團、資料與報名方式</small><span class="faq-category-count">5 個問題</span></button>
+      <button type="button" class="faq-category-card" data-faq-target="payment" aria-pressed="false"><span class="faq-category-icon"><i class="bi bi-wallet2"></i></span><span class="faq-category-title">繳費相關</span><small>付款方式與繳費時間</small><span class="faq-category-count">4 個問題</span></button>
+      <button type="button" class="faq-category-card" data-faq-target="seating" aria-pressed="false"><span class="faq-category-icon"><i class="bi bi-grid-3x3-gap-fill"></i></span><span class="faq-category-title">座位安排</span><small>選位順序與同行座位</small><span class="faq-category-count">3 個問題</span></button>
+      <button type="button" class="faq-category-card" data-faq-target="boarding" aria-pressed="false"><span class="faq-category-icon"><i class="bi bi-bus-front-fill"></i></span><span class="faq-category-title">上車地點</span><small>固定站點與上車點許願</small><span class="faq-category-count">3 個問題</span></button>
+      <button type="button" class="faq-category-card" data-faq-target="trip" aria-pressed="false"><span class="faq-category-icon"><i class="bi bi-map-fill"></i></span><span class="faq-category-title">行程與出團</span><small>行程異動、天候與公告</small><span class="faq-category-count">3 個問題</span></button>
+      <button type="button" class="faq-category-card" data-faq-target="cancel" aria-pressed="false"><span class="faq-category-icon"><i class="bi bi-shield-check"></i></span><span class="faq-category-title">取消與退費</span><small>取消規則與費用處理</small><span class="faq-category-count">2 個問題</span></button>
+    </nav>
+    <p class="faq-category-hint" aria-live="polite"><i class="bi bi-info-circle-fill" aria-hidden="true"></i> 請選擇分類查看常見問題。</p>
+
+
 
     <!-- 報名相關 -->
-    <section class="section">
+    <section class="section faq-category-panel" data-faq-category="signup">
 
-      <h2 class="section-title">📝 報名相關</h2>
+      <h2 class="section-title">報名相關</h2>
 
       <div class="card faq-list">
 
@@ -63,8 +75,7 @@
             </p>
 
             <p>
-              填寫完成後，請加入 LINE 聯絡小幫手，
-              以便確認您的報名資訊。
+              填寫完成後，可透過右上角 LINE 留言，再次確認報名資訊。
             </p>
 
             <p>
@@ -72,7 +83,7 @@
             </p>
 
             <p>
-              聯絡人：陳莉瀅（阿冷）－ 悅揚旅行社
+              囍莉旅遊 LINE 諮詢
             </p>
           </div>
         </details>
@@ -100,7 +111,7 @@
 
           <div class="faq-answer">
             <p>
-              報名後仍需由小幫手確認報名資料及行程狀況。
+              報名送出後，報名資料與行程狀況仍以系統回覆及最新公告為準。
             </p>
 
             <p>
@@ -117,7 +128,7 @@
           <div class="faq-answer">
             <p>
               若發現報名資料有誤，
-              請盡快透過 LINE 聯絡小幫手，
+              請透過右上角 LINE 留言，
               協助確認及修改資料。
             </p>
           </div>
@@ -150,9 +161,9 @@
 
 
     <!-- 繳費相關 -->
-    <section class="section">
+    <section class="section faq-category-panel" data-faq-category="payment">
 
-      <h2 class="section-title">💰 繳費相關</h2>
+      <h2 class="section-title">繳費相關</h2>
 
       <div class="card faq-list">
 
@@ -165,11 +176,11 @@
             </p>
 
             <p>
-              行程尚未確認成團前，請先等待小幫手公告。
+              行程尚未確認成團前，請先等待最新公告。
             </p>
 
             <p>
-              確認成團後，阿冷會公告統一繳費時間，
+              確認成團後，會公告統一繳費時間，
               請依照公告時間完成付款。
             </p>
           </div>
@@ -223,7 +234,7 @@
           <div class="faq-answer">
             <p>
               行程確認成團後，
-              小幫手會公告統一繳費時間。
+              囍莉旅遊會公告統一繳費時間。
             </p>
 
             <p>
@@ -239,9 +250,9 @@
 
 
     <!-- 座位相關 -->
-    <section class="section">
+    <section class="section faq-category-panel" data-faq-category="seating">
 
-      <h2 class="section-title">🚌 座位安排</h2>
+      <h2 class="section-title">座位安排</h2>
 
       <div class="card faq-list">
 
@@ -287,7 +298,7 @@
 
             <p>
               若有特殊需求，
-              可以提前向小幫手提出，
+              可以提前透過右上角 LINE 提出需求，
               我們會盡量協助安排。
             </p>
           </div>
@@ -299,9 +310,9 @@
 
 
     <!-- 上車地點 -->
-    <section class="section">
+    <section class="section faq-category-panel" data-faq-category="boarding">
 
-      <h2 class="section-title">📍 上車地點</h2>
+      <h2 class="section-title">上車地點</h2>
 
       <div class="card faq-list">
 
@@ -368,9 +379,9 @@
 
 
     <!-- 行程相關 -->
-    <section class="section">
+    <section class="section faq-category-panel" data-faq-category="trip">
 
-      <h2 class="section-title">🌸 行程相關</h2>
+      <h2 class="section-title">行程相關</h2>
 
       <div class="card faq-list">
 
@@ -436,9 +447,9 @@
 
 
     <!-- 取消與退費 -->
-    <section class="section">
+    <section class="section faq-category-panel" data-faq-category="cancel">
 
-      <h2 class="section-title">❌ 取消與退費</h2>
+      <h2 class="section-title">取消與退費</h2>
 
       <div class="card faq-list">
 
@@ -448,7 +459,7 @@
           <div class="faq-answer">
             <p>
               若需要取消報名，
-              請盡快聯絡小幫手。
+              請透過右上角 LINE 提出取消需求。
             </p>
 
             <p>
@@ -469,7 +480,7 @@
             </p>
 
             <p>
-              請聯絡小幫手協助確認。
+              退費方式及金額可透過右上角 LINE 詢問。
             </p>
           </div>
         </details>
@@ -477,49 +488,17 @@
       </div>
 
     </section>
-
-
-    <!-- 聯絡我們 -->
-    <section class="section">
-
+    <!-- 其他問題 -->
+    <section class="section faq-more-help">
       <div class="card cta-card">
-
-        <h2>還有其他問題嗎？🌸</h2>
-
-        <p>
-          如果以上沒有找到您的問題，
-          歡迎直接聯絡小幫手！
-        </p>
-
-        <div class="contact-box">
-
-          <p>
-            <strong>LINE：0909686339</strong>
-          </p>
-
-          <p>
-            陳莉瀅（阿冷）－ 悅揚旅行社
-          </p>
-
-        </div>
-
+        <h2>還有其他問題嗎？</h2>
+        <p>若未找到需要的資訊，可透過右上角 LINE 留言，並附上想詢問的行程名稱。</p>
         <div class="cta-buttons">
-
-          <a href="trips.html" class="btn">
-            查看旅遊行程
-          </a>
-
-          <a href="registration.html" class="btn">
-            立即報名
-          </a>
-
+          <a href="#" data-social-platform="line" class="btn"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i> 開啟 LINE</a>
+          <a href="trips.html" class="btn">查看旅遊行程</a>
         </div>
-
       </div>
-
     </section>
-
-
   </main>
 
 
@@ -691,7 +670,7 @@ html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}}
 </style>
-<script src="social-settings.js?v=20261231-xili-v16"></script>
+<script src="social-settings.js?v=20261231-xili-v33-official-icon-sources"></script>
 
 <style id="xili-final-social-background-footer-20261230-v2">
 /* 全站背景使用完整原圖填滿可視畫面：不裁左右、不重複、不上下接圖。 */
@@ -1863,6 +1842,69 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 @media(max-width:620px){html body:not(.admin-body) header.site-header .header-top .actions{width:176px!important;max-width:176px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-links{gap:5px!important;min-height:36px!important;}html body:not(.admin-body) header.site-header .header-top .actions .social-icon,html body:not(.admin-body) header.site-header .header-top .actions .social-brand-mark{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important;}html body:not(.admin-body) header.site-header .header-top .actions>.action.signup{min-height:38px!important;height:38px!important;flex-basis:38px!important;}}
 </style>
 
-  <script src="xili-image-behavior.js?v=20261231-v29" defer></script>
+  <script src="xili-image-behavior.js?v=20261231-v33" defer></script>
+
+<script id="xili-v31-faq-category-cards">
+(function(){
+  const cards=[...document.querySelectorAll('.faq-category-card[data-faq-target]')];
+  const panels=[...document.querySelectorAll('.faq-category-panel[data-faq-category]')];
+  const hint=document.querySelector('.faq-category-hint');
+  if(!cards.length||!panels.length)return;
+  const labels={signup:'報名相關',payment:'繳費相關',seating:'座位安排',boarding:'上車地點',trip:'行程與出團',cancel:'取消與退費'};
+  function selectCategory(key){
+    cards.forEach(card=>{const active=card.dataset.faqTarget===key;card.classList.toggle('is-active',active);card.setAttribute('aria-pressed',active?'true':'false');});
+    panels.forEach(panel=>{panel.hidden=panel.dataset.faqCategory!==key;});
+    if(hint)hint.innerHTML='<i class="bi bi-info-circle-fill" aria-hidden="true"></i> 正在查看：<strong>'+labels[key]+'</strong>；點選上方分類可切換內容。';
+  }
+  cards.forEach(card=>card.addEventListener('click',()=>selectCategory(card.dataset.faqTarget)));
+  cards.forEach(card=>{card.classList.remove('is-active');card.setAttribute('aria-pressed','false');});
+  panels.forEach(panel=>{panel.hidden=true;});
+})();
+</script>
+
+
+<style id="xili-v31-faq-category-cards-style">
+html body.inner-page .faq-category-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;margin:0 0 14px!important;}
+html body.inner-page .faq-category-card{display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-items:center!important;column-gap:12px!important;row-gap:3px!important;min-width:0!important;min-height:92px!important;padding:13px 15px!important;text-align:left!important;border:1px solid rgba(221,191,202,.82)!important;border-radius:18px!important;background:linear-gradient(145deg,#fffdfd,#fff7fa)!important;color:#694a57!important;box-shadow:0 5px 16px rgba(117,72,90,.055)!important;cursor:pointer!important;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;}
+html body.inner-page .faq-category-card:hover{transform:translateY(-2px)!important;box-shadow:0 9px 20px rgba(117,72,90,.11)!important;border-color:#d7a9bb!important;}
+html body.inner-page .faq-category-card.is-active{border-color:#c77b98!important;background:linear-gradient(145deg,#fff9fb,#f7e8ef)!important;box-shadow:inset 0 0 0 1px rgba(199,123,152,.13),0 7px 18px rgba(156,82,111,.09)!important;}
+html body.inner-page .faq-category-icon{grid-column:1!important;grid-row:1/4!important;display:grid!important;place-items:center!important;width:48px!important;height:48px!important;border:1px solid rgba(218,178,194,.78)!important;border-radius:15px!important;background:linear-gradient(145deg,#fff,#f7e7ee)!important;color:#a94e72!important;}
+html body.inner-page .faq-category-icon i{font-size:23px!important;line-height:1!important;}
+html body.inner-page .faq-category-title{grid-column:2!important;grid-row:1!important;font-size:16px!important;font-weight:900!important;letter-spacing:.035em!important;color:#704657!important;}
+html body.inner-page .faq-category-card small{grid-column:2!important;grid-row:2!important;color:#87747d!important;font-size:11px!important;line-height:1.45!important;}
+html body.inner-page .faq-category-count{grid-column:2!important;grid-row:3!important;color:#a86b83!important;font-size:10px!important;font-weight:850!important;letter-spacing:.03em!important;}
+html body.inner-page .faq-category-hint{display:flex!important;align-items:center!important;gap:7px!important;margin:0 0 14px!important;padding:9px 13px!important;border-radius:12px!important;background:rgba(255,249,251,.78)!important;color:#8b737d!important;font-size:12px!important;}
+html body.inner-page .faq-category-hint i{color:#ac6380!important;font-size:15px!important;}
+html body.inner-page .faq-category-panel[hidden]{display:none!important;}
+html body.inner-page .faq-category-panel .section-title{font-size:22px!important;font-weight:900!important;color:#714959!important;margin-bottom:12px!important;}
+html body.inner-page .faq-category-panel .faq-item summary{font-size:15px!important;font-weight:850!important;color:#654956!important;}
+html body.inner-page .faq-category-panel .faq-answer{color:#77666e!important;line-height:1.82!important;}
+@media(max-width:820px){html body.inner-page .faq-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:500px){html body.inner-page .faq-category-card{grid-template-columns:43px minmax(0,1fr)!important;min-height:82px!important;padding:10px 10px!important;column-gap:9px!important}.faq-category-icon{width:41px!important;height:41px!important}.faq-category-icon i{font-size:20px!important}.faq-category-title{font-size:14px!important}.faq-category-card small{font-size:10px!important}}
+</style>
+
+
+<style id="xili-v31-shared-clear-page-titles">
+html body.inner-page .page-banner h1{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;font-weight:900!important;letter-spacing:.045em!important;color:#704654!important;}
+html body.inner-page .page-banner h1 .xili-heading-symbol{width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;}
+html body.inner-page .page-banner h1 .xili-heading-symbol i{font-size:21px!important;}
+html body.inner-page .section-title{color:#704654!important;font-weight:900!important;letter-spacing:.045em!important;}
+html body.inner-page .trip-info-symbol i,html body.inner-page .detail-info-symbol i{font-size:18px!important;line-height:1!important;}
+</style>
+
+
+<style id="xili-v32-faq-category-premium-refinement">
+html body.inner-page .faq-category-grid{gap:14px!important;margin-bottom:14px!important;}
+html body.inner-page .faq-category-card{min-height:100px!important;padding:14px 16px!important;border-radius:18px!important;border:1px solid rgba(220,190,201,.86)!important;background:linear-gradient(145deg,#fffefd,#fff6f9)!important;box-shadow:0 5px 15px rgba(118,75,92,.06)!important;}
+html body.inner-page .faq-category-icon{width:48px!important;height:48px!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#f4e0e9)!important;border-color:rgba(211,165,183,.8)!important;color:#a44569!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 7px rgba(148,91,113,.06)!important;}
+html body.inner-page .faq-category-icon i{font-size:23px!important;}
+html body.inner-page .faq-category-title{color:#714557!important;font-size:16px!important;font-weight:900!important;letter-spacing:.045em!important;}
+html body.inner-page .faq-category-card small{color:#806f76!important;font-size:12px!important;}
+html body.inner-page .faq-category-count{display:inline-flex!important;justify-self:start!important;margin-top:2px!important;padding:3px 8px!important;border-radius:999px!important;background:#f8e8ef!important;color:#a35372!important;font-size:10px!important;font-weight:900!important;}
+html body.inner-page .faq-category-hint{border:1px solid rgba(223,197,207,.72)!important;background:rgba(255,250,252,.94)!important;color:#806b75!important;}
+html body.inner-page .faq-category-panel .section-title{display:flex!important;align-items:center!important;gap:9px!important;font-size:21px!important;color:#704654!important;}
+html body.inner-page .faq-category-panel .faq-item summary{color:#704654!important;font-weight:900!important;}
+@media(max-width:500px){html body.inner-page .faq-category-card{min-height:86px!important;padding:10px!important;}html body.inner-page .faq-category-icon{width:40px!important;height:40px!important;}html body.inner-page .faq-category-icon i{font-size:19px!important;}}
+</style>
 </body>
 </html>

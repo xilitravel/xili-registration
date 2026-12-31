@@ -9,7 +9,8 @@
 
     <title>旅遊報名｜囍莉旅遊</title>
 
-    <link rel="stylesheet" href="style.css?v=20261231-xili-v19-home-notice-icons">
+    <link rel="stylesheet" href="style.css?v=20261231-xili-v33-premium-consistency">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 <style>
 .privacy-summary{background:#fff0f7;border:1px solid #f3bfd8;border-radius:16px;padding:18px;margin:18px 0}
@@ -232,9 +233,8 @@
 
                     <p>
 
-                        第一上車地點為必填，
-                        第二上車地點為選填。
-                        如不需要第二上車地點，請留空即可。
+                        第一上車地點為必填，請從該行程提供的固定站點中選擇，不提供自行輸入。
+                        第二上車地點為選填，可自行輸入希望停靠的地點作為需求許願；是否增設將依報名人數、行程路線及集合時間評估，不保證一定增設。
 
                     </p>
 
@@ -276,11 +276,11 @@
                   </div>
                   <div class="payment-info">
                     <strong>💳 繳費方式</strong><br>
-                    <strong>1️⃣ 銀行轉帳</strong><br>銀行代碼：012（台北富邦）<br>帳號：00730168502204<br>戶名：陳莉瀅<br>【若要打備註請打自己名字謝謝，不然小幫手對不到帳喔，如：阿冷百香果】<br><br>
+                    <strong>1️⃣ 銀行轉帳</strong><br>銀行代碼：012（台北富邦）<br>帳號：00730168502204<br>戶名：陳莉瀅<br>【轉帳備註請填寫報名人姓名，方便核對款項。】<br><br>
                     <strong>2️⃣ 面交繳費</strong><br>常態時間1800-2000<br>全家便利商店－仁德太乙店<br><a href="https://share.google/fyFXGUdE4h3NwRncN" target="_blank" rel="noopener">Google Maps／分享連結</a><br>【採統一時間繳費，敬請見諒。】<br><br>
-                    <strong>3️⃣ LINE Pay</strong><br>個人 LINE Pay，請聯絡阿冷確認付款方式。
+                    <strong>3️⃣ LINE Pay</strong><br>個人 LINE Pay，請依該行程最新繳費公告提供的方式操作。
                   </div>
-                  <p>送出報名後，若有選擇座位將保留 24 小時；請依所選方式付款，阿冷核對款項後會於後台標記「已結清」。若已付款但尚未核帳，請聯絡阿冷申請延長保留。</p>
+                  <p>送出報名後，若有選擇座位將保留 24 小時；請依所選方式付款。款項核對完成後，系統會更新繳費狀態；若需延長保留，可透過右上角 LINE 提出申請。</p>
                 </section>
 
                 <!-- 第六部分：個資告知事項 -->
@@ -326,7 +326,7 @@
                             <p>若本次報名由主要聯絡人協助同行旅客共同填寫，請於填寫前確認已取得同行旅客必要之授權，並依各旅客本人意願選擇照片／影片使用之同意或不同意。</p>
                             <hr>
                             <h3>依據《個人資料保護法》第8條規定，特此告知：</h3>
-                            <h4>一、個人資料蒐集者</h4><p><strong>團體名稱：囍莉旅遊</strong><br>聯絡方式：陳小姐 0909686339</p>
+                            <h4>一、個人資料蒐集者</h4><p><strong>團體名稱：囍莉旅遊</strong><br>服務電話：0909686339</p>
                             <h4>二、蒐集之個人資料</h4><p>姓名、身分證字號、出生日期、聯絡電話、報名資料及辦理旅遊所需之其他必要資訊。</p>
                             <h4>三、蒐集及使用目的</h4>
                             <ul><li>旅遊行程報名及聯絡</li><li>交通、住宿及餐飲安排</li><li>門票及活動安排</li><li>旅遊保險辦理</li><li>旅遊費用及相關行政作業</li><li>行程通知、異動及必要之聯絡</li><li>緊急事件處理</li><li>其他提供本次旅遊服務所必要之事項</li></ul>
@@ -513,8 +513,8 @@
 
                         <p>
 
-                            送出後請加入 LINE 聯絡阿冷，
-                            確認報名資料及報名成功。
+                            送出後可透過右上角 LINE 查看報名確認與繳費資訊，
+                            並再次確認報名資料。
 
                         </p>
 
@@ -529,8 +529,7 @@
 
                         <p>
 
-                            聯絡人：
-                            <strong>陳莉瀅（阿冷）－悅揚旅行社</strong>
+                            <strong>LINE 報名確認</strong>
 
                         </p>
 
@@ -559,18 +558,13 @@
 </footer>
 
 
-    <!-- =========================
-         行程資料
-    ========================= -->
-
-    <script src="trips.js"></script>
-
+    <!-- 行程資料由 registration.js 即時向 Apps Script API 讀取。 -->
 
     <!-- =========================
          報名功能
     ========================= -->
 
-    <script src="registration.js?v=20261231-xili-v28"></script>
+    <script src="registration.js?v=20261231-xili-v33-pickup-rules"></script>
 
 
 
@@ -808,7 +802,7 @@ html body:not(.admin-body) footer.xili-site-footer p{margin:0!important;padding:
 html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:13px!important;font-weight:500!important}
 @media(max-width:620px){html body:not(.admin-body) footer.xili-site-footer{min-height:106px!important;margin-top:18px!important;padding:16px 10px 14px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-brand{font-size:15px!important}html body:not(.admin-body) footer.xili-site-footer p{font-size:12px!important}html body:not(.admin-body) footer.xili-site-footer .xili-footer-copyright{font-size:11px!important}}
 </style>
-<script src="social-settings.js?v=20261231-xili-v16"></script>
+<script src="social-settings.js?v=20261231-xili-v33-official-icon-sources"></script>
 
 <style id="xili-final-social-background-footer-20261230-v2">
 /* 全站背景使用完整原圖填滿可視畫面：不裁左右、不重複、不上下接圖。 */
@@ -1988,6 +1982,33 @@ html body:not(.admin-body) header.site-header .header-top .actions>.action.signu
 .selected-trip-count svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .selected-trip-meta-icon{display:inline-grid;place-items:center;width:20px;margin-right:5px;color:#b47b91;font-weight:800}
 </style>
-  <script src="xili-image-behavior.js?v=20261231-v29" defer></script>
+  <script src="xili-image-behavior.js?v=20261231-v33" defer></script>
+
+<style id="xili-v31-registration-second-pickup-wish">
+.boarding-second-wish-note{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;padding:10px 12px;border:1px solid rgba(219,184,198,.8);border-radius:12px;background:linear-gradient(135deg,#fffafd,#f8edf2);color:#765d68;font-size:12px;line-height:1.75;}
+.boarding-second-wish-note[hidden]{display:none!important;}
+.boarding-second-wish-note i{flex:0 0 auto;margin-top:2px;color:#a94e72;font-size:15px;}
+</style>
+
+
+<style id="xili-v32-registration-compact-trip-summary-and-boarding-icons">
+html body.registration-page main .selected-trip-card.xili-selected-trip-compact{padding:14px 16px!important;border-radius:16px!important;border:1px solid rgba(221,190,202,.78)!important;background:linear-gradient(145deg,#fffdfd,#fff7fa)!important;box-shadow:0 4px 14px rgba(118,75,92,.055)!important;}
+html body.registration-page .selected-trip-status-line{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 8px!important;}
+html body.registration-page .selected-trip-status{min-height:25px!important;padding:4px 10px!important;background:#f6e4eb!important;color:#964b68!important;font-size:12px!important;font-weight:900!important;}
+html body.registration-page .selected-trip-count{min-height:25px!important;padding:4px 9px!important;background:#edf6f0!important;border-color:#d1e4d8!important;color:#557b64!important;font-size:12px!important;font-weight:850!important;}
+html body.registration-page .selected-trip-count i{font-size:14px!important;line-height:1!important;}
+html body.registration-page .selected-trip-card.xili-selected-trip-compact h3{margin:0 0 9px!important;padding:0!important;color:#684454!important;font-size:17px!important;font-weight:900!important;line-height:1.35!important;}
+html body.registration-page .selected-trip-meta-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin:0!important;}
+html body.registration-page .selected-trip-meta-item{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;min-height:42px!important;padding:7px 9px!important;border:1px solid rgba(221,190,202,.75)!important;border-radius:12px!important;background:rgba(255,255,255,.86)!important;}
+html body.registration-page .selected-trip-meta-item>i{display:grid!important;place-items:center!important;flex:0 0 26px!important;width:26px!important;height:26px!important;border-radius:9px!important;background:#f6e5ec!important;color:#a84e70!important;font-size:15px!important;line-height:1!important;}
+html body.registration-page .selected-trip-meta-item>span{display:grid!important;gap:2px!important;min-width:0!important;}
+html body.registration-page .selected-trip-meta-item strong{color:#a45e78!important;font-size:10px!important;font-weight:850!important;letter-spacing:.035em!important;line-height:1.2!important;}
+html body.registration-page .selected-trip-meta-item b{color:#59434d!important;font-size:13px!important;font-weight:900!important;line-height:1.25!important;overflow-wrap:anywhere!important;font-variant-numeric:tabular-nums!important;}
+html body.registration-page .selected-trip-departure{display:flex!important;align-items:center!important;gap:6px!important;margin:7px 0 0!important;color:#806a73!important;font-size:11px!important;font-weight:800!important;line-height:1.3!important;}
+html body.registration-page .selected-trip-departure i{color:#a84e70!important;font-size:13px!important;}
+html body.registration-page .boarding-card-title{display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 12px!important;color:#704654!important;font-size:17px!important;font-weight:900!important;}
+html body.registration-page .boarding-card-title i{display:grid!important;place-items:center!important;width:32px!important;height:32px!important;flex:0 0 32px!important;border:1px solid rgba(216,176,191,.8)!important;border-radius:10px!important;background:linear-gradient(145deg,#fff,#f5e4eb)!important;color:#a84e70!important;font-size:18px!important;}
+@media(max-width:720px){html body.registration-page .selected-trip-meta-grid{grid-template-columns:1fr!important;gap:6px!important;}html body.registration-page .selected-trip-meta-item{min-height:38px!important;}html body.registration-page .selected-trip-meta-item b{font-size:12px!important;}}
+</style>
 </body>
 </html>

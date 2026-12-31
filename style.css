@@ -3332,3 +3332,29 @@ html body .site-header img {
   -webkit-user-select: none !important;
   user-select: none !important;
 }
+
+
+/* v31 — unified, high-clarity UI icon language (Bootstrap Icons). */
+.xili-icon,.xili-heading-symbol,.boarding-title-icon{
+  display:inline-grid;place-items:center;flex:0 0 36px;width:36px;height:36px;
+  border:1px solid rgba(218,178,194,.78);border-radius:12px;
+  background:linear-gradient(145deg,#fffdfd 0%,#f8e8ef 100%);
+  color:#a94e72;box-shadow:0 3px 8px rgba(134,75,99,.08);
+  vertical-align:middle;
+}
+.xili-icon i,.xili-heading-symbol i,.boarding-title-icon i{font-size:20px;line-height:1;font-weight:600;}
+.xili-heading-symbol,.boarding-title-icon{margin-right:10px;}
+.social-icon{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
+.social-brand-mark{object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
+@media(max-width:620px){.xili-icon,.xili-heading-symbol,.boarding-title-icon{width:32px;height:32px;flex-basis:32px;border-radius:10px}.xili-icon i,.xili-heading-symbol i,.boarding-title-icon i{font-size:18px}}
+
+
+/* XILI v32 shared refined icon and image interaction system */
+html body:not(.admin-body) .page-banner h1,
+html body:not(.admin-body) .section-title{color:#704654!important;font-weight:900!important;letter-spacing:.045em!important;}
+html body:not(.admin-body) .page-banner h1 .xili-heading-symbol,
+html body:not(.admin-body) .section-title .xili-heading-symbol{display:inline-grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;border:1px solid rgba(216,176,191,.8)!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f5e4eb)!important;color:#a84e70!important;box-shadow:0 3px 9px rgba(153,91,114,.08)!important;}
+html body:not(.admin-body) .page-banner h1 .xili-heading-symbol i,
+html body:not(.admin-body) .section-title .xili-heading-symbol i{font-size:20px!important;line-height:1!important;color:#a84e70!important;}
+html body:not(.admin-body) img{user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;}
+html body:not(.admin-body) .social-brand-mark{user-select:none!important;-webkit-user-drag:none!important;}

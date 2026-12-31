@@ -557,19 +557,21 @@ function renderSelectedTrip() {
     if (!selectedTrip) return;
 
     selectedTripContainer.innerHTML = `
-        <div class="selected-trip-card">
+        <div class="selected-trip-card xili-selected-trip-compact">
             <div class="selected-trip-status-line">
                 <span class="selected-trip-status">${selectedTrip.status || "報名中"}</span>
                 <span class="selected-trip-count" aria-label="報名人數">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.7a3.3 3.3 0 0 0-3.3-3.3H6.3A3.3 3.3 0 0 0 3 18.3V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 4.4a3.5 3.5 0 0 1 0 6.8M17.5 15h.2a3.3 3.3 0 0 1 3.3 3.3V20"/></svg>
+                    <i class="bi bi-people-fill" aria-hidden="true"></i>
                     ${selectedTrip.registeredPeople ?? 0} / ${selectedTrip.maxPeople || "不限"} 人
                 </span>
             </div>
-            <h3>🌸 ${selectedTrip.title}</h3>
-            <p><span class="selected-trip-meta-icon" aria-hidden="true">▦</span><strong>出團日期：</strong>${selectedTrip.dateText || "待設定"}</p>
-            <p><span class="selected-trip-meta-icon" aria-hidden="true">◇</span><strong>團費：</strong>${selectedTrip.priceText || "待設定"}</p>
-            <p><span class="selected-trip-meta-icon" aria-hidden="true">✓</span><strong>成團確定日：</strong>${selectedTrip.formationConfirmDate || selectedTrip.confirmationDate || selectedTrip.formationDate || selectedTrip.teamConfirmDate || selectedTrip.confirmDate || selectedTrip.confirmedDate || selectedTrip.deadline || "待設定"}</p>
-            <p><span class="selected-trip-meta-icon" aria-hidden="true">⌖</span><strong>出發地：</strong>${selectedTrip.departure || "台南"}</p>
+            <h3>${selectedTrip.title}</h3>
+            <div class="selected-trip-meta-grid" aria-label="行程資訊">
+                <div class="selected-trip-meta-item"><i class="bi bi-calendar-event-fill" aria-hidden="true"></i><span><strong>出團日期</strong><b>${selectedTrip.dateText || "待設定"}</b></span></div>
+                <div class="selected-trip-meta-item"><i class="bi bi-wallet2" aria-hidden="true"></i><span><strong>團費</strong><b>${selectedTrip.priceText || "待設定"}</b></span></div>
+                <div class="selected-trip-meta-item"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i><span><strong>成團確定日</strong><b>${selectedTrip.formationConfirmDate || selectedTrip.confirmationDate || selectedTrip.formationDate || selectedTrip.teamConfirmDate || selectedTrip.confirmDate || selectedTrip.confirmedDate || selectedTrip.deadline || "待設定"}</b></span></div>
+            </div>
+            <p class="selected-trip-departure"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> 出發地：${selectedTrip.departure || "台南"}</p>
         </div>
     `;
 
@@ -647,9 +649,11 @@ function renderTravelers() {
 
     /* 使用已載入的上車地點 */
 
-    const boardingPoints = boardingPointsList.length
+    const boardingPointSource = boardingPointsList.length
         ? boardingPointsList
         : (Array.isArray(selectedTrip?.boardingPoints) ? selectedTrip.boardingPoints : []);
+    // 「自行輸入」只是一個第二上車點的特殊選項，不可混入任何固定站點清單。
+    const boardingPoints = [...new Set(boardingPointSource.map(point => String(point || "").trim()).filter(point => point && point !== "自行輸入" && point !== "自行輸入希望的第二上車地點"))];
 
 
     /* =================================================
@@ -1008,17 +1012,7 @@ function renderTravelers() {
             `;
 
         });
-
-
-        firstOptionsHTML += `
-
-            <option value="custom">
-                ✏️ 自行輸入上車地點
-            </option>
-
-        `;
-
-
+/* 第一上車地點只列固定站點，不提供自填；第二上車地點可提出許願。 */
         /* 第二上車地點選項 */
 
         let secondOptionsHTML = `
@@ -1046,7 +1040,7 @@ function renderTravelers() {
         secondOptionsHTML += `
 
             <option value="custom">
-                ✏️ 自行輸入上車地點
+                自行輸入希望的第二上車地點
             </option>
 
         `;
@@ -1054,8 +1048,8 @@ function renderTravelers() {
 
         boardingCard.innerHTML = `
 
-            <h3>
-                🚌 旅客 ${i} 上車地點
+            <h3 class="boarding-card-title">
+                <i class="bi bi-bus-front-fill" aria-hidden="true"></i> 旅客 ${i} 上車地點
             </h3>
 
 
@@ -1084,16 +1078,7 @@ function renderTravelers() {
                 </select>
                 <div class="xili-choice-group xili-boarding-choice" data-choice-group="boarding" data-select-id="boardingFirst${i}">
                     ${boardingPoints.map(point => `<button type="button" class="xili-choice-btn" data-choice-value="${String(point).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">${String(point).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</button>`).join("")}
-                    <button type="button" class="xili-choice-btn" data-choice-value="custom">自行輸入</button>
                 </div>
-
-                <input
-                    type="text"
-                    id="boardingFirstCustom${i}"
-                    name="boardingFirstCustom${i}"
-                    placeholder="請輸入第一上車地點"
-                    style="display:none;"
-                >
 
             </div>
 
@@ -1134,9 +1119,13 @@ function renderTravelers() {
                     type="text"
                     id="boardingSecondCustom${i}"
                     name="boardingSecondCustom${i}"
-                    placeholder="請輸入第二上車地點"
+                    placeholder="請輸入希望增設的第二上車地點"
                     style="display:none;"
                 >
+                <p class="boarding-second-wish-note" id="boardingSecondWishNote${i}" hidden>
+                    <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+                    這是上車地點需求許願，是否增設將依實際報名人數、行程路線及集合時間評估，不保證一定增設。
+                </p>
 
             </div>
 
@@ -1153,42 +1142,9 @@ function renderTravelers() {
 
         boardingContainer.appendChild(boardingCard);
 
+        const firstSelect = document.getElementById("boardingFirst" + i);
 
-        /* =============================================
-           第一上車地點自行輸入
-        ============================================= */
-
-        const firstSelect = document.getElementById(
-            "boardingFirst" + i
-        );
-
-        const firstCustomInput = document.getElementById(
-            "boardingFirstCustom" + i
-        );
-
-
-        firstSelect.addEventListener("change", function() {
-
-            if (this.value === "custom") {
-
-                firstCustomInput.style.display = "block";
-
-                firstCustomInput.required = true;
-
-            } else {
-
-                firstCustomInput.style.display = "none";
-
-                firstCustomInput.required = false;
-
-                firstCustomInput.value = "";
-
-            }
-
-        });
-
-
-        /* =============================================
+/* =============================================
            第二上車地點自行輸入
         ============================================= */
 
@@ -1201,20 +1157,14 @@ function renderTravelers() {
         );
 
 
+        const secondWishNote = document.getElementById("boardingSecondWishNote" + i);
+
         secondSelect.addEventListener("change", function() {
-
-            if (this.value === "custom") {
-
-                secondCustomInput.style.display = "block";
-
-            } else {
-
-                secondCustomInput.style.display = "none";
-
-                secondCustomInput.value = "";
-
-            }
-
+            const wantsCustom = this.value === "custom";
+            secondCustomInput.style.display = wantsCustom ? "block" : "none";
+            secondCustomInput.required = wantsCustom;
+            if (secondWishNote) secondWishNote.hidden = !wantsCustom;
+            if (!wantsCustom) secondCustomInput.value = "";
         });
 
 
@@ -1275,14 +1225,7 @@ function checkBoardingLocations(travelerNumber) {
     const secondSelect = document.getElementById(
         "boardingSecond" + travelerNumber
     );
-
-
-    const firstCustomInput = document.getElementById(
-        "boardingFirstCustom" + travelerNumber
-    );
-
-
-    const secondCustomInput = document.getElementById(
+const secondCustomInput = document.getElementById(
         "boardingSecondCustom" + travelerNumber
     );
 
@@ -1294,15 +1237,7 @@ function checkBoardingLocations(travelerNumber) {
 
 
     /* 自行輸入時使用輸入內容 */
-
-    if (firstValue === "custom") {
-
-        firstValue = firstCustomInput.value.trim();
-
-    }
-
-
-    if (secondValue === "custom") {
+if (secondValue === "custom") {
 
         secondValue = secondCustomInput.value.trim();
 
@@ -1324,6 +1259,8 @@ function checkBoardingLocations(travelerNumber) {
         secondCustomInput.value = "";
 
         secondCustomInput.style.display = "none";
+        const wishNote = document.getElementById("boardingSecondWishNote" + travelerNumber);
+        if (wishNote) wishNote.hidden = true;
 
     }
 
@@ -1558,23 +1495,11 @@ function collectTravelerData() {
         let boardingFirst = document.getElementById(
             "boardingFirst" + i
         ).value;
-
-
-        const boardingFirstCustom = document.getElementById(
-            "boardingFirstCustom" + i
-        ).value.trim();
-
-
-        if (boardingFirst === "custom") {
-            boardingFirst = boardingFirstCustom;
+        const fixedBoardingPoints = Array.isArray(boardingPoints) ? boardingPoints.map(point => String(point)) : [];
+        if (!boardingFirst || !fixedBoardingPoints.includes(String(boardingFirst))) {
+            throw new Error(`第 ${i} 位旅客請從固定站點選擇第一上車地點。`);
         }
-        if (!boardingFirst) throw new Error(`第 ${i} 位旅客尚未選擇第一上車地點。`);
-        if (document.getElementById("boardingFirst" + i).value === "custom" && !boardingFirstCustom) {
-            throw new Error(`第 ${i} 位旅客請填寫自行輸入的第一上車地點。`);
-        }
-
-
-        /* =========================
+/* =========================
            第二上車地點
         ========================= */
 
@@ -1786,7 +1711,7 @@ registrationForm.addEventListener(
 
         } catch (error) {
             console.error("報名送出錯誤：", error);
-            alert("報名資料送出失敗：\n" + (error.message || "請稍後再試，或聯絡阿冷確認。"));
+            alert("報名資料送出失敗：\n" + (error.message || "請稍後再試，或透過右上角 LINE 留言詢問。"));
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
@@ -2060,7 +1985,7 @@ function showRegistrationConfirmation(data) {
 
             <p>
 
-                送出後請加入 LINE 聯絡阿冷，
+                送出後可透過右上角 LINE 查看報名確認與繳費資訊，
                 確認報名資料及報名成功。
 
             </p>
@@ -2079,7 +2004,7 @@ function showRegistrationConfirmation(data) {
 
                 聯絡人：
 
-                <strong>陳莉瀅（阿冷）－悅揚旅行社</strong>
+                <strong>囍莉旅遊 LINE 諮詢</strong>
 
             </p>
 
@@ -2147,7 +2072,7 @@ function showRegistrationConfirmation(data) {
     // 清除本瀏覽器的訂單關聯，下一次重新整理／重新填寫會建立全新報名單。
     const finalConfirmButton = confirmation.querySelector("#finalConfirmRegistration");
     if (finalConfirmButton) finalConfirmButton.addEventListener("click", function() {
-        if (!window.confirm("確認資料無誤並完成本次報名嗎？完成後若要更改，請聯絡阿冷。")) return;
+        if (!window.confirm("確認資料無誤並完成本次報名嗎？如需修改，可透過右上角 LINE 提出需求。")) return;
         registrationFinalized = true;
         try { sessionStorage.removeItem(REG_DRAFT_KEY); } catch (_) {}
         currentOrderId = "";
@@ -2156,7 +2081,7 @@ function showRegistrationConfirmation(data) {
         seatHeldByThisTab.clear();
         confirmation.innerHTML = `
             <h2>🎉 本次報名已完成最終確認</h2>
-            <p>報名資料已保留，座位仍依付款狀態顯示。若需要修改，請聯絡阿冷。</p>
+            <p>報名資料已保留，座位仍依付款狀態顯示。若需要修改，可透過右上角 LINE 提出需求。</p>
             <p>下一次重新整理此頁或重新開啟報名頁，將會開始一筆全新的報名。</p>
         `;
         confirmation.scrollIntoView({behavior:"smooth",block:"start"});
