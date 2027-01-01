@@ -1403,12 +1403,8 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
 
                 <select id="tripStatus">
                   <option value="報名中">報名中</option>
-                  <option value="即將成團">即將成團</option>
-                  <option value="已成團">已成團</option>
+                  <option value="已成團尚可報名">已成團尚可報名</option>
                   <option value="已額滿">已額滿</option>
-                  <option value="已截止">已截止</option>
-                  <option value="已取消">已取消</option>
-                  <option value="籌備中">籌備中</option>
                 </select>
 
               </div>
@@ -1799,6 +1795,15 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
           </div>
         </div>
 
+        <div class="admin-card xili-extra-content-card" id="xiliTripNoticeSettings">
+          <h3>旅遊行程頁｜報名前請注意</h3>
+          <p class="home-photo-help">可自由新增、修改、刪除及調整順序。按下「儲存前台文字設定」後，旅客重新整理行程頁就會看到新內容；編輯期間不會即時改動訪客畫面。</p>
+          <div id="siteTripNoticeItemsEditor" class="site-trip-notice-editor" aria-live="polite"><span>載入報名前提醒中…</span></div>
+          <div class="home-photo-actions">
+            <button type="button" class="admin-btn admin-btn-light" id="addSiteTripNoticeItemBtn">＋ 新增提醒項目</button>
+          </div>
+        </div>
+
         <div class="admin-card xili-extra-content-card" id="xiliFaqSettings">
           <h3>常見問題管理</h3>
           <p class="home-photo-help">新增的問題會依分類加入前台「常見問題」頁面；原本固定的問題會保留。答案可分段輸入，空白行會自動分段。</p>
@@ -1869,7 +1874,7 @@ html body.admin-body #trips .trip-list-card .trip-admin-table thead th{backgroun
   </main>
 
 
-  <script src="admin.js?v=20270101-settings-v43"></script>
+  <script src="admin.js?v=20270101-v47"></script>
 
 
   <style id="registration-grouped-layout-v1">
@@ -6396,5 +6401,6 @@ html body.admin-body section#registrations .registration-list-table-wrapper .reg
 
 <script src="image-anti-drag.js?v=20270101-v42"></script>
 <style id="xili-admin-settings-v43-loader">@import url("admin-settings-v43.css?v=20270101-v43");</style>
+<link rel="stylesheet" href="admin-settings-v47.css?v=20270101-v47">
 </body>
 </html>

@@ -1517,7 +1517,25 @@ function xiliOpenNewTripForm() {
 }
 window.xiliOpenNewTripForm = xiliOpenNewTripForm;
 
-// v13: click binding is owned by the final page bootstrap so it also works if this script is cached/partially unavailable.
+// v47: explicitly bind the visible button to the existing form opener.
+// The previous build exposed the function but had no click listener, so the button appeared inert.
+document.getElementById("addTripBtn")?.addEventListener("click", () => {
+  try { window.xiliOpenNewTripForm(); }
+  catch (error) {
+    console.error("開啟新增行程表單失敗：", error);
+    alert("無法開啟新增行程表單：" + (error?.message || "請重新整理後台再試。"));
+  }
+});
+
+// Legacy status values are normalized into the three statuses now offered by the editor.
+function normalizeTripStatusForAdmin(value) {
+  const status = String(value || "").trim();
+  if (["已成團尚可報名", "已成團", "即將成團"].includes(status)) return "已成團尚可報名";
+  if (["已額滿", "額滿", "已截止", "已取消", "取消"].includes(status)) return "已額滿";
+  return "報名中";
+}
+
+// v13 binding note: the explicit binding above is kept here so cached page bootstraps cannot leave the button inactive.
 
 
 // =====================================================
@@ -1633,8 +1651,7 @@ tripForm.addEventListener("submit", async event => {
       document.getElementById("tripDeadline").value,
 
     status:
-      document.getElementById("tripStatus")
-        .value,
+      normalizeTripStatusForAdmin(document.getElementById("tripStatus").value),
 
     departure:
       document.getElementById("tripDeparture")
@@ -2066,10 +2083,7 @@ function editTrip(id) {
 
 
   const statusValue = trip.status || "報名中";
-  document.getElementById("tripStatus").value =
-    statusValue === "已成團" ? "已成團尚可報名" :
-    ["即將成團", "已截止", "已取消", "籌備中"].includes(statusValue) ? "報名中" :
-    statusValue;
+  document.getElementById("tripStatus").value = normalizeTripStatusForAdmin(statusValue);
 
 
   document.getElementById("tripDeparture")
@@ -3027,6 +3041,7 @@ function openRegistrationListModal(groupId, opener) {
   window.__xiliRegistrationModalOpener = opener || null;
   requestAnimationFrame(() => overlay.querySelector(".registration-list-modal-close")?.focus({ preventScroll: true }));
 }
+window.xiliOpenRegistrationListModal = openRegistrationListModal;
 
 function toggleRegistrationIdReveal(button) {
   const span = button.closest("td")?.querySelector(".id-mask");
@@ -3335,13 +3350,69 @@ const DEFAULT_SITE_CONTENT_FOR_FORM = {
 - 活動結束後可自行退出【臨時活動群】。`
   },
   faq:[],
-  boarding:{title:"補充上車地點說明",subtitle:"各團集合安排請以行程公告為準。",body:""}
+  boarding:{title:"補充上車地點說明",subtitle:"各團集合安排請以行程公告為準。",body:""},
+  tripNoticeItems:[
+    {id:"trip-notice-1",text:"請確認出團日期及行程內容。",order:1},
+    {id:"trip-notice-2",text:"報名資料請務必填寫正確。",order:2},
+    {id:"trip-notice-3",text:"報名完成後，請加入 LINE 確認報名資料。",order:3},
+    {id:"trip-notice-4",text:"如有任何疑問，歡迎透過 LINE 聯繫專人服務。",order:4}
+  ]
 };
+let siteTripNoticeItems = [];
 let siteFaqItems = [];
 const SITE_FAQ_CATEGORIES = [
   ["signup", "報名相關"], ["payment", "繳費相關"], ["seating", "座位安排"],
   ["boarding", "上車地點"], ["trip", "行程與出團"], ["cancel", "取消與退費"]
 ];
+function renderSiteTripNoticeItemsEditor() {
+  const root = document.getElementById("siteTripNoticeItemsEditor");
+  if (!root) return;
+  if (!siteTripNoticeItems.length) {
+    root.innerHTML = '<div class="site-faq-empty">目前沒有提醒項目。按「新增提醒項目」即可建立第一筆。</div>';
+    return;
+  }
+  root.innerHTML = siteTripNoticeItems.map((item, index) => `
+    <article class="site-trip-notice-row" data-site-trip-notice-row="${index}">
+      <div class="site-trip-notice-row-index">${String(index + 1).padStart(2, "0")}</div>
+      <label class="site-trip-notice-row-copy">提醒內容
+        <input type="text" maxlength="300" data-site-trip-notice-text="${index}" value="${escapeHTML(item.text || "")}" placeholder="輸入要顯示在行程選擇區上方的提醒">
+      </label>
+      <div class="site-trip-notice-row-actions">
+        <button type="button" class="site-trip-notice-move" data-site-trip-notice-up="${index}" ${index === 0 ? "disabled" : ""} aria-label="上移">↑</button>
+        <button type="button" class="site-trip-notice-move" data-site-trip-notice-down="${index}" ${index === siteTripNoticeItems.length - 1 ? "disabled" : ""} aria-label="下移">↓</button>
+        <button type="button" class="site-trip-notice-delete" data-site-trip-notice-delete="${index}">刪除</button>
+      </div>
+    </article>`).join("");
+}
+function addSiteTripNoticeItem() {
+  siteTripNoticeItems.push({id:"trip-notice-" + Date.now() + "-" + Math.random().toString(36).slice(2,6), text:"", order:siteTripNoticeItems.length + 1});
+  renderSiteTripNoticeItemsEditor();
+  const inputs = document.querySelectorAll("#siteTripNoticeItemsEditor [data-site-trip-notice-text]");
+  inputs[inputs.length - 1]?.focus();
+}
+document.getElementById("addSiteTripNoticeItemBtn")?.addEventListener("click", addSiteTripNoticeItem);
+document.getElementById("siteTripNoticeItemsEditor")?.addEventListener("input", event => {
+  const input = event.target.closest("[data-site-trip-notice-text]");
+  if (!input) return;
+  const index = Number(input.dataset.siteTripNoticeText);
+  if (Number.isInteger(index) && siteTripNoticeItems[index]) siteTripNoticeItems[index].text = input.value;
+});
+document.getElementById("siteTripNoticeItemsEditor")?.addEventListener("click", event => {
+  const del = event.target.closest("[data-site-trip-notice-delete]");
+  const up = event.target.closest("[data-site-trip-notice-up]");
+  const down = event.target.closest("[data-site-trip-notice-down]");
+  if (del) {
+    siteTripNoticeItems.splice(Number(del.dataset.siteTripNoticeDelete), 1);
+  } else if (up) {
+    const index = Number(up.dataset.siteTripNoticeUp);
+    if (index > 0) [siteTripNoticeItems[index - 1], siteTripNoticeItems[index]] = [siteTripNoticeItems[index], siteTripNoticeItems[index - 1]];
+  } else if (down) {
+    const index = Number(down.dataset.siteTripNoticeDown);
+    if (index >= 0 && index < siteTripNoticeItems.length - 1) [siteTripNoticeItems[index + 1], siteTripNoticeItems[index]] = [siteTripNoticeItems[index], siteTripNoticeItems[index + 1]];
+  } else return;
+  renderSiteTripNoticeItemsEditor();
+});
+
 function renderSiteFaqEditor() {
   const root = document.getElementById("siteFaqEditor");
   if (!root) return;
@@ -3373,6 +3444,13 @@ function fillSiteContentForm(data) {
   set("siteBoardingTitle", boarding.title);
   set("siteBoardingSubtitle", boarding.subtitle);
   set("siteBoardingBody", boarding.body);
+  const noticeItems = Array.isArray(data && data.tripNoticeItems) ? data.tripNoticeItems : DEFAULT_SITE_CONTENT_FOR_FORM.tripNoticeItems;
+  siteTripNoticeItems = noticeItems.map((item,index)=>({
+    id:String(item && item.id || `trip-notice-${index+1}`),
+    text:String(typeof item === "string" ? item : (item && item.text) || ""),
+    order:Number(item && item.order || index+1)
+  }));
+  renderSiteTripNoticeItemsEditor();
   siteFaqItems = Array.isArray(data && data.faq) ? data.faq.map((item,index)=>({
     id:String(item.id || `faq-${index+1}`),
     category:String(item.category || "signup"),
@@ -3441,6 +3519,7 @@ document.getElementById("saveSiteContentBtn")?.addEventListener("click", async e
         body:document.getElementById("siteNoticeBody")?.value || ""
       },
       faq:siteFaqItems.map((item,index)=>({id:item.id,category:item.category,question:item.question,answer:item.answer,order:index+1})),
+      tripNoticeItems:siteTripNoticeItems.map((item,index)=>({id:item.id,text:item.text,order:index+1})).filter(item=>item.text.trim()),
       boarding:{
         title:document.getElementById("siteBoardingTitle")?.value || "",
         subtitle:document.getElementById("siteBoardingSubtitle")?.value || "",

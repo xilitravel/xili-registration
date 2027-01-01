@@ -1,0 +1,62 @@
+/* 囍莉旅遊 v47｜新增／名單視窗與行程提醒管理 */
+#xiliTripNoticeSettings { border:1px solid #ead7df; border-radius:18px; background:linear-gradient(145deg,#fffdfd,#fff7fa); }
+#xiliTripNoticeSettings h3 { color:#815364; font-weight:900; }
+.site-trip-notice-editor { display:flex; flex-direction:column; gap:10px; margin:14px 0; }
+.site-trip-notice-row {
+  display:grid; grid-template-columns:40px minmax(0,1fr) auto; align-items:center; gap:12px;
+  padding:12px; border:1px solid #ead9df; border-radius:14px; background:rgba(255,255,255,.82);
+  box-shadow:0 2px 8px rgba(103,68,82,.045); min-width:0;
+}
+.site-trip-notice-row-index { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; color:#9b6e5d; background:#f6eee4; border:1px solid #e7d5bd; font-weight:900; font-variant-numeric:tabular-nums; }
+.site-trip-notice-row-copy { display:flex; flex-direction:column; gap:5px; min-width:0; color:#80616f; font-size:12px; font-weight:800; }
+.site-trip-notice-row-copy input { width:100%; min-width:0; box-sizing:border-box; border:1px solid #e6d3dc; border-radius:10px; padding:10px 12px; background:#fff; color:#5e4a52; font:inherit; font-size:14px; }
+.site-trip-notice-row-actions { display:flex; align-items:center; gap:5px; }
+.site-trip-notice-move,.site-trip-notice-delete { min-width:32px; height:32px; border-radius:9px; border:1px solid #e5d2db; background:#fff; color:#89596b; font-weight:800; cursor:pointer; }
+.site-trip-notice-move:disabled { opacity:.35; cursor:not-allowed; }
+.site-trip-notice-delete { padding:0 10px; color:#a55369; }
+.site-trip-notice-move:not(:disabled):hover,.site-trip-notice-delete:hover { background:#f9edf2; }
+
+/* 新增行程表單是固定層，不受後台內容區 overflow 裁切。 */
+.trip-form-editor-overlay { position:fixed!important; inset:0!important; z-index:100000!important; display:flex!important; align-items:center!important; justify-content:center!important; padding:20px!important; background:rgba(48,31,39,.42)!important; -webkit-backdrop-filter:blur(5px)!important; backdrop-filter:blur(5px)!important; box-sizing:border-box!important; }
+.trip-form-editor-overlay #tripFormCard { width:min(1120px,calc(100vw - 36px))!important; max-width:1120px!important; max-height:calc(100vh - 40px)!important; margin:0!important; overflow:auto!important; box-shadow:0 24px 80px rgba(35,22,29,.24)!important; }
+
+/* 報名名單獨立彈窗：固定在視窗中央，內部自己捲動。 */
+body.registration-list-modal-open { overflow:hidden!important; }
+.registration-list-modal-overlay {
+  position:fixed!important; inset:0!important; z-index:100500!important;
+  display:flex!important; align-items:center!important; justify-content:center!important;
+  padding:clamp(10px,2vw,28px)!important; box-sizing:border-box!important;
+  background:rgba(42,31,38,.48)!important; -webkit-backdrop-filter:blur(6px)!important; backdrop-filter:blur(6px)!important;
+}
+.registration-list-modal-dialog {
+  display:flex!important; flex-direction:column!important; width:min(1320px,calc(100vw - 28px))!important;
+  max-width:1320px!important; max-height:min(88vh,960px)!important; min-height:220px!important;
+  overflow:hidden!important; border:1px solid rgba(221,197,207,.95)!important; border-radius:22px!important;
+  background:linear-gradient(145deg,#fff 0%,#fff9fb 100%)!important;
+  box-shadow:0 24px 80px rgba(35,22,29,.28)!important; outline:none!important;
+}
+.registration-list-modal-header {
+  display:flex!important; align-items:center!important; justify-content:space-between!important; gap:16px!important;
+  flex:0 0 auto!important; padding:18px 22px!important; border-bottom:1px solid #ead7df!important;
+  background:rgba(255,247,250,.96)!important;
+}
+.registration-list-modal-heading { min-width:0!important; }
+.registration-list-modal-heading h2 { margin:0!important; color:#784c5d!important; font-size:22px!important; font-weight:900!important; }
+.registration-list-modal-heading p { margin:4px 0 0!important; color:#917581!important; font-size:13px!important; }
+.registration-list-modal-close { display:grid!important; place-items:center!important; flex:0 0 38px!important; width:38px!important; height:38px!important; border:1px solid #e6cbd6!important; border-radius:50%!important; background:#fff!important; color:#9d536c!important; font-size:26px!important; line-height:1!important; cursor:pointer!important; }
+.registration-list-modal-body { flex:1 1 auto!important; min-height:0!important; overflow:auto!important; padding:16px 18px 20px!important; background:#fff!important; }
+.registration-list-modal-table-wrap { width:100%!important; min-width:0!important; overflow:auto!important; border:1px solid #eadde2!important; border-radius:14px!important; background:#fff!important; }
+.registration-list-modal-table-wrap table { width:100%!important; min-width:940px!important; border-collapse:separate!important; border-spacing:0!important; background:#fff!important; }
+.registration-list-modal-table-wrap th { position:sticky!important; top:0!important; z-index:2!important; padding:11px 9px!important; background:#f6e9ee!important; color:#795263!important; font-weight:900!important; white-space:nowrap!important; border-bottom:1px solid #e6d2db!important; }
+.registration-list-modal-table-wrap td { padding:10px 8px!important; color:#66535b!important; border-bottom:1px solid #f0e5e9!important; text-align:center!important; vertical-align:middle!important; }
+.registration-list-modal-table-wrap tr:last-child td { border-bottom:0!important; }
+.registration-list-modal-table-wrap .empty-data { padding:26px!important; text-align:center!important; color:#9b8590!important; }
+@media(max-width:700px) {
+  .site-trip-notice-row { grid-template-columns:34px minmax(0,1fr); }
+  .site-trip-notice-row-actions { grid-column:2; justify-content:flex-end; }
+  .registration-list-modal-dialog { width:calc(100vw - 12px)!important; max-height:92vh!important; border-radius:16px!important; }
+  .registration-list-modal-header { padding:13px 14px!important; }
+  .registration-list-modal-body { padding:10px!important; }
+  .trip-form-editor-overlay { padding:8px!important; }
+  .trip-form-editor-overlay #tripFormCard { width:calc(100vw - 16px)!important; max-height:calc(100vh - 16px)!important; }
+}

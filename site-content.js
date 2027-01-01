@@ -1,11 +1,12 @@
-/* 囍莉旅遊 v46｜後台內容只更新既有版型，不整頁替換、不即時推播 */
+/* 囍莉旅遊 v47｜後台內容只更新既有版型，不整頁替換、不即時推播 */
 (function () {
   "use strict";
   const API = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
   const path = location.pathname.toLowerCase();
   const page = document.body.dataset.xiliPage ||
     (/notice\.html$/.test(path) ? "notice" : /faq\.html$/.test(path) ? "faq" :
-     /boarding\.html$/.test(path) ? "boarding" : /about\.html$/.test(path) ? "about" : "");
+     /boarding\.html$/.test(path) ? "boarding" : /about\.html$/.test(path) ? "about" :
+     /trips\.html$/.test(path) ? "trips" : "");
   const qs = (root, selector) => root ? root.querySelector(selector) : null;
   const qsa = (root, selector) => root ? Array.from(root.querySelectorAll(selector)) : [];
   const asText = value => String(value == null ? "" : value).trim();
@@ -273,6 +274,27 @@
     section.appendChild(card);
   }
 
+  function applyTripNotice(items) {
+    if (page !== "trips" || !Array.isArray(items)) return;
+    const section = qs(document, "#tripNoticeBeforeSelector");
+    const list = qs(document, "#tripNoticeItems");
+    if (!section || !list) return;
+    const cleaned = items.map(item => typeof item === "string" ? item : item && item.text)
+      .map(value => asText(value)).filter(Boolean);
+    if (!cleaned.length) {
+      section.hidden = true;
+      return;
+    }
+    section.hidden = false;
+    const fragment = document.createDocumentFragment();
+    cleaned.forEach(text => {
+      const li = document.createElement("li");
+      li.textContent = text;
+      fragment.appendChild(li);
+    });
+    list.replaceChildren(fragment);
+  }
+
   function renderAnswer(body) {
     const wrapper=document.createElement("div");wrapper.className="xili-managed-answer-content";
     appendBlocks(wrapper,parseMarkdown(body).flatMap(section=>section.blocks));return wrapper;
@@ -308,6 +330,7 @@
     applyPage(data || {});
     if(page==="faq")applyFaq(data && data.faq);
     if(page==="boarding")applyBoarding(data && data.boarding);
+    if(page==="trips")applyTripNotice(data && data.tripNoticeItems);
   }
 
   // One read per page load only. We do not poll or stream content while staff is editing.

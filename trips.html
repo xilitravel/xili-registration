@@ -672,6 +672,25 @@
         <section class="trip-section">
 
             <div class="trip-browser" id="tripBrowser">
+                <section class="trip-notice premium-trip-notice" id="tripNoticeBeforeSelector" aria-labelledby="tripNoticeTitle">
+                    <div class="premium-trip-notice-head">
+                        <span class="premium-trip-notice-mark" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 3.2 20 6v5.5c0 4.8-3.1 7.8-8 9.4-4.9-1.6-8-4.6-8-9.4V6l8-2.8Z"/><path d="m8.4 12.1 2.2 2.2 5-5"/></svg>
+                        </span>
+                        <div class="premium-trip-notice-copy">
+                            <span class="premium-trip-notice-kicker">XILI TRAVEL · BEFORE YOU BOOK</span>
+                            <h2 id="tripNoticeTitle">報名前請注意</h2>
+                            <p>出發前花一點時間確認，讓每一趟旅程更安心。</p>
+                        </div>
+                        <span class="premium-trip-notice-side" aria-hidden="true">PLEASE<br>NOTE</span>
+                    </div>
+                    <ul id="tripNoticeItems" class="premium-trip-notice-list">
+                        <li>請確認出團日期及行程內容。</li>
+                        <li>報名資料請務必填寫正確。</li>
+                        <li>報名完成後，請加入 LINE 確認報名資料。</li>
+                        <li>如有任何疑問，歡迎透過 LINE 聯繫專人服務。</li>
+                    </ul>
+                </section>
                 <div class="trip-type-switch" role="tablist" aria-label="選擇行程類型">
                     <button type="button" class="trip-type-tab is-active" data-trip-type="一日遊" role="tab" aria-selected="true">
                       <span class="trip-tab-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 1.9v2.1M12 20v2.1M4.85 4.85l1.5 1.5M17.65 17.65l1.5 1.5M1.9 12H4M20 12h2.1M4.85 19.15l1.5-1.5M17.65 6.35l1.5-1.5"/></svg></span>
@@ -694,19 +713,6 @@
             </div>
 
 
-            <!-- =========================
-                 報名注意事項
-            ========================= -->
-
-            <div class="trip-notice">
-                <h3>📢 報名前請注意</h3>
-                <ul>
-                    <li>請確認出團日期及行程內容。</li>
-                    <li>報名資料請務必填寫正確。</li>
-                    <li>報名完成後，請加入 LINE 聯絡阿冷確認報名資料。</li>
-                    <li>如有任何疑問，歡迎透過 LINE 聯絡阿冷。</li>
-                </ul>
-            </div>
 
         </section>
 
@@ -764,6 +770,16 @@
 
 
         /* =========================
+           公開行程狀態統一為三種
+        ========================= */
+        function canonicalTripStatus(value) {
+            const status = String(value || "").trim();
+            if (["已成團尚可報名", "已成團", "即將成團"].includes(status)) return "已成團尚可報名";
+            if (["已額滿", "額滿", "已截止", "已取消", "取消"].includes(status)) return "已額滿";
+            return "報名中";
+        }
+
+        /* =========================
            建立行程卡片
         ========================= */
 
@@ -784,48 +800,24 @@
             }
 
 
-            let statusClass = "";
-
-            if (trip.status === "額滿") {
-
-                statusClass = "full";
-
-            } else if (trip.status === "籌備中") {
-
-                statusClass = "coming";
-
-            }
-
+            const statusText = canonicalTripStatus(trip.status);
+            const statusClass = statusText === "已額滿" ? "full" :
+                statusText === "已成團尚可報名" ? "status-confirmed" : "status-open";
 
             let registrationButton = "";
-
-            if (trip.status === "額滿") {
-
+            if (statusText === "已額滿") {
                 registrationButton = `
-                    <a class="trip-button registration-button disabled">
-                        🚫 已額滿
+                    <a class="trip-button registration-button disabled" aria-disabled="true">
+                        已額滿
                     </a>
                 `;
-
-            } else if (trip.status === "籌備中") {
-
-                registrationButton = `
-                    <a class="trip-button registration-button disabled">
-                        🌸 敬請期待
-                    </a>
-                `;
-
             } else {
-
                 registrationButton = `
-                    <a
-                        href="registration.html?trip=${trip.id}"
-                        class="trip-button registration-button"
-                    >
-                        🌸 我要報名
+                    <a href="registration.html?trip=${encodeURIComponent(trip.id || trip.tripId || '')}"
+                       class="trip-button registration-button">
+                        我要報名
                     </a>
                 `;
-
             }
 
 
@@ -848,7 +840,7 @@
 
                 <div class="trip-content">
                     <div class="trip-status-row">
-                        <span class="trip-tag ${statusClass}">${trip.status || "報名中"}</span>
+                        <span class="trip-tag ${statusClass}">${statusText}</span>
                         <span class="trip-registration-count" aria-label="報名人數 ${trip.registeredPeople || 0} / ${trip.maxPeople || "不限"}">
                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 20v-1.4a3.6 3.6 0 0 0-3.6-3.6H6.6A3.6 3.6 0 0 0 3 18.6V20M9.5 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2ZM17 4.4a3.5 3.5 0 0 1 0 6.8M17 15h.4a3.6 3.6 0 0 1 3.6 3.6V20"/></svg>
                             <span>報名人數</span><strong>${trip.registeredPeople || 0} / ${trip.maxPeople || "不限"}</strong>
@@ -967,8 +959,9 @@
 
         function renderTrips() {
             tripContainer.innerHTML = "";
-            const oneDayCount = tripsData.filter(t => t.type === "一日遊").length;
-            const multiDayCount = tripsData.filter(t => t.type === "多日遊").length;
+            const visibleTrips = tripsData.filter(t => !["已取消", "取消", "已下架"].includes(String(t.status || "").trim()));
+            const oneDayCount = visibleTrips.filter(t => t.type === "一日遊").length;
+            const multiDayCount = visibleTrips.filter(t => t.type === "多日遊").length;
             document.getElementById("oneDayCount").textContent = oneDayCount;
             document.getElementById("multiDayCount").textContent = multiDayCount;
             if (activeTripType === "一日遊" && oneDayCount === 0 && multiDayCount > 0) {
@@ -980,7 +973,7 @@
                 });
             }
 
-            const monthValues = [...new Set(tripsData.map(t => {
+            const monthValues = [...new Set(visibleTrips.map(t => {
                 if (!t.date) return "";
                 const d = new Date(t.date);
                 return isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -992,7 +985,7 @@
             if (monthValues.includes(activeTripMonth)) tripMonthSelect.value = activeTripMonth;
             else { activeTripMonth = ""; tripMonthSelect.value = ""; }
 
-            let filtered = tripsData.filter(t => t.type === activeTripType);
+            let filtered = visibleTrips.filter(t => t.type === activeTripType);
             if (activeTripMonth) filtered = filtered.filter(t => {
                 const d = new Date(t.date);
                 return !isNaN(d.getTime()) && `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}` === activeTripMonth;
@@ -1679,5 +1672,7 @@ html body:not(.admin-body) main{background-color:transparent!important;backgroun
 
 <link rel="stylesheet" href="site-polish-v45.css?v=20270101-v45f">
 <link rel="stylesheet" href="site-polish-v46.css?v=20270101-v46">
+<script src="site-content.js?v=20270101-v47"></script>
+<link rel="stylesheet" href="site-polish-v47.css?v=20270101-v47">
 </body>
 </html>
