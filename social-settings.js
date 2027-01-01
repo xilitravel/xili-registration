@@ -1,8 +1,10 @@
-/* 囍莉旅遊 v45｜全站統一品牌向量圖示與社群連結設定 */
+/* 囍莉旅遊 v46｜全站統一官方品牌圖示與社群連結設定 */
 (function () {
   "use strict";
   const API = "https://script.google.com/macros/s/AKfycbwnN2PWqKHvWnIyTRPHkdT5a69ilwG2MUY8Iwx7IH3rzhTgj_5o6fItSYloSnk6piI4/exec";
   const LABELS = {"line": "LINE", "facebook": "Facebook", "instagram": "Instagram", "threads": "Threads"};
+  // LINE logo artwork: official LINE brand mark source (LINE Corporation logo file).
+  const LINE_LOGO_URL = "https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg";
   const BRAND = {
     line: "<svg class=\"social-brand-mark\" viewBox=\"0 0 512 512\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M311 196.8v81.3c0 2.1-1.6 3.7-3.7 3.7h-13c-1.3 0-2.4-.7-3-1.5l-37.3-50.3v48.2c0 2.1-1.6 3.7-3.7 3.7h-13c-2.1 0-3.7-1.6-3.7-3.7V196.9c0-2.1 1.6-3.7 3.7-3.7h12.9c1.1 0 2.4 .6 3 1.6l37.3 50.3V196.9c0-2.1 1.6-3.7 3.7-3.7h13c2.1-.1 3.8 1.6 3.8 3.5zm-93.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 2.1 1.6 3.7 3.7 3.7h13c2.1 0 3.7-1.6 3.7-3.7V196.8c0-1.9-1.6-3.7-3.7-3.7zm-31.4 68.1H150.3V196.8c0-2.1-1.6-3.7-3.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 1 .3 1.8 1 2.5c.7 .6 1.5 1 2.5 1h52.2c2.1 0 3.7-1.6 3.7-3.7v-13c0-1.9-1.6-3.7-3.5-3.7zm193.7-68.1H327.3c-1.9 0-3.7 1.6-3.7 3.7v81.3c0 1.9 1.6 3.7 3.7 3.7h52.2c2.1 0 3.7-1.6 3.7-3.7V265c0-2.1-1.6-3.7-3.7-3.7H344V247.7h35.5c2.1 0 3.7-1.6 3.7-3.7V230.9c0-2.1-1.6-3.7-3.7-3.7H344V213.5h35.5c2.1 0 3.7-1.6 3.7-3.7v-13c-.1-1.9-1.7-3.7-3.7-3.7zM512 93.4V419.4c-.1 51.2-42.1 92.7-93.4 92.6H92.6C41.4 511.9-.1 469.8 0 418.6V92.6C.1 41.4 42.2-.1 93.4 0H419.4c51.2 .1 92.7 42.1 92.6 93.4zM441.6 233.5c0-83.4-83.7-151.3-186.4-151.3s-186.4 67.9-186.4 151.3c0 74.7 66.3 137.4 155.9 149.3c21.8 4.7 19.3 12.7 14.4 42.1c-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1z\" fill=\"#fff\"/></svg>",
     facebook: "<svg class=\"social-brand-mark\" viewBox=\"0 0 320 512\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z\" fill=\"#fff\"/></svg>",
@@ -92,7 +94,27 @@
     anchor.setAttribute("aria-label", item.label);
     anchor.title = item.label + ((item.url || item.qrUrl) ? "｜開啟聯絡服務" : "｜尚未設定");
     anchor.setAttribute("aria-disabled", String(!item.url && !item.qrUrl));
-    anchor.innerHTML = BRAND[item.platform] || BRAND.line;
+    if (item.platform === "line") {
+      const img = document.createElement("img");
+      img.className = "social-brand-mark social-brand-line";
+      img.src = LINE_LOGO_URL;
+      img.alt = "";
+      img.draggable = false;
+      img.decoding = "async";
+      img.loading = "eager";
+      img.addEventListener("error", () => {
+        anchor.classList.add("is-line-fallback");
+        const fallback = document.createElement("span");
+        fallback.innerHTML = BRAND.line;
+        const svg = fallback.firstElementChild;
+        if (svg) { svg.classList.add("social-brand-mark", "social-brand-line-fallback"); img.replaceWith(svg); }
+      }, {once:true});
+      anchor.appendChild(img);
+    } else {
+      anchor.innerHTML = BRAND[item.platform] || BRAND.line;
+      const brandSvg = anchor.querySelector("svg");
+      if (brandSvg) { brandSvg.classList.add("social-brand-" + item.platform); brandSvg.setAttribute("role", "img"); brandSvg.setAttribute("aria-label", LABELS[item.platform] || "社群圖示"); }
+    }
     if (item.url && !item.qrUrl) { anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; anchor.dataset.socialMode = "link"; }
     else if (item.qrUrl) anchor.dataset.socialMode = "qr";
     else anchor.dataset.socialMode = "disabled";
@@ -114,8 +136,8 @@
     });
   }
   function addStyles() {
-    if (document.getElementById("xili-social-qr-style-v45f")) return;
-    const style = document.createElement("style"); style.id = "xili-social-qr-style-v45f";
+    if (document.getElementById("xili-social-qr-style-v46")) return;
+    const style = document.createElement("style"); style.id = "xili-social-qr-style-v46";
     style.textContent = `
       .xili-social-qr-overlay{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(54,31,42,.52)}
       .xili-social-qr-dialog{position:relative;width:min(420px,92vw);max-height:90vh;overflow:auto;box-sizing:border-box;padding:28px 24px 24px;border:1px solid #e7cbd5;border-radius:24px;background:#fffafb;box-shadow:0 20px 60px rgba(53,28,41,.28);text-align:center;color:#694957}
